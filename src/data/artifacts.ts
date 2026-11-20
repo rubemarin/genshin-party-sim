@@ -1,0 +1,147 @@
+import type { ArtifactSetDef } from "../types/sim";
+
+export const ARTIFACT_SETS: ArtifactSetDef[] = [
+  {
+    id: "disenchantment_in_deep_shadow",
+    name: "影に沈む幻",
+    enName: "Disenchantment in Deep Shadow",
+    icon: "assets/artifacts/disenchantment_in_deep_shadow.webp",
+    twoPiece: { atkPct: 18 },
+    fourPiece: { cr: 16, stellarConductDmgBonus: 40 },
+    description: "2セット: 攻撃力+18% / 4セット: 星電導の影響下で会心率+16%、星電導ダメージ+40%。",
+  },
+  {
+    id: "heart_of_the_furnace",
+    name: "炉炎溶錬の心",
+    enName: "Heart of the Furnace",
+    icon: "assets/artifacts/heart_of_the_furnace.webp",
+    twoPiece: { atkPct: 18 },
+    fourPiece: { atkPct: 12, stellarDmgBonus: 50 },
+    fourPieceTeamBuff: {
+      label: "炉炎溶錬の心4 (味方星反応ダメ+50%)",
+      duration: 12,
+      trigger: "stellar",
+      stats: { stellarDmgBonus: 50 },
+    },
+    description: "2セット: 攻撃力+18% / 4セット: 星反応後、攻撃力+12%・チームの星反応ダメージ+50%。",
+  },
+  {
+    id: "noblesse_oblige",
+    name: "旧貴族のしつけ",
+    enName: "Noblesse Oblige",
+    icon: "assets/artifacts/noblesse_oblige.webp",
+    twoPiece: { dmgBonus: { burst: 20 } },
+    fourPieceTeamBuff: {
+      label: "旧貴族4 (チーム攻撃力+20%)",
+      duration: 12,
+      trigger: "burst",
+      stats: { atkPct: 20 },
+    },
+    description: "2セット: 元素爆発ダメ+20% / 4セット: 爆発発動後12秒間、チーム全員の攻撃力+20%。",
+  },
+  {
+    id: "emblem_of_severed_fate",
+    name: "絶縁の旗印",
+    enName: "Emblem of Severed Fate",
+    icon: "assets/artifacts/emblem_of_severed_fate.webp",
+    twoPiece: { er: 20 },
+    description: "2セット: 元素チャージ効率+20% / 4セット: チャージ効率の25%分、元素爆発ダメアップ（最大75%）。",
+  },
+  {
+    id: "viridescentvenerer",
+    name: "翠緑の影",
+    enName: "Viridescent Venerer",
+    icon: "assets/artifacts/viridescentvenerer.png",
+    twoPiece: { dmgBonus: { anemo: 15 } },
+    fourPiece: { reactionDmgBonus: { swirl: 60 } },
+    description: "2セット: 風元素ダメ+15% / 4セット: 拡散ダメ+60%、拡散した元素の敵耐性-40%（10秒）。",
+  },
+  {
+    id: "deepwood_memories",
+    name: "深林の記憶",
+    enName: "Deepwood Memories",
+    icon: "assets/artifacts/deepwood_memories.webp",
+    twoPiece: { dmgBonus: { dendro: 15 } },
+    fourPieceTeamBuff: {
+      label: "深林4 (草耐性-30%)",
+      duration: 8,
+      trigger: "skill",
+      stats: { resShred: { dendro: 30 } },
+    },
+    description: "2セット: 草元素ダメ+15% / 4セット: スキル・爆発命中で敵の草耐性-30%（8秒）。",
+  },
+  {
+    id: "gilded_dreams",
+    name: "金メッキの夢",
+    enName: "Gilded Dreams",
+    icon: "assets/artifacts/gilded_dreams.webp",
+    twoPiece: { em: 80 },
+    fourPiece: { em: 100, atkPct: 14 },
+    description: "2セット: 熟知+80 / 4セット: 反応後、チーム元素に応じて攻撃力%・熟知アップ。",
+  },
+  {
+    id: "golden_troupe",
+    name: "黄金の劇団",
+    enName: "Golden Troupe",
+    icon: "assets/artifacts/golden_troupe.webp",
+    twoPiece: { dmgBonus: { skill: 20 } },
+    fourPiece: { dmgBonus: { skill: 50 } },
+    description: "2セット: スキルダメ+20% / 4セット: スキルダメ+25%、待機中さらに+25%（計+70%）。",
+  },
+  {
+    id: "marechaussee_hunter",
+    name: "ファントムハンター",
+    enName: "Marechaussee Hunter",
+    icon: "assets/artifacts/marechaussee_hunter.webp",
+    twoPiece: { dmgBonus: { normal: 15, charged: 15 } },
+    fourPiece: { cr: 36 },
+    description: "2セット: 通常・重撃ダメ+15% / 4セット: HP増減3層で会心率+36%。",
+  },
+  {
+    id: "tenacity_of_the_millelith",
+    name: "千岩牢固",
+    enName: "Tenacity of the Millelith",
+    icon: "assets/artifacts/tenacity_of_the_millelith.webp",
+    twoPiece: { hpPct: 20 },
+    fourPieceTeamBuff: {
+      label: "千岩牢固4 (チーム攻撃力+20%)",
+      duration: 12,
+      trigger: "skill",
+      stats: { atkPct: 20 },
+    },
+    description: "2セット: HP+20% / 4セット: スキル命中でチーム攻撃力+20%。",
+  },
+  {
+    id: "blizzard_strayer",
+    name: "氷風を彷徨う勇士",
+    enName: "Blizzard Strayer",
+    icon: "assets/artifacts/blizzard_strayer.webp",
+    twoPiece: { dmgBonus: { cryo: 15 } },
+    fourPiece: { cr: 20 },
+    description: "2セット: 氷元素ダメ+15% / 4セット: 氷付着敵への会心率+20%（凍結時さらに+20%）。",
+  },
+  {
+    id: "em_2_2",
+    name: "熟知2 + 熟知2",
+    enName: "EM 2pc + 2pc",
+    icon: "assets/artifacts/em_2_2.webp",
+    twoPiece: { em: 160 },
+    description: "元素熟知+80 × 2（計+160）。",
+  },
+  {
+    id: "atk_2_2",
+    name: "攻撃2 + 攻撃2",
+    enName: "ATK 2pc + 2pc",
+    icon: "assets/artifacts/atk_2_2.webp",
+    twoPiece: { atkPct: 36 },
+    description: "攻撃力+18% × 2（計+36%）。",
+  },
+];
+
+export const ARTIFACT_MAP = new Map<string, ArtifactSetDef>(
+  ARTIFACT_SETS.map((a) => [a.id, a]),
+);
+
+export function getArtifactById(id: string): ArtifactSetDef {
+  return ARTIFACT_MAP.get(id) ?? ARTIFACT_SETS[0];
+}

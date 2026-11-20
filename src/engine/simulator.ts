@@ -1,0 +1,657 @@
+import { AuraEngine } from "./aura";
+import { computeHitDamage } from "./damage";
+import { computePartyEnergy, type EnergyTimelineEvent } from "./energy";
+import {
+  createEmptyStatBlock,
+  mergeStatBlock,
+  optimizeSubstats,
+} from "./stats";
+import type {
+  ArtifactSetDef,
+  AttackCategory,
+  BuffSpec,
+  CharacterDef,
+  CharResultSummary,
+  ComboActionDef,
+  ComputedCharStats,
+  DamageEventLog,
+  ElementType,
+  HitSpec,
+  PartySlotConfig,
+  RotationStep,
+  SimSettings,
+  SimulationResult,
+  StatBlock,
+  TimelineWarning,
+  WeaponDef,
+} from "../types/sim";
+
+interface ScheduledHit {
+  time: number;
+  rotationIndex: number;
+  slotIndex: number;
+  activeSlot: number;
+  actionLabel: string;
+  hit: HitSpec;
+}
+
+interface ActiveTimelineBuff {
+  id: string;
+  sourceSlot: number;
+  target: "self" | "party" | "active";
+  start: number;
+  end: number;
+  spec: BuffSpec;
+}
+
+export interface SimulationInput {
+  slots: PartySlotConfig[];
+  rotations: RotationStep[][];
+  settings: SimSettings;
+  getChar: (id: string) => CharacterDef;
+  getWeapon: (id: string) => WeaponDef;
+  getArtifact: (id: string) => ArtifactSetDef;
+}
+
+function getCharCombos(char: CharacterDef, cons: number): ComboActionDef[] {
+  return char.getCombos ? char.getCombos(cons) : char.combos;
+}
+
+/**
+ * 4人パーティ・複数ローテのタイムラインシミュレーションを実行する
+ */
+export function runSimulation(input: SimulationInput): SimulationResult {
+  const { slots, rotations, settings, getChar, getWeapon, getArtifact } = input;
+
+  const chars = slots.map((s) => getChar(s.charId));
+  const weapons = slots.map((s) => getWeapon(s.weaponId));
+  const artifacts = slots.map((s) => getArtifact(s.artifactSetId));
+  const partyElements = chars.map((c) => c.element);
+
+  const hasCryo = partyElements.includes("cryo");
+  const hasElectro = partyElements.includes("electro");
+  const hasAnemo = partyElements.includes("anemo");
+
+  const hasStellarConduct =
+    hasCryo && hasElectro && chars.some((c) => c.enablesStellarConduct);
+  const hasStellarSwirl =
+    hasCryo && hasAnemo && chars.some((c) => c.enablesStellarSwirl);
+
+  const activeRotations = rotations.slice(0, settings.rotationCount);
+
+  // =========================================================================
+  // Pass 1: タイムライン展開（CTチェック・自動待機・オフフィールド・粒子収集）
+  // =========================================================================
+  const scheduledHits: ScheduledHit[] = [];
+  const scheduledBuffs: ActiveTimelineBuff[] = [];
+  const energyEvents: EnergyTimelineEvent[] = [];
+  const warnings: TimelineWarning[] = [];
+
+  const cdReadyAt = new Map<string, number>(); // `${slotIndex}:${cdGroup}` -> readyTime
+  const favoniusReadyAt = new Map<number, number>(); // slotIndex -> readyTime
+  const offFieldEndMap = new Map<string, ScheduledHit[]>(); // 同IDオフフィールド上書き用
+
+  let currentTime = 0;
+  let lastActiveSlot = -1;
+  const perRotationDuration: number[] = [];
+  const rotationTextParts: string[] = [];
+
+  for (let rIdx = 0; rIdx < activeRotations.length; rIdx++) {
+    const rotStart = currentTime;
+    const steps = activeRotations[rIdx] ?? [];
+    const rotStepLabels: string[] = [];
+    let currentGroupSlot = -1;
+    let currentGroupActions: string[] = [];
+
+    const flushGroupLabel = () => {
+      if (currentGroupSlot >= 0 && currentGroupActions.length > 0) {
+        rotStepLabels.push(
+          `${chars[currentGroupSlot].name} ${currentGroupActions.join("→")}`,
+        );
+      }
+      currentGroupSlot = -1;
+      currentGroupActions = [];
+    };
+
+    for (const step of steps) {
+      const slotIdx = step.slotIndex;
+      if (slotIdx < 0 || slotIdx >= slots.length) continue;
+      const char = chars[slotIdx];
+      const slot = slots[slotIdx];
+      const weapon = weapons[slotIdx];
+      const artifact = artifacts[slotIdx];
+      const combos = getCharCombos(char, slot.constellation);
+      const combo = combos.find((c) => c.id === step.comboId);
+      if (!combo) continue;
+
+      if (currentGroupSlot !== slotIdx) {
+        flushGroupLabel();
+        currentGroupSlot = slotIdx;
+      }
+      currentGroupActions.push(combo.shortLabel);
+
+      // キャラ切替ディレイ（約0.15s）
+      if (lastActiveSlot >= 0 && lastActiveSlot !== slotIdx) {
+        currentTime += 0.15;
+      }
+      lastActiveSlot = slotIdx;
+
+      // クールタイムチェック＆自動待機
+      if (combo.cooldown && combo.cooldown > 0) {
+        const cdKey = `${slotIdx}:${combo.cdGroup || combo.id}`;
+        const readyAt = cdReadyAt.get(cdKey) ?? 0;
+        if (readyAt > currentTime + 0.01) {
+          const waitSec = readyAt - currentTime;
+          warnings.push({
+            time: Number(currentTime.toFixed(2)),
+            slotIndex: slotIdx,
+            message: `${char.name} の ${combo.shortLabel} がCT中のため ${waitSec.toFixed(2)}秒 自動待機しました`,
+          });
+          currentTime = readyAt;
+        }
+        cdReadyAt.set(cdKey, currentTime + combo.cooldown);
+      }
+
+      const actionStart = currentTime;
+
+      // 爆発エネルギー消費イベント
+      if (combo.usesBurstEnergy && char.energyCost > 0) {
+        energyEvents.push({
+          time: actionStart + 0.1,
+          kind: "burst",
+          slotIndex: slotIdx,
+          activeSlot: slotIdx,
+          label: `${char.name} ${combo.shortLabel}`,
+        });
+      }
+
+      // 聖遺物4セット チームバフ（旧貴族・深林など）
+      if (artifact.fourPieceTeamBuff) {
+        const tb = artifact.fourPieceTeamBuff;
+        const shouldTrigger =
+          (tb.trigger === "burst" && combo.kind === "burst") ||
+          (tb.trigger === "skill" && combo.kind === "skill") ||
+          (tb.trigger === "stellar" &&
+            (combo.kind === "skill" || combo.kind === "burst"));
+        if (shouldTrigger) {
+          scheduledBuffs.push({
+            id: `art4:${slotIdx}:${artifact.id}:${actionStart.toFixed(2)}`,
+            sourceSlot: slotIdx,
+            target: "party",
+            start: actionStart + 0.2,
+            end: actionStart + 0.2 + tb.duration,
+            spec: {
+              id: `art4:${artifact.id}`,
+              label: tb.label,
+              target: "party",
+              startOffset: 0.2,
+              duration: tb.duration,
+              stats: tb.stats,
+            },
+          });
+        }
+      }
+
+      // コンボ固有バフ
+      if (combo.buffs) {
+        for (const b of combo.buffs) {
+          scheduledBuffs.push({
+            id: `${slotIdx}:${b.id}:${actionStart.toFixed(2)}`,
+            sourceSlot: slotIdx,
+            target: b.target,
+            start: actionStart + b.startOffset,
+            end: actionStart + b.startOffset + b.duration,
+            spec: b,
+          });
+        }
+      }
+
+      // コンボ内ヒット展開
+      for (const h of combo.hits) {
+        const count = h.hits ?? 1;
+        const interval = h.hitInterval ?? 0.1;
+        for (let k = 0; k < count; k++) {
+          scheduledHits.push({
+            time: actionStart + h.offset + k * interval,
+            rotationIndex: rIdx,
+            slotIndex: slotIdx,
+            activeSlot: slotIdx,
+            actionLabel: combo.shortLabel,
+            hit: h,
+          });
+        }
+      }
+
+      // 粒子イベント
+      if (combo.particles) {
+        for (const p of combo.particles) {
+          energyEvents.push({
+            time: actionStart + p.offset + 0.6, // 粒子飛行時間 約0.6s
+            kind: "particle",
+            slotIndex: slotIdx,
+            activeSlot: slotIdx,
+            element: p.element,
+            count: p.count,
+            label: `${char.name} ${combo.shortLabel}`,
+          });
+        }
+      }
+
+      // 西風武器の無色3粒子
+      if (weapon.favonius && combo.hits.length > 0) {
+        const favCd = [12, 10.5, 9, 7.5, 6][Math.max(0, Math.min(4, slot.refinement - 1))];
+        const ready = favoniusReadyAt.get(slotIdx) ?? 0;
+        if (actionStart >= ready) {
+          favoniusReadyAt.set(slotIdx, actionStart + favCd);
+          energyEvents.push({
+            time: actionStart + 0.9,
+            kind: "particle",
+            slotIndex: slotIdx,
+            activeSlot: slotIdx,
+            element: "clear",
+            count: 3,
+            label: `${char.name} 西風粒子`,
+          });
+        }
+      }
+
+      // 固定エネルギー獲得
+      if (combo.flatEnergy) {
+        for (const fe of combo.flatEnergy) {
+          energyEvents.push({
+            time: actionStart + fe.offset,
+            kind: "flat",
+            slotIndex: slotIdx,
+            activeSlot: slotIdx,
+            flatAmount: fe.amount,
+            target: fe.target,
+            label: `${char.name} 固定回復`,
+          });
+        }
+      }
+
+      // オフフィールド継続追撃（八重神子・オデット・アリョーシャ・行秋・夜蘭・フィッシュル・ナヒーダ等）
+      if (combo.offFields) {
+        for (const ofSpec of combo.offFields) {
+          const ofKey = `${slotIdx}:${ofSpec.id}`;
+          // 同IDの古いオフフィールドのうち、この時刻以降の未消化ヒットをキャンセル（再設置上書き）
+          const prevList = offFieldEndMap.get(ofKey);
+          if (prevList) {
+            for (let i = prevList.length - 1; i >= 0; i--) {
+              if (prevList[i].time >= actionStart + ofSpec.startOffset) {
+                prevList[i].time = -999; // 無効化マーク
+              }
+            }
+          }
+          const created: ScheduledHit[] = [];
+          for (let i = 0; i < ofSpec.count; i++) {
+            const t = actionStart + ofSpec.startOffset + i * ofSpec.interval;
+            const sh: ScheduledHit = {
+              time: t,
+              rotationIndex: rIdx,
+              slotIndex: slotIdx,
+              activeSlot: slotIdx, // 後でタイムライン上の実出場キャラで上書き
+              actionLabel: ofSpec.label,
+              hit: { ...ofSpec.hit, offset: 0 },
+            };
+            scheduledHits.push(sh);
+            created.push(sh);
+
+            if (ofSpec.particlePerTick) {
+              const chance = ofSpec.particlePerTick.chance ?? 1;
+              energyEvents.push({
+                time: t + 0.5,
+                kind: "particle",
+                slotIndex: slotIdx,
+                activeSlot: slotIdx,
+                element: ofSpec.particlePerTick.element,
+                count: ofSpec.particlePerTick.count * chance,
+                label: `${char.name} ${ofSpec.label}`,
+              });
+            }
+          }
+          offFieldEndMap.set(ofKey, created);
+        }
+      }
+
+      currentTime = actionStart + combo.duration;
+    }
+
+    flushGroupLabel();
+    if (rotStepLabels.length > 0) {
+      rotationTextParts.push(rotStepLabels.join(" / "));
+    }
+
+    const rotDur = Math.max(0.01, currentTime - rotStart);
+    perRotationDuration.push(Number(rotDur.toFixed(2)));
+
+    // 凸効果によるローテ毎の固定エネルギー（例：アリョーシャ1凸 +15、八重神子1凸 +24等）
+    chars.forEach((char, sIdx) => {
+      if (char.constellationEnergy) {
+        const gain = char.constellationEnergy(slots[sIdx].constellation, rotDur);
+        if (gain > 0) {
+          energyEvents.push({
+            time: rotStart + Math.min(rotDur * 0.5, 4.0),
+            kind: "flat",
+            slotIndex: sIdx,
+            activeSlot: sIdx,
+            flatAmount: gain,
+            target: "self",
+            label: `${char.name} 凸エネルギー回復`,
+          });
+        }
+      }
+    });
+  }
+
+  const totalDuration = Math.max(0.01, Number(currentTime.toFixed(2)));
+
+  // 無効化マーク済み・終了時刻を超過したオフフィールドヒットを除外し、時刻順にソート
+  const validHits = scheduledHits
+    .filter((h) => h.time >= 0 && h.time <= totalDuration + 0.05)
+    .sort((a, b) => a.time - b.time);
+
+  // ローテーション終了時刻を超えて発生した粒子イベントを除外
+  const validEnergyEvents = energyEvents.filter(
+    (e) => e.time >= 0 && e.time <= totalDuration + 0.05,
+  );
+
+  // 各ローテーションの終了境界を計算
+  const rotBounds: number[] = [];
+  let accDur = 0;
+  for (const d of perRotationDuration) {
+    accDur += d;
+    rotBounds.push(accDur);
+  }
+  const getRotIdxByTime = (t: number): number => {
+    for (let i = 0; i < rotBounds.length; i++) {
+      if (t <= rotBounds[i] + 0.05) return i;
+    }
+    return Math.max(0, rotBounds.length - 1);
+  };
+
+  // =========================================================================
+  // Pass 2: 必要エネルギー計算 & KQM/LBS 最適サブステ自動配分
+  // =========================================================================
+  const energySummaries = computePartyEnergy({
+    chars,
+    events: validEnergyEvents,
+    mode: settings.rotationMode,
+    totalDuration,
+    enemyParticlesEnabled: settings.enemyParticlesEnabled,
+  });
+
+  // キャラ毎の最適化用スコア関数（自分のヒット構成に完全フィットした期待値評価）
+  const optimizedStats: ComputedCharStats[] = chars.map((char, slotIdx) => {
+    const myHits = validHits.filter((h) => h.slotIndex === slotIdx);
+    const reqEr = energySummaries[slotIdx]?.requiredEr ?? 100;
+
+    return optimizeSubstats({
+      char,
+      weapon: weapons[slotIdx],
+      artifact: artifacts[slotIdx],
+      slot: slots[slotIdx],
+      partySlots: slots,
+      partyElements,
+      standard: settings.standard,
+      requiredEr: reqEr,
+      hasStellar: hasStellarConduct || hasStellarSwirl,
+      evaluateScore: (stats) => {
+        if (myHits.length === 0) {
+          // ヒットがないサポートでも会心・攻撃/HPの順で妥当に配分
+          const crit = 1 + (Math.min(100, stats.cr) / 100) * (stats.cd / 100);
+          return stats.atk * crit + stats.em * 2;
+        }
+        const emptyBuff = createEmptyStatBlock();
+        let total = 0;
+        for (const sh of myHits) {
+          const out = computeHitDamage({
+            hit: sh.hit,
+            stats,
+            activeBuff: emptyBuff,
+            auraRes: { applied: false },
+            charLevel: slots[slotIdx].level,
+            enemyLevel: settings.enemyLevel,
+            enemyBaseRes: settings.enemyBaseRes,
+            superconductActive: false,
+            polestarActive: hasStellarConduct,
+            stellarConductStacks: hasStellarConduct ? 8 : 0,
+            stellarSwirlStacks: hasStellarSwirl ? 4 : 0,
+          });
+          total += out.expectedDmg;
+        }
+        return total;
+      },
+    });
+  });
+
+  // =========================================================================
+  // Pass 3: 本番タイムライン実行（元素付着・反応・動的バフ・ダメージ確定）
+  // =========================================================================
+  const auraEngine = new AuraEngine({
+    hasStellarConduct,
+    hasStellarSwirl,
+    bossMode: settings.bossMode,
+  });
+
+  // 翠緑の影デバフなどの動的生成バフ（拡散発生時に追加）
+  const dynamicRuntimeBuffs: ActiveTimelineBuff[] = [];
+
+  const damageLogs: DamageEventLog[] = [];
+  const charTotalDpr = [0, 0, 0, 0];
+  const charPerRotDpr = slots.map(() => perRotationDuration.map(() => 0));
+  const charByCategory: Partial<Record<AttackCategory, number>>[] = slots.map(
+    () => ({}),
+  );
+  const elementalTotals: Partial<Record<ElementType, number>> = {};
+
+  for (const sh of validHits) {
+    const slotIdx = sh.slotIndex;
+    const char = chars[slotIdx];
+    const stats = optimizedStats[slotIdx];
+    const rotIdx = getRotIdxByTime(sh.time);
+
+    // 1. 元素付着 & 反応判定
+    const auraRes = auraEngine.applyElement({
+      time: sh.time,
+      slotIndex: slotIdx,
+      element: sh.hit.element,
+      gauge: sh.hit.gauge,
+      icdGroup: sh.hit.icdGroup,
+    });
+
+    // 翠緑の影4セット: 拡散発動で対象元素耐性-40% (10秒)
+    if (
+      auraRes.swirlElement &&
+      artifacts[slotIdx].id === "viridescentvenerer"
+    ) {
+      dynamicRuntimeBuffs.push({
+        id: `vv:${auraRes.swirlElement}:${sh.time.toFixed(2)}`,
+        sourceSlot: slotIdx,
+        target: "party",
+        start: sh.time,
+        end: sh.time + 10,
+        spec: {
+          id: `vv-${auraRes.swirlElement}`,
+          label: `翠緑4 (${auraRes.swirlElement}耐性-40%)`,
+          target: "party",
+          startOffset: 0,
+          duration: 10,
+          stats: { resShred: { [auraRes.swirlElement]: 40 } },
+        },
+      });
+    }
+
+    // 万葉A4: 拡散発動で熟知1あたり0.04%の元素ダメバフ (8秒)
+    if (auraRes.swirlElement && char.id === "kazuha") {
+      const kazuhaBonus = Number((stats.em * 0.04).toFixed(2));
+      dynamicRuntimeBuffs.push({
+        id: `kazuha-a4:${auraRes.swirlElement}:${sh.time.toFixed(2)}`,
+        sourceSlot: slotIdx,
+        target: "party",
+        start: sh.time,
+        end: sh.time + 8,
+        spec: {
+          id: `kazuha-a4-${auraRes.swirlElement}`,
+          label: `万葉A4 (${auraRes.swirlElement}ダメ+${kazuhaBonus}%)`,
+          target: "party",
+          startOffset: 0,
+          duration: 8,
+          stats: { dmgBonus: { [auraRes.swirlElement]: kazuhaBonus } },
+        },
+      });
+    }
+
+    // 2. この時刻に有効なバフを集計（重複IDは1回のみ適用）
+    const activeBuff = createEmptyStatBlock();
+    const appliedBuffKeys = new Set<string>();
+    const allBuffs = [...scheduledBuffs, ...dynamicRuntimeBuffs];
+
+    for (const b of allBuffs) {
+      if (sh.time < b.start || sh.time > b.end) continue;
+      if (b.target === "self" && b.sourceSlot !== slotIdx) continue;
+      if (b.target === "active" && sh.activeSlot !== slotIdx) continue;
+
+      const dedupeKey = `${b.sourceSlot}:${b.spec.id}`;
+      if (appliedBuffKeys.has(dedupeKey)) continue;
+      appliedBuffKeys.add(dedupeKey);
+
+      if (b.spec.stats) {
+        mergeStatBlock(activeBuff, b.spec.stats);
+      }
+      if (b.spec.dynamic) {
+        mergeStatBlock(
+          activeBuff,
+          b.spec.dynamic({
+            sourceChar: chars[b.sourceSlot],
+            sourceSlot: slots[b.sourceSlot],
+            sourceStats: optimizedStats[b.sourceSlot],
+            targetSlot: slots[slotIdx],
+            partySlots: slots,
+            stellarConductStacks: auraEngine.stellarConductStacks,
+            stellarSwirlStacks: auraEngine.stellarSwirlStacks,
+          }),
+        );
+      }
+    }
+
+    // 3. ヒットダメージ計算
+    const out = computeHitDamage({
+      hit: sh.hit,
+      stats,
+      activeBuff,
+      auraRes,
+      charLevel: slots[slotIdx].level,
+      enemyLevel: settings.enemyLevel,
+      enemyBaseRes: settings.enemyBaseRes,
+      superconductActive: auraEngine.isSuperconductActive(),
+      polestarActive: auraEngine.isPolestarActive(),
+      stellarConductStacks: auraEngine.stellarConductStacks,
+      stellarSwirlStacks: auraEngine.stellarSwirlStacks,
+    });
+
+    charTotalDpr[slotIdx] += out.expectedDmg;
+    if (rotIdx < charPerRotDpr[slotIdx].length) {
+      charPerRotDpr[slotIdx][rotIdx] += out.expectedDmg;
+    }
+    charByCategory[slotIdx][sh.hit.category] =
+      (charByCategory[slotIdx][sh.hit.category] ?? 0) + out.expectedDmg;
+    elementalTotals[sh.hit.element] =
+      (elementalTotals[sh.hit.element] ?? 0) + out.expectedDmg;
+
+    damageLogs.push({
+      time: Number(sh.time.toFixed(2)),
+      rotationIndex: rotIdx,
+      slotIndex: slotIdx,
+      charId: char.id,
+      charName: char.name,
+      actionLabel: sh.actionLabel,
+      hitLabel: sh.hit.label,
+      element: sh.hit.element,
+      category: sh.hit.category,
+      reaction: out.reactionType,
+      expectedDmg: Math.round(out.expectedDmg),
+      minDmg: Math.round(out.minDmg),
+      maxDmg: Math.round(out.maxDmg),
+      critRate: Number(out.critRate.toFixed(1)),
+      critDmg: Number(out.critDmg.toFixed(1)),
+      atk: Math.round(stats.atk + stats.baseAtk * (activeBuff.atkPct / 100) + activeBuff.atkFlat),
+      hp: Math.round(stats.hp + stats.baseHp * (activeBuff.hpPct / 100) + activeBuff.hpFlat),
+      def: Math.round(stats.def + stats.baseDef * (activeBuff.defPct / 100) + activeBuff.defFlat),
+      em: Math.round(stats.em + activeBuff.em),
+      dmgBonusPct: Number(out.dmgBonusPct.toFixed(1)),
+      resMult: Number(out.resMult.toFixed(3)),
+      defMult: Number(out.defMult.toFixed(3)),
+      stellarStacks: sh.hit.stellarType
+        ? sh.hit.stellarType === "conduct"
+          ? auraEngine.stellarConductStacks
+          : auraEngine.stellarSwirlStacks
+        : undefined,
+      formulaNote: out.formulaNote,
+    });
+  }
+
+  auraEngine.advanceTo(totalDuration);
+
+  // =========================================================================
+  // 集計
+  // =========================================================================
+  const totalDpr = charTotalDpr.reduce((a, b) => a + b, 0);
+  const teamDps = totalDpr / totalDuration;
+
+  const perRotationDpr = perRotationDuration.map((_, rIdx) =>
+    Math.round(
+      charPerRotDpr.reduce((sum, arr) => sum + (arr[rIdx] ?? 0), 0),
+    ),
+  );
+  const perRotationDps = perRotationDpr.map((dpr, rIdx) =>
+    Math.round(dpr / Math.max(0.01, perRotationDuration[rIdx])),
+  );
+
+  const elementalShare: Partial<Record<ElementType, number>> = {};
+  if (totalDpr > 0) {
+    for (const [el, dmg] of Object.entries(elementalTotals)) {
+      if (dmg && dmg > 0) {
+        elementalShare[el as ElementType] = Number(
+          ((dmg / totalDpr) * 100).toFixed(1),
+        );
+      }
+    }
+  }
+
+  const charSummaries: CharResultSummary[] = chars.map((char, idx) => ({
+    slotIndex: idx,
+    charId: char.id,
+    charName: char.name,
+    element: char.element,
+    totalDpr: Math.round(charTotalDpr[idx]),
+    dps: Math.round(charTotalDpr[idx] / totalDuration),
+    sharePct: totalDpr > 0 ? Number(((charTotalDpr[idx] / totalDpr) * 100).toFixed(2)) : 0,
+    perRotationDpr: charPerRotDpr[idx].map((v) => Math.round(v)),
+    perRotationDps: charPerRotDpr[idx].map((v, rIdx) =>
+      Math.round(v / Math.max(0.01, perRotationDuration[rIdx])),
+    ),
+    requiredEr: energySummaries[idx]?.requiredEr ?? 100,
+    stats: optimizedStats[idx],
+    damageByCategory: charByCategory[idx],
+  }));
+
+  return {
+    totalDpr: Math.round(totalDpr),
+    teamDps: Math.round(teamDps),
+    totalDuration,
+    perRotationDuration,
+    perRotationDpr,
+    perRotationDps,
+    elementalShare,
+    charSummaries,
+    energySummaries,
+    damageLogs,
+    auraTimeline: auraEngine.samples,
+    reactionLogs: auraEngine.reactions,
+    warnings,
+    rotationText: rotationTextParts.join(" / "),
+    hasStellarConduct,
+    hasStellarSwirl,
+  };
+}
