@@ -185,6 +185,9 @@ export const REACTION_LABELS: Record<string, string> = {
   crystallize: "結晶",
   stellarConduct: "星電導",
   stellarSwirl: "星拡散",
+  lunarBloom: "月開花",
+  lunarCharged: "月感電",
+  lunarCrystallize: "月結晶",
 };
 
 export function assetUrl(relativePath: string): string {

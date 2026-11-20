@@ -49,6 +49,7 @@ export type AttackCategory =
   | "burst"
   | "stellarConduct"
   | "stellarSwirl"
+  | "lunar"
   | "reaction";
 
 export type ScaleStat = "atk" | "hp" | "def" | "em";
@@ -69,7 +70,10 @@ export type ReactionType =
   | "freeze"
   | "crystallize"
   | "stellarConduct"
-  | "stellarSwirl";
+  | "stellarSwirl"
+  | "lunarBloom"
+  | "lunarCharged"
+  | "lunarCrystallize";
 
 export interface BaseStats {
   hp: number;
@@ -114,6 +118,7 @@ export interface HitSpec {
   hits?: number; // 連続ヒット数
   hitInterval?: number; // 連続ヒット間隔(秒)
   stellarType?: "conduct" | "swirl"; // 星電導扱い / 星拡散扱い
+  lunarType?: "bloom" | "charged" | "crystallize"; // 月反応扱い
   snapshot?: boolean; // スナップショットするか
   onHitBuffIds?: string[]; // 命中時バフ発動キー
   customBonus?: {
@@ -293,6 +298,8 @@ export interface SimSettings {
 export interface SavedTeam {
   id: string;
   name: string;
+  category?: "mutotsu-mochi" | "mutotsu-nonmochi" | "custom";
+  sheetRefDps?: number;
   updatedAt: string;
   slots: PartySlotConfig[];
   rotations: RotationStep[][]; // ローテごとのステップ配列

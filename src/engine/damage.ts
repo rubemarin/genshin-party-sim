@@ -176,6 +176,68 @@ export function computeHitDamage(params: {
   }
 
   // =========================================================
+  // 1.5. 月反応扱いダメージ（月開花・月感電・月結晶：防御・与ダメバフなし）
+  // =========================================================
+  if (hit.lunarType) {
+    const rType: ReactionType =
+      hit.lunarType === "bloom"
+        ? "lunarBloom"
+        : hit.lunarType === "charged"
+          ? "lunarCharged"
+          : "lunarCrystallize";
+    const coef =
+      hit.lunarType === "bloom" ? 1.0 : hit.lunarType === "charged" ? 3.0 : 1.6;
+    const baseDmgBonusPct =
+      stats.stellarBaseDmgBonus +
+      activeBuff.stellarBaseDmgBonus +
+      (hit.customBonus?.baseDmgPct ?? 0);
+    const lunarDmgBonusPct =
+      (stats.reactionDmgBonus[rType] ?? 0) +
+      (activeBuff.reactionDmgBonus[rType] ?? 0) +
+      stats.stellarDmgBonus +
+      activeBuff.stellarDmgBonus +
+      (hit.customBonus?.stellarDmgPct ?? 0);
+    const emBonus = (6 * em) / (em + 2000);
+    const cd = cdBase + stats.stellarCdBonus + activeBuff.stellarCdBonus;
+    const critExp = 1 + (cr / 100) * (cd / 100);
+    const critMax = 1 + cd / 100;
+
+    const basePart =
+      coef *
+        refVal *
+        hit.multiplier *
+        specialMult *
+        (1 + baseDmgBonusPct / 100) *
+        (1 + emBonus + lunarDmgBonusPct / 100) +
+      (hit.customBonus?.flatDmg ?? 0);
+
+    const minDmg = basePart * resMult;
+    const expectedDmg = basePart * critExp * resMult;
+    const maxDmg = basePart * critMax * resMult;
+
+    const label =
+      hit.lunarType === "bloom"
+        ? "月開花"
+        : hit.lunarType === "charged"
+          ? "月感電"
+          : "月結晶";
+    const formulaNote = `${label}(係数${coef}) × ${Math.round(refVal)} × ${(hit.multiplier * 100).toFixed(1)}% × (1 + 熟知${(emBonus * 100).toFixed(1)}% + 月+${lunarDmgBonusPct.toFixed(1)}%) × 会心${critExp.toFixed(3)} × 耐性${resMult.toFixed(3)}`;
+
+    return {
+      expectedDmg,
+      minDmg,
+      maxDmg,
+      critRate: cr,
+      critDmg: cd,
+      dmgBonusPct: lunarDmgBonusPct,
+      resMult,
+      defMult: 1,
+      reactionType: rType,
+      formulaNote,
+    };
+  }
+
+  // =========================================================
   // 2. 通常・スキル・爆発ダメージ（増幅・激化含む）
   // =========================================================
   const defMult = calcDefenseMult(charLevel, enemyLevel, activeBuff.defShred);

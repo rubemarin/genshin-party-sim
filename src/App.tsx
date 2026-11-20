@@ -39,10 +39,10 @@ const STORAGE_TEAMS_KEY = "genshin-party-sim:saved-teams:v1";
 const STORAGE_SETTINGS_KEY = "genshin-party-sim:settings:v1";
 
 const DEFAULT_SETTINGS: SimSettings = {
-  standard: "kqm",
+  standard: "lbs",
   rotationMode: "spiral",
   rotationCount: 2,
-  enemyLevel: 90,
+  enemyLevel: 110,
   enemyBaseRes: 10,
   enemyParticlesEnabled: true,
   bossMode: true,
@@ -227,16 +227,34 @@ export default function App() {
                   const found = allTeams.find((t) => t.id === e.target.value);
                   if (found) handleLoadTeam(found);
                 }}
-                className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-200"
+                className="max-w-xs rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-200 sm:max-w-sm"
               >
                 <option value="" disabled>
-                  プリセット / 保存編成を読み込む...
+                  無凸餅(45) / 無凸餅なし(34) から編成を選択...
                 </option>
-                {allTeams.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.name}
-                  </option>
-                ))}
+                {savedTeams.length > 0 && (
+                  <optgroup label={`保存済み編成 (${savedTeams.length})`}>
+                    {savedTeams.map((t) => (
+                      <option key={t.id} value={t.id}>
+                        {t.name}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
+                <optgroup label="無凸餅 (45編成)">
+                  {PRESET_TEAMS.filter((t) => t.category === "mutotsu-mochi").map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="無凸餅なし (34編成)">
+                  {PRESET_TEAMS.filter((t) => t.category === "mutotsu-nonmochi").map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name}
+                    </option>
+                  ))}
+                </optgroup>
               </select>
 
               <input

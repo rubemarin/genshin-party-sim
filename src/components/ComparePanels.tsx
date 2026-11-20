@@ -368,9 +368,30 @@ export function TeamComparePanel({
   settings: SimSettings;
   onLoadTeam: (team: SavedTeam) => void;
 }) {
+  const [categoryFilter, setCategoryFilter] = useState<
+    "all" | "mutotsu-mochi" | "mutotsu-nonmochi" | "custom"
+  >("mutotsu-mochi");
+  const [search, setSearch] = useState("");
   const [selectedIds, setSelectedIds] = useState<string[]>(() =>
-    teams.slice(0, 4).map((t) => t.id),
+    teams.slice(0, 6).map((t) => t.id),
   );
+
+  const visibleTeams = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return teams.filter((t) => {
+      const cat = t.category ?? "custom";
+      if (categoryFilter !== "all" && cat !== categoryFilter) return false;
+      if (!q) return true;
+      const charText = t.slots
+        .map((s) => {
+          const c = getCharacterById(s.charId);
+          return `${c.name} ${c.enName}`;
+        })
+        .join(" ")
+        .toLowerCase();
+      return t.name.toLowerCase().includes(q) || charText.includes(q);
+    });
+  }, [teams, categoryFilter, search]);
 
   const toggleId = (id: string) => {
     setSelectedIds((prev) =>
@@ -408,22 +429,74 @@ export function TeamComparePanel({
 
   return (
     <section className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/80 p-4">
-      <div>
-        <h2 className="text-base font-bold text-slate-100">編成比較</h2>
-        <p className="text-xs text-slate-400">
-          比較したい編成にチェックを入れると、DPSとキャラ別内訳を横並びで比較します
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 className="text-base font-bold text-slate-100">
+            編成比較 ({selectedIds.length}件選択中)
+          </h2>
+          <p className="text-xs text-slate-400">
+            無凸餅・無凸餅なしの編成を絞り込んでチェックを入れると、DPSとキャラ別内訳を横並びで比較します
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+          {(
+            [
+              ["mutotsu-mochi", "無凸餅"],
+              ["mutotsu-nonmochi", "無凸餅なし"],
+              ["custom", "保存済み"],
+              ["all", "すべて"],
+            ] as const
+          ).map(([k, label]) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setCategoryFilter(k)}
+              className={`rounded-lg border px-2.5 py-1 font-semibold transition ${
+                categoryFilter === k
+                  ? "border-sky-500 bg-sky-500/20 text-sky-300"
+                  : "border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        {teams.map((t) => {
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="キャラ名・編成名で絞り込み（例: サンドローネ, スカーク, マーヴィカ）..."
+          className="min-w-56 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:outline-none"
+        />
+        <button
+          type="button"
+          onClick={() => setSelectedIds(visibleTeams.slice(0, 12).map((t) => t.id))}
+          className="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-slate-200 hover:bg-slate-700"
+        >
+          表示中をまとめて選択(最大12)
+        </button>
+        <button
+          type="button"
+          onClick={() => setSelectedIds([])}
+          className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-slate-400 hover:text-slate-200"
+        >
+          選択解除
+        </button>
+      </div>
+
+      <div className="flex max-h-48 flex-wrap gap-1.5 overflow-y-auto rounded-lg border border-slate-800/80 bg-slate-950/50 p-2">
+        {visibleTeams.map((t) => {
           const checked = selectedIds.includes(t.id);
           return (
             <button
               key={t.id}
               type="button"
               onClick={() => toggleId(t.id)}
-              className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs transition ${
+              className={`flex items-center gap-2 rounded-lg border px-2 py-1 text-xs transition ${
                 checked
                   ? "border-sky-500 bg-sky-500/20 text-sky-200"
                   : "border-slate-800 bg-slate-950 text-slate-400 hover:border-slate-700"
@@ -545,6 +618,31 @@ export function TeamDatabasePanel({
   onDeleteTeam: (id: string) => void;
   onImportTeams: (teams: SavedTeam[]) => void;
 }) {
+  const [dbFilter, setDbFilter] = useState<
+    "mutotsu-mochi" | "mutotsu-nonmochi" | "custom" | "all"
+  >("mutotsu-mochi");
+  const [dbQuery, setDbQuery] = useState("");
+
+  const mochiTeams = useMemo(
+    () => presetTeams.filter((t) => t.category === "mutotsu-mochi"),
+    [presetTeams],
+  );
+  const nonMochiTeams = useMemo(
+    () => presetTeams.filter((t) => t.category === "mutotsu-nonmochi"),
+    [presetTeams],
+  );
+
+  const filterList = (list: SavedTeam[]) => {
+    const q = dbQuery.trim().toLowerCase();
+    if (!q) return list;
+    return list.filter((t) => {
+      const chars = t.slots
+        .map((s) => `${getCharacterById(s.charId).name} ${getCharacterById(s.charId).enName}`)
+        .join(" ")
+        .toLowerCase();
+      return t.name.toLowerCase().includes(q) || chars.includes(q);
+    });
+  };
   const handleExportAll = () => {
     const blob = new Blob([JSON.stringify(savedTeams, null, 2)], {
       type: "application/json",
@@ -662,21 +760,69 @@ export function TeamDatabasePanel({
         </div>
       </div>
 
-      <div className="space-y-2">
-        <h3 className="text-xs font-bold text-slate-400">保存済み編成 ({savedTeams.length})</h3>
-        {savedTeams.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-slate-800 p-4 text-center text-xs text-slate-500">
-            まだ保存された編成はありません。計算画面上部の「編成を保存」から追加できます。
-          </div>
-        ) : (
-          savedTeams.map((t) => renderCard(t, false))
-        )}
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        {(
+          [
+            ["mutotsu-mochi", `無凸餅 (${mochiTeams.length})`],
+            ["mutotsu-nonmochi", `無凸餅なし (${nonMochiTeams.length})`],
+            ["custom", `保存済み (${savedTeams.length})`],
+            ["all", `すべて (${savedTeams.length + presetTeams.length})`],
+          ] as const
+        ).map(([k, label]) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => setDbFilter(k)}
+            className={`rounded-lg border px-2.5 py-1.5 font-semibold transition ${
+              dbFilter === k
+                ? "border-sky-500 bg-sky-500/20 text-sky-300"
+                : "border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+        <input
+          type="text"
+          value={dbQuery}
+          onChange={(e) => setDbQuery(e.target.value)}
+          placeholder="キャラ名で検索..."
+          className="min-w-44 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:outline-none"
+        />
       </div>
 
-      <div className="space-y-2">
-        <h3 className="text-xs font-bold text-slate-400">プリセット編成 ({presetTeams.length})</h3>
-        {presetTeams.map((t) => renderCard(t, true))}
-      </div>
+      {(dbFilter === "custom" || dbFilter === "all") && (
+        <div className="space-y-2">
+          <h3 className="text-xs font-bold text-slate-400">
+            保存済み編成 ({filterList(savedTeams).length})
+          </h3>
+          {filterList(savedTeams).length === 0 ? (
+            <div className="rounded-lg border border-dashed border-slate-800 p-4 text-center text-xs text-slate-500">
+              該当する保存済み編成はありません。
+            </div>
+          ) : (
+            filterList(savedTeams).map((t) => renderCard(t, false))
+          )}
+        </div>
+      )}
+
+      {(dbFilter === "mutotsu-mochi" || dbFilter === "all") && (
+        <div className="space-y-2">
+          <h3 className="text-xs font-bold text-sky-400">
+            無凸餅 編成 ({filterList(mochiTeams).length})
+          </h3>
+          {filterList(mochiTeams).map((t) => renderCard(t, true))}
+        </div>
+      )}
+
+      {(dbFilter === "mutotsu-nonmochi" || dbFilter === "all") && (
+        <div className="space-y-2">
+          <h3 className="text-xs font-bold text-emerald-400">
+            無凸餅なし 編成 ({filterList(nonMochiTeams).length})
+          </h3>
+          {filterList(nonMochiTeams).map((t) => renderCard(t, true))}
+        </div>
+      )}
     </section>
   );
 }

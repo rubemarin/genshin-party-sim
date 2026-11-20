@@ -59,34 +59,59 @@ export function SettingsModal({ open, settings, onChange, onClose }: Props) {
             </span>
           </label>
 
-          <div className="grid grid-cols-2 gap-3">
-            <label className="flex flex-col gap-1">
-              <span className="font-semibold text-slate-200">敵レベル</span>
-              <input
-                type="number"
-                min={1}
-                max={110}
-                value={settings.enemyLevel}
-                onChange={(e) =>
-                  onChange({ ...settings, enemyLevel: Number(e.target.value) || 90 })
-                }
-                className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100"
-              />
-            </label>
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="font-semibold text-slate-200">敵レベル プリセット</span>
+              <div className="flex gap-1">
+                {[
+                  { label: "標準 Lv.90", lv: 90 },
+                  { label: "螺旋 Lv.100", lv: 100 },
+                  { label: "幽境 Lv.110", lv: 110 },
+                ].map((p) => (
+                  <button
+                    key={p.lv}
+                    type="button"
+                    onClick={() => onChange({ ...settings, enemyLevel: p.lv })}
+                    className={`rounded-md border px-2 py-1 text-[10px] font-semibold transition ${
+                      settings.enemyLevel === p.lv
+                        ? "border-sky-500 bg-sky-500/20 text-sky-300"
+                        : "border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200"
+                    }`}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <label className="flex flex-col gap-1">
+                <span className="font-semibold text-slate-200">敵レベル</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={120}
+                  value={settings.enemyLevel}
+                  onChange={(e) =>
+                    onChange({ ...settings, enemyLevel: Number(e.target.value) || 90 })
+                  }
+                  className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100"
+                />
+              </label>
 
-            <label className="flex flex-col gap-1">
-              <span className="font-semibold text-slate-200">敵 基礎耐性 (%)</span>
-              <input
-                type="number"
-                min={-50}
-                max={90}
-                value={settings.enemyBaseRes}
-                onChange={(e) =>
-                  onChange({ ...settings, enemyBaseRes: Number(e.target.value) })
-                }
-                className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100"
-              />
-            </label>
+              <label className="flex flex-col gap-1">
+                <span className="font-semibold text-slate-200">敵 基礎耐性 (%)</span>
+                <input
+                  type="number"
+                  min={-50}
+                  max={90}
+                  value={settings.enemyBaseRes}
+                  onChange={(e) =>
+                    onChange({ ...settings, enemyBaseRes: Number(e.target.value) })
+                  }
+                  className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100"
+                />
+              </label>
+            </div>
           </div>
 
           <label className="flex cursor-pointer items-start justify-between gap-3 rounded-lg border border-slate-800 bg-slate-950/60 p-3">
