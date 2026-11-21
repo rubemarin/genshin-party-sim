@@ -68,7 +68,17 @@ export const ARTIFACT_SETS: ArtifactSetDef[] = [
     "twoPiece": {
       "atkPct": 18
     },
-    "description": "天からの贈り物 4セット効果。"
+    "fourPieceTeamBuff": {
+      "label": "天からの贈り物4 (チーム元素ダメ+20%)",
+      "duration": 20,
+      "trigger": "skill",
+      "stats": {
+        "dmgBonus": {
+          "all": 20
+        }
+      }
+    },
+    "description": "2セット: 攻撃力+18% / 4セット: スキル発動後20秒間、チーム全員の元素ダメ+20%（魔導2人で+40%）。"
   },
   {
     "id": "nightoftheskysunveiling",

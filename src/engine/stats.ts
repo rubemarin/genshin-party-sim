@@ -32,6 +32,9 @@ export function createEmptyStatBlock(): StatBlock {
     cr: 0,
     cd: 0,
     dmgBonus: {},
+    flatDmg: {},
+    independentMult: {},
+    talentAdd: {},
     stellarDmgBonus: 0,
     stellarConductDmgBonus: 0,
     stellarSwirlDmgBonus: 0,
@@ -67,6 +70,33 @@ export function mergeStatBlock(target: StatBlock, src?: Partial<StatBlock>): Sta
       if (v != null) {
         const key = k as keyof StatBlock["dmgBonus"];
         target.dmgBonus[key] = (target.dmgBonus[key] ?? 0) + v;
+      }
+    }
+  }
+  if (src.flatDmg) {
+    target.flatDmg = target.flatDmg ?? {};
+    for (const [k, v] of Object.entries(src.flatDmg)) {
+      if (v != null) {
+        const key = k as keyof NonNullable<StatBlock["flatDmg"]>;
+        target.flatDmg[key] = (target.flatDmg[key] ?? 0) + v;
+      }
+    }
+  }
+  if (src.independentMult) {
+    target.independentMult = target.independentMult ?? {};
+    for (const [k, v] of Object.entries(src.independentMult)) {
+      if (v != null && v > 0) {
+        const key = k as keyof NonNullable<StatBlock["independentMult"]>;
+        target.independentMult[key] = (target.independentMult[key] ?? 1) * v;
+      }
+    }
+  }
+  if (src.talentAdd) {
+    target.talentAdd = target.talentAdd ?? {};
+    for (const [k, v] of Object.entries(src.talentAdd)) {
+      if (v != null) {
+        const key = k as keyof NonNullable<StatBlock["talentAdd"]>;
+        target.talentAdd[key] = (target.talentAdd[key] ?? 0) + v;
       }
     }
   }
@@ -300,6 +330,9 @@ export function buildCharStats(params: {
     cd: block.cd,
     subRolls: { ...subRolls },
     dmgBonus: { ...block.dmgBonus },
+    flatDmg: { ...(block.flatDmg ?? {}) },
+    independentMult: { ...(block.independentMult ?? {}) },
+    talentAdd: { ...(block.talentAdd ?? {}) },
     stellarDmgBonus: block.stellarDmgBonus,
     stellarConductDmgBonus: block.stellarConductDmgBonus,
     stellarSwirlDmgBonus: block.stellarSwirlDmgBonus,
@@ -309,16 +342,20 @@ export function buildCharStats(params: {
   };
 
   // 絶縁の旗印4セット: チャージ効率の25%を爆発ダメバフ（最大75%）
-  if (artifact.id === "emblem_of_severed_fate") {
+  if (
+    artifact.id === "emblem_of_severed_fate" ||
+    artifact.id === "emblemofseveredfate"
+  ) {
     const bonus = Math.min(75, provisional.er * 0.25);
     block.dmgBonus.burst = (block.dmgBonus.burst ?? 0) + bonus;
   }
 
-  // キャラ固有パッシブ（例: サンドローネ攻撃力→熟知・基礎ダメ、オデット銀暁の舞、アリョーシャA4など）
+  // キャラ固有パッシブ（例: サンドローネ攻撃力→熟知・基礎ダメ、スカークA4、ヌヴィレットA1など）
   if (char.passive) {
     const pBuff = char.passive({
       slot,
       partySlots,
+      partyElements,
       stats: provisional,
       stellarConductStacks,
     });
@@ -338,6 +375,9 @@ export function buildCharStats(params: {
     cd: block.cd,
     subRolls: { ...subRolls },
     dmgBonus: { ...block.dmgBonus },
+    flatDmg: { ...(block.flatDmg ?? {}) },
+    independentMult: { ...(block.independentMult ?? {}) },
+    talentAdd: { ...(block.talentAdd ?? {}) },
     stellarDmgBonus: block.stellarDmgBonus,
     stellarConductDmgBonus: block.stellarConductDmgBonus,
     stellarSwirlDmgBonus: block.stellarSwirlDmgBonus,

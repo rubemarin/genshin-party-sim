@@ -260,10 +260,35 @@ export function computeHitDamage(params: {
     dmgBonusPct += STELLAR_CONDUCT_ELEM_BUFF[idx] ?? 36;
   }
 
-  let baseDamage =
-    refVal * hit.multiplier * specialMult +
-    (hit.emMultiplier ? em * hit.emMultiplier : 0) +
+  const talentAdd =
+    (stats.talentAdd?.all ?? 0) +
+    (stats.talentAdd?.[hit.category] ?? 0) +
+    (activeBuff.talentAdd?.all ?? 0) +
+    (activeBuff.talentAdd?.[hit.category] ?? 0);
+
+  const indepMult =
+    (stats.independentMult?.all ?? 1) *
+    (stats.independentMult?.[hit.element] ?? 1) *
+    (stats.independentMult?.[hit.category] ?? 1) *
+    (activeBuff.independentMult?.all ?? 1) *
+    (activeBuff.independentMult?.[hit.element] ?? 1) *
+    (activeBuff.independentMult?.[hit.category] ?? 1);
+
+  const flatDmgBonus =
+    (stats.flatDmg?.all ?? 0) +
+    (stats.flatDmg?.[hit.element] ?? 0) +
+    (stats.flatDmg?.[hit.category] ?? 0) +
+    (activeBuff.flatDmg?.all ?? 0) +
+    (activeBuff.flatDmg?.[hit.element] ?? 0) +
+    (activeBuff.flatDmg?.[hit.category] ?? 0) +
     (hit.customBonus?.flatDmg ?? 0);
+
+  const effectiveMult = hit.multiplier + talentAdd;
+
+  let baseDamage =
+    refVal * effectiveMult * specialMult * indepMult +
+    (hit.emMultiplier ? em * hit.emMultiplier * indepMult : 0) +
+    flatDmgBonus;
 
   // 激化加算（超激化 1.15x / 草激化 1.25x）
   let quickenNote = "";
@@ -342,7 +367,9 @@ export function computeHitDamage(params: {
     }
   }
 
-  const formulaNote = `${Math.round(refVal)} × ${(hit.multiplier * 100).toFixed(1)}%${quickenNote} × ダメバフ${dmgBonusPct.toFixed(1)}%${ampNote} × 会心${critExp.toFixed(3)} × 防御${defMult.toFixed(3)} × 耐性${resMult.toFixed(3)}${transNote}`;
+  const flatNote = flatDmgBonus > 0 ? ` + 実数加算(${Math.round(flatDmgBonus)})` : "";
+  const indepNote = indepMult !== 1 ? ` × 独立乗算${indepMult.toFixed(2)}x` : "";
+  const formulaNote = `${Math.round(refVal)} × ${(effectiveMult * 100).toFixed(1)}%${indepNote}${flatNote}${quickenNote} × ダメバフ${dmgBonusPct.toFixed(1)}%${ampNote} × 会心${critExp.toFixed(3)} × 防御${defMult.toFixed(3)} × 耐性${resMult.toFixed(3)}${transNote}`;
 
   return {
     expectedDmg,

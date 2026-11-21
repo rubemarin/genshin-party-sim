@@ -26,8 +26,6 @@ export const CLASSIC_CHARACTERS: CharacterDef[] = [
       return {
         dmgBonus: { skill: skillBonus, electro: c4Electro },
         defShred: c6DefShred,
-        // 星電導パでの八重1凸星反応サポ
-        stellarConductDmgBonus: slot.constellation >= 1 ? 50 : 0,
       };
     },
     combos: [
@@ -48,13 +46,12 @@ export const CLASSIC_CHARACTERS: CharacterDef[] = [
         ],
         buffs: [
           {
-            id: "yae-c1-stellar",
-            label: "八重神子 チームバフ (C1星電導+50% / C4雷ダメ+20%)",
+            id: "yae-c4-electro",
+            label: "八重神子 チームバフ (C4雷ダメ+20%)",
             target: "party",
             startOffset: 0.4,
             duration: 14,
             dynamic: ({ sourceSlot }) => ({
-              stellarConductDmgBonus: sourceSlot.constellation >= 1 ? 50 : 0,
               dmgBonus: sourceSlot.constellation >= 4 ? { electro: 20 } : {},
             }),
           },

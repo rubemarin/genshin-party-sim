@@ -209,9 +209,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/athousandblazingsuns.webp",
     baseAtk: 741,
     subStat: { type: "cr", value: 11.03 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 28, 56), cd: rScale(r, 20, 40) }),
+    passiveStats: (r) => ({ atkPct: rScale(r, 49, 98), cd: rScale(r, 35, 70) }),
     
-    description: "★5 基礎攻撃力741 / サブ:cr 11.03",
+    description: "★5 基礎攻撃力741 / サブ:cr 11.03 / 夜魂強化込み 攻撃+49%・会心ダメ+35%",
   },
   {
     id: "jadevista",
@@ -287,9 +287,10 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/angelosheptades.png",
     baseAtk: 741,
     subStat: { type: "atkPct", value: 16.54 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 20, 40), dmgBonus: { all: rScale(r, 16, 32) } }),
+    passiveStats: (r) => ({ atkPct: rScale(r, 20, 40) }),
+    teamBuff: (r) => ({ atkPct: rScale(r, 20, 40), dmgBonus: { all: rScale(r, 16, 32) } }),
     
-    description: "★5 基礎攻撃力741 / サブ:atkPct 16.54",
+    description: "★5 基礎攻撃力741 / サブ:atkPct 16.54 / チーム攻撃力・ダメバフ",
   },
   {
     id: "nightweaverslookingglass",
@@ -404,9 +405,10 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/peakpatrolsong.png",
     baseAtk: 542,
     subStat: { type: "defPct", value: 82.69 },
-    passiveStats: (r) => ({ defPct: rScale(r, 16, 32), dmgBonus: { all: rScale(r, 20, 40) } }),
+    passiveStats: (r) => ({ defPct: rScale(r, 16, 32) }),
+    teamBuff: (r) => ({ dmgBonus: { all: rScale(r, 25.6, 51.2) } }),
     
-    description: "★5 基礎攻撃力542 / サブ:defPct 82.69",
+    description: "★5 基礎攻撃力542 / サブ:defPct 82.69 / チーム全元素ダメ+25.6%",
   },
   {
     id: "nocturnescurtaincall",
@@ -649,9 +651,10 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/whitelakefrostfeather.webp",
     baseAtk: 488,
     subStat: { type: "cr", value: 22.05 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 24, 48), stellarCdBonus: rScale(r, 50, 100) }),
+    passiveStats: (r) => ({ atkPct: rScale(r, 24, 48), stellarCdBonus: rScale(r, 10, 20) }),
+    teamBuff: (r) => ({ stellarCdBonus: rScale(r, 40, 80) }),
     
-    description: "★5 基礎攻撃力488 / サブ:cr 22.05",
+    description: "★5 基礎攻撃力488 / サブ:cr 22.05 / チーム星反応会心ダメ+40%",
   },
   {
     id: "reliquaryoftruth",
@@ -701,9 +704,10 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/starcallerswatch.png",
     baseAtk: 542,
     subStat: { type: "em", value: 264.61 },
-    passiveStats: (r) => ({ em: rScale(r, 100, 200), dmgBonus: { all: rScale(r, 28, 56) } }),
+    passiveStats: (r) => ({ em: rScale(r, 100, 200) }),
+    teamBuff: (r) => ({ dmgBonus: { all: rScale(r, 28, 56) } }),
     
-    description: "★5 基礎攻撃力542 / サブ:em 264.61",
+    description: "★5 基礎攻撃力542 / サブ:em 264.61 / シールド後 チーム全ダメ+28%",
   },
   {
     id: "sacrificialbow",
@@ -1170,8 +1174,9 @@ export const WEAPONS: WeaponDef[] = [
     baseAtk: 608,
     subStat: { type: "cd", value: 66.15 },
     passiveStats: (r) => ({ atkPct: rScale(r, 24, 48) }),
+    teamBuff: (r) => ({ atkPct: rScale(r, 32, 64) }),
     
-    description: "★5 基礎攻撃力608 / サブ:cd 66.15",
+    description: "★5 基礎攻撃力608 / サブ:cd 66.15 / 治療後 チーム攻撃力+32%",
   },
   {
     id: "cranesechoingcall",
@@ -1182,9 +1187,10 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/cranesechoingcall.png",
     baseAtk: 741,
     subStat: { type: "atkPct", value: 16.54 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 20, 40), dmgBonus: { all: rScale(r, 16, 32) } }),
+    passiveStats: (r) => ({ atkPct: rScale(r, 20, 40) }),
+    teamBuff: (r) => ({ dmgBonus: { plunge: rScale(r, 28, 80) } }),
     
-    description: "★5 基礎攻撃力741 / サブ:atkPct 16.54",
+    description: "★5 基礎攻撃力741 / サブ:atkPct 16.54 / チーム落下ダメ+28%",
   },
   {
     id: "harbingerofdawn",

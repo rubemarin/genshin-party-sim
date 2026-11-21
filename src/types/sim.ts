@@ -94,6 +94,9 @@ export interface StatBlock {
   cr: number; // % (e.g. 5 = 5%)
   cd: number; // % (e.g. 50 = 50%)
   dmgBonus: Partial<Record<ElementType | "all" | AttackCategory, number>>;
+  flatDmg?: Partial<Record<ElementType | "all" | AttackCategory, number>>; // 実数ダメージ加算 (閑雲・ヴォジャニーツァ・申鶴等)
+  independentMult?: Partial<Record<ElementType | "all" | AttackCategory, number>>; // 独立乗算 (スカーク1.7x・ヌヴィレット1.6x等)
+  talentAdd?: Partial<Record<AttackCategory | "all", number>>; // 天賦倍率加算 (アルレッキーノ命の契約等)
   stellarDmgBonus: number; // 星反応ダメ+%
   stellarConductDmgBonus: number; // 星電導ダメ+%
   stellarSwirlDmgBonus: number; // 星拡散ダメ+%
@@ -175,6 +178,7 @@ export interface ComboActionDef {
   duration: number; // アクション所要時間(秒)
   cooldown?: number; // クールタイム(秒)
   cdGroup?: string; // 共有CTキー (例: 'skill', 'burst')
+  reducesCd?: { cdGroup: string; amount: number }; // 攻撃によるCT短縮 (例: アルレッキーノ)
   usesBurstEnergy?: boolean;
   hits: HitSpec[];
   particles?: ParticleSpec[];
@@ -190,6 +194,7 @@ export interface DynamicBuffContext {
   sourceStats: ComputedCharStats;
   targetSlot: PartySlotConfig;
   partySlots: PartySlotConfig[];
+  partyElements?: ElementType[];
   stellarConductStacks: number;
   stellarSwirlStacks: number;
 }
@@ -220,6 +225,7 @@ export interface CharacterDef {
   passive?: (ctx: {
     slot: PartySlotConfig;
     partySlots: PartySlotConfig[];
+    partyElements?: ElementType[];
     stats: ComputedCharStats;
     stellarConductStacks: number;
   }) => Partial<StatBlock>;
@@ -244,6 +250,8 @@ export interface WeaponDef {
   };
   /** 精錬 R1〜R5 のパッシブステータス（index 0 = R1, 4 = R5） */
   passiveStats?: (refinement: number, ctx: { element: ElementType; hasStellar: boolean }) => Partial<StatBlock>;
+  /** 精錬 R1〜R5 のチームバフ（サポート餅武器・龍殺し・終焉・蒼古・祭星者・岩峰・鶴鳴・シンフォニスト等） */
+  teamBuff?: (refinement: number, ctx: { element: ElementType; hasStellar: boolean }) => Partial<StatBlock>;
   favonius?: boolean; // 西風シリーズ（無色粒子3個生成）
   description: string;
 }
@@ -319,6 +327,9 @@ export interface ComputedCharStats {
   cd: number;
   subRolls: Record<SubStatKey, number>;
   dmgBonus: Partial<Record<ElementType | "all" | AttackCategory, number>>;
+  flatDmg: Partial<Record<ElementType | "all" | AttackCategory, number>>;
+  independentMult: Partial<Record<ElementType | "all" | AttackCategory, number>>;
+  talentAdd: Partial<Record<AttackCategory | "all", number>>;
   stellarDmgBonus: number;
   stellarConductDmgBonus: number;
   stellarSwirlDmgBonus: number;

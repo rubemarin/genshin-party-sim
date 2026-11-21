@@ -165,6 +165,14 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
 
       const actionStart = currentTime;
+
+      // クールタイム短縮 (例: アルレッキーノ通常連撃によるスキルCT短縮)
+      if (combo.reducesCd) {
+        const key = `${slotIdx}:${combo.reducesCd.cdGroup}`;
+        const prev = cdReadyAt.get(key) ?? 0;
+        cdReadyAt.set(key, Math.max(actionStart, prev - combo.reducesCd.amount));
+      }
+
       activeSegments.push({
         start: actionStart,
         end: actionStart + combo.duration,
@@ -334,7 +342,12 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             }
           }
           const created: ScheduledHit[] = [];
-          for (let i = 0; i < ofSpec.count; i++) {
+          // 星電導パーティ時の八重神子 殺生櫻は持続+10s（kqmsim-develop/yaemiko/stellar.go準拠）
+          const effectiveCount =
+            hasStellarConduct && char.id === "yaemiko" && ofSpec.id === "yae-totems"
+              ? Math.max(ofSpec.count, 22)
+              : ofSpec.count;
+          for (let i = 0; i < effectiveCount; i++) {
             const t = actionStart + ofSpec.startOffset + i * ofSpec.interval;
             const sh: ScheduledHit = {
               time: t,
@@ -346,6 +359,35 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             };
             scheduledHits.push(sh);
             created.push(sh);
+
+            // 八重神子 レベレーション: 2.5s毎（約3ヒットに1回）に強化(+0.8*ATK)＋星電導200%追撃
+            if (
+              hasStellarConduct &&
+              char.id === "yaemiko" &&
+              ofSpec.id === "yae-totems" &&
+              i % 3 === 1
+            ) {
+              const stellarHit: ScheduledHit = {
+                time: t + 0.2,
+                rotationIndex: rIdx,
+                slotIndex: slotIdx,
+                activeSlot: slotIdx,
+                actionLabel: "殺生櫻・星",
+                hit: {
+                  offset: 0,
+                  label: "殺生櫻 (星電導)",
+                  category: "stellarConduct",
+                  element: "electro",
+                  scaleStat: "atk",
+                  multiplier: 2.0,
+                  gauge: 0,
+                  icdGroup: "none",
+                  stellarType: "conduct",
+                },
+              };
+              scheduledHits.push(stellarHit);
+              created.push(stellarHit);
+            }
 
             if (ofSpec.particlePerTick) {
               const chance = ofSpec.particlePerTick.chance ?? 1;
@@ -537,7 +579,35 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     enemyParticlesEnabled: settings.enemyParticlesEnabled,
   });
 
+  // 武器のチームバフ（祭星者の眺め・岩峰・鶴鳴・シンフォニスト・白銀の湖・塵と光など）を常時パーティバフに登録
+  weapons.forEach((weapon, sIdx) => {
+    if (weapon.teamBuff) {
+      const tbStats = weapon.teamBuff(slots[sIdx].refinement, {
+        element: chars[sIdx].element,
+        hasStellar: hasStellarConduct || hasStellarSwirl,
+      });
+      scheduledBuffs.push({
+        id: `weapon-team:${sIdx}:${weapon.id}`,
+        sourceSlot: sIdx,
+        target: "party",
+        start: 0,
+        end: totalDuration + 10,
+        spec: {
+          id: `weapon-team:${weapon.id}`,
+          label: `${weapon.name} (チームバフ)`,
+          target: "party",
+          startOffset: 0,
+          duration: totalDuration + 10,
+          stats: tbStats,
+        },
+      });
+    }
+  });
+
   // キャラ毎の最適化用スコア関数（自分のヒット構成に完全フィットした期待値評価）
+  const hasPyro = partyElements.includes("pyro");
+  const hasHydro = partyElements.includes("hydro");
+
   const optimizedStats: ComputedCharStats[] = chars.map((char, slotIdx) => {
     const myHits = validHits.filter((h) => h.slotIndex === slotIdx);
     const reqEr = energySummaries[slotIdx]?.requiredEr ?? 100;
@@ -553,19 +623,38 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       requiredEr: reqEr,
       hasStellar: hasStellarConduct || hasStellarSwirl,
       evaluateScore: (stats) => {
+        // ステータス参照型サポートは主要参照ステを優先
+        if (char.id === "vodyanitsa") {
+          return Math.min(65000, stats.hp) * 12 + stats.hp * 0.5;
+        }
+        if (char.id === "xianyun" || char.id === "shenhe") {
+          return Math.min(4500, stats.atk) * 15 + stats.atk * 0.5;
+        }
+        if (char.id === "citlali" || char.id === "sucrose" || char.id === "kazuha") {
+          return stats.em * 10 + stats.atk * 0.2;
+        }
         if (myHits.length === 0) {
-          // ヒットがないサポートでも会心・攻撃/HPの順で妥当に配分
           const crit = 1 + (Math.min(100, stats.cr) / 100) * (stats.cd / 100);
           return stats.atk * crit + stats.em * 2;
         }
         const emptyBuff = createEmptyStatBlock();
+        // 溶解・蒸発メインアタッカーは一定割合の増幅反応を織り込んでEMサブステを適正配分
+        const canMelt = char.element === "pyro" && hasCryo;
+        const canVape = char.element === "pyro" && hasHydro;
         let total = 0;
-        for (const sh of myHits) {
+        for (let i = 0; i < myHits.length; i++) {
+          const sh = myHits[i];
+          const fakeAura =
+            canMelt && i % 2 === 0
+              ? { applied: true, reaction: "melt" as const, amplifyingMult: 2.0 }
+              : canVape && i % 2 === 0
+                ? { applied: true, reaction: "vaporize" as const, amplifyingMult: 1.5 }
+                : { applied: false };
           const out = computeHitDamage({
             hit: sh.hit,
             stats,
             activeBuff: emptyBuff,
-            auraRes: { applied: false },
+            auraRes: fakeAura,
             charLevel: slots[slotIdx].level,
             enemyLevel: settings.enemyLevel,
             enemyBaseRes: settings.enemyBaseRes,
@@ -684,6 +773,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             sourceStats: optimizedStats[b.sourceSlot],
             targetSlot: slots[slotIdx],
             partySlots: slots,
+            partyElements,
             stellarConductStacks: auraEngine.stellarConductStacks,
             stellarSwirlStacks: auraEngine.stellarSwirlStacks,
           }),
@@ -692,8 +782,25 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     }
 
     // 3. ヒットダメージ計算
+    // 八重神子 レベレーション: 殺生櫻の強化ヒット (+0.8*ATK 実数加算, 2.5s毎)
+    let effectiveHit = sh.hit;
+    if (
+      hasStellarConduct &&
+      char.id === "yaemiko" &&
+      sh.actionLabel === "殺生櫻" &&
+      sh.hit.category === "skill"
+    ) {
+      effectiveHit = {
+        ...sh.hit,
+        customBonus: {
+          ...(sh.hit.customBonus ?? {}),
+          flatDmg: (sh.hit.customBonus?.flatDmg ?? 0) + stats.atk * 0.27, // 3ヒットに1回 0.8*ATK 相当の平均
+        },
+      };
+    }
+
     const out = computeHitDamage({
-      hit: sh.hit,
+      hit: effectiveHit,
       stats,
       activeBuff,
       auraRes,
