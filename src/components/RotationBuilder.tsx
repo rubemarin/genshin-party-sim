@@ -230,37 +230,52 @@ export function RotationBuilder({
               const char = getCharacterById(slot.charId);
               const combo = char.combos.find((c) => c.id === step.comboId);
               const slotColor = CHAR_SLOT_COLORS[step.slotIndex];
+              const isSwap = i > 0 && currentSteps[i - 1]?.slotIndex !== step.slotIndex;
               return (
-                <div
-                  key={step.uid}
-                  draggable
-                  onDragStart={() => setDragIndex(i)}
-                  onDragOver={(e) => e.preventDefault()}
-                  onDrop={() => handleDropStep(i)}
-                  className={`group flex cursor-grab items-center gap-1.5 rounded-lg border bg-slate-900 px-2 py-1 text-xs shadow-xs transition active:cursor-grabbing ${
-                    dragIndex === i
-                      ? "border-sky-400 opacity-50"
-                      : "border-slate-700 hover:border-slate-500"
-                  }`}
-                  style={{ borderLeft: `3px solid ${slotColor}` }}
-                >
-                  <GripVertical className="h-3 w-3 text-slate-500" />
-                  <img
-                    src={assetUrl(char.icon)}
-                    alt={char.name}
-                    className="h-5 w-5 rounded-sm object-cover"
-                  />
-                  <span className="font-bold text-slate-100">
-                    {combo?.shortLabel ?? step.comboId}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => removeStep(i)}
-                    className="ml-0.5 rounded p-0.5 text-slate-500 hover:bg-slate-800 hover:text-rose-400"
-                    aria-label="削除"
+                <div key={step.uid} className="flex items-center gap-1.5">
+                  {isSwap && (
+                    <span
+                      title="キャラチェンジ時間 (+0.15s / 切替CT 1.0s適用)"
+                      className="rounded bg-slate-800/90 px-1.5 py-0.5 font-mono text-[9px] text-slate-400"
+                    >
+                      ⇄切替
+                    </span>
+                  )}
+                  <div
+                    draggable
+                    onDragStart={() => setDragIndex(i)}
+                    onDragOver={(e) => e.preventDefault()}
+                    onDrop={() => handleDropStep(i)}
+                    className={`group flex cursor-grab items-center gap-1.5 rounded-lg border bg-slate-900 px-2 py-1 text-xs shadow-xs transition active:cursor-grabbing ${
+                      dragIndex === i
+                        ? "border-sky-400 opacity-50"
+                        : "border-slate-700 hover:border-slate-500"
+                    }`}
+                    style={{ borderLeft: `3px solid ${slotColor}` }}
                   >
-                    <X className="h-3 w-3" />
-                  </button>
+                    <GripVertical className="h-3 w-3 text-slate-500" />
+                    <img
+                      src={assetUrl(char.icon)}
+                      alt={char.name}
+                      className="h-5 w-5 rounded-sm object-cover"
+                    />
+                    <span className="font-bold text-slate-100">
+                      {combo?.shortLabel ?? step.comboId}
+                    </span>
+                    {combo && (
+                      <span className="font-mono text-[9px] text-slate-400">
+                        {combo.duration}s
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => removeStep(i)}
+                      className="ml-0.5 rounded p-0.5 text-slate-500 hover:bg-slate-800 hover:text-rose-400"
+                      aria-label="削除"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </div>
                 </div>
               );
             })}

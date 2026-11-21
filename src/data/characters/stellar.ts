@@ -70,10 +70,10 @@ export const STELLAR_CHARACTERS: CharacterDef[] = [
         shortLabel: "E",
         name: "プリズム弾 (2発目: 星電導 400%)",
         kind: "skill",
-        duration: 0.75,
-        cooldown: 3.5,
+        duration: 0.47,
+        cooldown: 4,
         cdGroup: "skill",
-        particles: [{ offset: 0.35, element: "cryo", count: 2 }],
+        particles: [{ offset: 0.35, element: "cryo", count: 1 }],
         hits: [
           {
             offset: 0.3,
@@ -104,7 +104,7 @@ export const STELLAR_CHARACTERS: CharacterDef[] = [
         shortLabel: "Q",
         name: "元素爆発: 砲撃×3 + 光線 (星電導 200%)",
         kind: "burst",
-        duration: 1.85,
+        duration: 1.7,
         cooldown: 15,
         cdGroup: "burst",
         usesBurstEnergy: true,
@@ -182,8 +182,8 @@ export const STELLAR_CHARACTERS: CharacterDef[] = [
         shortLabel: "E",
         name: "元素スキル (粒子生成 + チーム星バフ)",
         kind: "skill",
-        duration: 0.65,
-        cooldown: 12,
+        duration: 0.67,
+        cooldown: 15,
         cdGroup: "skill",
         particles: [{ offset: 0.35, element: "cryo", count: 5 }],
         buffs: [
@@ -224,7 +224,7 @@ export const STELLAR_CHARACTERS: CharacterDef[] = [
         shortLabel: "sE",
         name: "払暁のコーダ (氷ダメ + 星電導大ダメ + 氷追撃)",
         kind: "special",
-        duration: 0.9,
+        duration: 1.23,
         hits: [
           {
             offset: 0.4,
@@ -329,10 +329,10 @@ export const STELLAR_CHARACTERS: CharacterDef[] = [
       {
         id: "e",
         shortLabel: "E",
-        name: "元素スキル (雷粒子3 + 攻撃力&星電導バフ)",
+        name: "元素スキル (雷粒子5 + 攻撃力&星電導バフ)",
         kind: "skill",
-        duration: 0.55,
-        cooldown: 10,
+        duration: 0.5,
+        cooldown: 15,
         cdGroup: "skill",
         particles: [{ offset: 0.35, element: "electro", count: 5 }],
         buffs: [
@@ -367,7 +367,7 @@ export const STELLAR_CHARACTERS: CharacterDef[] = [
         shortLabel: "Q",
         name: "元素爆発 (雷領域 + 継続雷追撃)",
         kind: "burst",
-        duration: 1.2,
+        duration: 0.87,
         cooldown: 18,
         cdGroup: "burst",
         usesBurstEnergy: true,

@@ -38,14 +38,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "高天の歌 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 1.63,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "anemo",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -162,13 +162,13 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "name": "風圧剣 (Lv10公式倍率)",
         "kind": "skill",
         "duration": 0.75,
-        "cooldown": 10,
+        "cooldown": 6,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "anemo",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -189,8 +189,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "蒲公英の風 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 1.47,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -273,7 +273,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
           {
             "offset": 0.4,
             "element": "anemo",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -371,14 +371,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "凍てついた大地 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 1.1,
+        "cooldown": 20,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "cryo",
-            "count": 4
+            "count": 5
           }
         ],
         "hits": [
@@ -399,8 +399,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "ドーンプロフェシー (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 1.95,
+        "cooldown": 12,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -476,14 +476,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "氷潮の渦 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 0.48,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "cryo",
-            "count": 4
+            "count": 2
           }
         ],
         "hits": [
@@ -504,8 +504,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "氷浪の光剣 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 2,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -580,16 +580,10 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "仙法·寒病鬼差 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.95,
+        "cooldown": 30,
         "cdGroup": "skill",
-        "particles": [
-          {
-            "offset": 0.4,
-            "element": "cryo",
-            "count": 4
-          }
-        ],
+        "particles": [],
         "hits": [
           {
             "offset": 0.35,
@@ -626,8 +620,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "仙法·救苦度厄 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 1.87,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -704,7 +698,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "name": "共相·イデア模写 (Lv10公式倍率)",
         "kind": "skill",
         "duration": 0.75,
-        "cooldown": 10,
+        "cooldown": 18,
         "cdGroup": "skill",
         "particles": [
           {
@@ -749,8 +743,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "殊境·顕象結縛 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 1.45,
+        "cooldown": 18,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -833,7 +827,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
           {
             "offset": 0.4,
             "element": "dendro",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -929,14 +923,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "太素診要 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 0.47,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "dendro",
-            "count": 4
+            "count": 3.5
           }
         ],
         "hits": [
@@ -957,8 +951,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "癒気全形論 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 1.7,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -1052,14 +1046,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "星辰帰位 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 0.47,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "electro",
-            "count": 4
+            "count": 2.5
           }
         ],
         "hits": [
@@ -1080,8 +1074,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "天街巡遊 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 2.03,
+        "cooldown": 12,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -1164,7 +1158,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
           {
             "offset": 0.4,
             "element": "electro",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -1261,14 +1255,39 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "創生術·擬似陽華 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.52,
+        "cooldown": 4,
         "cdGroup": "skill",
         "particles": [
           {
-            "offset": 0.4,
+            "offset": 2,
             "element": "geo",
-            "count": 4
+            "count": 0.67
+          },
+          {
+            "offset": 4.5,
+            "element": "geo",
+            "count": 0.67
+          },
+          {
+            "offset": 7,
+            "element": "geo",
+            "count": 0.67
+          },
+          {
+            "offset": 9.5,
+            "element": "geo",
+            "count": 0.67
+          },
+          {
+            "offset": 12,
+            "element": "geo",
+            "count": 0.67
+          },
+          {
+            "offset": 14.5,
+            "element": "geo",
+            "count": 0.67
           }
         ],
         "hits": [
@@ -1308,7 +1327,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "name": "誕生式·大地の潮 (Lv10公式倍率)",
         "kind": "burst",
         "duration": 1.55,
-        "cooldown": 15,
+        "cooldown": 12,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -1403,7 +1422,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
           {
             "offset": 0.4,
             "element": "geo",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -1501,14 +1520,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "魔殺絶技·岩牛発破！ (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 0.68,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "geo",
-            "count": 4
+            "count": 3.5
           }
         ],
         "hits": [
@@ -1529,8 +1548,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "最凶鬼王·一斗轟臨！！ (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 1.5,
+        "cooldown": 18,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -1606,14 +1625,34 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "地心 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.62,
+        "cooldown": 4,
         "cdGroup": "skill",
         "particles": [
           {
-            "offset": 0.4,
+            "offset": 2,
             "element": "geo",
-            "count": 4
+            "count": 0.5
+          },
+          {
+            "offset": 5,
+            "element": "geo",
+            "count": 0.5
+          },
+          {
+            "offset": 8,
+            "element": "geo",
+            "count": 0.5
+          },
+          {
+            "offset": 11,
+            "element": "geo",
+            "count": 0.5
+          },
+          {
+            "offset": 14,
+            "element": "geo",
+            "count": 0.5
           }
         ],
         "hits": [
@@ -1666,8 +1705,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "天星 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 2.3,
+        "cooldown": 12,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -1743,14 +1782,29 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "羽袖一触 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 0.82,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
-            "offset": 0.4,
+            "offset": 3.5,
             "element": "geo",
-            "count": 4
+            "count": 1.2
+          },
+          {
+            "offset": 7,
+            "element": "geo",
+            "count": 1.2
+          },
+          {
+            "offset": 10.5,
+            "element": "geo",
+            "count": 1.2
+          },
+          {
+            "offset": 14,
+            "element": "geo",
+            "count": 1.2
           }
         ],
         "hits": [
@@ -1789,8 +1843,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "二刀の型·比翼 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 1.65,
+        "cooldown": 13.5,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -1866,7 +1920,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "ぴょんぴょんハイドロセラピー (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 0.68,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
@@ -1895,7 +1949,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "name": "過飽和まごころお注射 (Lv10公式倍率)",
         "kind": "burst",
         "duration": 1.55,
-        "cooldown": 15,
+        "cooldown": 18,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -1978,7 +2032,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
           {
             "offset": 0.4,
             "element": "hydro",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -2076,8 +2130,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "神里流·鏡花 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.35,
+        "cooldown": 12,
         "cdGroup": "skill",
         "particles": [
           {
@@ -2104,8 +2158,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "神里流·水囿 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 2,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -2206,7 +2260,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
           {
             "offset": 0.4,
             "element": "hydro",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -2304,14 +2358,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "熔鉄流獄 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.42,
+        "cooldown": 20,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "pyro",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -2333,7 +2387,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "name": "炎哮獅子咬 (Lv10公式倍率)",
         "kind": "burst",
         "duration": 1.55,
-        "cooldown": 15,
+        "cooldown": 18,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -2409,14 +2463,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "逆焔の刃 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 0.5,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "pyro",
-            "count": 4
+            "count": 1.33
           }
         ],
         "hits": [
@@ -2437,8 +2491,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "黎明 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 2.3,
+        "cooldown": 12,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -2521,7 +2575,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
           {
             "offset": 0.4,
             "element": "pyro",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -2652,13 +2706,13 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "name": "天翔ける守護 (Lv10公式倍率)",
         "kind": "skill",
         "duration": 0.75,
-        "cooldown": 10,
+        "cooldown": 7.5,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "anemo",
-            "count": 4
+            "count": 4.5
           }
         ],
         "hits": [
@@ -2784,7 +2838,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "秘器・狩人の七つ道具 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 0.6,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -2861,7 +2915,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "エニグマティック·フェイント (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 0.7,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
@@ -2889,7 +2943,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "魔術·アストニシングシフト (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 0.72,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -2973,7 +3027,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
           {
             "offset": 0.4,
             "element": "anemo",
-            "count": 4
+            "count": 2.5
           }
         ],
         "hits": [
@@ -2994,8 +3048,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "廻風蹴 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 1.15,
+        "cooldown": 12,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -3071,14 +3125,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "嗚呼流·風隠急進 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.7,
+        "cooldown": 6,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "anemo",
-            "count": 4
+            "count": 2
           }
         ],
         "hits": [
@@ -3099,8 +3153,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "嗚呼流·影貉繚乱 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 1.07,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -3176,13 +3230,13 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "name": "鳳跡随翦舞 (Lv10公式倍率)",
         "kind": "skill",
         "duration": 0.75,
-        "cooldown": 10,
+        "cooldown": 16,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "anemo",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -3215,7 +3269,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "月踏む鶴弦 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 1.25,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -3292,14 +3346,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "霜の襲撃 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.82,
+        "cooldown": 6,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "cryo",
-            "count": 4
+            "count": 2.67
           }
         ],
         "hits": [
@@ -3320,7 +3374,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "凛冽なる輪舞 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 1.28,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -3397,14 +3451,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "フレーミング·氷点法 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 0.68,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "cryo",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -3425,7 +3479,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "スチルフォト·多角的立証 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 1.13,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -3500,8 +3554,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "フリーズキャッツクロー (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.27,
+        "cooldown": 6,
         "cdGroup": "skill",
         "particles": [
           {
@@ -3528,8 +3582,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "特製スピリッツ (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 0.68,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -3624,7 +3678,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
           {
             "offset": 0.4,
             "element": "cryo",
-            "count": 4
+            "count": 2
           }
         ],
         "hits": [
@@ -3645,7 +3699,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "シャドウハンターの奇襲 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 0.85,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -3722,8 +3776,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "スターフロストスワール (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.62,
+        "cooldown": 15,
         "cdGroup": "skill",
         "particles": [
           {
@@ -3750,8 +3804,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "スカイフェザーソング (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 0.98,
+        "cooldown": 18,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -3827,8 +3881,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "垂裳凛然の夜 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.68,
+        "cooldown": 12,
         "cdGroup": "skill",
         "particles": [
           {
@@ -3855,8 +3909,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "星流揺籠の夢 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 1.08,
+        "cooldown": 12,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -3932,14 +3986,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "罪喰いの懺悔 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.83,
+        "cooldown": 6,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "cryo",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -3960,7 +4014,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "臨終の聖礼 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 1.15,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -4067,8 +4121,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "霊刃·重華積霜 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.82,
+        "cooldown": 15,
         "cdGroup": "skill",
         "particles": [
           {
@@ -4095,8 +4149,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "霊刃·雲開星落 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 1.32,
+        "cooldown": 12,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -4172,14 +4226,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "精緻なる絵図 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.73,
+        "cooldown": 6,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "dendro",
-            "count": 4
+            "count": 2
           }
         ],
         "hits": [
@@ -4200,8 +4254,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "ムカルナスの描像 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 0.7,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -4277,14 +4331,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "花触葉讃 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 1.1,
+        "cooldown": 12,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "dendro",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -4305,7 +4359,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "ニャンコトレジャー (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 1.1,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -4382,8 +4436,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "祥雲団々落清白 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.83,
+        "cooldown": 15,
         "cdGroup": "skill",
         "particles": [
           {
@@ -4410,8 +4464,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "玉顆珊々月中落 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 0.93,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -4487,14 +4541,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "にゃんにゃん町飛脚 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.55,
+        "cooldown": 8,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "dendro",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -4515,7 +4569,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "秘法·サプライズ特別配送 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 0.95,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -4592,8 +4646,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "サンダーボルト・スプリント (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.55,
+        "cooldown": 16,
         "cdGroup": "skill",
         "particles": [
           {
@@ -4620,8 +4674,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "力の三原則 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 0.68,
+        "cooldown": 18,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -4712,14 +4766,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "冥色のタイトロープ (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.48,
+        "cooldown": 15,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "electro",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -4758,7 +4812,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "闇声の残響 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 1.02,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -4835,14 +4889,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "古儀·鳴砂牽雷 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.5,
+        "cooldown": 8,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "electro",
-            "count": 4
+            "count": 2
           }
         ],
         "hits": [
@@ -4863,7 +4917,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "秘儀·瞑光貫影 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 0.83,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -4940,14 +4994,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "ジンニーランプ·トラブルシューター (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.72,
+        "cooldown": 9,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "electro",
-            "count": 4
+            "count": 2
           }
         ],
         "hits": [
@@ -4968,8 +5022,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "アルカサルザライの極上サービス (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 0.93,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -5045,14 +5099,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "蒼雷 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 0.33,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "electro",
-            "count": 4
+            "count": 5
           }
         ],
         "hits": [
@@ -5073,8 +5127,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "薔薇の雷光 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 0.93,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -5150,14 +5204,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "鋭い爪と蒼雷 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 1.25,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "electro",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -5178,8 +5232,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "雷牙 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 1.05,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -5254,14 +5308,34 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "越祓雷草の輪 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.83,
+        "cooldown": 15,
         "cdGroup": "skill",
         "particles": [
           {
-            "offset": 0.4,
+            "offset": 1.5,
             "element": "electro",
-            "count": 4
+            "count": 0.7
+          },
+          {
+            "offset": 4.5,
+            "element": "electro",
+            "count": 0.7
+          },
+          {
+            "offset": 7.5,
+            "element": "electro",
+            "count": 0.7
+          },
+          {
+            "offset": 10.5,
+            "element": "electro",
+            "count": 0.7
+          },
+          {
+            "offset": 13.5,
+            "element": "electro",
+            "count": 0.7
           }
         ],
         "hits": [
@@ -5300,7 +5374,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "御詠鳴神刈山祭 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 1.03,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -5377,14 +5451,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "烏天狗雷霆召呪 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 0.83,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "electro",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -5418,8 +5492,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "煌煌千道鎮式 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 0.93,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -5495,14 +5569,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "浪追い (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.73,
+        "cooldown": 7.5,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "electro",
-            "count": 4
+            "count": 2
           }
         ],
         "hits": [
@@ -5523,8 +5597,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "雷斫り (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 0.77,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -5722,14 +5796,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "犬坂の遠吠え方円陣 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 0.77,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "geo",
-            "count": 4
+            "count": 2
           }
         ],
         "hits": [
@@ -5766,8 +5840,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "獣牙突撃陣形戦法 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 0.92,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -5843,16 +5917,10 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "護心鎧 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 1.3,
+        "cooldown": 24,
         "cdGroup": "skill",
-        "particles": [
-          {
-            "offset": 0.4,
-            "element": "geo",
-            "count": 4
-          }
-        ],
+        "particles": [],
         "hits": [
           {
             "offset": 0.35,
@@ -5871,7 +5939,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "大掃除 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 2.02,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -5947,14 +6015,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "旋雲開相 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.98,
+        "cooldown": 7.38,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "geo",
-            "count": 4
+            "count": 2.5
           }
         ],
         "hits": [
@@ -5975,7 +6043,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "破嶂の旌儀 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 0.92,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -6066,14 +6134,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "璇璣屏 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 1,
+        "cooldown": 12,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "geo",
-            "count": 4
+            "count": 3.33
           }
         ],
         "hits": [
@@ -6094,8 +6162,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "天権崩玉 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 1.63,
+        "cooldown": 12,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -6171,14 +6239,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "アイデアキャッチャー (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 0.82,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "hydro",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -6199,8 +6267,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "お水ひえひえ装置 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 0.9,
+        "cooldown": 13.5,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -6294,14 +6362,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "聖儀·蒼鷺による庇護 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 0.42,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "hydro",
-            "count": 4
+            "count": 2.5
           }
         ],
         "hits": [
@@ -6322,7 +6390,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "聖儀·灰鴒の呼び潮 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 0.82,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -6399,14 +6467,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "受洗の礼典 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.52,
+        "cooldown": 9,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "hydro",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -6427,7 +6495,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "純光の祈り (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 0.87,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -6504,16 +6572,10 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "公演、開始♪ (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 0.88,
         "cooldown": 10,
         "cdGroup": "skill",
-        "particles": [
-          {
-            "offset": 0.4,
-            "element": "hydro",
-            "count": 4
-          }
-        ],
+        "particles": [],
         "hits": [
           {
             "offset": 0.35,
@@ -6533,7 +6595,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "name": "シャイニングミラクル♪ (Lv10公式倍率)",
         "kind": "burst",
         "duration": 1.55,
-        "cooldown": 15,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -6609,8 +6671,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "爆弾人形 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.38,
+        "cooldown": 12,
         "cdGroup": "skill",
         "particles": [
           {
@@ -6637,8 +6699,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "矢の雨 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 1,
+        "cooldown": 12,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -6714,14 +6776,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "烈炎侍立 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
+        "duration": 0.73,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "pyro",
-            "count": 4
+            "count": 3.5
           }
         ],
         "hits": [
@@ -6742,7 +6804,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "真紅熾炎の大鎧 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 0.93,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -6819,14 +6881,14 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "丹書契約 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.73,
+        "cooldown": 9,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "pyro",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -6847,8 +6909,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "契約成立 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 0.77,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -6925,14 +6987,29 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "グゥオパァー出撃 (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 0.63,
+        "cooldown": 12,
         "cdGroup": "skill",
         "particles": [
           {
-            "offset": 0.4,
+            "offset": 1.5,
             "element": "pyro",
-            "count": 4
+            "count": 1
+          },
+          {
+            "offset": 3,
+            "element": "pyro",
+            "count": 1
+          },
+          {
+            "offset": 4.5,
+            "element": "pyro",
+            "count": 1
+          },
+          {
+            "offset": 6,
+            "element": "pyro",
+            "count": 1
           }
         ],
         "hits": [
@@ -6953,8 +7030,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "旋火輪 (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
-        "cooldown": 15,
+        "duration": 1.32,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -7048,8 +7125,8 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "情熱の薙ぎ払い (Lv10公式倍率)",
         "kind": "skill",
-        "duration": 0.75,
-        "cooldown": 10,
+        "duration": 1.03,
+        "cooldown": 18,
         "cdGroup": "skill",
         "particles": [
           {
@@ -7076,7 +7153,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "反逆の弾き (Lv10公式倍率)",
         "kind": "burst",
-        "duration": 1.55,
+        "duration": 1.43,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,

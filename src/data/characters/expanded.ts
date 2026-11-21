@@ -40,14 +40,14 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "極星の聖裁 (長押し283.7% + 蒼星の聖冠追撃)",
         "kind": "skill",
-        "duration": 0.8,
-        "cooldown": 12,
+        "duration": 0.58,
+        "cooldown": 15,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "cryo",
-            "count": 4
+            "count": 5
           }
         ],
         "buffs": [
@@ -99,8 +99,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "新世界へ (凱旋400.8% + 明けゆく永夜561.1% 星電導)",
         "kind": "burst",
-        "duration": 1.7,
-        "cooldown": 15,
+        "duration": 1.82,
+        "cooldown": 18,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "buffs": [
@@ -223,8 +223,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "万象すべて灰に帰す",
         "kind": "skill",
-        "duration": 0.7,
-        "cooldown": 10,
+        "duration": 1,
+        "cooldown": 30,
         "cdGroup": "skill",
         "particles": [
           {
@@ -251,7 +251,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "昇りゆく凶月",
         "kind": "burst",
-        "duration": 1.6,
+        "duration": 2.42,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -328,14 +328,29 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "スキル (シールド + 月感電継続追撃)",
         "kind": "skill",
-        "duration": 0.8,
-        "cooldown": 10,
+        "duration": 0.52,
+        "cooldown": 16,
         "cdGroup": "skill",
         "particles": [
           {
-            "offset": 0.4,
+            "offset": 1.5,
             "element": "electro",
-            "count": 4
+            "count": 1
+          },
+          {
+            "offset": 4.5,
+            "element": "electro",
+            "count": 1
+          },
+          {
+            "offset": 7.5,
+            "element": "electro",
+            "count": 1
+          },
+          {
+            "offset": 10.5,
+            "element": "electro",
+            "count": 1
           }
         ],
         "hits": [
@@ -390,7 +405,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "元素爆発",
         "kind": "burst",
-        "duration": 1.4,
+        "duration": 2.1,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -448,7 +463,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "name": "スキル (岩/月結晶サポート)",
         "kind": "skill",
         "duration": 0.7,
-        "cooldown": 10,
+        "cooldown": 15,
         "cdGroup": "skill",
         "particles": [
           {
@@ -490,7 +505,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "元素爆発 (月結晶加算バフ)",
         "kind": "burst",
-        "duration": 1.3,
+        "duration": 1.03,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -561,7 +576,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "調理モード (氷水耐性-55% + 毎秒氷追撃)",
         "kind": "skill",
-        "duration": 0.7,
+        "duration": 0.52,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
@@ -622,7 +637,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "元素爆発 (大回復 + 氷ダメ)",
         "kind": "burst",
-        "duration": 1.4,
+        "duration": 1.8,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -678,14 +693,34 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "ルミドゥースの瓶 (継続草追撃 + 清露コロン)",
         "kind": "skill",
-        "duration": 0.7,
+        "duration": 0.57,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
-            "offset": 0.4,
+            "offset": 3,
             "element": "dendro",
-            "count": 4
+            "count": 1
+          },
+          {
+            "offset": 6,
+            "element": "dendro",
+            "count": 1
+          },
+          {
+            "offset": 9,
+            "element": "dendro",
+            "count": 1
+          },
+          {
+            "offset": 12,
+            "element": "dendro",
+            "count": 1
+          },
+          {
+            "offset": 15,
+            "element": "dendro",
+            "count": 1
           }
         ],
         "hits": [
@@ -724,7 +759,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "芳香の解釈",
         "kind": "burst",
-        "duration": 1.5,
+        "duration": 1.75,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -797,7 +832,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "懸狩り・宙の遊猟",
         "kind": "skill",
-        "duration": 0.6,
+        "duration": 0.7,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
@@ -825,8 +860,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "偉大なる聖龍を崇拝せよ",
         "kind": "burst",
-        "duration": 1.6,
-        "cooldown": 15,
+        "duration": 2.1,
+        "cooldown": 18,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -919,14 +954,14 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "2E",
         "name": "ボンボン爆弾×2",
         "kind": "skill",
-        "duration": 1.4,
-        "cooldown": 10,
+        "duration": 1.23,
+        "cooldown": 20,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "pyro",
-            "count": 8
+            "count": 4
           }
         ],
         "hits": [
@@ -947,7 +982,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "ドッカン花火",
         "kind": "burst",
-        "duration": 1.4,
+        "duration": 1.68,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -1042,7 +1077,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "狩夜の巡礼",
         "kind": "skill",
-        "duration": 0.5,
+        "duration": 0.42,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
@@ -1070,7 +1105,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "消えゆく残光",
         "kind": "burst",
-        "duration": 1.5,
+        "duration": 2.12,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -1147,14 +1182,29 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "引力のさざ波 (継続水 + 引力の干渉 月反応)",
         "kind": "skill",
-        "duration": 0.9,
-        "cooldown": 10,
+        "duration": 0.43,
+        "cooldown": 17,
         "cdGroup": "skill",
         "particles": [
           {
-            "offset": 0.4,
+            "offset": 1.5,
             "element": "hydro",
-            "count": 4
+            "count": 1
+          },
+          {
+            "offset": 4.5,
+            "element": "hydro",
+            "count": 1
+          },
+          {
+            "offset": 7.5,
+            "element": "hydro",
+            "count": 1
+          },
+          {
+            "offset": 10.5,
+            "element": "hydro",
+            "count": 1
           }
         ],
         "hits": [
@@ -1210,7 +1260,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "元素爆発 (月反応領域強化)",
         "kind": "burst",
-        "duration": 1.5,
+        "duration": 2.03,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -1281,8 +1331,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "霜昼の黒星 (シールド + 炎水耐性-20% + 継続氷)",
         "kind": "skill",
-        "duration": 0.8,
-        "cooldown": 10,
+        "duration": 0.68,
+        "cooldown": 16,
         "cdGroup": "skill",
         "particles": [
           {
@@ -1342,7 +1392,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "諸曜の令",
         "kind": "burst",
-        "duration": 1.4,
+        "duration": 1.83,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -1398,8 +1448,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "hE",
         "name": "長押し射撃 (炎雷耐性-40% + 攻撃+40% + C6炎雷+60%)",
         "kind": "skill",
-        "duration": 0.9,
-        "cooldown": 10,
+        "duration": 0.4,
+        "cooldown": 15,
         "cdGroup": "skill",
         "particles": [
           {
@@ -1446,7 +1496,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "円形爆撃戦術",
         "kind": "burst",
-        "duration": 1.3,
+        "duration": 0.93,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -1502,8 +1552,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E N2",
         "name": "ヨワル・スクラッチ (炎水氷雷岩耐性-36%)",
         "kind": "skill",
-        "duration": 1.3,
-        "cooldown": 10,
+        "duration": 0.32,
+        "cooldown": 7,
         "cdGroup": "skill",
         "particles": [
           {
@@ -1548,7 +1598,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "豹霊の律動 (回復)",
         "kind": "burst",
-        "duration": 1.2,
+        "duration": 1.53,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -1603,7 +1653,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "極悪技・閃 (七相一閃起動)",
         "kind": "skill",
-        "duration": 0.6,
+        "duration": 0.48,
         "cooldown": 8,
         "cdGroup": "skill",
         "particles": [
@@ -1700,7 +1750,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "極悪技・滅 (221%×5 + 368.3% Lv10公式)",
         "kind": "burst",
-        "duration": 1.7,
+        "duration": 1.68,
         "cooldown": 15,
         "cdGroup": "burst",
         "hits": [
@@ -1765,8 +1815,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "風霊作成・陸参零捌 (熟知+200 + 拡散)",
         "kind": "skill",
-        "duration": 0.7,
-        "cooldown": 10,
+        "duration": 0.93,
+        "cooldown": 15,
         "cdGroup": "skill",
         "particles": [
           {
@@ -1805,8 +1855,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "禁・風霊作成・七五同構弐型",
         "kind": "burst",
-        "duration": 1.4,
-        "cooldown": 15,
+        "duration": 0.78,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -1879,14 +1929,14 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "秘儀・律淵渡魂",
         "kind": "skill",
-        "duration": 0.6,
+        "duration": 0.7,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "electro",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -1907,8 +1957,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "聖儀・煢狼の行",
         "kind": "burst",
-        "duration": 1.5,
-        "cooldown": 15,
+        "duration": 1.38,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -1985,14 +2035,14 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E sE",
         "name": "塵を払う錨 (シールド + 雷の錨追撃)",
         "kind": "skill",
-        "duration": 1,
-        "cooldown": 12,
+        "duration": 0.73,
+        "cooldown": 18,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "electro",
-            "count": 4
+            "count": 5
           }
         ],
         "buffs": [
@@ -2057,8 +2107,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "世を清める儀衛 (攻撃力+400 + 星電導 79.6%+119.3%)",
         "kind": "burst",
-        "duration": 1.5,
-        "cooldown": 15,
+        "duration": 1.67,
+        "cooldown": 18,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "buffs": [
@@ -2138,7 +2188,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "name": "スピリットレインズ",
         "kind": "skill",
         "duration": 0.6,
-        "cooldown": 10,
+        "cooldown": 6.5,
         "cdGroup": "skill",
         "particles": [
           {
@@ -2242,8 +2292,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "識果の種 (草粒子3.5)",
         "kind": "skill",
-        "duration": 0.6,
-        "cooldown": 10,
+        "duration": 0.35,
+        "cooldown": 12,
         "cdGroup": "skill",
         "particles": [
           {
@@ -2270,8 +2320,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "造生・蔓纏の矢",
         "kind": "burst",
-        "duration": 1.4,
-        "cooldown": 15,
+        "duration": 1.92,
+        "cooldown": 12,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -2348,13 +2398,13 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "name": "元素スキル (炎粒子 + 魔導バフ)",
         "kind": "skill",
         "duration": 0.7,
-        "cooldown": 10,
+        "cooldown": 12,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "pyro",
-            "count": 5
+            "count": 4
           }
         ],
         "hits": [
@@ -2394,7 +2444,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "元素爆発 (継続炎追撃)",
         "kind": "burst",
-        "duration": 1.5,
+        "duration": 1.7,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -2469,13 +2519,13 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "name": "セレモニアル・クリスタルショット",
         "kind": "skill",
         "duration": 0.7,
-        "cooldown": 10,
+        "cooldown": 9,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "geo",
-            "count": 4
+            "count": 3.5
           }
         ],
         "hits": [
@@ -2496,7 +2546,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "晴天を衝く霰弾のサルート",
         "kind": "burst",
-        "duration": 1.5,
+        "duration": 1.55,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -2590,8 +2640,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "3E",
         "name": "七域の舞 (豊穣の核 超強化 + 水輪)",
         "kind": "skill",
-        "duration": 1.8,
-        "cooldown": 10,
+        "duration": 0.35,
+        "cooldown": 18,
         "cdGroup": "skill",
         "particles": [
           {
@@ -2652,8 +2702,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "浮蓮の舞・遠夢聆泉",
         "kind": "burst",
-        "duration": 1.6,
-        "cooldown": 15,
+        "duration": 1.78,
+        "cooldown": 18,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -2708,14 +2758,14 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "スキル (シールド + 攻撃力+600 + 魔導バフ)",
         "kind": "skill",
-        "duration": 0.8,
-        "cooldown": 10,
+        "duration": 0.52,
+        "cooldown": 16,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "pyro",
-            "count": 5
+            "count": 4
           }
         ],
         "hits": [
@@ -2751,7 +2801,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "元素爆発 (追撃強化)",
         "kind": "burst",
-        "duration": 1.3,
+        "duration": 1.88,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -2825,14 +2875,14 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "涙よ、私は必ずや償おう",
         "kind": "skill",
-        "duration": 0.7,
-        "cooldown": 10,
+        "duration": 0.48,
+        "cooldown": 12,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "hydro",
-            "count": 8
+            "count": 4
           }
         ],
         "hits": [
@@ -2853,8 +2903,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "海よ、私は帰ってきた",
         "kind": "burst",
-        "duration": 1.8,
-        "cooldown": 15,
+        "duration": 2,
+        "cooldown": 18,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -3076,7 +3126,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "スキル (星電導加算サポート)",
         "kind": "skill",
-        "duration": 0.8,
+        "duration": 0.52,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
@@ -3117,7 +3167,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "元素爆発 (星電導領域)",
         "kind": "burst",
-        "duration": 1.4,
+        "duration": 0.93,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -3191,7 +3241,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "元素スキル",
         "kind": "skill",
-        "duration": 0.7,
+        "duration": 0.82,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
@@ -3219,7 +3269,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "元素爆発",
         "kind": "burst",
-        "duration": 1.6,
+        "duration": 2.27,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -3296,8 +3346,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "非想風天 (風粒子2)",
         "kind": "skill",
-        "duration": 0.7,
-        "cooldown": 10,
+        "duration": 0.55,
+        "cooldown": 6,
         "cdGroup": "skill",
         "particles": [
           {
@@ -3324,8 +3374,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "搏風秘道 (風耐性-30% + 風ダメ+38% + 風会心ダメ+40%)",
         "kind": "burst",
-        "duration": 1.5,
-        "cooldown": 15,
+        "duration": 1,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -3416,8 +3466,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "元素スキル",
         "kind": "skill",
-        "duration": 0.7,
-        "cooldown": 10,
+        "duration": 0.28,
+        "cooldown": 16,
         "cdGroup": "skill",
         "particles": [
           {
@@ -3444,7 +3494,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "元素爆発 (月感電)",
         "kind": "burst",
-        "duration": 1.4,
+        "duration": 1.52,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -3523,8 +3573,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "サロン・ソリティア (3体継続水追撃)",
         "kind": "skill",
-        "duration": 0.8,
-        "cooldown": 10,
+        "duration": 0.88,
+        "cooldown": 20,
         "cdGroup": "skill",
         "particles": [
           {
@@ -3554,11 +3604,6 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
           },
           {
             "offset": 14,
-            "element": "hydro",
-            "count": 1
-          },
-          {
-            "offset": 16.5,
             "element": "hydro",
             "count": 1
           }
@@ -3599,7 +3644,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "万民のカルナバル (チーム全ダメ+75%)",
         "kind": "burst",
-        "duration": 1.6,
+        "duration": 1.85,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -3669,8 +3714,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "スキル (風/物理サポート + 耐性ダウン)",
         "kind": "skill",
-        "duration": 0.8,
-        "cooldown": 10,
+        "duration": 0.45,
+        "cooldown": 15,
         "cdGroup": "skill",
         "particles": [
           {
@@ -3715,8 +3760,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "元素爆発",
         "kind": "burst",
-        "duration": 1.4,
-        "cooldown": 15,
+        "duration": 1.18,
+        "cooldown": 18,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -3789,7 +3834,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "名を称える刻 (焚曜の輪 230.4% 2秒毎)",
         "kind": "skill",
-        "duration": 0.7,
+        "duration": 0.4,
         "cooldown": 15,
         "cdGroup": "skill",
         "particles": [
@@ -3835,7 +3880,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "天を焦がす刻・墜陽斬 (800.6% + 戦意200加算)",
         "kind": "burst",
-        "duration": 1.8,
+        "duration": 1.93,
         "cooldown": 18,
         "cdGroup": "burst",
         "buffs": [
@@ -3925,8 +3970,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "スキル起動",
         "kind": "skill",
-        "duration": 0.6,
-        "cooldown": 10,
+        "duration": 1.08,
+        "cooldown": 6,
         "cdGroup": "skill",
         "particles": [
           {
@@ -3953,7 +3998,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "爆瀑ロケット",
         "kind": "burst",
-        "duration": 1.5,
+        "duration": 1.8,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -4030,14 +4075,14 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "水中幻願 (継続水付着)",
         "kind": "skill",
-        "duration": 0.7,
-        "cooldown": 10,
+        "duration": 0.72,
+        "cooldown": 12,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "hydro",
-            "count": 3
+            "count": 3.3
           }
         ],
         "hits": [
@@ -4076,7 +4121,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "星命定軌 (星異ダメバフ+60%)",
         "kind": "burst",
-        "duration": 1.5,
+        "duration": 2.12,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -4147,8 +4192,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "hE",
         "name": "スキル長押し (月開花大ダメ + 草水耐性-25%)",
         "kind": "skill",
-        "duration": 1.1,
-        "cooldown": 10,
+        "duration": 0.6,
+        "cooldown": 12,
         "cdGroup": "skill",
         "particles": [
           {
@@ -4213,7 +4258,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "元素爆発 (開花・月開花バフ)",
         "kind": "burst",
-        "duration": 1.4,
+        "duration": 1.82,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -4284,7 +4329,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "ビウィルダー・ライト",
         "kind": "skill",
-        "duration": 0.7,
+        "duration": 0.68,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
@@ -4389,7 +4434,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "スキル (岩耐性ダウン + 月結晶追撃)",
         "kind": "skill",
-        "duration": 0.8,
+        "duration": 0.33,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
@@ -4450,7 +4495,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "元素爆発",
         "kind": "burst",
-        "duration": 1.4,
+        "duration": 1.8,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -4507,8 +4552,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "元素スキル",
         "kind": "skill",
-        "duration": 0.7,
-        "cooldown": 10,
+        "duration": 0.35,
+        "cooldown": 18,
         "cdGroup": "skill",
         "particles": [
           {
@@ -4535,7 +4580,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "元素爆発",
         "kind": "burst",
-        "duration": 1.6,
+        "duration": 2.15,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -4612,8 +4657,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "突進スキル",
         "kind": "skill",
-        "duration": 0.6,
-        "cooldown": 10,
+        "duration": 0.35,
+        "cooldown": 9,
         "cdGroup": "skill",
         "particles": [
           {
@@ -4640,8 +4685,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "元素爆発",
         "kind": "burst",
-        "duration": 1.4,
-        "cooldown": 15,
+        "duration": 1.5,
+        "cooldown": 18,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -4717,17 +4762,17 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "マイク召喚 (先唱/コーラスバフ + 水追撃)",
         "kind": "skill",
-        "duration": 0.9,
-        "cooldown": 10,
+        "duration": 0.93,
+        "cooldown": 16,
         "cdGroup": "skill",
         "particles": [
           {
-            "offset": 0.5,
+            "offset": 1.5,
             "element": "hydro",
-            "count": 2
+            "count": 1
           },
           {
-            "offset": 4,
+            "offset": 4.5,
             "element": "hydro",
             "count": 1
           },
@@ -4737,12 +4782,12 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "count": 1
           },
           {
-            "offset": 11,
+            "offset": 10.5,
             "element": "hydro",
             "count": 1
           },
           {
-            "offset": 14.5,
+            "offset": 13.5,
             "element": "hydro",
             "count": 1
           }
@@ -4799,7 +4844,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "元素爆発 (全体回復 + コーラス強化)",
         "kind": "burst",
-        "duration": 1.5,
+        "duration": 1.65,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -4869,7 +4914,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E落下",
         "name": "瑞獣登楼・踏み雲献瑞",
         "kind": "skill",
-        "duration": 1.3,
+        "duration": 1.05,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
@@ -4897,7 +4942,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "璨焔金猊の舞",
         "kind": "burst",
-        "duration": 1.4,
+        "duration": 1.28,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -5009,7 +5054,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "スキル起動",
         "kind": "skill",
-        "duration": 0.7,
+        "duration": 0.5,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
@@ -5037,7 +5082,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "元素爆発 (継続回復+風ダメ)",
         "kind": "burst",
-        "duration": 1.5,
+        "duration": 1.57,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -5133,8 +5178,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "スキル起動",
         "kind": "skill",
-        "duration": 0.5,
-        "cooldown": 10,
+        "duration": 0.52,
+        "cooldown": 18,
         "cdGroup": "skill",
         "particles": [
           {
@@ -5161,7 +5206,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "琉金の雲間草",
         "kind": "burst",
-        "duration": 1.5,
+        "duration": 1.82,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -5256,7 +5301,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "name": "浮遊起動",
         "kind": "skill",
         "duration": 0.6,
-        "cooldown": 10,
+        "cooldown": 6,
         "cdGroup": "skill",
         "particles": [
           {
@@ -5369,7 +5414,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
           {
             "offset": 0.4,
             "element": "cryo",
-            "count": 4
+            "count": 3
           }
         ],
         "hits": [
@@ -5476,14 +5521,39 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "海月の誓い (継続水付着)",
         "kind": "skill",
-        "duration": 0.7,
-        "cooldown": 10,
+        "duration": 1.02,
+        "cooldown": 20,
         "cdGroup": "skill",
         "particles": [
           {
-            "offset": 0.4,
+            "offset": 2,
             "element": "hydro",
-            "count": 4
+            "count": 0.67
+          },
+          {
+            "offset": 4,
+            "element": "hydro",
+            "count": 0.67
+          },
+          {
+            "offset": 6,
+            "element": "hydro",
+            "count": 0.67
+          },
+          {
+            "offset": 8,
+            "element": "hydro",
+            "count": 0.67
+          },
+          {
+            "offset": 10,
+            "element": "hydro",
+            "count": 0.67
+          },
+          {
+            "offset": 12,
+            "element": "hydro",
+            "count": 0.67
           }
         ],
         "hits": [
@@ -5522,8 +5592,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "海人の羽衣",
         "kind": "burst",
-        "duration": 1.5,
-        "cooldown": 15,
+        "duration": 1.27,
+        "cooldown": 18,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -5599,14 +5669,14 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "山沢麟跡",
         "kind": "skill",
-        "duration": 0.6,
+        "duration": 0.45,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "cryo",
-            "count": 4
+            "count": 2
           }
         ],
         "hits": [
@@ -5627,7 +5697,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "降衆天華",
         "kind": "burst",
-        "duration": 1.7,
+        "duration": 2.03,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -5722,7 +5792,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "仰霊威召将役呪 (氷ダメ+15% + 氷翎バフ)",
         "kind": "skill",
-        "duration": 0.7,
+        "duration": 0.45,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
@@ -5767,8 +5837,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "神女遣霊真訣 (氷・物理耐性-15% + 氷ダメ+15%)",
         "kind": "burst",
-        "duration": 1.5,
-        "cooldown": 15,
+        "duration": 1.63,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -5859,7 +5929,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "神里流・氷華 (氷粒子4.5)",
         "kind": "skill",
-        "duration": 0.7,
+        "duration": 0.8,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
@@ -5887,8 +5957,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "神里流・霜滅 (20ヒット)",
         "kind": "burst",
-        "duration": 1.7,
-        "cooldown": 15,
+        "duration": 2.05,
+        "cooldown": 20,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -5982,14 +6052,14 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "蝶引来生",
         "kind": "skill",
-        "duration": 0.5,
-        "cooldown": 10,
+        "duration": 0.87,
+        "cooldown": 16,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "pyro",
-            "count": 3
+            "count": 2.5
           }
         ],
         "hits": [
@@ -6010,7 +6080,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "安神秘法",
         "kind": "burst",
-        "duration": 1.5,
+        "duration": 1.58,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -6087,8 +6157,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "E",
         "name": "元素スキル",
         "kind": "skill",
-        "duration": 0.8,
-        "cooldown": 10,
+        "duration": 0.87,
+        "cooldown": 18,
         "cdGroup": "skill",
         "particles": [
           {
@@ -6115,7 +6185,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "元素爆発 (月結晶)",
         "kind": "burst",
-        "duration": 1.5,
+        "duration": 1.6,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
@@ -6195,13 +6265,13 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "name": "朝翔の鶴雲 (風粒子5 + 拡散)",
         "kind": "skill",
         "duration": 1.5,
-        "cooldown": 10,
+        "cooldown": 12,
         "cdGroup": "skill",
         "particles": [
           {
-            "offset": 0.5,
+            "offset": 0.4,
             "element": "anemo",
-            "count": 8
+            "count": 5
           }
         ],
         "hits": [
@@ -6222,8 +6292,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "夕集の竹星 (落下攻撃超強化バフ)",
         "kind": "burst",
-        "duration": 1.5,
-        "cooldown": 15,
+        "duration": 1.65,
+        "cooldown": 18,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [
@@ -6293,14 +6363,14 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "2E",
         "name": "風輪両立×2",
         "kind": "skill",
-        "duration": 1.1,
+        "duration": 0.58,
         "cooldown": 10,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
             "element": "anemo",
-            "count": 6
+            "count": 3
           }
         ],
         "hits": [
@@ -6321,8 +6391,8 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "shortLabel": "Q",
         "name": "靖妖儺舞",
         "kind": "burst",
-        "duration": 1.2,
-        "cooldown": 15,
+        "duration": 1.1,
+        "cooldown": 18,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
         "hits": [

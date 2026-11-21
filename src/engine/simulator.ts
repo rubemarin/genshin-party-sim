@@ -92,8 +92,12 @@ export function runSimulation(input: SimulationInput): SimulationResult {
   const offFieldEndMap = new Map<string, ScheduledHit[]>(); // 同IDオフフィールド上書き用
   const activeSegments: { start: number; end: number; slotIndex: number }[] = [];
 
+  const SWAP_DELAY = 0.15; // キャラ切替アニメーション・入力ディレイ (約9F)
+  const SWAP_CD = 1.0; // 原神 / kqmsim 公式 キャラ切替クールタイム (60F = 1.00s)
+
   let currentTime = 0;
   let lastActiveSlot = -1;
+  let lastSwapAt = -99;
   const perRotationDuration: number[] = [];
   const rotationTextParts: string[] = [];
 
@@ -131,9 +135,16 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
       currentGroupActions.push(combo.shortLabel);
 
-      // キャラ切替ディレイ（約0.15s）
+      // キャラチェンジ時間反映（Swap CD 1.00秒チェック + 切替ディレイ 0.15秒）
       if (lastActiveSlot >= 0 && lastActiveSlot !== slotIdx) {
-        currentTime += 0.15;
+        const swapReadyAt = lastSwapAt + SWAP_CD;
+        if (swapReadyAt > currentTime + 0.005) {
+          currentTime = swapReadyAt;
+        }
+        currentTime += SWAP_DELAY;
+        lastSwapAt = currentTime;
+      } else if (lastActiveSlot < 0) {
+        lastSwapAt = -99;
       }
       lastActiveSlot = slotIdx;
 
