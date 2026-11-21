@@ -218,12 +218,12 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       e: {
         id: "e",
         shortLabel: "E",
-        name: "勝利の術 (星拡散モード起動 + 風粒子5)",
+        name: "勝利の術 (星拡散モード起動 + 風粒子2)",
         kind: "skill",
         duration: 0.55,
         cooldown: 15,
         cdGroup: "skill",
-        particles: [{ offset: 0.35, element: "anemo", count: 5 }],
+        particles: [{ offset: 0.35, element: "anemo", count: 2 }],
         buffs: [
           {
             id: "vesna-ssw-base",
@@ -256,9 +256,14 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       n3c: {
         id: "n3c",
         shortLabel: "星拡散連撃",
-        name: "風翔剣 Lv1→Lv2→Lv3×4＋フィニッシュ (星拡散・A1最大1.6x)",
+        name: "風翔剣 Lv1→Lv2→Lv3×3＋フィニッシュ (星拡散・A1最大1.6x + 風粒子3)",
         kind: "special",
         duration: 7.8,
+        particles: [
+          { offset: 1.2, element: "anemo", count: 1 },
+          { offset: 3.7, element: "anemo", count: 1 },
+          { offset: 6.2, element: "anemo", count: 1 },
+        ],
         hits: [
           // Lv2 精霊 (201.6% 星拡散 × 1.2x)
           { offset: 0.8, label: "風翔剣Lv2 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.016, specialMult: 1.2, gauge: 1, icdGroup: "none", stellarType: "swirl" },

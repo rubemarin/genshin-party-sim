@@ -203,7 +203,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       }
 
-      // 聖遺物4セット チームバフ（旧貴族・深林など）
+      // 聖遺物4セット チームバフ（旧貴族・深林・天からの贈り物など）
       if (artifact.fourPieceTeamBuff) {
         const tb = artifact.fourPieceTeamBuff;
         const shouldTrigger =
@@ -212,6 +212,20 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           (tb.trigger === "stellar" &&
             (combo.kind === "skill" || combo.kind === "burst"));
         if (shouldTrigger) {
+          let buffStats = tb.stats;
+          let buffLabel = tb.label;
+          // 天からの贈り物4セット (celestialgift.go L94): 魔導キャラ2人以上でチーム元素ダメ+40%
+          if (artifact.id === "celestialgift") {
+            const hexIds = new Set([
+              "durin", "nicole", "lohen", "varka", "prune",
+              "albedo", "klee", "mona", "fischl", "sucrose", "venti", "razor",
+            ]);
+            const hexCount = chars.filter((c) => hexIds.has(c.id)).length;
+            if (hexCount >= 2) {
+              buffStats = { dmgBonus: { all: 40 } };
+              buffLabel = "天からの贈り物4 (魔導2人: チーム元素ダメ+40%)";
+            }
+          }
           scheduledBuffs.push({
             id: `art4:${slotIdx}:${artifact.id}:${actionStart.toFixed(2)}`,
             sourceSlot: slotIdx,
@@ -220,11 +234,11 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             end: actionStart + 0.2 + tb.duration,
             spec: {
               id: `art4:${artifact.id}`,
-              label: tb.label,
+              label: buffLabel,
               target: "party",
               startOffset: 0.2,
               duration: tb.duration,
-              stats: tb.stats,
+              stats: buffStats,
             },
           });
         }
@@ -512,6 +526,46 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           flatAmount: 4.5 + ref * 1.5,
           target: "party",
           label: `${char.name} 全体エネルギー回復`,
+        });
+      } else if (wid === "lumidouceelegy") {
+        // ルミドゥースの挽歌: 燃焼発動で12s毎エネルギー12+(r-1)回復 (18sローテ平均1.5回)
+        const hasPyro = chars.some((c) => c.element === "pyro");
+        const hasDendro = chars.some((c) => c.element === "dendro");
+        if (hasPyro && hasDendro) {
+          const perProc = 12 + (ref - 1);
+          const procs = Math.max(1, Math.min(2, rotDur / 12));
+          energyEvents.push({
+            time: rotStart + rotDur * 0.5,
+            kind: "flat",
+            slotIndex: sIdx,
+            activeSlot: sIdx,
+            flatAmount: perProc * procs,
+            target: "self",
+            label: `${char.name} ルミドゥースの挽歌`,
+          });
+        }
+      } else if (wid === "angelosheptades") {
+        // 塵と光の七つの誓約 (angelosheptades.go L77): シールド獲得時14s毎エネルギー 13+r 回復
+        energyEvents.push({
+          time: rotStart + rotDur * 0.45,
+          kind: "flat",
+          slotIndex: sIdx,
+          activeSlot: sIdx,
+          flatAmount: 13 + ref,
+          target: "self",
+          label: `${char.name} 塵と光の七つの誓約`,
+        });
+      } else if (wid === "exaiphanesblade") {
+        // 星鋒の剣 (exaiphanesblade.go L48): 5s毎エネルギー3〜5回復
+        const perProc = ref >= 3 ? 5 : 3;
+        energyEvents.push({
+          time: rotStart + rotDur * 0.5,
+          kind: "flat",
+          slotIndex: sIdx,
+          activeSlot: sIdx,
+          flatAmount: perProc * 2,
+          target: "self",
+          label: `${char.name} 星鋒の剣`,
         });
       }
     });

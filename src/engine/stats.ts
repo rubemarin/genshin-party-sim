@@ -339,6 +339,8 @@ export function buildCharStats(params: {
     stellarBaseDmgBonus: block.stellarBaseDmgBonus,
     stellarCdBonus: block.stellarCdBonus,
     reactionDmgBonus: { ...block.reactionDmgBonus },
+    defShred: block.defShred,
+    resShred: { ...block.resShred },
   };
 
   // 絶縁の旗印4セット: チャージ効率の25%を爆発ダメバフ（最大75%）
@@ -384,6 +386,8 @@ export function buildCharStats(params: {
     stellarBaseDmgBonus: block.stellarBaseDmgBonus,
     stellarCdBonus: block.stellarCdBonus,
     reactionDmgBonus: { ...block.reactionDmgBonus },
+    defShred: block.defShred,
+    resShred: { ...block.resShred },
   };
 }
 

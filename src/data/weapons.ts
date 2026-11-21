@@ -28,9 +28,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/amosbow.png",
     baseAtk: 608,
     subStat: { type: "atkPct", value: 49.62 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 20, 40), dmgBonus: { all: rScale(r, 16, 32) } }),
+    passiveStats: (r) => ({ dmgBonus: { normal: rScale(r, 52, 104), charged: rScale(r, 52, 104) } }),
     
-    description: "★5 基礎攻撃力608 / サブ:atkPct 49.62",
+    description: "★5 基礎攻撃力608 / サブ:atkPct 49.62 / 通常・重撃ダメ+52%(R1)",
   },
   {
     id: "surfsup",
@@ -183,9 +183,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/lionsroar.webp",
     baseAtk: 510,
     subStat: { type: "atkPct", value: 41.35 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 12, 24), dmgBonus: { all: rScale(r, 10, 20) } }),
+    passiveStats: (r) => ({ dmgBonus: { all: rScale(r, 20, 36) } }),
     
-    description: "★4 基礎攻撃力510 / サブ:atkPct 41.35",
+    description: "★4 基礎攻撃力510 / サブ:atkPct 41.35 / 炎・雷影響下の敵へのダメ+20〜36%",
   },
   {
     id: "athousandfloatingdreams",
@@ -288,10 +288,10 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/angelosheptades.png",
     baseAtk: 741,
     subStat: { type: "atkPct", value: 16.54 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 20, 40) }),
-    teamBuff: (r) => ({ atkPct: rScale(r, 20, 40), dmgBonus: { all: rScale(r, 16, 32) } }),
+    passiveStats: (r) => ({ atkPct: rScale(r, 12, 24) }),
+    teamBuff: (r) => ({ dmgBonus: { all: rScale(r, 26, 58) } }),
     
-    description: "★5 基礎攻撃力741 / サブ:atkPct 16.54 / チーム攻撃力・ダメバフ",
+    description: "★5 基礎攻撃力741 / サブ:atkPct 16.54 / チーム全ダメ+26% & 装備者エネルギー+14",
   },
   {
     id: "nightweaverslookingglass",
@@ -300,7 +300,7 @@ export const WEAPONS: WeaponDef[] = [
     category: "catalyst",
     rarity: 5,
     icon: "assets/weapons/nightweaverslookingglass.png",
-    baseAtk: 355,
+    baseAtk: 542,
     subStat: { type: "em", value: 264.61 },
     passiveStats: (r) => ({ em: rScale(r, 120, 240), reactionDmgBonus: { lunarBloom: rScale(r, 40, 80) } }),
     
@@ -378,11 +378,14 @@ export const WEAPONS: WeaponDef[] = [
     category: "sword",
     rarity: 4,
     icon: "assets/weapons/emberwell.webp",
-    baseAtk: 510,
+    baseAtk: 565,
     subStat: { type: "em", value: 165.38 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 12, 24), dmgBonus: { all: rScale(r, 10, 20) } }),
+    passiveStats: (r, { hasStellar }) => ({
+      atkPct: rScale(r, 16, 32),
+      stellarDmgBonus: hasStellar ? rScale(r, 16, 32) : 0,
+    }),
     
-    description: "★4 基礎攻撃力510 / サブ:em 165.38",
+    description: "★4 基礎攻撃力565 / サブ:em 165.38 / 攻撃+16〜32%・星反応ダメ+16〜32%",
   },
   {
     id: "fangofthemountainking",
@@ -418,7 +421,7 @@ export const WEAPONS: WeaponDef[] = [
     category: "catalyst",
     rarity: 5,
     icon: "assets/weapons/nocturnescurtaincall.png",
-    baseAtk: 355,
+    baseAtk: 542,
     subStat: { type: "cd", value: 88.2 },
     passiveStats: (r) => ({ hpPct: rScale(r, 24, 48), stellarCdBonus: rScale(r, 60, 140) }),
     
@@ -458,11 +461,11 @@ export const WEAPONS: WeaponDef[] = [
     category: "sword",
     rarity: 4,
     icon: "assets/weapons/newbough.webp",
-    baseAtk: 354,
+    baseAtk: 510,
     subStat: { type: "cd", value: 55.13 },
     passiveStats: (r, { hasStellar }) => ({ atkPct: rScale(r, 18, 36), em: rScale(r, 60, 120), stellarDmgBonus: hasStellar ? rScale(r, 8, 16) : 0 }),
     
-    description: "★4 基礎攻撃力354 / サブ:cd 55.13",
+    description: "★4 基礎攻撃力510 / サブ:cd 55.13",
   },
   {
     id: "hymnofthemaelstrom",
@@ -471,11 +474,15 @@ export const WEAPONS: WeaponDef[] = [
     category: "catalyst",
     rarity: 5,
     icon: "assets/weapons/hymnofthemaelstrom.png",
-    baseAtk: 355,
+    baseAtk: 542,
     subStat: { type: "hpPct", value: 66.15 },
     passiveStats: (r) => ({ hpPct: rScale(r, 32, 64) }),
+    teamBuff: (r, { hasStellar }) => ({
+      atkPct: rScale(r, 20, 40),
+      stellarDmgBonus: hasStellar ? rScale(r, 30, 60) : 0,
+    }),
     
-    description: "★5 基礎攻撃力355 / サブ:hpPct 66.15",
+    description: "★5 基礎攻撃力542 / サブ:hpPct 66.15 / チーム攻撃+20%・星反応ダメ+30%",
   },
   {
     id: "exaiphanesblade",
@@ -512,9 +519,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/deathmatch.webp",
     baseAtk: 454,
     subStat: { type: "cr", value: 36.75 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 12, 24), dmgBonus: { all: rScale(r, 10, 20) } }),
+    passiveStats: (r) => ({ atkPct: rScale(r, 24, 48) }),
     
-    description: "★4 基礎攻撃力454 / サブ:cr 36.75",
+    description: "★4 基礎攻撃力454 / サブ:cr 36.75 / 敵単体時 攻撃力+24〜48%",
   },
   {
     id: "thewidsith",
@@ -553,10 +560,10 @@ export const WEAPONS: WeaponDef[] = [
     subStat: { type: "cr", value: 22.05 },
     passiveStats: (r) => ({
       dmgBonus: {
-        normal: rScale(r, 60, 120),
-        charged: rScale(r, 60, 120),
-        skill: rScale(r, 60, 120),
-        burst: rScale(r, 60, 120),
+        normal: rScale(r, 70, 140),
+        charged: rScale(r, 70, 140),
+        skill: rScale(r, 70, 140),
+        burst: rScale(r, 70, 140),
       },
     }),
     
@@ -623,9 +630,12 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/wolffang.webp",
     baseAtk: 510,
     subStat: { type: "cr", value: 27.56 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 12, 24), dmgBonus: { all: rScale(r, 10, 20) } }),
+    passiveStats: (r) => ({
+      dmgBonus: { skill: rScale(r, 16, 32), burst: rScale(r, 16, 32) },
+      cr: rScale(r, 8, 16),
+    }),
     
-    description: "★4 基礎攻撃力510 / サブ:cr 27.56",
+    description: "★4 基礎攻撃力510 / サブ:cr 27.56 / スキル・爆発ダメ+16〜32%・会心率+8〜16%",
   },
   {
     id: "silverafternoon",
@@ -870,11 +880,11 @@ export const WEAPONS: WeaponDef[] = [
     category: "sword",
     rarity: 5,
     icon: "assets/weapons/beyondthechrysalis.webp",
-    baseAtk: 488,
+    baseAtk: 674,
     subStat: { type: "cd", value: 44.1 },
     passiveStats: (r) => ({ cd: rScale(r, 56, 112), stellarSwirlDmgBonus: rScale(r, 36, 72) }),
     
-    description: "★5 基礎攻撃力488 / サブ:cd 44.1",
+    description: "★5 基礎攻撃力674 / サブ:cd 44.1 / 会心ダメ+56%・星拡散ダメ+36%",
   },
   {
     id: "serpentspine",
@@ -979,9 +989,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/oathsworneye.png",
     baseAtk: 565,
     subStat: { type: "atkPct", value: 27.56 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 12, 24), dmgBonus: { all: rScale(r, 10, 20) } }),
+    passiveStats: (r) => ({ er: rScale(r, 24, 48) }),
     
-    description: "★4 基礎攻撃力565 / サブ:atkPct 27.56",
+    description: "★4 基礎攻撃力565 / サブ:atkPct 27.56 / スキル後チャージ効率+24〜48%",
   },
   {
     id: "clashofkings",
@@ -1107,7 +1117,7 @@ export const WEAPONS: WeaponDef[] = [
     category: "catalyst",
     rarity: 4,
     icon: "assets/weapons/wintersheavyheart.webp",
-    baseAtk: 354,
+    baseAtk: 510,
     subStat: { type: "cd", value: 55.13 },
     passiveStats: (r, { hasStellar }) => ({ em: rScale(r, 160, 320), stellarDmgBonus: hasStellar ? rScale(r, 48, 96) : 0 }),
     
@@ -1159,7 +1169,7 @@ export const WEAPONS: WeaponDef[] = [
     category: "bow",
     rarity: 4,
     icon: "assets/weapons/breezebornerefrain.png",
-    baseAtk: 354,
+    baseAtk: 510,
     subStat: { type: "cr", value: 27.56 },
     passiveStats: (r) => ({ er: rScale(r, 24, 48), atkPct: rScale(r, 24, 48) }),
     

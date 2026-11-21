@@ -190,14 +190,14 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
     },
   },
 
-  // ===================== ファルカ (風 / 両手剣 / A1独立乗算2.2x + A1/A4ダメバフ+55%) =====================
+  // ===================== ファルカ (風 / 両手剣 / A1独立乗算2.2x + 風炎二刀流連撃 + A1/A4ダメバフ+55%) =====================
   varka: {
     passive: ({ stats, partyElements }) => {
       const anemoOrPhec = (partyElements ?? []).filter((e) => ["anemo", "pyro", "hydro", "electro", "cryo"].includes(e)).length;
       const mult = anemoOrPhec >= 4 ? 2.2 : anemoOrPhec >= 2 ? 1.4 : 1.0;
       const a1Dmg = Math.min(25, (stats.atk / 1000) * 10);
       return {
-        independentMult: { skill: mult, normal: mult * 0.72, charged: mult * 0.72 },
+        independentMult: { skill: mult, normal: mult, charged: mult },
         dmgBonus: { all: a1Dmg + 30 }, // A1最大25% + A4 4層30%
       };
     },
@@ -205,44 +205,57 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       e_combo: {
         id: "e_combo",
         shortLabel: "E 連撃",
-        name: "四風の剣技 (初撃501% + 特殊スキル連撃×4 + 通常連撃, A1 2.2x + 風粒子5)",
+        name: "四風の剣技 (風炎二刀流 N1Cw×4 + 特殊スキル×2 + 通常連撃, A1 2.2x + 風粒子5)",
         kind: "skill",
         duration: 8.5,
         cooldown: 16,
         cdGroup: "skill",
         particles: [{ offset: 0.5, element: "anemo", count: 5 }],
         hits: [
-          { offset: 0.4, label: "スキル初撃", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 5.0112, gauge: 1, icdGroup: "none" },
-          { offset: 1.6, label: "四風昇華斬", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 3.85, gauge: 1, icdGroup: "varka-e", hits: 4, hitInterval: 1.8 },
-          { offset: 1.0, label: "強化通常連撃", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.85, gauge: 1, icdGroup: "varka-na", hits: 10, hitInterval: 0.72 },
+          // スキル初撃501.1%は独立乗算2.2x対象外のため 5.0112/2.2=2.2778 として実質501.1%を再現
+          { offset: 0.4, label: "スキル初撃", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 2.2778, gauge: 1, icdGroup: "none" },
+          // N4sE + N1sE の特殊スキル部分（風170.4%×2 + 炎316.4%×2）
+          { offset: 1.5, label: "四風昇華斬(風)", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 1.704, gauge: 1, icdGroup: "varka-e-a", hits: 2, hitInterval: 3.6 },
+          { offset: 1.65, label: "四風昇華斬(炎)", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 3.164, gauge: 1, icdGroup: "varka-e-p", hits: 2, hitInterval: 3.6 },
+          // 強化重撃 Cw（風113.9% + 炎211.6%）×5回
+          { offset: 2.0, label: "四風重撃(風)", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 1.139, gauge: 1, icdGroup: "varka-ca-a", hits: 5, hitInterval: 1.35 },
+          { offset: 2.15, label: "四風重撃(炎)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.116, gauge: 1, icdGroup: "varka-ca-p", hits: 5, hitInterval: 1.35 },
+          // 強化通常連撃（N1×7 + N2-N4 風498.2% / 炎276.4%）
+          { offset: 1.0, label: "強化通常(風)", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.835, gauge: 1, icdGroup: "varka-na-a", hits: 8, hitInterval: 0.9 },
+          { offset: 1.15, label: "強化通常(炎)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.921, gauge: 1, icdGroup: "varka-na-p", hits: 3, hitInterval: 1.2 },
         ],
       },
       q: {
         id: "q",
         shortLabel: "Q",
-        name: "元素爆発 (2連強斬)",
+        name: "元素爆発 (2連強斬 風+炎)",
         kind: "burst",
         duration: 1.6,
         cooldown: 15,
         cdGroup: "burst",
         usesBurstEnergy: true,
         hits: [
-          { offset: 0.9, label: "爆発1段", category: "burst", element: "anemo", scaleStat: "atk", multiplier: 5.8, gauge: 1, icdGroup: "none" },
-          { offset: 1.35, label: "爆発2段", category: "burst", element: "anemo", scaleStat: "atk", multiplier: 6.4, gauge: 1, icdGroup: "none" },
+          { offset: 0.9, label: "爆発1段(炎)", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 5.8, gauge: 1, icdGroup: "none" },
+          { offset: 1.35, label: "爆発2段(風)", category: "burst", element: "anemo", scaleStat: "atk", multiplier: 6.4, gauge: 1, icdGroup: "none" },
         ],
       },
     },
   },
 
-  // ===================== プルーネ (風 / 法器 / A4チーム全ダメ最大+50% + 風粒子5) =====================
+  // ===================== プルーネ (風 / 法器 / A4チーム全ダメ最大+50% + 魔導攻撃バフ自+60%/味方+30% + 風粒子5) =====================
   prune: {
     defaultMains: { sands: "er", goblet: "atkPct", circlet: "atkPct" },
     subStatPriority: ["atkPct", "er", "cr", "cd"],
+    passive: ({ partySlots }) => {
+      const hexIds = new Set(["durin", "nicole", "lohen", "varka", "prune", "albedo", "klee", "mona", "fischl", "sucrose", "venti", "razor"]);
+      const hexCount = partySlots.filter((s) => hexIds.has(s.charId)).length;
+      return hexCount >= 2 ? { atkPct: 60 } : {};
+    },
     comboOverrides: {
       e: {
         id: "e",
         shortLabel: "E",
-        name: "元素スキル (A4チーム全ダメ最大+50% + 風粒子5)",
+        name: "元素スキル (A4チーム全ダメ最大+50% & 魔導攻撃+30% + 風粒子5)",
         kind: "skill",
         duration: 0.65,
         cooldown: 12,
@@ -251,13 +264,18 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
         buffs: [
           {
             id: "prune-a4-dmg",
-            label: "プルーネA4: チーム全ダメバフ (ATK2000超過分 最大+50%)",
+            label: "プルーネA4+魔導: チーム全ダメ最大+50% & 攻撃+30%",
             target: "party",
             startOffset: 0.2,
             duration: 18,
-            dynamic: ({ sourceStats }) => ({
-              dmgBonus: { all: Math.min(50, Math.max(0, sourceStats.atk - 2000) * 0.025) },
-            }),
+            dynamic: ({ sourceStats, partySlots }) => {
+              const hexIds = new Set(["durin", "nicole", "lohen", "varka", "prune", "albedo", "klee", "mona", "fischl", "sucrose", "venti", "razor"]);
+              const hexCount = partySlots.filter((s) => hexIds.has(s.charId)).length;
+              return {
+                dmgBonus: { all: Math.min(50, Math.max(0, sourceStats.atk - 2000) * 0.025) },
+                atkPct: hexCount >= 2 ? 30 : 0,
+              };
+            },
           },
         ],
         hits: [
@@ -291,7 +309,7 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
     },
   },
 
-  // ===================== ローエン (氷 / 両手剣 / 魔導ダメ+40% + 戦意乗算爆発 + 粒子5) =====================
+  // ===================== ローエン (氷 / 長柄 / 魔導ダメ+40% + N1C2連撃 + 特殊スキル×2 + 戦意爆発6段) =====================
   lohen: {
     passive: () => ({
       atkPct: 15,
@@ -301,7 +319,7 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       e_combo: {
         id: "e_combo",
         shortLabel: "E 連撃",
-        name: "氷刃連撃 (貫通追撃 + 強化重撃連打 + 氷粒子5)",
+        name: "氷刃連撃 (N1C2×9 + 特殊スキル×2 + 氷粒子5)",
         kind: "normal",
         duration: 8.6,
         cooldown: 15,
@@ -312,21 +330,26 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           { offset: 7.0, element: "cryo", count: 1 },
         ],
         hits: [
-          { offset: 0.5, label: "氷刃重撃", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 1.9533, gauge: 1, icdGroup: "lohen-ca", hits: 10, hitInterval: 0.72 },
-          { offset: 1.1, label: "貫通追撃", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 1.08, gauge: 1, icdGroup: "lohen-e", hits: 8, hitInterval: 0.9 },
+          // N1 (171.4%) × 9 + 重撃2連 (209.1% × 2) × 9
+          { offset: 0.4, label: "氷刃 N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.714, gauge: 1, icdGroup: "lohen-na", hits: 9, hitInterval: 0.85 },
+          { offset: 0.65, label: "氷刃重撃(1)", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 2.091, gauge: 1, icdGroup: "lohen-ca", hits: 9, hitInterval: 0.85 },
+          { offset: 0.85, label: "氷刃重撃(2)", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 2.091, gauge: 1, icdGroup: "lohen-ca", hits: 9, hitInterval: 0.85 },
+          // 特殊スキル (114%×4 × 1.4倍 = 638.4%) × 2回
+          { offset: 1.2, label: "特殊スキル貫通撃", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 1.596, gauge: 1, icdGroup: "lohen-e", hits: 4, hitInterval: 0.12 },
+          { offset: 5.2, label: "特殊スキル貫通撃", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 1.596, gauge: 1, icdGroup: "lohen-e", hits: 4, hitInterval: 0.12 },
         ],
       },
       q: {
         id: "q",
         shortLabel: "Q",
-        name: "戦意爆発 (戦意乗算×4段)",
+        name: "戦意爆発 (213.8%×1.4 × 6段 = 1796%)",
         kind: "burst",
         duration: 1.55,
         cooldown: 15,
         cdGroup: "burst",
         usesBurstEnergy: true,
         hits: [
-          { offset: 0.85, label: "戦意爆発斬", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 4.85, gauge: 1, icdGroup: "none", hits: 4, hitInterval: 0.16 },
+          { offset: 0.75, label: "戦意爆発斬", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 2.9932, gauge: 1, icdGroup: "lohen-q", hits: 6, hitInterval: 0.12 },
         ],
       },
     },
@@ -758,7 +781,7 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
     },
   },
 
-  // ===================== 放浪者 (風 / 法器 / E浮遊 独立乗算1.537x + A1攻撃+30% + 6N3 + 風粒子5) =====================
+  // ===================== 放浪者 (風 / 法器 / E浮遊 独立乗算1.537x + A1攻撃+30% + C1攻撃速度&風矢強化 + 風粒子5) =====================
   wanderer: {
     passive: () => ({
       independentMult: { normal: 1.537, charged: 1.43 },
@@ -768,7 +791,7 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       e_6n3: {
         id: "e_6n3",
         shortLabel: "E 6N3",
-        name: "羽画・風姿華伝 (独立乗算1.54x 6×N3 + A4風矢×12 + 風粒子5)",
+        name: "羽画・風姿華伝 (独立乗算1.54x N2C/N3連撃 + A4風矢×16 + 風粒子5)",
         kind: "normal",
         duration: 8.6,
         cooldown: 6,
@@ -781,10 +804,23 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           { offset: 7.6, element: "anemo", count: 1 },
         ],
         hits: [
-          { offset: 0.5, label: "空居N1", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.237, gauge: 1, icdGroup: "wand-na", hits: 6, hitInterval: 1.32 },
-          { offset: 0.85, label: "空居N2", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.173, gauge: 1, icdGroup: "wand-na", hits: 6, hitInterval: 1.32 },
-          { offset: 1.3, label: "空居N3×2", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.716, gauge: 1, icdGroup: "wand-na", hits: 6, hitInterval: 1.32 },
-          { offset: 1.5, label: "A4 風矢×4", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.4, gauge: 0, icdGroup: "none", hits: 3, hitInterval: 2.5 },
+          { offset: 0.45, label: "空居N1", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.358, gauge: 1, icdGroup: "wand-na", hits: 8, hitInterval: 1.02 },
+          { offset: 0.78, label: "空居N2", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.285, gauge: 1, icdGroup: "wand-na", hits: 8, hitInterval: 1.02 },
+          { offset: 1.15, label: "空居N3×2", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.88, gauge: 1, icdGroup: "wand-na", hits: 5, hitInterval: 1.55 },
+          { offset: 1.4, label: "A4 風矢×4 (C1強化)", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 2.4, gauge: 0, icdGroup: "none", hits: 4, hitInterval: 2.0 },
+        ],
+      },
+      q: {
+        id: "q",
+        shortLabel: "Q",
+        name: "狂言・式楽伍番 (265%×5 = 1325%)",
+        kind: "burst",
+        duration: 1.65,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        hits: [
+          { offset: 1.0, label: "式楽伍番", category: "burst", element: "anemo", scaleStat: "atk", multiplier: 2.65, gauge: 1, icdGroup: "wand-q", hits: 5, hitInterval: 0.08 },
         ],
       },
     },

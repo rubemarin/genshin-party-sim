@@ -674,10 +674,10 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       q: {
         id: "q",
         shortLabel: "Q",
-        name: "元素爆発 (570.2% + 投影追撃)",
+        name: "元素爆発 (570.2% + 魔導投影追撃4発)",
         kind: "burst",
         duration: 1.5,
-        cooldown: 16,
+        cooldown: 15,
         cdGroup: "burst",
         usesBurstEnergy: true,
         hits: [
@@ -688,8 +688,9 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
             id: "nicole-proj",
             label: "ニコ投影追撃",
             startOffset: 2.2,
-            interval: 2.0,
-            count: 5,
+            interval: 3.0,
+            count: 4,
+            // nicole/burst.go L163: 投影180%×4 (魔導出場時のみ追加加算あり)
             hit: { label: "ニコ投影", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 1.8, gauge: 0, icdGroup: "none" },
           },
         ],

@@ -66,7 +66,7 @@ export const ARTIFACT_SETS: ArtifactSetDef[] = [
     "enName": "Celestial Gift",
     "icon": "assets/artifacts/celestialgift.png",
     "twoPiece": {
-      "atkPct": 18
+      "er": 20
     },
     "fourPieceTeamBuff": {
       "label": "天からの贈り物4 (チーム元素ダメ+20%)",
@@ -78,7 +78,7 @@ export const ARTIFACT_SETS: ArtifactSetDef[] = [
         }
       }
     },
-    "description": "2セット: 攻撃力+18% / 4セット: スキル発動後20秒間、チーム全員の元素ダメ+20%（魔導2人で+40%）。"
+    "description": "2セット: チャージ効率+20% / 4セット: スキル発動後20秒間、チーム全員の元素ダメ+20%（魔導2人で+40%）。"
   },
   {
     "id": "nightoftheskysunveiling",

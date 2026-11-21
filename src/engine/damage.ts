@@ -87,10 +87,10 @@ export function computeHitDamage(params: {
   const cr = Math.max(0, Math.min(100, crRaw));
   const cdBase = stats.cd + activeBuff.cd + (hit.customBonus?.cd ?? 0);
 
-  // 耐性計算
+  // 耐性計算（常時パッシブ/共鳴の耐性ダウン + タイムラインバフ）
   let resPct = enemyBaseRes;
-  resPct -= activeBuff.resShred.all ?? 0;
-  resPct -= activeBuff.resShred[hit.element] ?? 0;
+  resPct -= (stats.resShred?.all ?? 0) + (activeBuff.resShred.all ?? 0);
+  resPct -= (stats.resShred?.[hit.element] ?? 0) + (activeBuff.resShred[hit.element] ?? 0);
   if (hit.element === "physical" && superconductActive) {
     resPct -= 40;
   }
@@ -261,7 +261,11 @@ export function computeHitDamage(params: {
   // =========================================================
   // 2. 通常・スキル・爆発ダメージ（増幅・激化含む）
   // =========================================================
-  const defMult = calcDefenseMult(charLevel, enemyLevel, activeBuff.defShred);
+  const defMult = calcDefenseMult(
+    charLevel,
+    enemyLevel,
+    (stats.defShred ?? 0) + activeBuff.defShred,
+  );
 
   let dmgBonusPct =
     (stats.dmgBonus.all ?? 0) +

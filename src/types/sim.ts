@@ -337,6 +337,8 @@ export interface ComputedCharStats {
   stellarBaseDmgBonus: number;
   stellarCdBonus: number;
   reactionDmgBonus: Partial<Record<ReactionType, number>>;
+  defShred: number;
+  resShred: Partial<Record<ElementType | "all", number>>;
 }
 
 export interface DamageEventLog {
