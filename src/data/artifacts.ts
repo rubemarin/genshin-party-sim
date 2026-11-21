@@ -214,16 +214,15 @@ export const ARTIFACT_SETS: ArtifactSetDef[] = [
   {
     "id": "relicofhistory",
     "name": "歴史の遺物",
-    "enName": "relicofhistory",
-    "icon": "assets/misc/fallback_art.svg",
+    "enName": "Relic of History",
+    "icon": "assets/artifacts/relicofhistory.webp",
     "twoPiece": {
       "atkPct": 18
     },
     "fourPiece": {
-      "cr": 15,
-      "stellarDmgBonus": 45
+      "cr": 40
     },
-    "description": "2セット: 攻撃力+18% / 4セット: 星反応ダメージ+45%、会心率+15%。"
+    "description": "2セット: 攻撃力+18% / 4セット: 星火所持時、氷元素ダメ会心率+20%、星反応ダメージなら追加で+20%(計+40%)。"
   },
   {
     "id": "nighttimewhispersintheechoingwoods",

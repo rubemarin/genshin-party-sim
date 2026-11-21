@@ -8,16 +8,16 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
     "element": "cryo",
     "weaponType": "bow",
     "rarity": 5,
-    "icon": "assets/misc/fallback_char.svg",
-    "energyCost": 60,
+    "icon": "assets/characters/anastasia.webp",
+    "energyCost": 50,
     "base": {
-      "hp": 12950,
-      "atk": 344,
-      "def": 760,
+      "hp": 12735.75,
+      "atk": 356.38,
+      "def": 778.55,
       "em": 0
     },
     "ascension": {
-      "cr": 19.2
+      "cd": 38.4
     },
     "enablesStellarConduct": true,
     "enablesStellarSwirl": true,
@@ -38,10 +38,10 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
       {
         "id": "e",
         "shortLabel": "E",
-        "name": "スキル + 継続氷追撃",
+        "name": "極星の聖裁 (長押し283.7% + 蒼星の聖冠追撃)",
         "kind": "skill",
-        "duration": 0.7,
-        "cooldown": 10,
+        "duration": 0.8,
+        "cooldown": 12,
         "cdGroup": "skill",
         "particles": [
           {
@@ -50,31 +50,43 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "count": 4
           }
         ],
+        "buffs": [
+          {
+            "id": "anastasia-a1",
+            "label": "煌夜の威厳 (チーム会心ダメ+12%)",
+            "target": "party",
+            "startOffset": 0.2,
+            "duration": 20,
+            "stats": {
+              "cd": 12
+            }
+          }
+        ],
         "hits": [
           {
             "offset": 0.35,
-            "label": "スキル",
+            "label": "極星の聖裁 (283.7%)",
             "category": "skill",
             "element": "cryo",
             "scaleStat": "atk",
-            "multiplier": 1.8,
+            "multiplier": 2.837,
             "gauge": 1,
             "icdGroup": "none"
           }
         ],
         "offFields": [
           {
-            "id": "anastasia-e-off",
-            "label": "アナスターシャ 追撃",
-            "startOffset": 1.5,
-            "interval": 1.3,
+            "id": "anastasia-crown",
+            "label": "蒼星の聖冠",
+            "startOffset": 1.8,
+            "interval": 2,
             "count": 6,
             "hit": {
-              "label": "アナスターシャ 追撃",
+              "label": "蒼星の聖冠 (星電導 60.5%)",
               "category": "stellarConduct",
               "element": "cryo",
               "scaleStat": "atk",
-              "multiplier": 1.25,
+              "multiplier": 0.605,
               "gauge": 1,
               "icdGroup": "anastasia-off",
               "stellarType": "conduct"
@@ -85,29 +97,16 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
       {
         "id": "q",
         "shortLabel": "Q",
-        "name": "元素爆発 (星反応大ダメ)",
+        "name": "新世界へ (凱旋400.8% + 明けゆく永夜561.1% 星電導)",
         "kind": "burst",
         "duration": 1.7,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
-        "hits": [
-          {
-            "offset": 0.85,
-            "label": "元素爆発",
-            "category": "stellarConduct",
-            "element": "cryo",
-            "scaleStat": "atk",
-            "multiplier": 5.8,
-            "gauge": 2,
-            "icdGroup": "none",
-            "stellarType": "conduct"
-          }
-        ],
         "buffs": [
           {
             "id": "anastasia-q-buff",
-            "label": "アナスターシャ Q バフ",
+            "label": "新世界へ (星反応ダメ+30%)",
             "target": "party",
             "startOffset": 0.5,
             "duration": 15,
@@ -115,26 +114,72 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
               "stellarDmgBonus": 30
             }
           }
+        ],
+        "hits": [
+          {
+            "offset": 0.7,
+            "label": "新世界へ 初撃 (360.7%)",
+            "category": "burst",
+            "element": "cryo",
+            "scaleStat": "atk",
+            "multiplier": 3.607,
+            "gauge": 1,
+            "icdGroup": "none"
+          },
+          {
+            "offset": 1.1,
+            "label": "凱旋 (星電導 400.8%)",
+            "category": "stellarConduct",
+            "element": "cryo",
+            "scaleStat": "atk",
+            "multiplier": 4.008,
+            "gauge": 1,
+            "icdGroup": "none",
+            "stellarType": "conduct"
+          },
+          {
+            "offset": 1.5,
+            "label": "明けゆく永夜 (星電導 561.1%)",
+            "category": "stellarConduct",
+            "element": "cryo",
+            "scaleStat": "atk",
+            "multiplier": 5.611,
+            "gauge": 2,
+            "icdGroup": "none",
+            "stellarType": "conduct"
+          }
         ]
       },
       {
         "id": "he_q_2n5_se",
-        "shortLabel": "hE Q 2N5 sE",
-        "name": "氷の女皇フルコンボ (星反応)",
+        "shortLabel": "2N5+sE",
+        "name": "氷の女皇 強化2N5 + 聖冠星電導連撃 (Lv10公式)",
         "kind": "normal",
-        "duration": 8.5,
+        "duration": 7.5,
         "hits": [
           {
-            "offset": 0.35,
-            "label": "hE Q 2N5 sE",
+            "offset": 0.3,
+            "label": "強化氷連撃 (112.9%〜)",
+            "category": "normal",
+            "element": "cryo",
+            "scaleStat": "atk",
+            "multiplier": 1.25,
+            "gauge": 1,
+            "icdGroup": "anastasia-n",
+            "hits": 10,
+            "hitInterval": 0.5
+          },
+          {
+            "offset": 1,
+            "label": "強化星電導連撃",
             "category": "stellarConduct",
             "element": "cryo",
             "scaleStat": "atk",
-            "multiplier": 3.1,
+            "multiplier": 1.95,
             "gauge": 1,
-            "icdGroup": "anastasia-main",
+            "icdGroup": "none",
             "hits": 6,
-            "hitInterval": 1.32,
+            "hitInterval": 1,
             "stellarType": "conduct"
           }
         ]
@@ -151,7 +196,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
     "icon": "assets/characters/arlecchino.png",
     "energyCost": 60,
     "base": {
-      "hp": 13103.13,
+      "hp": 13103.12,
       "atk": 342.03,
       "def": 764.71,
       "em": 0
@@ -195,7 +240,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "pyro",
             "scaleStat": "atk",
-            "multiplier": 2.4,
+            "multiplier": 0.2671,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -217,7 +262,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "pyro",
             "scaleStat": "atk",
-            "multiplier": 6.6,
+            "multiplier": 6.6672,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -300,7 +345,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "electro",
             "scaleStat": "atk",
-            "multiplier": 2,
+            "multiplier": 1.5552,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -419,7 +464,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "geo",
             "scaleStat": "em",
-            "multiplier": 2.1,
+            "multiplier": 8.6861,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -456,7 +501,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "geo",
             "scaleStat": "em",
-            "multiplier": 3.4,
+            "multiplier": 14.8896,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -533,7 +578,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "cryo",
             "scaleStat": "atk",
-            "multiplier": 1.9,
+            "multiplier": 0.9072,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -588,7 +633,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "cryo",
             "scaleStat": "atk",
-            "multiplier": 5.2,
+            "multiplier": 10.6704,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -650,7 +695,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "dendro",
             "scaleStat": "atk",
-            "multiplier": 1.5,
+            "multiplier": 0.8474,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -690,7 +735,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "dendro",
             "scaleStat": "atk",
-            "multiplier": 3.9,
+            "multiplier": 3.9096,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -769,7 +814,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "dendro",
             "scaleStat": "atk",
-            "multiplier": 1.5,
+            "multiplier": 1.031,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -791,7 +836,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "dendro",
             "scaleStat": "atk",
-            "multiplier": 4.2,
+            "multiplier": 2.412,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -891,7 +936,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "pyro",
             "scaleStat": "atk",
-            "multiplier": 4.6,
+            "multiplier": 1.7136,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -913,7 +958,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "pyro",
             "scaleStat": "atk",
-            "multiplier": 2.2,
+            "multiplier": 0.7675,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -1014,7 +1059,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "electro",
             "scaleStat": "atk",
-            "multiplier": 1.2,
+            "multiplier": 0.529,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -1036,7 +1081,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "electro",
             "scaleStat": "atk",
-            "multiplier": 7.5,
+            "multiplier": 2.2838,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -1119,7 +1164,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "hydro",
             "scaleStat": "hp",
-            "multiplier": 0.16,
+            "multiplier": 0.301,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -1176,7 +1221,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "hydro",
             "scaleStat": "hp",
-            "multiplier": 0.28,
+            "multiplier": 0.5803,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -1253,7 +1298,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "cryo",
             "scaleStat": "em",
-            "multiplier": 2.2,
+            "multiplier": 1.3133,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -1308,7 +1353,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "cryo",
             "scaleStat": "em",
-            "multiplier": 6.5,
+            "multiplier": 9.6768,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -1370,7 +1415,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "pyro",
             "scaleStat": "hp",
-            "multiplier": 2.8,
+            "multiplier": 0.5184,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -1412,7 +1457,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "pyro",
             "scaleStat": "hp",
-            "multiplier": 5.5,
+            "multiplier": 0.8836,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -1474,7 +1519,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "geo",
             "scaleStat": "def",
-            "multiplier": 2.1,
+            "multiplier": 3.2256,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -1514,7 +1559,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "geo",
             "scaleStat": "def",
-            "multiplier": 3.1,
+            "multiplier": 5.063,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -1530,7 +1575,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
     "weaponType": "sword",
     "rarity": 5,
     "icon": "assets/characters/skirk.png",
-    "energyCost": 60,
+    "energyCost": 0,
     "base": {
       "hp": 12417.35,
       "atk": 358.77,
@@ -1556,10 +1601,10 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
       {
         "id": "e",
         "shortLabel": "E",
-        "name": "元素スキル (強化モード)",
+        "name": "極悪技・閃 (七相一閃起動)",
         "kind": "skill",
         "duration": 0.6,
-        "cooldown": 10,
+        "cooldown": 8,
         "cdGroup": "skill",
         "particles": [
           {
@@ -1570,57 +1615,116 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         ],
         "hits": [
           {
-            "offset": 0.35,
-            "label": "元素スキル",
+            "offset": 0.3,
+            "label": "極悪技・閃 起動",
             "category": "skill",
             "element": "cryo",
             "scaleStat": "atk",
-            "multiplier": 1.9,
+            "multiplier": 1.5,
             "gauge": 1,
-            "icdGroup": "none"
-          }
-        ]
-      },
-      {
-        "id": "q",
-        "shortLabel": "Q",
-        "name": "極悪技・滅 (6連斬)",
-        "kind": "burst",
-        "duration": 1.7,
-        "cooldown": 15,
-        "cdGroup": "burst",
-        "usesBurstEnergy": true,
-        "hits": [
-          {
-            "offset": 0.85,
-            "label": "元素爆発",
-            "category": "burst",
-            "element": "cryo",
-            "scaleStat": "atk",
-            "multiplier": 11.8,
-            "gauge": 2,
             "icdGroup": "none"
           }
         ]
       },
       {
         "id": "e_3n5",
-        "shortLabel": "E 3N5",
-        "name": "七相一閃 強化通常連撃",
+        "shortLabel": "3N5",
+        "name": "七相一閃 強化通常5段×3 (Lv10公式倍率)",
         "kind": "normal",
-        "duration": 8.2,
+        "duration": 8.1,
         "hits": [
           {
-            "offset": 0.35,
-            "label": "E 3N5",
+            "offset": 0.25,
+            "label": "閃・1段 (262.6%)",
             "category": "normal",
             "element": "cryo",
             "scaleStat": "atk",
-            "multiplier": 2.45,
+            "multiplier": 2.626,
             "gauge": 1,
-            "icdGroup": "skirk-main",
-            "hits": 14,
-            "hitInterval": 0.54
+            "icdGroup": "skirk-n",
+            "hits": 3,
+            "hitInterval": 2.6
+          },
+          {
+            "offset": 0.65,
+            "label": "閃・2段 (236.8%)",
+            "category": "normal",
+            "element": "cryo",
+            "scaleStat": "atk",
+            "multiplier": 2.368,
+            "gauge": 1,
+            "icdGroup": "skirk-n",
+            "hits": 3,
+            "hitInterval": 2.6
+          },
+          {
+            "offset": 1.15,
+            "label": "閃・3段 (149.7%×2)",
+            "category": "normal",
+            "element": "cryo",
+            "scaleStat": "atk",
+            "multiplier": 2.994,
+            "gauge": 1,
+            "icdGroup": "skirk-n",
+            "hits": 3,
+            "hitInterval": 2.6
+          },
+          {
+            "offset": 1.65,
+            "label": "閃・4段 (159.2%×2)",
+            "category": "normal",
+            "element": "cryo",
+            "scaleStat": "atk",
+            "multiplier": 3.184,
+            "gauge": 1,
+            "icdGroup": "skirk-n",
+            "hits": 3,
+            "hitInterval": 2.6
+          },
+          {
+            "offset": 2.2,
+            "label": "閃・5段 (388.7%)",
+            "category": "normal",
+            "element": "cryo",
+            "scaleStat": "atk",
+            "multiplier": 3.887,
+            "gauge": 1,
+            "icdGroup": "skirk-n",
+            "hits": 3,
+            "hitInterval": 2.6
+          }
+        ]
+      },
+      {
+        "id": "q",
+        "shortLabel": "Q",
+        "name": "極悪技・滅 (221%×5 + 368.3% Lv10公式)",
+        "kind": "burst",
+        "duration": 1.7,
+        "cooldown": 15,
+        "cdGroup": "burst",
+        "hits": [
+          {
+            "offset": 0.6,
+            "label": "極悪技・滅 斬撃×5",
+            "category": "burst",
+            "element": "cryo",
+            "scaleStat": "atk",
+            "multiplier": 2.21,
+            "gauge": 1,
+            "icdGroup": "skirk-q",
+            "hits": 5,
+            "hitInterval": 0.14
+          },
+          {
+            "offset": 1.4,
+            "label": "極悪技・滅 最終斬撃",
+            "category": "burst",
+            "element": "cryo",
+            "scaleStat": "atk",
+            "multiplier": 3.683,
+            "gauge": 2,
+            "icdGroup": "none"
           }
         ]
       }
@@ -1678,7 +1782,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "anemo",
             "scaleStat": "em",
-            "multiplier": 3.8,
+            "multiplier": 3.8016,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -1712,7 +1816,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "anemo",
             "scaleStat": "em",
-            "multiplier": 2.6,
+            "multiplier": 2.664,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -1792,7 +1896,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "electro",
             "scaleStat": "atk",
-            "multiplier": 2.3,
+            "multiplier": 2.3472,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -1814,7 +1918,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "electro",
             "scaleStat": "atk",
-            "multiplier": 2.5,
+            "multiplier": 1.5475,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -1847,19 +1951,19 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
     "id": "danika",
     "name": "ダニカ",
     "enName": "danika",
-    "element": "cryo",
-    "weaponType": "polearm",
+    "element": "electro",
+    "weaponType": "claymore",
     "rarity": 5,
-    "icon": "assets/misc/fallback_char.svg",
-    "energyCost": 70,
+    "icon": "assets/characters/danika.webp",
+    "energyCost": 60,
     "base": {
-      "hp": 14500,
-      "atk": 295,
-      "def": 780,
+      "hp": 13041.9,
+      "atk": 337.24,
+      "def": 776.24,
       "em": 0
     },
     "ascension": {
-      "atkPct": 24
+      "atkPct": 28.8
     },
     "enablesStellarConduct": true,
     "defaultWeaponId": "vernaltide",
@@ -1879,44 +1983,71 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
       {
         "id": "e",
         "shortLabel": "E sE",
-        "name": "スキル (シールド + 攻撃+400 + 星電導バフ)",
+        "name": "塵を払う錨 (シールド + 雷の錨追撃)",
         "kind": "skill",
-        "duration": 1.1,
-        "cooldown": 10,
+        "duration": 1,
+        "cooldown": 12,
         "cdGroup": "skill",
         "particles": [
           {
             "offset": 0.4,
-            "element": "cryo",
+            "element": "electro",
             "count": 4
-          }
-        ],
-        "hits": [
-          {
-            "offset": 0.35,
-            "label": "スキル",
-            "category": "skill",
-            "element": "cryo",
-            "scaleStat": "atk",
-            "multiplier": 2.1,
-            "gauge": 1,
-            "icdGroup": "none"
           }
         ],
         "buffs": [
           {
             "id": "danika-e-buff",
-            "label": "ダニカ E バフ",
+            "label": "ダニカ: 星電導サポ (耐性-20% / 星電導+40%)",
             "target": "party",
-            "startOffset": 0.25,
+            "startOffset": 0.3,
             "duration": 15,
             "stats": {
-              "atkFlat": 400,
-              "stellarConductDmgBonus": 45,
               "resShred": {
                 "cryo": 20,
                 "electro": 20
-              }
+              },
+              "stellarConductDmgBonus": 40
+            }
+          }
+        ],
+        "hits": [
+          {
+            "offset": 0.35,
+            "label": "スキル初撃 (77.0%)",
+            "category": "skill",
+            "element": "electro",
+            "scaleStat": "atk",
+            "multiplier": 0.77,
+            "gauge": 1,
+            "icdGroup": "none"
+          },
+          {
+            "offset": 0.75,
+            "label": "掃討の意思 (143.7%)",
+            "category": "skill",
+            "element": "electro",
+            "scaleStat": "atk",
+            "multiplier": 1.437,
+            "gauge": 1,
+            "icdGroup": "none"
+          }
+        ],
+        "offFields": [
+          {
+            "id": "danika-anchor",
+            "label": "雷の錨 連携",
+            "startOffset": 1.8,
+            "interval": 1.8,
+            "count": 7,
+            "hit": {
+              "label": "雷の錨 追加 (68.5%)",
+              "category": "skill",
+              "element": "electro",
+              "scaleStat": "atk",
+              "multiplier": 0.685,
+              "gauge": 1,
+              "icdGroup": "danika-off"
             }
           }
         ]
@@ -1924,41 +2055,46 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
       {
         "id": "q",
         "shortLabel": "Q",
-        "name": "元素爆発 (星電導追撃 + 連携)",
+        "name": "世を清める儀衛 (攻撃力+400 + 星電導 79.6%+119.3%)",
         "kind": "burst",
-        "duration": 1.4,
+        "duration": 1.5,
         "cooldown": 15,
         "cdGroup": "burst",
         "usesBurstEnergy": true,
+        "buffs": [
+          {
+            "id": "danika-q-atk",
+            "label": "ダニカQ: チーム攻撃力+400",
+            "target": "party",
+            "startOffset": 0.4,
+            "duration": 15,
+            "stats": {
+              "atkFlat": 400
+            }
+          }
+        ],
         "hits": [
           {
-            "offset": 0.85,
-            "label": "元素爆発",
+            "offset": 0.6,
+            "label": "1段 雷+星電導 (79.6%)",
             "category": "stellarConduct",
-            "element": "cryo",
+            "element": "electro",
             "scaleStat": "atk",
-            "multiplier": 3.6,
+            "multiplier": 0.796,
+            "gauge": 1,
+            "icdGroup": "none",
+            "stellarType": "conduct"
+          },
+          {
+            "offset": 1.2,
+            "label": "5段 雷+星電導 (119.3%)",
+            "category": "stellarConduct",
+            "element": "electro",
+            "scaleStat": "atk",
+            "multiplier": 1.193,
             "gauge": 2,
             "icdGroup": "none",
             "stellarType": "conduct"
-          }
-        ],
-        "offFields": [
-          {
-            "id": "danika-q-off",
-            "label": "ダニカ 爆発追撃",
-            "startOffset": 1.6,
-            "interval": 1.1,
-            "count": 6,
-            "hit": {
-              "label": "ダニカ 爆発追撃",
-              "category": "burst",
-              "element": "cryo",
-              "scaleStat": "atk",
-              "multiplier": 1.1,
-              "gauge": 1,
-              "icdGroup": "danika-qoff"
-            }
           }
         ]
       }
@@ -2018,7 +2154,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "anemo",
             "scaleStat": "atk",
-            "multiplier": 1.6,
+            "multiplier": 1.08,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -2040,7 +2176,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "anemo",
             "scaleStat": "atk",
-            "multiplier": 6.8,
+            "multiplier": 1.584,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -2123,7 +2259,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "dendro",
             "scaleStat": "atk",
-            "multiplier": 2.7,
+            "multiplier": 2.6928,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -2145,7 +2281,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "dendro",
             "scaleStat": "atk",
-            "multiplier": 7.5,
+            "multiplier": 1.0012,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -2228,7 +2364,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "pyro",
             "scaleStat": "atk",
-            "multiplier": 2.4,
+            "multiplier": 1.9008,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -2269,7 +2405,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "pyro",
             "scaleStat": "atk",
-            "multiplier": 4.8,
+            "multiplier": 2.1413,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -2349,7 +2485,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "geo",
             "scaleStat": "atk",
-            "multiplier": 11.2,
+            "multiplier": 7.1064,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -2371,7 +2507,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "geo",
             "scaleStat": "atk",
-            "multiplier": 3.8,
+            "multiplier": 1.3536,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -2471,7 +2607,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "hydro",
             "scaleStat": "hp",
-            "multiplier": 0.11,
+            "multiplier": 0.0601,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -2527,7 +2663,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "hydro",
             "scaleStat": "hp",
-            "multiplier": 0.58,
+            "multiplier": 0.3318,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -2589,7 +2725,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "pyro",
             "scaleStat": "atk",
-            "multiplier": 1.6,
+            "multiplier": 2.4912,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -2626,7 +2762,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "pyro",
             "scaleStat": "atk",
-            "multiplier": 3.2,
+            "multiplier": 5.7024,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -2706,7 +2842,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "hydro",
             "scaleStat": "hp",
-            "multiplier": 0.23,
+            "multiplier": 0.2316,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -2728,7 +2864,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "hydro",
             "scaleStat": "hp",
-            "multiplier": 0.52,
+            "multiplier": 0.4006,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -2764,16 +2900,16 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
     "element": "dendro",
     "weaponType": "catalyst",
     "rarity": 5,
-    "icon": "assets/misc/fallback_char.svg",
+    "icon": "assets/characters/nefer.webp",
     "energyCost": 60,
     "base": {
-      "hp": 12700,
-      "atk": 310,
-      "def": 790,
+      "hp": 12703.91,
+      "atk": 344.42,
+      "def": 799.3,
       "em": 0
     },
     "ascension": {
-      "em": 115.2
+      "cd": 38.4
     },
     "defaultWeaponId": "reliquaryoftruth",
     "defaultArtifactId": "nightoftheskysunveiling",
@@ -2792,7 +2928,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
       {
         "id": "e",
         "shortLabel": "E",
-        "name": "元素スキル",
+        "name": "盤術・千夜一舞 (ATK137.5%+EM275% Lv10公式)",
         "kind": "skill",
         "duration": 0.7,
         "cooldown": 10,
@@ -2807,58 +2943,96 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "hits": [
           {
             "offset": 0.35,
-            "label": "元素スキル",
+            "label": "千夜一舞",
             "category": "skill",
             "element": "dendro",
-            "scaleStat": "em",
-            "multiplier": 1.8,
+            "scaleStat": "atk",
+            "multiplier": 1.375,
+            "emMultiplier": 2.75,
             "gauge": 1,
             "icdGroup": "none"
           }
         ]
       },
       {
-        "id": "q",
-        "shortLabel": "Q",
-        "name": "元素爆発 (月開花)",
-        "kind": "burst",
-        "duration": 1.5,
-        "cooldown": 15,
-        "cdGroup": "burst",
-        "usesBurstEnergy": true,
+        "id": "mabo",
+        "shortLabel": "3幻の戯",
+        "name": "幻の戯×3 (虚ろな影 EM 172.8%+172.8%+230.4% 月開花)",
+        "kind": "charged",
+        "duration": 6.6,
         "hits": [
           {
-            "offset": 0.85,
-            "label": "元素爆発",
+            "offset": 0.6,
+            "label": "虚ろな影 1段 (月開花 172.8%)",
             "category": "lunar",
             "element": "dendro",
             "scaleStat": "em",
-            "multiplier": 4.5,
-            "gauge": 2,
+            "multiplier": 1.728,
+            "gauge": 1,
             "icdGroup": "none",
+            "hits": 3,
+            "hitInterval": 2,
+            "lunarType": "bloom"
+          },
+          {
+            "offset": 1,
+            "label": "虚ろな影 2段 (月開花 172.8%)",
+            "category": "lunar",
+            "element": "dendro",
+            "scaleStat": "em",
+            "multiplier": 1.728,
+            "gauge": 1,
+            "icdGroup": "none",
+            "hits": 3,
+            "hitInterval": 2,
+            "lunarType": "bloom"
+          },
+          {
+            "offset": 1.4,
+            "label": "虚ろな影 3段 (月開花 230.4%)",
+            "category": "lunar",
+            "element": "dendro",
+            "scaleStat": "em",
+            "multiplier": 2.304,
+            "gauge": 1,
+            "icdGroup": "none",
+            "hits": 3,
+            "hitInterval": 2,
             "lunarType": "bloom"
           }
         ]
       },
       {
-        "id": "mabo",
-        "shortLabel": "E 3幻の戯",
-        "name": "幻の戯 連撃 (月開花)",
-        "kind": "normal",
-        "duration": 7.2,
+        "id": "q",
+        "shortLabel": "Q",
+        "name": "聖約・真眼の幻戯 (ATK1011%+EM2022% Lv10公式)",
+        "kind": "burst",
+        "duration": 1.6,
+        "cooldown": 15,
+        "cdGroup": "burst",
+        "usesBurstEnergy": true,
         "hits": [
           {
-            "offset": 0.35,
-            "label": "E 3幻の戯",
-            "category": "lunar",
+            "offset": 0.8,
+            "label": "真眼の幻戯 1段",
+            "category": "burst",
             "element": "dendro",
-            "scaleStat": "em",
-            "multiplier": 3.8,
+            "scaleStat": "atk",
+            "multiplier": 4.044,
+            "emMultiplier": 8.087,
             "gauge": 1,
-            "icdGroup": "nefer-main",
-            "hits": 6,
-            "hitInterval": 1.1,
-            "lunarType": "bloom"
+            "icdGroup": "none"
+          },
+          {
+            "offset": 1.3,
+            "label": "真眼の幻戯 2段",
+            "category": "burst",
+            "element": "dendro",
+            "scaleStat": "atk",
+            "multiplier": 6.065,
+            "emMultiplier": 12.131,
+            "gauge": 2,
+            "icdGroup": "none"
           }
         ]
       }
@@ -2919,7 +3093,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "electro",
             "scaleStat": "atk",
-            "multiplier": 2,
+            "multiplier": 2.988,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -3034,7 +3208,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "anemo",
             "scaleStat": "atk",
-            "multiplier": 3.1,
+            "multiplier": 5.0112,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -3056,7 +3230,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "anemo",
             "scaleStat": "atk",
-            "multiplier": 8.5,
+            "multiplier": 6.0653,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -3139,7 +3313,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "anemo",
             "scaleStat": "atk",
-            "multiplier": 2.6,
+            "multiplier": 2.6784,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -3161,7 +3335,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "anemo",
             "scaleStat": "atk",
-            "multiplier": 6.2,
+            "multiplier": 6.7968,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -3259,7 +3433,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "electro",
             "scaleStat": "atk",
-            "multiplier": 2.1,
+            "multiplier": 1.0485,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -3366,7 +3540,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "hydro",
             "scaleStat": "hp",
-            "multiplier": 0.14,
+            "multiplier": 0.1416,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -3406,7 +3580,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "hydro",
             "scaleStat": "hp",
-            "multiplier": 0.21,
+            "multiplier": 0.2053,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -3482,7 +3656,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "anemo",
             "scaleStat": "atk",
-            "multiplier": 2.1,
+            "multiplier": 3.0139,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -3522,7 +3696,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "anemo",
             "scaleStat": "atk",
-            "multiplier": 4.2,
+            "multiplier": 1.7453,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -3556,7 +3730,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
     "weaponType": "claymore",
     "rarity": 5,
     "icon": "assets/characters/mavuika.png",
-    "energyCost": 60,
+    "energyCost": 0,
     "base": {
       "hp": 12552.06,
       "atk": 358.77,
@@ -3583,10 +3757,10 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
       {
         "id": "e",
         "shortLabel": "E",
-        "name": "焚曜の輪 (継続炎追撃)",
+        "name": "名を称える刻 (焚曜の輪 230.4% 2秒毎)",
         "kind": "skill",
         "duration": 0.7,
-        "cooldown": 10,
+        "cooldown": 15,
         "cdGroup": "skill",
         "particles": [
           {
@@ -3598,30 +3772,30 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "hits": [
           {
             "offset": 0.35,
-            "label": "焚曜の輪",
+            "label": "スキル初撃 (133.9%)",
             "category": "skill",
             "element": "pyro",
             "scaleStat": "atk",
-            "multiplier": 2.1,
+            "multiplier": 1.339,
             "gauge": 1,
             "icdGroup": "none"
           }
         ],
         "offFields": [
           {
-            "id": "mavuika-e-off",
-            "label": "マーヴィカ 追撃",
-            "startOffset": 1.5,
-            "interval": 1.3,
+            "id": "mavuika-ring",
+            "label": "焚曜の輪",
+            "startOffset": 2,
+            "interval": 2,
             "count": 6,
             "hit": {
-              "label": "マーヴィカ 追撃",
+              "label": "焚曜の輪 (230.4%)",
               "category": "skill",
               "element": "pyro",
               "scaleStat": "atk",
-              "multiplier": 2.2,
+              "multiplier": 2.304,
               "gauge": 1,
-              "icdGroup": "mavuika-off"
+              "icdGroup": "none"
             }
           }
         ]
@@ -3629,57 +3803,56 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
       {
         "id": "q",
         "shortLabel": "Q",
-        "name": "天を焦がす刻 (初撃 + ダメバフ+40%)",
+        "name": "天を焦がす刻・墜陽斬 (800.6% + 戦意200加算)",
         "kind": "burst",
         "duration": 1.8,
-        "cooldown": 15,
+        "cooldown": 18,
         "cdGroup": "burst",
-        "usesBurstEnergy": true,
-        "hits": [
-          {
-            "offset": 0.85,
-            "label": "元素爆発",
-            "category": "burst",
-            "element": "pyro",
-            "scaleStat": "atk",
-            "multiplier": 12.6,
-            "gauge": 2,
-            "icdGroup": "none"
-          }
-        ],
         "buffs": [
           {
             "id": "mavuika-q-buff",
-            "label": "マーヴィカ Q バフ",
+            "label": "マーヴィカQ: チーム全ダメ+40%",
             "target": "party",
-            "startOffset": 0.5,
-            "duration": 15,
+            "startOffset": 0.6,
+            "duration": 16,
             "stats": {
               "dmgBonus": {
                 "all": 40
               }
             }
           }
+        ],
+        "hits": [
+          {
+            "offset": 1.2,
+            "label": "墜陽斬 (戦意200: 1380.6%)",
+            "category": "burst",
+            "element": "pyro",
+            "scaleStat": "atk",
+            "multiplier": 13.806000000000001,
+            "gauge": 2,
+            "icdGroup": "none"
+          }
         ]
       },
       {
         "id": "q_c8",
-        "shortLabel": "Q C8",
-        "name": "墜日斬 + 双駆輪重撃×8",
-        "kind": "normal",
-        "duration": 7.5,
+        "shortLabel": "C8",
+        "name": "双駆輪 重撃連打×8 (戦意200加算 Lv10公式)",
+        "kind": "charged",
+        "duration": 6.5,
         "hits": [
           {
             "offset": 0.35,
-            "label": "Q C8",
+            "label": "双駆輪 回転重撃",
             "category": "charged",
             "element": "pyro",
             "scaleStat": "atk",
-            "multiplier": 2.85,
+            "multiplier": 3.955,
             "gauge": 1,
-            "icdGroup": "mavuika-main",
-            "hits": 9,
-            "hitInterval": 0.77
+            "icdGroup": "mavuika-ca",
+            "hits": 8,
+            "hitInterval": 0.72
           }
         ]
       }
@@ -3739,7 +3912,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "hydro",
             "scaleStat": "hp",
-            "multiplier": 0.12,
+            "multiplier": 0.1562,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -3761,7 +3934,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "hydro",
             "scaleStat": "hp",
-            "multiplier": 1.05,
+            "multiplier": 1.0519,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -3844,7 +4017,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "hydro",
             "scaleStat": "atk",
-            "multiplier": 1.2,
+            "multiplier": 0.576,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -3923,7 +4096,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
       "em": 0
     },
     "ascension": {
-      "em": 315.2
+      "em": 115.2
     },
     "defaultWeaponId": "etherlightspindlelute",
     "defaultArtifactId": "deepwoodmemories",
@@ -4098,7 +4271,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "pyro",
             "scaleStat": "atk",
-            "multiplier": 7.4,
+            "multiplier": 3.0096,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -4120,7 +4293,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "pyro",
             "scaleStat": "atk",
-            "multiplier": 8.2,
+            "multiplier": 2.772,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -4203,7 +4376,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "geo",
             "scaleStat": "def",
-            "multiplier": 2.2,
+            "multiplier": 1.728,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -4321,7 +4494,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "cryo",
             "scaleStat": "atk",
-            "multiplier": 2.9,
+            "multiplier": 1.6009,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -4343,7 +4516,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "cryo",
             "scaleStat": "atk",
-            "multiplier": 7.8,
+            "multiplier": 2.1384,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -4426,7 +4599,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "electro",
             "scaleStat": "atk",
-            "multiplier": 2.1,
+            "multiplier": 1.3406,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -4448,7 +4621,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "electro",
             "scaleStat": "atk",
-            "multiplier": 6.8,
+            "multiplier": 6.2122,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -4531,7 +4704,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "hydro",
             "scaleStat": "hp",
-            "multiplier": 0.14,
+            "multiplier": 0.0589,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -4587,7 +4760,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "hydro",
             "scaleStat": "hp",
-            "multiplier": 0.25,
+            "multiplier": 0.8222,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -4663,7 +4836,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "pyro",
             "scaleStat": "atk",
-            "multiplier": 4.5,
+            "multiplier": 4.1472,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -4685,7 +4858,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "pyro",
             "scaleStat": "atk",
-            "multiplier": 6.2,
+            "multiplier": 6.6672,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -4769,7 +4942,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "anemo",
             "scaleStat": "em",
-            "multiplier": 1.5,
+            "multiplier": 1.0394,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -4791,7 +4964,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "anemo",
             "scaleStat": "em",
-            "multiplier": 3.2,
+            "multiplier": 1.6934,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -4893,7 +5066,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "pyro",
             "scaleStat": "atk",
-            "multiplier": 0.8,
+            "multiplier": 1.6174,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -4915,7 +5088,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "pyro",
             "scaleStat": "atk",
-            "multiplier": 2.4,
+            "multiplier": 2.2896,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -5015,7 +5188,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "anemo",
             "scaleStat": "atk",
-            "multiplier": 1.8,
+            "multiplier": 1.7136,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -5037,7 +5210,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "anemo",
             "scaleStat": "atk",
-            "multiplier": 11.5,
+            "multiplier": 2.6496,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -5076,7 +5249,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
     "icon": "assets/characters/aethercryo.png",
     "energyCost": 60,
     "base": {
-      "hp": 10874.92,
+      "hp": 10874.91,
       "atk": 212.4,
       "def": 682.52,
       "em": 0
@@ -5122,7 +5295,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "cryo",
             "scaleStat": "atk",
-            "multiplier": 2.5,
+            "multiplier": 1.6502,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -5157,7 +5330,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "cryo",
             "scaleStat": "atk",
-            "multiplier": 3.2,
+            "multiplier": 0.9924,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -5191,7 +5364,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
     "weaponType": "catalyst",
     "rarity": 5,
     "icon": "assets/characters/kokomi.png",
-    "energyCost": 60,
+    "energyCost": 70,
     "base": {
       "hp": 13470.5,
       "atk": 234.39,
@@ -5236,7 +5409,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "hydro",
             "scaleStat": "hp",
-            "multiplier": 0.18,
+            "multiplier": 1.9654,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -5276,7 +5449,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "hydro",
             "scaleStat": "hp",
-            "multiplier": 0.19,
+            "multiplier": 0.1875,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -5359,7 +5532,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "cryo",
             "scaleStat": "atk",
-            "multiplier": 2.4,
+            "multiplier": 2.376,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -5381,7 +5554,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "cryo",
             "scaleStat": "atk",
-            "multiplier": 1.5,
+            "multiplier": 1.2649,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -5482,7 +5655,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "cryo",
             "scaleStat": "atk",
-            "multiplier": 2.5,
+            "multiplier": 2.5056,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -5521,7 +5694,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "cryo",
             "scaleStat": "atk",
-            "multiplier": 1.8,
+            "multiplier": 1.8144,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -5619,7 +5792,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "cryo",
             "scaleStat": "atk",
-            "multiplier": 4.3,
+            "multiplier": 4.3056,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -5742,7 +5915,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "pyro",
             "scaleStat": "hp",
-            "multiplier": 0.1,
+            "multiplier": 1.152,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -5847,7 +6020,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "geo",
             "scaleStat": "def",
-            "multiplier": 2.4,
+            "multiplier": 1.0184,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -5954,7 +6127,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "anemo",
             "scaleStat": "atk",
-            "multiplier": 3.4,
+            "multiplier": 0.4464,
             "gauge": 1,
             "icdGroup": "none"
           }
@@ -5976,7 +6149,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "burst",
             "element": "anemo",
             "scaleStat": "atk",
-            "multiplier": 2.8,
+            "multiplier": 1.944,
             "gauge": 2,
             "icdGroup": "none"
           }
@@ -6053,7 +6226,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "category": "skill",
             "element": "anemo",
             "scaleStat": "atk",
-            "multiplier": 4.5,
+            "multiplier": 4.5504,
             "gauge": 1,
             "icdGroup": "none"
           }
