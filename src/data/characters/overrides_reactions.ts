@@ -256,26 +256,26 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       n3c: {
         id: "n3c",
         shortLabel: "星拡散連撃",
-        name: "風翔剣 Lv1→Lv2→Lv3×3＋フィニッシュ (星拡散・A1最大1.6x + 風粒子3)",
+        name: "風翔剣 Lv1→Lv2→Lv3×3＋N1C連撃 (星拡散・A1平均1.45x + 風粒子3)",
         kind: "special",
-        duration: 7.8,
+        duration: 10.2,
         particles: [
-          { offset: 1.2, element: "anemo", count: 1 },
-          { offset: 3.7, element: "anemo", count: 1 },
-          { offset: 6.2, element: "anemo", count: 1 },
+          { offset: 1.5, element: "anemo", count: 1 },
+          { offset: 4.5, element: "anemo", count: 1 },
+          { offset: 7.5, element: "anemo", count: 1 },
         ],
         hits: [
           // Lv2 精霊 (201.6% 星拡散 × 1.2x)
-          { offset: 0.8, label: "風翔剣Lv2 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.016, specialMult: 1.2, gauge: 1, icdGroup: "none", stellarType: "swirl" },
-          // Lv3 精霊 DoT×4 (80.64%×4 × 1.4x) + 終撃 (282.24% × 1.4x) × 3セット
-          { offset: 1.6, label: "風翔剣Lv3連撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 0.8064, specialMult: 1.4, gauge: 1, icdGroup: "vesna-e", hits: 4, hitInterval: 0.16, stellarType: "swirl" },
-          { offset: 2.4, label: "風翔剣Lv3終撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.8224, specialMult: 1.4, gauge: 1, icdGroup: "none", stellarType: "swirl" },
-          { offset: 3.6, label: "風翔剣Lv3連撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 0.8064, specialMult: 1.5, gauge: 1, icdGroup: "vesna-e", hits: 4, hitInterval: 0.16, stellarType: "swirl" },
-          { offset: 4.4, label: "風翔剣Lv3終撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.8224, specialMult: 1.5, gauge: 1, icdGroup: "none", stellarType: "swirl" },
-          { offset: 5.6, label: "風翔剣Lv3連撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 0.8064, specialMult: 1.6, gauge: 1, icdGroup: "vesna-e", hits: 4, hitInterval: 0.16, stellarType: "swirl" },
-          { offset: 6.4, label: "風翔剣Lv3終撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.8224, specialMult: 1.6, gauge: 1, icdGroup: "none", stellarType: "swirl" },
-          // ピニオン追撃 (星拡散)
-          { offset: 1.2, label: "羽根追撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 0.5616, specialMult: 1.4, gauge: 0, icdGroup: "none", hits: 6, hitInterval: 1.0, stellarType: "swirl" },
+          { offset: 1.2, label: "風翔剣Lv2 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.016, specialMult: 1.2, gauge: 0, icdGroup: "none", stellarType: "swirl" },
+          // Lv3 精霊 DoT×4 (80.64%×4) + 終撃 (282.24%) × 3セット (A1平均1.45x)
+          { offset: 2.4, label: "風翔剣Lv3連撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 0.8064, specialMult: 1.4, gauge: 0, icdGroup: "vesna-e", hits: 4, hitInterval: 0.16, stellarType: "swirl" },
+          { offset: 3.3, label: "風翔剣Lv3終撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.8224, specialMult: 1.4, gauge: 0, icdGroup: "none", stellarType: "swirl" },
+          { offset: 5.2, label: "風翔剣Lv3連撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 0.8064, specialMult: 1.45, gauge: 0, icdGroup: "vesna-e", hits: 4, hitInterval: 0.16, stellarType: "swirl" },
+          { offset: 6.1, label: "風翔剣Lv3終撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.8224, specialMult: 1.45, gauge: 0, icdGroup: "none", stellarType: "swirl" },
+          { offset: 8.0, label: "風翔剣Lv3連撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 0.8064, specialMult: 1.5, gauge: 0, icdGroup: "vesna-e", hits: 4, hitInterval: 0.16, stellarType: "swirl" },
+          { offset: 8.9, label: "風翔剣Lv3終撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.8224, specialMult: 1.5, gauge: 0, icdGroup: "none", stellarType: "swirl" },
+          // ピニオン追撃 (vesna/skill.go L273: 通常の風スキルダメージ、星拡散扱いではない)
+          { offset: 1.8, label: "羽根追撃", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 0.5616, gauge: 1, icdGroup: "vesna-pinion", hits: 6, hitInterval: 1.3 },
         ],
       },
     },
@@ -449,13 +449,20 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
     },
   },
 
-  // ===================== 氷主人公 (氷 / 片手剣 / 星反応サポート & 粒子4) =====================
+  // ===================== 氷主人公 (氷 / 片手剣 / C6星電導・星拡散アタッカー＆サポーター: 星重撃533%・星爆発5段・C2熟知+120・C6星ダメ+40%) =====================
   aethercryo: {
+    defaultMains: { sands: "atkPct", goblet: "atkPct", circlet: "cd" },
+    subStatPriority: ["cr", "cd", "atkPct", "er"],
+    passive: ({ stats }) => ({
+      em: Math.min(160, stats.atk * 0.08), // A4: 攻撃力8%を熟知に変換 (最大+160)
+      stellarBaseDmgBonus: Math.min(7, (stats.atk / 100) * 0.35), // 固有天賦: 星反応基礎ダメ最大+7%
+    }),
+    constellationEnergy: (cons) => (cons >= 1 ? 15 : 0), // C1: 星反応ダメ毎にエネルギー+5 (0.5s ICD)
     comboOverrides: {
       e: {
         id: "e",
         shortLabel: "E",
-        name: "氷元素スキル (氷粒子4 + チーム星反応バフ)",
+        name: "氷霧貫通 (氷粒子4 + 氷晶追撃×8 + C2熟知+120 + 星基礎+7%)",
         kind: "skill",
         duration: 0.65,
         cooldown: 12,
@@ -464,38 +471,110 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
         buffs: [
           {
             id: "aethercryo-stellar",
-            label: "氷主人公: チーム星反応ダメ+35% & 氷耐性-15%",
+            label: "氷主人公: 星基礎ダメ+7% & C2熟知+120",
             target: "party",
             startOffset: 0.2,
             duration: 18,
-            stats: { stellarDmgBonus: 35, resShred: { cryo: 15, anemo: 15, electro: 15 } },
+            dynamic: ({ sourceStats, sourceSlot }) => ({
+              stellarBaseDmgBonus: Math.min(7, (sourceStats.atk / 100) * 0.35),
+              em: sourceSlot.constellation >= 2 ? 120 : 0,
+            }),
           },
         ],
         hits: [
-          { offset: 0.35, label: "氷スキル", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 2.8, gauge: 1, icdGroup: "none" },
+          { offset: 0.35, label: "氷霧貫通", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 1.948, gauge: 1, icdGroup: "none" },
+        ],
+        offFields: [
+          {
+            id: "aethercryo-crystal",
+            label: "氷晶追撃",
+            startOffset: 1.5,
+            interval: 1.4,
+            count: 8,
+            hit: { label: "氷晶", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 0.455, gauge: 1, icdGroup: "aethercryo-e" },
+          },
+        ],
+      },
+      n2c_conduct: {
+        id: "n2c_conduct",
+        shortLabel: "4×N2C(星電導)",
+        name: "星重撃(星電導533.3%) + 強化N2C×4 (A1氷付与+80%ATK)",
+        kind: "charged",
+        duration: 5.8,
+        hits: [
+          // 1セット目: N2 (A1 +80%) + 星重撃 (星電導扱い: 110.5%+140% + 142.8%+140% = 533.3%)
+          { offset: 0.35, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6789, gauge: 1, icdGroup: "mc-na" },
+          { offset: 0.65, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6585, gauge: 1, icdGroup: "mc-na" },
+          { offset: 1.1, label: "星重撃(星電導1)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.505, gauge: 0, icdGroup: "none", stellarType: "conduct" },
+          { offset: 1.25, label: "星重撃(星電導2)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.828, gauge: 0, icdGroup: "none", stellarType: "conduct" },
+          // 2〜4セット目: A1氷強化 N2C×3
+          { offset: 1.8, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6789, gauge: 1, icdGroup: "mc-na", hits: 3, hitInterval: 1.35 },
+          { offset: 2.1, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6585, gauge: 1, icdGroup: "mc-na", hits: 3, hitInterval: 1.35 },
+          { offset: 2.5, label: "氷重撃", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 4.133, gauge: 1, icdGroup: "mc-ca", hits: 3, hitInterval: 1.35 },
+        ],
+      },
+      n2c_swirl: {
+        id: "n2c_swirl",
+        shortLabel: "N2C(星拡散)",
+        name: "N2 + 星重撃(星拡散533.3%)",
+        kind: "charged",
+        duration: 1.35,
+        hits: [
+          { offset: 0.3, label: "通常1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.8789, gauge: 1, icdGroup: "mc-na" },
+          { offset: 0.75, label: "星重撃(星拡散1)", category: "stellarSwirl", element: "cryo", scaleStat: "atk", multiplier: 2.505, gauge: 0, icdGroup: "none", stellarType: "swirl" },
+          { offset: 0.9, label: "星重撃(星拡散2)", category: "stellarSwirl", element: "cryo", scaleStat: "atk", multiplier: 2.828, gauge: 0, icdGroup: "none", stellarType: "swirl" },
         ],
       },
       q: {
         id: "q",
-        shortLabel: "Q",
-        name: "氷元素爆発 (継続氷付着 & 星反応追撃)",
+        shortLabel: "Q(星電導)",
+        name: "氷槍の嵐 (星電導 109.3%×5 + C6味方星反応+40%)",
         kind: "burst",
-        duration: 1.4,
+        duration: 1.35,
         cooldown: 15,
         cdGroup: "burst",
         usesBurstEnergy: true,
-        hits: [
-          { offset: 0.8, label: "氷爆発初撃", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 3.2, gauge: 1, icdGroup: "none" },
-        ],
-        offFields: [
+        buffs: [
           {
-            id: "aethercryo-q-dot",
-            label: "氷爆発追撃",
-            startOffset: 2.0,
-            interval: 1.5,
-            count: 8,
-            hit: { label: "氷追撃", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 1.35, gauge: 1, icdGroup: "aethercryo-q" },
+            id: "aethercryo-c6-stellar",
+            label: "氷主人公C6: チーム星反応ダメ+40% (15s)",
+            target: "party",
+            startOffset: 0.6,
+            duration: 15,
+            dynamic: ({ sourceSlot }) => ({
+              stellarDmgBonus: sourceSlot.constellation >= 6 ? 40 : 0,
+            }),
           },
+        ],
+        hits: [
+          // burstSSC Lv13 (0.781) + 8層 (0.03905*8 = 0.3124) = 1.0934 × 5ヒット
+          { offset: 0.7, label: "氷槍(星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.0934, gauge: 0, icdGroup: "none", hits: 5, hitInterval: 0.14, stellarType: "conduct" },
+        ],
+      },
+      q_swirl: {
+        id: "q_swirl",
+        shortLabel: "Q(星拡散)",
+        name: "氷槍の嵐 (星拡散 164.0%×5 + C6味方星反応+40%)",
+        kind: "burst",
+        duration: 1.35,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        buffs: [
+          {
+            id: "aethercryo-c6-stellar",
+            label: "氷主人公C6: チーム星反応ダメ+40% (15s)",
+            target: "party",
+            startOffset: 0.6,
+            duration: 15,
+            dynamic: ({ sourceSlot }) => ({
+              stellarDmgBonus: sourceSlot.constellation >= 6 ? 40 : 0,
+            }),
+          },
+        ],
+        hits: [
+          // burstSSw Lv13 (1.1715) + 8層 (0.05858*8 = 0.4686) = 1.6401 × 5ヒット
+          { offset: 0.7, label: "氷槍(星拡散)", category: "stellarSwirl", element: "cryo", scaleStat: "atk", multiplier: 1.6401, gauge: 0, icdGroup: "none", hits: 5, hitInterval: 0.14, stellarType: "swirl" },
         ],
       },
     },
@@ -610,7 +689,9 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           },
         ],
         hits: [
-          { offset: 0.4, label: "霜林長押し (月開花)", category: "lunar", element: "dendro", scaleStat: "em", multiplier: 2.8454, gauge: 1, icdGroup: "none", lunarType: "bloom" },
+          // lauma/skill.go L123, L156: 草露3層消費で skillHold2(284.54%) × 3 = 853.62% EM の月開花ダメ!
+          { offset: 0.35, label: "霜林長押し初撃", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 2.37, gauge: 1, icdGroup: "none" },
+          { offset: 0.45, label: "霜林長押し (月開花×3層)", category: "lunar", element: "dendro", scaleStat: "em", multiplier: 8.5362, gauge: 0, icdGroup: "none", lunarType: "bloom" },
         ],
         offFields: [
           {

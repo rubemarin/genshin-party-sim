@@ -493,9 +493,12 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/exaiphanesblade.webp",
     baseAtk: 608,
     subStat: { type: "cr", value: 33.08 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 20, 40), dmgBonus: { all: rScale(r, 16, 32) } }),
+    passiveStats: (r) => ({
+      atkPct: r >= 3 ? r * 8 : 12 + r * 4,
+      cd: r >= 2 ? 42 : 0,
+    }),
     
-    description: "★5 基礎攻撃力608 / サブ:cr 33.08",
+    description: "★5 基礎攻撃力608 / サブ:cr 33.08 / 旅人専用: 攻撃+16〜40%・会心ダメ+42%(R2+)・エネルギー回復",
   },
   {
     id: "astralvulturescrimsonplumage",

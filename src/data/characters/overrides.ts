@@ -1119,9 +1119,16 @@ export function applyCharacterOverrides(chars: CharacterDef[]): CharacterDef[] {
   return chars.map((ch) => {
     const ov = ALL_CHARACTER_OVERRIDES[ch.id];
     if (!ov) return ch;
-    const combos = ov.comboOverrides
-      ? ch.combos.map((c) => ov.comboOverrides![c.id] ?? c)
-      : ch.combos;
+    let combos = ch.combos;
+    if (ov.comboOverrides) {
+      const existingIds = new Set(ch.combos.map((c) => c.id));
+      combos = ch.combos.map((c) => ov.comboOverrides![c.id] ?? c);
+      for (const [cid, cdef] of Object.entries(ov.comboOverrides)) {
+        if (!existingIds.has(cid)) {
+          combos.push(cdef);
+        }
+      }
+    }
     return {
       ...ch,
       ...(ov.passive ? { passive: ov.passive } : {}),
