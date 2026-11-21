@@ -1,6 +1,7 @@
 import type { CharacterDef, ComboActionDef, ElementType } from "../../types/sim";
 import { DPS_CHARACTER_OVERRIDES } from "./overrides_dps";
 import { REACTION_CHARACTER_OVERRIDES } from "./overrides_reactions";
+import { KQMSIM_ACTION_DURATIONS } from "./kqmsimFrames";
 
 export interface CharacterOverride {
   passive?: CharacterDef["passive"];
@@ -334,7 +335,7 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           {
             id: "citlali-itzpapa-cryo",
             label: "イツパパ霜落 (氷付着)",
-            startOffset: 1.2,
+            startOffset: 1.55,
             interval: 1.97,
             count: 8,
             hit: {
@@ -351,7 +352,7 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           {
             id: "citlali-itzpapa-sub",
             label: "イツパパ霜落 (追撃)",
-            startOffset: 2.18,
+            startOffset: 2.53,
             interval: 1.97,
             count: 7,
             hit: {
@@ -372,13 +373,13 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
         shortLabel: "Q",
         name: "諸曜の令 (氷嵐967%+1200%EM + 霊骸1U氷付着)",
         kind: "burst",
-        duration: 1.5,
+        duration: 1.83,
         cooldown: 15,
         cdGroup: "burst",
         usesBurstEnergy: true,
         hits: [
-          { offset: 0.95, label: "氷嵐 (A4+1200%EM)", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 9.6768, emMultiplier: 12.0, gauge: 2, icdGroup: "none" },
-          { offset: 1.45, label: "霊骸の頭蓋", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 2.4192, gauge: 1, icdGroup: "none" },
+          { offset: 1.15, label: "氷嵐 (A4+1200%EM)", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 9.6768, emMultiplier: 12.0, gauge: 2, icdGroup: "none" },
+          { offset: 2.75, label: "霊骸の頭蓋", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 2.4192, gauge: 1, icdGroup: "none" },
         ],
       },
     },
@@ -468,7 +469,7 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           {
             id: "mavuika-ring",
             label: "焚曜の輪",
-            startOffset: 2.2,
+            startOffset: 1.75,
             interval: 2.0,
             count: 6,
             hit: { label: "焚曜の輪 追撃", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 2.304, gauge: 1, icdGroup: "none" },
@@ -480,7 +481,7 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
         shortLabel: "Q C8",
         name: "墜陽斬(1376.6%) + 双駆輪 C3FD×2 (溶解×5)",
         kind: "burst",
-        duration: 8.6,
+        duration: 9.2,
         cooldown: 18,
         cdGroup: "burst",
         buffs: [
@@ -506,19 +507,19 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
         ],
         hits: [
           // 墜陽斬 (基本800.64% + 戦意200*2.88% = 1376.64%)
-          { offset: 1.75, label: "墜陽斬 (戦意200)", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 13.7664, gauge: 1, icdGroup: "none" },
+          { offset: 1.85, label: "墜陽斬 (戦意200)", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 13.7664, gauge: 1, icdGroup: "none" },
           // 第1セット: C3F (重撃1が溶解 → 重撃2,3はICD消費なし → 終撃がシトラリ氷と噛み合って溶解!)
           { offset: 3.15, label: "双駆輪・重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 3.995, gauge: 1, icdGroup: "mavuika-ca" },
           { offset: 3.7, label: "双駆輪・重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 3.995, gauge: 1, icdGroup: "mavuika-ca" },
           { offset: 4.25, label: "双駆輪・重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 3.995, gauge: 1, icdGroup: "mavuika-ca" },
           { offset: 5.15, label: "双駆輪・終撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 4.76, gauge: 1, icdGroup: "none" },
           // ダッシュキャンセル攻撃
-          { offset: 5.55, label: "双駆輪・ダッシュ", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 2.618, gauge: 0, icdGroup: "mavuika-ca" },
-          // 第2セット: C3F (重撃1が溶解 → 重撃2,3はICD消費なし → 終撃が溶解!)
-          { offset: 6.1, label: "双駆輪・重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 3.995, gauge: 1, icdGroup: "mavuika-ca2" },
-          { offset: 6.65, label: "双駆輪・重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 3.995, gauge: 1, icdGroup: "mavuika-ca2" },
-          { offset: 7.2, label: "双駆輪・重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 3.995, gauge: 1, icdGroup: "mavuika-ca2" },
-          { offset: 8.15, label: "双駆輪・終撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 4.76, gauge: 1, icdGroup: "none" },
+          { offset: 5.8, label: "双駆輪・ダッシュ", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 2.618, gauge: 0, icdGroup: "mavuika-ca" },
+          // 第2セット: C3F (シトラリ氷付着の直後に重撃1が溶解 → 終撃が溶解!)
+          { offset: 6.95, label: "双駆輪・重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 3.995, gauge: 1, icdGroup: "mavuika-ca2" },
+          { offset: 7.45, label: "双駆輪・重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 3.995, gauge: 1, icdGroup: "mavuika-ca2" },
+          { offset: 7.95, label: "双駆輪・重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 3.995, gauge: 1, icdGroup: "mavuika-ca2" },
+          { offset: 8.95, label: "双駆輪・終撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 4.76, gauge: 1, icdGroup: "none" },
         ],
       },
       q: {
@@ -1118,9 +1119,9 @@ export const ALL_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
 export function applyCharacterOverrides(chars: CharacterDef[]): CharacterDef[] {
   return chars.map((ch) => {
     const ov = ALL_CHARACTER_OVERRIDES[ch.id];
-    if (!ov) return ch;
+    const kqmDur = KQMSIM_ACTION_DURATIONS[ch.id];
     let combos = ch.combos;
-    if (ov.comboOverrides) {
+    if (ov?.comboOverrides) {
       const existingIds = new Set(ch.combos.map((c) => c.id));
       combos = ch.combos.map((c) => ov.comboOverrides![c.id] ?? c);
       for (const [cid, cdef] of Object.entries(ov.comboOverrides)) {
@@ -1129,12 +1130,24 @@ export function applyCharacterOverrides(chars: CharacterDef[]): CharacterDef[] {
         }
       }
     }
+    // kqmsim-develop 公式の ActionSwap フレーム時間を単発スキル(e)・単発爆発(q)へ同期
+    if (kqmDur) {
+      combos = combos.map((c) => {
+        if (c.id === "e" && c.kind === "skill" && kqmDur.skill && c.duration < kqmDur.skill && c.duration < 1.3) {
+          return { ...c, duration: kqmDur.skill };
+        }
+        if ((c.id === "q" || c.id === "q_swirl") && c.kind === "burst" && kqmDur.burst && c.duration < kqmDur.burst && c.duration < 2.6) {
+          return { ...c, duration: kqmDur.burst };
+        }
+        return c;
+      });
+    }
     return {
       ...ch,
-      ...(ov.passive ? { passive: ov.passive } : {}),
-      ...(ov.constellationEnergy ? { constellationEnergy: ov.constellationEnergy } : {}),
-      ...(ov.defaultMains ? { defaultMains: ov.defaultMains } : {}),
-      ...(ov.subStatPriority ? { subStatPriority: ov.subStatPriority } : {}),
+      ...(ov?.passive ? { passive: ov.passive } : {}),
+      ...(ov?.constellationEnergy ? { constellationEnergy: ov.constellationEnergy } : {}),
+      ...(ov?.defaultMains ? { defaultMains: ov.defaultMains } : {}),
+      ...(ov?.subStatPriority ? { subStatPriority: ov.subStatPriority } : {}),
       combos,
     };
   });
