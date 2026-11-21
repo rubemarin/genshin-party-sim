@@ -589,11 +589,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "t2r1-0-6",
-          "slotIndex": 0,
-          "comboId": "q"
-        },
-        {
           "uid": "t2r1-0-7",
           "slotIndex": 0,
           "comboId": "e_9n1cd"
@@ -629,11 +624,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t2r2-0-5",
           "slotIndex": 0,
           "comboId": "e"
-        },
-        {
-          "uid": "t2r2-0-6",
-          "slotIndex": 0,
-          "comboId": "q"
         },
         {
           "uid": "t2r2-0-7",
@@ -1008,11 +998,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "t5r1-2-1",
-          "slotIndex": 2,
-          "comboId": "q"
-        },
-        {
           "uid": "t5r1-1-2",
           "slotIndex": 1,
           "comboId": "q"
@@ -1038,11 +1023,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "t5r1-0-7",
-          "slotIndex": 0,
-          "comboId": "q"
-        },
-        {
           "uid": "t5r1-0-8",
           "slotIndex": 0,
           "comboId": "ca_6n3d"
@@ -1053,11 +1033,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t5r2-2-0",
           "slotIndex": 2,
           "comboId": "e"
-        },
-        {
-          "uid": "t5r2-2-1",
-          "slotIndex": 2,
-          "comboId": "q"
         },
         {
           "uid": "t5r2-1-2",
@@ -1083,11 +1058,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t5r2-0-6",
           "slotIndex": 0,
           "comboId": "e"
-        },
-        {
-          "uid": "t5r2-0-7",
-          "slotIndex": 0,
-          "comboId": "q"
         },
         {
           "uid": "t5r2-0-8",
@@ -1166,11 +1136,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e_n2"
         },
         {
-          "uid": "t6r1-2-1",
-          "slotIndex": 2,
-          "comboId": "q"
-        },
-        {
           "uid": "t6r1-1-2",
           "slotIndex": 1,
           "comboId": "q"
@@ -1211,11 +1176,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t6r2-2-0",
           "slotIndex": 2,
           "comboId": "e_n2"
-        },
-        {
-          "uid": "t6r2-2-1",
-          "slotIndex": 2,
-          "comboId": "q"
         },
         {
           "uid": "t6r2-1-2",
@@ -1324,11 +1284,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e_n2"
         },
         {
-          "uid": "t7r1-2-1",
-          "slotIndex": 2,
-          "comboId": "q"
-        },
-        {
           "uid": "t7r1-1-2",
           "slotIndex": 1,
           "comboId": "e"
@@ -1369,11 +1324,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t7r2-2-0",
           "slotIndex": 2,
           "comboId": "e_n2"
-        },
-        {
-          "uid": "t7r2-2-1",
-          "slotIndex": 2,
-          "comboId": "q"
         },
         {
           "uid": "t7r2-1-2",
@@ -1502,11 +1452,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "t8r1-3-5",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
           "uid": "t8r1-0-6",
           "slotIndex": 0,
           "comboId": "e"
@@ -1547,11 +1492,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t8r2-3-4",
           "slotIndex": 3,
           "comboId": "e"
-        },
-        {
-          "uid": "t8r2-3-5",
-          "slotIndex": 3,
-          "comboId": "q"
         },
         {
           "uid": "t8r2-0-6",
@@ -2618,11 +2558,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e_n2"
         },
         {
-          "uid": "t15r1-3-5",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
           "uid": "t15r1-0-6",
           "slotIndex": 0,
           "comboId": "e"
@@ -2663,11 +2598,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t15r2-3-4",
           "slotIndex": 3,
           "comboId": "e_n2"
-        },
-        {
-          "uid": "t15r2-3-5",
-          "slotIndex": 3,
-          "comboId": "q"
         },
         {
           "uid": "t15r2-0-6",
@@ -3546,11 +3476,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e_n2"
         },
         {
-          "uid": "t22r1-3-5",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
           "uid": "t22r1-0-6",
           "slotIndex": 0,
           "comboId": "e"
@@ -3591,11 +3516,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t22r2-3-4",
           "slotIndex": 3,
           "comboId": "e_n2"
-        },
-        {
-          "uid": "t22r2-3-5",
-          "slotIndex": 3,
-          "comboId": "q"
         },
         {
           "uid": "t22r2-0-6",
@@ -4306,11 +4226,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "t27r1-3-5",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
           "uid": "t27r1-0-6",
           "slotIndex": 0,
           "comboId": "e"
@@ -4351,11 +4266,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t27r2-3-4",
           "slotIndex": 3,
           "comboId": "e"
-        },
-        {
-          "uid": "t27r2-3-5",
-          "slotIndex": 3,
-          "comboId": "q"
         },
         {
           "uid": "t27r2-0-6",
@@ -6162,11 +6072,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e_n2"
         },
         {
-          "uid": "t39r1-1-3",
-          "slotIndex": 1,
-          "comboId": "q"
-        },
-        {
           "uid": "t39r1-3-4",
           "slotIndex": 3,
           "comboId": "e"
@@ -6207,11 +6112,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t39r2-1-2",
           "slotIndex": 1,
           "comboId": "e_n2"
-        },
-        {
-          "uid": "t39r2-1-3",
-          "slotIndex": 1,
-          "comboId": "q"
         },
         {
           "uid": "t39r2-3-4",
@@ -7411,11 +7311,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "t47r1-0-6",
-          "slotIndex": 0,
-          "comboId": "q"
-        },
-        {
           "uid": "t47r1-0-7",
           "slotIndex": 0,
           "comboId": "e_9n1cd"
@@ -7451,11 +7346,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t47r2-0-5",
           "slotIndex": 0,
           "comboId": "e"
-        },
-        {
-          "uid": "t47r2-0-6",
-          "slotIndex": 0,
-          "comboId": "q"
         },
         {
           "uid": "t47r2-0-7",
@@ -7830,11 +7720,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "t50r1-2-1",
-          "slotIndex": 2,
-          "comboId": "q"
-        },
-        {
           "uid": "t50r1-1-2",
           "slotIndex": 1,
           "comboId": "q"
@@ -7860,11 +7745,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "t50r1-0-7",
-          "slotIndex": 0,
-          "comboId": "q"
-        },
-        {
           "uid": "t50r1-0-8",
           "slotIndex": 0,
           "comboId": "ca_6n3d"
@@ -7875,11 +7755,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t50r2-2-0",
           "slotIndex": 2,
           "comboId": "e"
-        },
-        {
-          "uid": "t50r2-2-1",
-          "slotIndex": 2,
-          "comboId": "q"
         },
         {
           "uid": "t50r2-1-2",
@@ -7905,11 +7780,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t50r2-0-6",
           "slotIndex": 0,
           "comboId": "e"
-        },
-        {
-          "uid": "t50r2-0-7",
-          "slotIndex": 0,
-          "comboId": "q"
         },
         {
           "uid": "t50r2-0-8",
@@ -7988,11 +7858,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e_n2"
         },
         {
-          "uid": "t51r1-2-1",
-          "slotIndex": 2,
-          "comboId": "q"
-        },
-        {
           "uid": "t51r1-1-2",
           "slotIndex": 1,
           "comboId": "q"
@@ -8033,11 +7898,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t51r2-2-0",
           "slotIndex": 2,
           "comboId": "e_n2"
-        },
-        {
-          "uid": "t51r2-2-1",
-          "slotIndex": 2,
-          "comboId": "q"
         },
         {
           "uid": "t51r2-1-2",
@@ -8146,11 +8006,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e_n2"
         },
         {
-          "uid": "t52r1-2-1",
-          "slotIndex": 2,
-          "comboId": "q"
-        },
-        {
           "uid": "t52r1-1-2",
           "slotIndex": 1,
           "comboId": "e"
@@ -8191,11 +8046,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t52r2-2-0",
           "slotIndex": 2,
           "comboId": "e_n2"
-        },
-        {
-          "uid": "t52r2-2-1",
-          "slotIndex": 2,
-          "comboId": "q"
         },
         {
           "uid": "t52r2-1-2",
@@ -8324,11 +8174,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "t53r1-3-5",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
           "uid": "t53r1-0-6",
           "slotIndex": 0,
           "comboId": "e"
@@ -8369,11 +8214,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t53r2-3-4",
           "slotIndex": 3,
           "comboId": "e"
-        },
-        {
-          "uid": "t53r2-3-5",
-          "slotIndex": 3,
-          "comboId": "q"
         },
         {
           "uid": "t53r2-0-6",
@@ -9114,11 +8954,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e_n2"
         },
         {
-          "uid": "t58r1-3-5",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
           "uid": "t58r1-0-6",
           "slotIndex": 0,
           "comboId": "e"
@@ -9159,11 +8994,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t58r2-3-4",
           "slotIndex": 3,
           "comboId": "e_n2"
-        },
-        {
-          "uid": "t58r2-3-5",
-          "slotIndex": 3,
-          "comboId": "q"
         },
         {
           "uid": "t58r2-0-6",
@@ -10200,11 +10030,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "t65r1-3-5",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
           "uid": "t65r1-0-6",
           "slotIndex": 0,
           "comboId": "e"
@@ -10245,11 +10070,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t65r2-3-4",
           "slotIndex": 3,
           "comboId": "e"
-        },
-        {
-          "uid": "t65r2-3-5",
-          "slotIndex": 3,
-          "comboId": "q"
         },
         {
           "uid": "t65r2-0-6",
@@ -11444,11 +11264,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e_n2"
         },
         {
-          "uid": "t73r1-1-3",
-          "slotIndex": 1,
-          "comboId": "q"
-        },
-        {
           "uid": "t73r1-3-4",
           "slotIndex": 3,
           "comboId": "e"
@@ -11489,11 +11304,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "t73r2-1-2",
           "slotIndex": 1,
           "comboId": "e_n2"
-        },
-        {
-          "uid": "t73r2-1-3",
-          "slotIndex": 1,
-          "comboId": "q"
         },
         {
           "uid": "t73r2-3-4",

@@ -143,9 +143,9 @@ export function computePartyEnergy(params: {
   const { chars, events, mode, totalDuration, enemyParticlesEnabled } = params;
 
   const allEvents = [...events];
-  // 敵HP粒子（約5秒ごとに無色1粒子を想定、一般的な螺旋単体ボス基準）
+  // 敵HP粒子（螺旋・単体ボス標準: 約3.5秒ごとに無色1粒子相当）
   if (enemyParticlesEnabled && totalDuration > 0) {
-    const interval = 6.5;
+    const interval = 3.5;
     for (let t = interval; t < totalDuration; t += interval) {
       // その時刻の出場キャラを直近イベントから推定
       let activeSlot = 0;

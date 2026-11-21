@@ -2354,7 +2354,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
           {
             "offset": 0.4,
             "element": "pyro",
-            "count": 4
+            "count": 5
           }
         ],
         "hits": [
@@ -2715,7 +2715,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
           {
             "offset": 0.4,
             "element": "pyro",
-            "count": 4
+            "count": 5
           }
         ],
         "hits": [
@@ -2832,7 +2832,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
           {
             "offset": 0.4,
             "element": "hydro",
-            "count": 4
+            "count": 8
           }
         ],
         "hits": [
@@ -3528,9 +3528,39 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "cdGroup": "skill",
         "particles": [
           {
-            "offset": 0.4,
+            "offset": 1.5,
             "element": "hydro",
-            "count": 5
+            "count": 1
+          },
+          {
+            "offset": 4,
+            "element": "hydro",
+            "count": 1
+          },
+          {
+            "offset": 6.5,
+            "element": "hydro",
+            "count": 1
+          },
+          {
+            "offset": 9,
+            "element": "hydro",
+            "count": 1
+          },
+          {
+            "offset": 11.5,
+            "element": "hydro",
+            "count": 1
+          },
+          {
+            "offset": 14,
+            "element": "hydro",
+            "count": 1
+          },
+          {
+            "offset": 16.5,
+            "element": "hydro",
+            "count": 1
           }
         ],
         "hits": [
@@ -4692,9 +4722,29 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "cdGroup": "skill",
         "particles": [
           {
-            "offset": 0.4,
+            "offset": 0.5,
             "element": "hydro",
-            "count": 4
+            "count": 2
+          },
+          {
+            "offset": 4,
+            "element": "hydro",
+            "count": 1
+          },
+          {
+            "offset": 7.5,
+            "element": "hydro",
+            "count": 1
+          },
+          {
+            "offset": 11,
+            "element": "hydro",
+            "count": 1
+          },
+          {
+            "offset": 14.5,
+            "element": "hydro",
+            "count": 1
           }
         ],
         "hits": [
@@ -4882,6 +4932,40 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "icdGroup": "gaming-main",
             "hits": 6,
             "hitInterval": 1.4
+          }
+        ],
+        "particles": [
+          {
+            "offset": 1,
+            "element": "pyro",
+            "count": 2
+          },
+          {
+            "offset": 2.5,
+            "element": "pyro",
+            "count": 2
+          },
+          {
+            "offset": 4,
+            "element": "pyro",
+            "count": 2
+          },
+          {
+            "offset": 5.5,
+            "element": "pyro",
+            "count": 2
+          },
+          {
+            "offset": 7,
+            "element": "pyro",
+            "count": 2
+          }
+        ],
+        "flatEnergy": [
+          {
+            "offset": 4,
+            "amount": 12,
+            "target": "self"
           }
         ]
       }
@@ -6115,9 +6199,9 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
         "cdGroup": "skill",
         "particles": [
           {
-            "offset": 0.4,
+            "offset": 0.5,
             "element": "anemo",
-            "count": 5
+            "count": 8
           }
         ],
         "hits": [

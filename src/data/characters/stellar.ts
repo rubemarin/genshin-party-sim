@@ -185,7 +185,7 @@ export const STELLAR_CHARACTERS: CharacterDef[] = [
         duration: 0.65,
         cooldown: 12,
         cdGroup: "skill",
-        particles: [{ offset: 0.35, element: "cryo", count: 4 }],
+        particles: [{ offset: 0.35, element: "cryo", count: 5 }],
         buffs: [
           {
             id: "odette-team-star",
@@ -334,7 +334,7 @@ export const STELLAR_CHARACTERS: CharacterDef[] = [
         duration: 0.55,
         cooldown: 10,
         cdGroup: "skill",
-        particles: [{ offset: 0.35, element: "electro", count: 3 }],
+        particles: [{ offset: 0.35, element: "electro", count: 5 }],
         buffs: [
           {
             id: "alyosha-skill-buff",

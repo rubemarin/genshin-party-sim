@@ -90,6 +90,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
   const cdReadyAt = new Map<string, number>(); // `${slotIndex}:${cdGroup}` -> readyTime
   const favoniusReadyAt = new Map<number, number>(); // slotIndex -> readyTime
   const offFieldEndMap = new Map<string, ScheduledHit[]>(); // 同IDオフフィールド上書き用
+  const activeSegments: { start: number; end: number; slotIndex: number }[] = [];
 
   let currentTime = 0;
   let lastActiveSlot = -1;
@@ -153,16 +154,34 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
 
       const actionStart = currentTime;
+      activeSegments.push({
+        start: actionStart,
+        end: actionStart + combo.duration,
+        slotIndex: slotIdx,
+      });
 
       // 爆発エネルギー消費イベント
       if (combo.usesBurstEnergy && char.energyCost > 0) {
         energyEvents.push({
-          time: actionStart + 0.1,
+          time: actionStart + 0.05,
           kind: "burst",
           slotIndex: slotIdx,
           activeSlot: slotIdx,
           label: `${char.name} ${combo.shortLabel}`,
         });
+        // 金珀・試作 (Prototype Amber): 爆発発動後に装備者のエネルギー回復 (R1:12 ~ R5:18)
+        if (weapon.id === "prototypeamber" || weapon.id === "prototype_amber") {
+          const amberEnergy = 12 + ((Math.max(1, Math.min(5, slot.refinement)) - 1) * 6) / 4;
+          energyEvents.push({
+            time: actionStart + 2.0,
+            kind: "flat",
+            slotIndex: slotIdx,
+            activeSlot: slotIdx,
+            flatAmount: amberEnergy,
+            target: "self",
+            label: `${char.name} 金珀・試作`,
+          });
+        }
       }
 
       // 聖遺物4セット チームバフ（旧貴族・深林など）
@@ -222,17 +241,21 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       }
 
-      // 粒子イベント
+      // 粒子イベント（原神実戦の粒子飛行時間 約1.15s。E→Qで爆発後にキャッチ可能）
       if (combo.particles) {
+        const isSacrificial =
+          combo.kind === "skill" &&
+          (weapon.id.includes("sacrificial") || weapon.name.includes("祭礼"));
+        const sacMult = isSacrificial ? 1.8 : 1.0;
         for (const p of combo.particles) {
           energyEvents.push({
-            time: actionStart + p.offset + 0.6, // 粒子飛行時間 約0.6s
+            time: actionStart + p.offset + 1.15,
             kind: "particle",
             slotIndex: slotIdx,
-            activeSlot: slotIdx,
+            activeSlot: slotIdx, // 後で着弾時刻の実際の出場キャラに上書き
             element: p.element,
-            count: p.count,
-            label: `${char.name} ${combo.shortLabel}`,
+            count: p.count * sacMult,
+            label: `${char.name} ${combo.shortLabel}${isSacrificial ? "(祭礼)" : ""}`,
           });
         }
       }
@@ -244,7 +267,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         if (actionStart >= ready) {
           favoniusReadyAt.set(slotIdx, actionStart + favCd);
           energyEvents.push({
-            time: actionStart + 0.9,
+            time: actionStart + 1.25,
             kind: "particle",
             slotIndex: slotIdx,
             activeSlot: slotIdx,
@@ -253,6 +276,22 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             label: `${char.name} 西風粒子`,
           });
         }
+      }
+
+      // 白銀の夜明け (Silverdawn) 等: 15秒に1回エネルギー+10回復
+      if (
+        (weapon.id === "silverdawn" || weapon.id === "silverafternoon") &&
+        (combo.kind === "skill" || combo.kind === "burst")
+      ) {
+        energyEvents.push({
+          time: actionStart + 1.5,
+          kind: "flat",
+          slotIndex: slotIdx,
+          activeSlot: slotIdx,
+          flatAmount: 10,
+          target: "self",
+          label: `${char.name} 白銀の夜明け`,
+        });
       }
 
       // 固定エネルギー獲得
@@ -325,7 +364,11 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     const rotDur = Math.max(0.01, currentTime - rotStart);
     perRotationDuration.push(Number(rotDur.toFixed(2)));
 
-    // 凸効果によるローテ毎の固定エネルギー（例：アリョーシャ1凸 +15、八重神子1凸 +24等）
+    // 凸効果・聖遺物2セット(絵巻)・エネルギー回復武器によるローテ毎の固定エネルギー
+    const natlanIds = new Set(["mavuika", "citlali", "xilonen", "mualani", "kinich", "chasca", "varesa", "ororon", "iansan", "kachina", "ifa", "aetherpyro"]);
+    const natlanCount = chars.filter((c) => natlanIds.has(c.id)).length;
+    const nightsoulInterval = natlanCount >= 3 ? 9 : natlanCount === 2 ? 12 : natlanCount === 1 ? 18 : 999;
+
     chars.forEach((char, sIdx) => {
       if (char.constellationEnergy) {
         const gain = char.constellationEnergy(slots[sIdx].constellation, rotDur);
@@ -341,7 +384,77 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           });
         }
       }
+      // 絵巻2セット: 夜魂バーストごとにエネルギー+6
+      if (artifacts[sIdx].id === "scrolloftheheroofcindercity" && natlanCount > 0) {
+        const procs = Math.max(1, Math.floor(rotDur / nightsoulInterval));
+        energyEvents.push({
+          time: rotStart + Math.min(rotDur * 0.6, 5.0),
+          kind: "flat",
+          slotIndex: sIdx,
+          activeSlot: sIdx,
+          flatAmount: procs * 6,
+          target: "self",
+          label: `${char.name} 絵巻2セット (+${procs * 6})`,
+        });
+      }
+      // エネルギー回復系の餅武器・特殊武器
+      const wid = weapons[sIdx].id;
+      const ref = slots[sIdx].refinement;
+      if (wid === "tomeoftheeternalflow") {
+        energyEvents.push({
+          time: rotStart + rotDur * 0.6,
+          kind: "flat",
+          slotIndex: sIdx,
+          activeSlot: sIdx,
+          flatAmount: (8 + (ref - 1)) * 2,
+          target: "self",
+          label: `${char.name} 久遠流転の大典`,
+        });
+      } else if (wid === "cranesechoingcall") {
+        energyEvents.push({
+          time: rotStart + rotDur * 0.55,
+          kind: "flat",
+          slotIndex: sIdx,
+          activeSlot: sIdx,
+          flatAmount: (2.5 + (ref - 1) * 0.25) * 6,
+          target: "self",
+          label: `${char.name} 鶴鳴の余韻`,
+        });
+      } else if (wid === "nocturnescurtaincall") {
+        energyEvents.push({
+          time: rotStart + rotDur * 0.5,
+          kind: "flat",
+          slotIndex: sIdx,
+          activeSlot: sIdx,
+          flatAmount: 14 + (ref - 1) * 1.5,
+          target: "self",
+          label: `${char.name} 帷の間の夜曲`,
+        });
+      }
     });
+
+    // 原神公式仕様: オンフィールド通常・重撃・落下ヒットによる基礎エネルギー回復（約3.5ヒット毎+1）
+    const rotNormalHits = new Map<number, number>();
+    for (const sh of scheduledHits) {
+      if (sh.rotationIndex !== rIdx || sh.time < 0) continue;
+      if (sh.hit.category === "normal" || sh.hit.category === "charged" || sh.hit.category === "plunge") {
+        rotNormalHits.set(sh.slotIndex, (rotNormalHits.get(sh.slotIndex) ?? 0) + 1);
+      }
+    }
+    for (const [sIdx, hitCnt] of rotNormalHits.entries()) {
+      const gain = Math.min(6, Number((hitCnt / 3.5).toFixed(1)));
+      if (gain >= 0.5) {
+        energyEvents.push({
+          time: rotStart + rotDur * 0.75,
+          kind: "flat",
+          slotIndex: sIdx,
+          activeSlot: sIdx,
+          flatAmount: gain,
+          target: "self",
+          label: `${chars[sIdx].name} 通常/重撃ヒット回復`,
+        });
+      }
+    }
   }
 
   const totalDuration = Math.max(0.01, Number(currentTime.toFixed(2)));
@@ -355,6 +468,38 @@ export function runSimulation(input: SimulationInput): SimulationResult {
   const validEnergyEvents = energyEvents.filter(
     (e) => e.time >= 0 && e.time <= totalDuration + 0.05,
   );
+
+  // 粒子着弾時刻の「実際の出場キャラ」をタイムラインから解決（ファンネリング＆オフフィールド粒子を正確に反映）
+  const getActiveSlotAt = (t: number): number => {
+    let last = 0;
+    for (const seg of activeSegments) {
+      if (t >= seg.start && t <= seg.end + 0.16) return seg.slotIndex;
+      if (seg.start <= t) last = seg.slotIndex;
+    }
+    return last;
+  };
+
+  for (const ev of validEnergyEvents) {
+    if (ev.kind === "particle") {
+      ev.activeSlot = getActiveSlotAt(ev.time);
+    }
+  }
+
+  // 雷元素共鳴（強権の雷）: 雷キャラ2人以上なら5秒ごとに雷粒子1個生成
+  const electroCount = partyElements.filter((e) => e === "electro").length;
+  if (electroCount >= 2 && totalDuration > 3) {
+    for (let t = 3.5; t < totalDuration; t += 5.0) {
+      validEnergyEvents.push({
+        time: t,
+        kind: "particle",
+        slotIndex: -1,
+        activeSlot: getActiveSlotAt(t),
+        element: "electro",
+        count: 1,
+        label: "雷共鳴粒子",
+      });
+    }
+  }
 
   // 各ローテーションの終了境界を計算
   const rotBounds: number[] = [];
