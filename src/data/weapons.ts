@@ -1044,9 +1044,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/staffofthescarletsands.webp",
     baseAtk: 542,
     subStat: { type: "cr", value: 44.1 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 20, 40), dmgBonus: { all: rScale(r, 16, 32) } }),
+    passiveStats: () => ({}),
     
-    description: "★5 基礎攻撃力542 / サブ:cr 44.1",
+    description: "★5 基礎攻撃力542 / サブ:cr 44.1 / 熟知の136%(R1・3層)を攻撃力へ変換",
   },
   {
     id: "absolution",

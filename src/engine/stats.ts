@@ -352,6 +352,13 @@ export function buildCharStats(params: {
     block.dmgBonus.burst = (block.dmgBonus.burst ?? 0) + bonus;
   }
 
+  // 赤砂の杖 (Staff of the Scarlet Sands): 熟知の (52% + 28%*3 = 136% R1 ~ 272% R5) を攻撃力に変換
+  if (weapon.id === "staffofthescarletsands") {
+    const refMult = 1 + (Math.max(1, Math.min(5, slot.refinement)) - 1) * 0.25;
+    const emForSoss = provisional.em + (char.id === "cyno" ? 300 : 0);
+    block.atkFlat += emForSoss * 1.36 * refMult;
+  }
+
   // キャラ固有パッシブ（例: サンドローネ攻撃力→熟知・基礎ダメ、スカークA4、ヌヴィレットA1など）
   if (char.passive) {
     const pBuff = char.passive({

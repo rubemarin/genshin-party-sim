@@ -702,6 +702,26 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           { offset: 8.15, label: "恩典の重撃", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 2.75, gauge: 1, icdGroup: "none" },
         ],
       },
+      n5c_stellar: {
+        id: "n5c_stellar",
+        shortLabel: "4(N5C)・星電導",
+        name: "星電導強化 4×(N5C) (N4・N5・強化重撃が星電導変換 + 固有星電導バフ)",
+        kind: "normal",
+        duration: 12.2,
+        hits: [
+          // 通常1〜3段 (氷): N1×5 + N2×5 + N3(2連)×4 (independentMult 1.703x はパッシブで自動適用)
+          { offset: 0.35, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.055, gauge: 1, icdGroup: "wrio-na", hits: 5, hitInterval: 2.35 },
+          { offset: 0.65, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.024, gauge: 1, icdGroup: "wrio-na", hits: 5, hitInterval: 2.35 },
+          { offset: 1.0, label: "氷N3(2連)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.498, gauge: 1, icdGroup: "wrio-na", hits: 4, hitInterval: 2.9 },
+          // 通常4段 (星電導変換: 132.9% × 1.703 × 0.6 = 135.8% × 4回, 固有星電導+72%)
+          { offset: 1.45, label: "N4 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.358, gauge: 0, icdGroup: "none", hits: 4, hitInterval: 2.9, stellarType: "conduct", customBonus: { stellarDmgPct: 72 } },
+          // 通常5段 (星電導変換: 179.4% × 1.703 × 0.8 = 244.4%, 1回目+72%, 2〜4回目+122%)
+          { offset: 1.9, label: "N5 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.444, gauge: 0, icdGroup: "none", stellarType: "conduct", customBonus: { stellarDmgPct: 72 } },
+          { offset: 4.8, label: "N5強化 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.444, gauge: 0, icdGroup: "none", hits: 3, hitInterval: 2.9, stellarType: "conduct", customBonus: { stellarDmgPct: 122 } },
+          // 懲戒・躍動拳 強化重撃 (星電導変換: 275.3% × 4回, 固有星電導+122%)
+          { offset: 2.45, label: "強化重撃 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.753, gauge: 0, icdGroup: "none", hits: 4, hitInterval: 2.9, stellarType: "conduct", customBonus: { stellarDmgPct: 122 } },
+        ],
+      },
     },
   },
 
@@ -776,6 +796,49 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           { offset: 1.2, label: "冥祭通常", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.48, gauge: 1, icdGroup: "cyno-na", hits: 18, hitInterval: 0.48 },
           { offset: 2.5, label: "秘儀・冥途渡し (末路)", category: "skill", element: "electro", scaleStat: "atk", multiplier: 2.82, customBonus: { dmgPct: 35 }, gauge: 1, icdGroup: "none", hits: 3, hitInterval: 3.1 },
           { offset: 2.7, label: "渡荒の雷 (A1×3)", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.0, gauge: 1, icdGroup: "cyno-a1", hits: 9, hitInterval: 1.0 },
+        ],
+      },
+      q_combo_stellar: {
+        id: "q_combo_stellar",
+        shortLabel: "Q 連撃・星電導",
+        name: "星電導強化 聖儀・煢狼の行進 (通常42打 + 強化E×4 + 渡荒の雷星電導×12 + 熟知+200)",
+        kind: "burst",
+        duration: 16.2,
+        cooldown: 20,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        particles: [
+          { offset: 2.5, element: "electro", count: 1.5 },
+          { offset: 6.0, element: "electro", count: 1.5 },
+          { offset: 9.5, element: "electro", count: 1.5 },
+          { offset: 13.0, element: "electro", count: 1.5 },
+        ],
+        buffs: [
+          {
+            id: "cyno-stellar-em",
+            label: "セノ星電導強化: 熟知+200 & 渡荒星電導+600%EM実数加算",
+            target: "self",
+            startOffset: 0.2,
+            duration: 17,
+            dynamic: ({ sourceStats }) => ({
+              em: 200,
+              flatDmg: {
+                stellarConduct: (sourceStats.em + 200) * 6.0,
+              },
+            }),
+          },
+        ],
+        hits: [
+          // 通常連撃 (N1×9 + N2×9 + N3×8 + N4(2連)×8 = 42ヒット, A4 +150%EM加算)
+          { offset: 1.0, label: "冥祭N1", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.547, gauge: 1, icdGroup: "cyno-na", hits: 9, hitInterval: 1.6 },
+          { offset: 1.35, label: "冥祭N2", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.63, gauge: 1, icdGroup: "cyno-na", hits: 9, hitInterval: 1.6 },
+          { offset: 1.75, label: "冥祭N3", category: "normal", element: "electro", scaleStat: "atk", multiplier: 2.068, gauge: 1, icdGroup: "cyno-na", hits: 8, hitInterval: 1.8 },
+          { offset: 2.15, label: "冥祭N4(1)", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.022, gauge: 1, icdGroup: "cyno-na", hits: 8, hitInterval: 1.8 },
+          { offset: 2.3, label: "冥祭N4(2)", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.022, gauge: 1, icdGroup: "cyno-na", hits: 8, hitInterval: 1.8 },
+          // 強化E (末路 282.2% + ダメバフ+35%) × 4回
+          { offset: 2.8, label: "秘儀・冥途渡し (末路)", category: "skill", element: "electro", scaleStat: "atk", multiplier: 2.822, customBonus: { dmgPct: 35 }, gauge: 1, icdGroup: "none", hits: 4, hitInterval: 3.8 },
+          // 渡荒の雷 sE (星電導変換: 200%ATK × 3本 × 4回 = 12発, 各発に +600%EM 実数加算!)
+          { offset: 2.95, label: "渡荒の雷 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 2.0, gauge: 0, icdGroup: "none", hits: 12, hitInterval: 1.15, stellarType: "conduct" },
         ],
       },
     },

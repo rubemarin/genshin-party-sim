@@ -1892,7 +1892,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "cryoDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -1918,7 +1918,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -1930,7 +1930,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -1939,81 +1939,66 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "rotations": [
       [
         {
-          "uid": "t12r1-2-0",
+          "uid": "mutotsu-mochi-13-r1-0",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-13-r1-1",
           "slotIndex": 2,
           "comboId": "3e"
         },
         {
-          "uid": "t12r1-1-1",
+          "uid": "mutotsu-mochi-13-r1-2",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "t12r1-1-2",
+          "uid": "mutotsu-mochi-13-r1-3",
           "slotIndex": 1,
           "comboId": "se"
         },
         {
-          "uid": "t12r1-3-3",
-          "slotIndex": 3,
-          "comboId": "e"
-        },
-        {
-          "uid": "t12r1-3-4",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
-          "uid": "t12r1-0-5",
+          "uid": "mutotsu-mochi-13-r1-4",
           "slotIndex": 0,
           "comboId": "e"
         },
         {
-          "uid": "t12r1-0-6",
+          "uid": "mutotsu-mochi-13-r1-5",
           "slotIndex": 0,
-          "comboId": "n5c"
-        },
-        {
-          "uid": "t12r1-0-8",
-          "slotIndex": 0,
-          "comboId": "q"
+          "comboId": "n5c_stellar"
         }
       ],
       [
         {
-          "uid": "t12r2-2-0",
+          "uid": "mutotsu-mochi-13-r2-0",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-13-r2-1",
           "slotIndex": 2,
           "comboId": "3e"
         },
         {
-          "uid": "t12r2-1-1",
+          "uid": "mutotsu-mochi-13-r2-2",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "t12r2-1-2",
+          "uid": "mutotsu-mochi-13-r2-3",
           "slotIndex": 1,
           "comboId": "se"
         },
         {
-          "uid": "t12r2-3-3",
-          "slotIndex": 3,
-          "comboId": "e"
-        },
-        {
-          "uid": "t12r2-3-4",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
-          "uid": "t12r2-0-5",
+          "uid": "mutotsu-mochi-13-r2-4",
           "slotIndex": 0,
           "comboId": "e"
         },
         {
-          "uid": "t12r2-0-6",
+          "uid": "mutotsu-mochi-13-r2-5",
           "slotIndex": 0,
-          "comboId": "n5c"
+          "comboId": "n5c_stellar"
         }
       ]
     ]
@@ -2035,7 +2020,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "cryoDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -2061,7 +2046,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -2082,81 +2067,76 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "rotations": [
       [
         {
-          "uid": "t13r1-2-0",
+          "uid": "mutotsu-mochi-14-r1-0",
           "slotIndex": 2,
           "comboId": "3e"
         },
         {
-          "uid": "t13r1-1-1",
+          "uid": "mutotsu-mochi-14-r1-1",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "t13r1-1-2",
+          "uid": "mutotsu-mochi-14-r1-2",
           "slotIndex": 1,
           "comboId": "se"
         },
         {
-          "uid": "t13r1-3-3",
+          "uid": "mutotsu-mochi-14-r1-3",
           "slotIndex": 3,
           "comboId": "e"
         },
         {
-          "uid": "t13r1-3-4",
+          "uid": "mutotsu-mochi-14-r1-4",
           "slotIndex": 3,
           "comboId": "q"
         },
         {
-          "uid": "t13r1-0-5",
+          "uid": "mutotsu-mochi-14-r1-5",
           "slotIndex": 0,
           "comboId": "e"
         },
         {
-          "uid": "t13r1-0-6",
+          "uid": "mutotsu-mochi-14-r1-6",
           "slotIndex": 0,
-          "comboId": "n5c"
-        },
-        {
-          "uid": "t13r1-0-8",
-          "slotIndex": 0,
-          "comboId": "q"
+          "comboId": "n5c_stellar"
         }
       ],
       [
         {
-          "uid": "t13r2-2-0",
+          "uid": "mutotsu-mochi-14-r2-0",
           "slotIndex": 2,
           "comboId": "3e"
         },
         {
-          "uid": "t13r2-1-1",
+          "uid": "mutotsu-mochi-14-r2-1",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "t13r2-1-2",
+          "uid": "mutotsu-mochi-14-r2-2",
           "slotIndex": 1,
           "comboId": "se"
         },
         {
-          "uid": "t13r2-3-3",
+          "uid": "mutotsu-mochi-14-r2-3",
           "slotIndex": 3,
           "comboId": "e"
         },
         {
-          "uid": "t13r2-3-4",
+          "uid": "mutotsu-mochi-14-r2-4",
           "slotIndex": 3,
           "comboId": "q"
         },
         {
-          "uid": "t13r2-0-5",
+          "uid": "mutotsu-mochi-14-r2-5",
           "slotIndex": 0,
           "comboId": "e"
         },
         {
-          "uid": "t13r2-0-6",
+          "uid": "mutotsu-mochi-14-r2-6",
           "slotIndex": 0,
-          "comboId": "n5c"
+          "comboId": "n5c_stellar"
         }
       ]
     ]
@@ -3357,8 +3337,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "em",
-          "goblet": "electroDmg",
-          "circlet": "cr"
+          "goblet": "em",
+          "circlet": "cd"
         }
       },
       {
@@ -3383,7 +3363,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -3404,76 +3384,66 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "rotations": [
       [
         {
-          "uid": "t23r1-2-0",
+          "uid": "mutotsu-mochi-24-r1-0",
           "slotIndex": 2,
           "comboId": "3e"
         },
         {
-          "uid": "t23r1-1-1",
+          "uid": "mutotsu-mochi-24-r1-1",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "t23r1-1-2",
+          "uid": "mutotsu-mochi-24-r1-2",
           "slotIndex": 1,
           "comboId": "se"
         },
         {
-          "uid": "t23r1-3-3",
+          "uid": "mutotsu-mochi-24-r1-3",
           "slotIndex": 3,
           "comboId": "e"
         },
         {
-          "uid": "t23r1-3-4",
+          "uid": "mutotsu-mochi-24-r1-4",
           "slotIndex": 3,
           "comboId": "q"
         },
         {
-          "uid": "t23r1-0-5",
+          "uid": "mutotsu-mochi-24-r1-5",
           "slotIndex": 0,
-          "comboId": "e"
-        },
-        {
-          "uid": "t23r1-0-7",
-          "slotIndex": 0,
-          "comboId": "q_combo"
+          "comboId": "q_combo_stellar"
         }
       ],
       [
         {
-          "uid": "t23r2-2-0",
+          "uid": "mutotsu-mochi-24-r2-0",
           "slotIndex": 2,
           "comboId": "3e"
         },
         {
-          "uid": "t23r2-1-1",
+          "uid": "mutotsu-mochi-24-r2-1",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "t23r2-1-2",
+          "uid": "mutotsu-mochi-24-r2-2",
           "slotIndex": 1,
           "comboId": "se"
         },
         {
-          "uid": "t23r2-3-3",
+          "uid": "mutotsu-mochi-24-r2-3",
           "slotIndex": 3,
           "comboId": "e"
         },
         {
-          "uid": "t23r2-3-4",
+          "uid": "mutotsu-mochi-24-r2-4",
           "slotIndex": 3,
           "comboId": "q"
         },
         {
-          "uid": "t23r2-0-5",
+          "uid": "mutotsu-mochi-24-r2-5",
           "slotIndex": 0,
-          "comboId": "e"
-        },
-        {
-          "uid": "t23r2-0-7",
-          "slotIndex": 0,
-          "comboId": "q_combo"
+          "comboId": "q_combo_stellar"
         }
       ]
     ]
@@ -3495,8 +3465,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "em",
-          "goblet": "electroDmg",
-          "circlet": "cr"
+          "goblet": "em",
+          "circlet": "cd"
         }
       },
       {
@@ -3521,7 +3491,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -3542,76 +3512,66 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "rotations": [
       [
         {
-          "uid": "t24r1-2-0",
+          "uid": "mutotsu-mochi-25-r1-0",
           "slotIndex": 2,
           "comboId": "3e"
         },
         {
-          "uid": "t24r1-1-1",
+          "uid": "mutotsu-mochi-25-r1-1",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "t24r1-1-2",
+          "uid": "mutotsu-mochi-25-r1-2",
           "slotIndex": 1,
           "comboId": "se"
         },
         {
-          "uid": "t24r1-3-3",
+          "uid": "mutotsu-mochi-25-r1-3",
           "slotIndex": 3,
           "comboId": "e"
         },
         {
-          "uid": "t24r1-3-4",
+          "uid": "mutotsu-mochi-25-r1-4",
           "slotIndex": 3,
           "comboId": "q"
         },
         {
-          "uid": "t24r1-0-5",
+          "uid": "mutotsu-mochi-25-r1-5",
           "slotIndex": 0,
-          "comboId": "e"
-        },
-        {
-          "uid": "t24r1-0-7",
-          "slotIndex": 0,
-          "comboId": "q_combo"
+          "comboId": "q_combo_stellar"
         }
       ],
       [
         {
-          "uid": "t24r2-2-0",
+          "uid": "mutotsu-mochi-25-r2-0",
           "slotIndex": 2,
           "comboId": "3e"
         },
         {
-          "uid": "t24r2-1-1",
+          "uid": "mutotsu-mochi-25-r2-1",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "t24r2-1-2",
+          "uid": "mutotsu-mochi-25-r2-2",
           "slotIndex": 1,
           "comboId": "se"
         },
         {
-          "uid": "t24r2-3-3",
+          "uid": "mutotsu-mochi-25-r2-3",
           "slotIndex": 3,
           "comboId": "e"
         },
         {
-          "uid": "t24r2-3-4",
+          "uid": "mutotsu-mochi-25-r2-4",
           "slotIndex": 3,
           "comboId": "q"
         },
         {
-          "uid": "t24r2-0-5",
+          "uid": "mutotsu-mochi-25-r2-5",
           "slotIndex": 0,
-          "comboId": "e"
-        },
-        {
-          "uid": "t24r2-0-7",
-          "slotIndex": 0,
-          "comboId": "q_combo"
+          "comboId": "q_combo_stellar"
         }
       ]
     ]
@@ -8086,7 +8046,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "cryoDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -8112,7 +8072,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -8124,7 +8084,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "atk_2_2",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -8133,81 +8093,66 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "rotations": [
       [
         {
-          "uid": "t56r1-2-0",
+          "uid": "mutotsu-nonmochi-57-r1-0",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-57-r1-1",
           "slotIndex": 2,
           "comboId": "3e"
         },
         {
-          "uid": "t56r1-1-1",
+          "uid": "mutotsu-nonmochi-57-r1-2",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "t56r1-1-2",
+          "uid": "mutotsu-nonmochi-57-r1-3",
           "slotIndex": 1,
           "comboId": "se"
         },
         {
-          "uid": "t56r1-3-3",
-          "slotIndex": 3,
-          "comboId": "e"
-        },
-        {
-          "uid": "t56r1-3-4",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
-          "uid": "t56r1-0-5",
+          "uid": "mutotsu-nonmochi-57-r1-4",
           "slotIndex": 0,
           "comboId": "e"
         },
         {
-          "uid": "t56r1-0-6",
+          "uid": "mutotsu-nonmochi-57-r1-5",
           "slotIndex": 0,
-          "comboId": "n5c"
-        },
-        {
-          "uid": "t56r1-0-8",
-          "slotIndex": 0,
-          "comboId": "q"
+          "comboId": "n5c_stellar"
         }
       ],
       [
         {
-          "uid": "t56r2-2-0",
+          "uid": "mutotsu-nonmochi-57-r2-0",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-57-r2-1",
           "slotIndex": 2,
           "comboId": "3e"
         },
         {
-          "uid": "t56r2-1-1",
+          "uid": "mutotsu-nonmochi-57-r2-2",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "t56r2-1-2",
+          "uid": "mutotsu-nonmochi-57-r2-3",
           "slotIndex": 1,
           "comboId": "se"
         },
         {
-          "uid": "t56r2-3-3",
-          "slotIndex": 3,
-          "comboId": "e"
-        },
-        {
-          "uid": "t56r2-3-4",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
-          "uid": "t56r2-0-5",
+          "uid": "mutotsu-nonmochi-57-r2-4",
           "slotIndex": 0,
           "comboId": "e"
         },
         {
-          "uid": "t56r2-0-6",
+          "uid": "mutotsu-nonmochi-57-r2-5",
           "slotIndex": 0,
-          "comboId": "n5c"
+          "comboId": "n5c_stellar"
         }
       ]
     ]
@@ -8984,8 +8929,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "em",
-          "goblet": "electroDmg",
-          "circlet": "cr"
+          "goblet": "em",
+          "circlet": "cd"
         }
       },
       {
@@ -9010,7 +8955,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -9031,76 +8976,66 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "rotations": [
       [
         {
-          "uid": "t62r1-2-0",
+          "uid": "mutotsu-nonmochi-63-r1-0",
           "slotIndex": 2,
           "comboId": "3e"
         },
         {
-          "uid": "t62r1-1-1",
+          "uid": "mutotsu-nonmochi-63-r1-1",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "t62r1-1-2",
+          "uid": "mutotsu-nonmochi-63-r1-2",
           "slotIndex": 1,
           "comboId": "se"
         },
         {
-          "uid": "t62r1-3-3",
+          "uid": "mutotsu-nonmochi-63-r1-3",
           "slotIndex": 3,
           "comboId": "e"
         },
         {
-          "uid": "t62r1-3-4",
+          "uid": "mutotsu-nonmochi-63-r1-4",
           "slotIndex": 3,
           "comboId": "q"
         },
         {
-          "uid": "t62r1-0-5",
+          "uid": "mutotsu-nonmochi-63-r1-5",
           "slotIndex": 0,
-          "comboId": "e"
-        },
-        {
-          "uid": "t62r1-0-7",
-          "slotIndex": 0,
-          "comboId": "q_combo"
+          "comboId": "q_combo_stellar"
         }
       ],
       [
         {
-          "uid": "t62r2-2-0",
+          "uid": "mutotsu-nonmochi-63-r2-0",
           "slotIndex": 2,
           "comboId": "3e"
         },
         {
-          "uid": "t62r2-1-1",
+          "uid": "mutotsu-nonmochi-63-r2-1",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "t62r2-1-2",
+          "uid": "mutotsu-nonmochi-63-r2-2",
           "slotIndex": 1,
           "comboId": "se"
         },
         {
-          "uid": "t62r2-3-3",
+          "uid": "mutotsu-nonmochi-63-r2-3",
           "slotIndex": 3,
           "comboId": "e"
         },
         {
-          "uid": "t62r2-3-4",
+          "uid": "mutotsu-nonmochi-63-r2-4",
           "slotIndex": 3,
           "comboId": "q"
         },
         {
-          "uid": "t62r2-0-5",
+          "uid": "mutotsu-nonmochi-63-r2-5",
           "slotIndex": 0,
-          "comboId": "e"
-        },
-        {
-          "uid": "t62r2-0-7",
-          "slotIndex": 0,
-          "comboId": "q_combo"
+          "comboId": "q_combo_stellar"
         }
       ]
     ]
