@@ -1,5 +1,6 @@
 import { CLASSIC_CHARACTERS } from "./classic";
 import { EXPANDED_CHARACTERS } from "./expanded";
+import { ROSTER_CHARACTERS } from "./roster";
 import { STELLAR_CHARACTERS } from "./stellar";
 import type { CharacterDef } from "../../types/sim";
 
@@ -7,6 +8,7 @@ export const CHARACTERS: CharacterDef[] = [
   ...STELLAR_CHARACTERS,
   ...CLASSIC_CHARACTERS,
   ...EXPANDED_CHARACTERS,
+  ...ROSTER_CHARACTERS,
 ];
 
 export const CHARACTER_MAP = new Map<string, CharacterDef>(

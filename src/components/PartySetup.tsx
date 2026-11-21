@@ -13,7 +13,7 @@ import {
   MAIN_STAT_LABELS,
   SANDS_OPTIONS,
 } from "../engine/constants";
-import type { MainStatType, PartySlotConfig } from "../types/sim";
+import type { ElementType, MainStatType, PartySlotConfig } from "../types/sim";
 
 interface Props {
   slots: PartySlotConfig[];
@@ -26,9 +26,20 @@ type ModalTarget =
   | { kind: "artifact"; slotIndex: number }
   | null;
 
+const CHAR_FILTER_ELEMENTS: ElementType[] = [
+  "pyro",
+  "hydro",
+  "electro",
+  "cryo",
+  "dendro",
+  "anemo",
+  "geo",
+];
+
 export function PartySetup({ slots, onChangeSlot }: Props) {
   const [modal, setModal] = useState<ModalTarget>(null);
   const [query, setQuery] = useState("");
+  const [elemFilter, setElemFilter] = useState<ElementType | "all">("all");
 
   const activeSlot = modal ? slots[modal.slotIndex] : null;
   const activeChar = activeSlot ? getCharacterById(activeSlot.charId) : null;
@@ -39,10 +50,11 @@ export function PartySetup({ slots, onChangeSlot }: Props) {
     if (modal.kind === "char") {
       return CHARACTERS.filter(
         (c) =>
-          !q ||
-          c.name.toLowerCase().includes(q) ||
-          c.enName.toLowerCase().includes(q) ||
-          ELEMENT_LABELS[c.element].includes(q),
+          (elemFilter === "all" || c.element === elemFilter) &&
+          (!q ||
+            c.name.toLowerCase().includes(q) ||
+            c.enName.toLowerCase().includes(q) ||
+            ELEMENT_LABELS[c.element].includes(q)),
       );
     }
     if (modal.kind === "weapon" && activeChar) {
@@ -63,7 +75,7 @@ export function PartySetup({ slots, onChangeSlot }: Props) {
       );
     }
     return [];
-  }, [modal, query, activeChar]);
+  }, [modal, query, activeChar, elemFilter]);
 
   const handleSelectChar = (slotIndex: number, charId: string) => {
     const nextChar = getCharacterById(charId);
@@ -294,7 +306,7 @@ export function PartySetup({ slots, onChangeSlot }: Props) {
               </button>
             </div>
 
-            <div className="border-b border-slate-800 p-3">
+            <div className="space-y-2 border-b border-slate-800 p-3">
               <div className="relative">
                 <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
                 <input
@@ -302,10 +314,51 @@ export function PartySetup({ slots, onChangeSlot }: Props) {
                   autoFocus
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="日本語・英語で検索（例: 銀灯, サンドローネ, 絶縁）..."
+                  placeholder="日本語・英語で検索（例: 銀灯, サンドローネ, 鍾離, 絶縁）..."
                   className="w-full rounded-lg border border-slate-700 bg-slate-950 py-2 pr-3 pl-9 text-sm text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:outline-none"
                 />
               </div>
+
+              {modal.kind === "char" && (
+                <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setElemFilter("all")}
+                    className={`rounded-md border px-2 py-1 font-semibold transition ${
+                      elemFilter === "all"
+                        ? "border-sky-500 bg-sky-500/20 text-sky-300"
+                        : "border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200"
+                    }`}
+                  >
+                    すべて ({CHARACTERS.length})
+                  </button>
+                  {CHAR_FILTER_ELEMENTS.map((el) => (
+                    <button
+                      key={el}
+                      type="button"
+                      onClick={() => setElemFilter(el)}
+                      className={`rounded-md border px-2 py-1 font-semibold transition ${
+                        elemFilter === el
+                          ? "text-slate-950"
+                          : "border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-600"
+                      }`}
+                      style={
+                        elemFilter === el
+                          ? {
+                              backgroundColor: ELEMENT_COLORS[el],
+                              borderColor: ELEMENT_COLORS[el],
+                            }
+                          : undefined
+                      }
+                    >
+                      {ELEMENT_LABELS[el]}
+                    </button>
+                  ))}
+                  <span className="ml-auto text-[11px] text-slate-400">
+                    {filteredItems.length}件表示
+                  </span>
+                </div>
+              )}
             </div>
 
             <div className="grid grid-cols-2 gap-2 overflow-y-auto p-3 sm:grid-cols-3">
