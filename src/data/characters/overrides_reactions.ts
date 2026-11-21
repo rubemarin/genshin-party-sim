@@ -350,56 +350,98 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           { offset: 0.85, label: "プリズムシャード (星電導/EM)", category: "stellarConduct", element: "electro", scaleStat: "em", multiplier: 4.032, gauge: 1, icdGroup: "mitya-ca", hits: 12, hitInterval: 0.46, stellarType: "conduct" },
         ],
       },
+      "3ca_14": {
+        id: "3ca_14",
+        shortLabel: "3CA(14発)",
+        name: "プリズム重撃連撃・20s独自ローテ (熟知参照403%×14発 星電導)",
+        kind: "charged",
+        duration: 7.4,
+        hits: [
+          { offset: 0.6, label: "プリズム重撃", category: "charged", element: "electro", scaleStat: "atk", multiplier: 3.024, gauge: 1, icdGroup: "none", hits: 3, hitInterval: 2.1 },
+          { offset: 0.85, label: "プリズムシャード (星電導/EM)", category: "stellarConduct", element: "electro", scaleStat: "em", multiplier: 4.032, gauge: 1, icdGroup: "mitya-ca", hits: 14, hitInterval: 0.46, stellarType: "conduct" },
+        ],
+      },
     },
   },
 
-  // ===================== バレリー (雷 / 片手剣 / 星電導特殊重撃 + 爆発継続) =====================
+  // ===================== バレリー (雷 / 片手剣 / 特殊重撃 星電導実数加算 + C2熟知100 + C6雷率10%/星電導ダメ40%) =====================
   valeriy: {
+    defaultMains: { sands: "atkPct", goblet: "atkPct", circlet: "atkPct" },
+    subStatPriority: ["atkPct", "er", "cr", "cd"],
     comboOverrides: {
       e: {
         id: "e",
         shortLabel: "E",
-        name: "元素スキル (シールド + 星電導特殊重撃 + 雷粒子4)",
+        name: "元素スキル (シールド + C2チーム熟知+100 + 雷粒子3)",
         kind: "skill",
-        duration: 1.1,
-        cooldown: 14,
+        duration: 0.52,
+        cooldown: 10,
         cdGroup: "skill",
-        particles: [{ offset: 0.4, element: "electro", count: 4 }],
+        particles: [{ offset: 0.45, element: "electro", count: 3 }],
         buffs: [
           {
-            id: "valeriy-team-ssc",
-            label: "バレリー: チーム星電導ダメ+25%",
+            id: "valeriy-c2-em",
+            label: "バレリーC2: チーム熟知+100",
             target: "party",
-            startOffset: 0.2,
+            startOffset: 0.45,
             duration: 15,
-            stats: { stellarConductDmgBonus: 25 },
+            dynamic: ({ sourceSlot }) => ({
+              em: sourceSlot.constellation >= 2 ? 100 : 0,
+            }),
           },
         ],
         hits: [
-          { offset: 0.35, label: "スキル斬撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 2.988, gauge: 1, icdGroup: "none" },
-          { offset: 0.85, label: "特殊重撃 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 2.2, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+          { offset: 0.45, label: "スキル斬撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 2.988, gauge: 1, icdGroup: "none" },
         ],
       },
       q: {
         id: "q",
         shortLabel: "Q",
-        name: "元素爆発 (243% + 連続星電導追撃)",
+        name: "元素爆発 + 特殊重撃 (雷追撃×12 + 星電導実数加算 + C6会心率10%/星ダメ40%)",
         kind: "burst",
-        duration: 1.4,
+        duration: 2.05,
         cooldown: 15,
         cdGroup: "burst",
         usesBurstEnergy: true,
+        buffs: [
+          {
+            id: "valeriy-ca-buff",
+            label: "バレリー特殊重撃+A4+C6: 星電導実数加算 & C6雷CR+10%/星CD+40%",
+            target: "party",
+            startOffset: 1.5,
+            duration: 18,
+            dynamic: ({ sourceStats, sourceSlot, targetSlot }) => {
+              // valeriy/zz_valeriy.dm.go ssc[9]=1.31328 + A4 0.009*momentum (C4+: ~120, C0-3: ~90)
+              const momentum = sourceSlot.constellation >= 4 ? 125 : 90;
+              const sscScale = 1.31328 + 0.009 * momentum;
+              // valeriy/cons.go C6: 敵への雷ダメージCR+10%, 星電導CD+40%
+              const isC6 = sourceSlot.constellation >= 6;
+              const isElectroChar = new Set([
+                "mitya", "yaemiko", "cyno", "valeriy", "danika", "fischl", "clorinde", "varesa", "flins", "ineffa", "raiden",
+              ]).has(targetSlot.charId);
+              return {
+                cr: isC6 && isElectroChar ? 10 : 0,
+                stellarCdBonus: isC6 && isElectroChar ? 40 : 0,
+                flatDmg:
+                  targetSlot.charId === "mitya" || targetSlot.charId === "cyno" || targetSlot.charId === "yaemiko"
+                    ? { stellarConduct: sourceStats.atk * sscScale * (targetSlot.charId === "yaemiko" ? 0.35 : 1.0) }
+                    : {},
+              };
+            },
+          },
+        ],
         hits: [
-          { offset: 0.8, label: "爆発初撃", category: "burst", element: "electro", scaleStat: "atk", multiplier: 2.4322, gauge: 1, icdGroup: "none" },
+          { offset: 0.78, label: "爆発初撃", category: "burst", element: "electro", scaleStat: "atk", multiplier: 2.4322, gauge: 1, icdGroup: "none" },
+          { offset: 1.72, label: "特殊重撃", category: "charged", element: "electro", scaleStat: "atk", multiplier: 4.1976, gauge: 1, icdGroup: "none" },
         ],
         offFields: [
           {
-            id: "valeriy-q-ssc",
-            label: "バレリー爆発追撃 (星電導)",
-            startOffset: 1.6,
-            interval: 1.5,
-            count: 6,
-            hit: { label: "爆発星電導", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.3133, gauge: 1, icdGroup: "valeriy-q", stellarType: "conduct" },
+            id: "valeriy-q-dot",
+            label: "バレリー爆発追撃",
+            startOffset: 1.5,
+            interval: 1.0,
+            count: 12,
+            hit: { label: "雷撃シェル", category: "burst", element: "electro", scaleStat: "atk", multiplier: 0.5674, gauge: 1, icdGroup: "valeriy-q" },
           },
         ],
       },
@@ -677,30 +719,38 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
         buffs: [
           {
             id: "lauma-shred-a1",
-            label: "ラウマ: 草・水耐性-25% & 月開花会心+10%/+20%",
+            label: "ラウマ: 草・水耐性-25% & A1 (初照:開花会心15/100, 満照:月開花+10/+20)",
             target: "party",
             startOffset: 0.2,
             duration: 18,
-            stats: {
-              resShred: { dendro: 25, hydro: 25 },
-              cr: 10,
-              cd: 20,
+            dynamic: ({ partySlots }) => {
+              const moonsignIds = new Set([
+                "lauma", "nefer", "flins", "ineffa", "columbina", "zibai", "illuga", "linnea", "aino",
+              ]);
+              const msCount = partySlots.filter((s) => moonsignIds.has(s.charId)).length;
+              return {
+                resShred: { dendro: 25, hydro: 25 },
+                // lauma/asc.go: 満照(月兆2人以上)のときのみ月開花CR+10%/CD+20% (初照は開花会心15/100をdamage.tsで適用)
+                cr: msCount >= 2 ? 10 : 0,
+                cd: msCount >= 2 ? 20 : 0,
+              };
             },
           },
         ],
         hits: [
           // lauma/skill.go L123, L156: 草露3層消費で skillHold2(284.54%) × 3 = 853.62% EM の月開花ダメ!
-          { offset: 0.35, label: "霜林長押し初撃", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 2.37, gauge: 1, icdGroup: "none" },
-          { offset: 0.45, label: "霜林長押し (月開花×3層)", category: "lunar", element: "dendro", scaleStat: "em", multiplier: 8.5362, gauge: 0, icdGroup: "none", lunarType: "bloom" },
+          { offset: 0.45, label: "霜林長押し初撃", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 2.37, gauge: 1, icdGroup: "none" },
+          { offset: 0.75, label: "霜林長押し (月開花×3層)", category: "lunar", element: "dendro", scaleStat: "em", multiplier: 8.5362, gauge: 0, icdGroup: "none", lunarType: "bloom" },
         ],
         offFields: [
           {
             id: "lauma-sanctuary",
             label: "霜林の聖域",
-            startOffset: 2.0,
-            interval: 2.0,
-            count: 7,
-            hit: { label: "霜林追撃", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 1.728, emMultiplier: 3.456, gauge: 1, icdGroup: "lauma-e" },
+            // lauma/skill.go: skillFirstTickDelay=62f(1.03s), interval=117f(1.95s), skillTicks=8, ICDTagNone(毎回1U草付着!)
+            startOffset: 1.03,
+            interval: 1.95,
+            count: 8,
+            hit: { label: "霜林追撃", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 1.728, emMultiplier: 3.456, gauge: 1, icdGroup: "none" },
           },
         ],
       },
@@ -728,9 +778,7 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
             }),
           },
         ],
-        hits: [
-          { offset: 0.9, label: "聖歌発動", category: "burst", element: "dendro", scaleStat: "em", multiplier: 2.736, gauge: 1, icdGroup: "none", lunarType: "bloom" },
-        ],
+        hits: [],
       },
     },
   },

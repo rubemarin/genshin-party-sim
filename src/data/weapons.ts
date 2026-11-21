@@ -93,9 +93,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/balladofthefjords.png",
     baseAtk: 510,
     subStat: { type: "cr", value: 27.56 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 12, 24), dmgBonus: { all: rScale(r, 10, 20) } }),
+    passiveStats: (r) => ({ em: rScale(r, 120, 240) }),
     
-    description: "★4 基礎攻撃力510 / サブ:cr 27.56",
+    description: "★4 基礎攻撃力510 / サブ:cr 27.56 / 異元素3種以上で熟知+120〜240",
   },
   {
     id: "lumidouceelegy",
@@ -249,9 +249,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/sacrificialjade.png",
     baseAtk: 454,
     subStat: { type: "cr", value: 36.75 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 12, 24), dmgBonus: { all: rScale(r, 10, 20) } }),
+    passiveStats: (r) => ({ hpPct: rScale(r, 32, 64), em: rScale(r, 40, 80) }),
     
-    description: "★4 基礎攻撃力454 / サブ:cr 36.75",
+    description: "★4 基礎攻撃力454 / サブ:cr 36.75 / 待機5s以上でHP+32〜64% & 熟知+40〜80",
   },
   {
     id: "primordialjadewingedspear",
@@ -302,9 +302,17 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/nightweaverslookingglass.png",
     baseAtk: 542,
     subStat: { type: "em", value: 264.61 },
-    passiveStats: (r) => ({ em: rScale(r, 120, 240), reactionDmgBonus: { lunarBloom: rScale(r, 40, 80) } }),
+    passiveStats: (r) => ({ em: rScale(r, 120, 240) }),
+    teamBuff: (r) => ({
+      reactionDmgBonus: {
+        bloom: rScale(r, 120, 240),
+        hyperbloom: rScale(r, 80, 160),
+        burgeon: rScale(r, 80, 160),
+        lunarBloom: rScale(r, 40, 80),
+      },
+    }),
     
-    description: "★5 基礎攻撃力355 / サブ:em 264.61",
+    description: "★5 基礎攻撃力542 / サブ:em 264.61 / 自身熟知+120〜240・チーム開花+120〜240%/超烈開花+80〜160%/月開花+40〜80%",
   },
   {
     id: "etherlightspindlelute",
@@ -315,9 +323,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/etherlightspindlelute.webp",
     baseAtk: 510,
     subStat: { type: "er", value: 45.94 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 12, 24), dmgBonus: { all: rScale(r, 10, 20) } }),
+    passiveStats: (r) => ({ em: rScale(r, 100, 200) }),
     
-    description: "★4 基礎攻撃力510 / サブ:er 45.94",
+    description: "★4 基礎攻撃力510 / サブ:er 45.94 / スキル後20s熟知+100〜200",
   },
   {
     id: "skywardblade",
@@ -548,9 +556,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/finaleofthedeep.png",
     baseAtk: 565,
     subStat: { type: "atkPct", value: 27.56 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 12, 24), dmgBonus: { all: rScale(r, 10, 20) } }),
+    passiveStats: (r) => ({ atkPct: rScale(r, 12, 24), atkFlat: rScale(r, 150, 300) }),
     
-    description: "★4 基礎攻撃力565 / サブ:atkPct 27.56",
+    description: "★4 基礎攻撃力565 / サブ:atkPct 27.56 / スキル後攻撃+12〜24% & 命の契約解除で攻撃+150〜300",
   },
   {
     id: "disasterandremorse",
@@ -581,9 +589,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/scionoftheblazingsun.png",
     baseAtk: 565,
     subStat: { type: "cr", value: 18.38 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 12, 24), dmgBonus: { all: rScale(r, 10, 20) } }),
+    passiveStats: (r) => ({ dmgBonus: { charged: rScale(r, 28, 56) } }),
     
-    description: "★4 基礎攻撃力565 / サブ:cr 18.38",
+    description: "★4 基礎攻撃力565 / サブ:cr 18.38 / 陽炎状態の敵への重撃ダメ+28〜56%",
   },
   {
     id: "blackmarrowlantern",
@@ -594,9 +602,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/blackmarrowlantern.png",
     baseAtk: 454,
     subStat: { type: "em", value: 220.51 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 12, 24), dmgBonus: { all: rScale(r, 10, 20) } }),
+    passiveStats: (r) => ({ reactionDmgBonus: { bloom: rScale(r, 48, 96), lunarBloom: rScale(r, 24, 48) } }),
     
-    description: "★4 基礎攻撃力454 / サブ:em 220.51",
+    description: "★4 基礎攻撃力454 / サブ:em 220.51 / 開花ダメ+48〜96%・月開花ダメ+24〜48%",
   },
   {
     id: "hunterspath",
@@ -820,9 +828,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/thedockhandsassistant.png",
     baseAtk: 510,
     subStat: { type: "hpPct", value: 41.35 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 12, 24), dmgBonus: { all: rScale(r, 10, 20) } }),
+    passiveStats: (r) => ({ em: rScale(r, 120, 240) }),
     
-    description: "★4 基礎攻撃力510 / サブ:hpPct 41.35",
+    description: "★4 基礎攻撃力510 / サブ:hpPct 41.35 / 強靭3層消費で熟知+120〜240 & エネ回復",
   },
   {
     id: "flowerwreathedfeathers",
@@ -1255,9 +1263,8 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/thrillingtalesofdragonslayers.png",
     baseAtk: 401,
     subStat: { type: "hpPct", value: 35.19 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 12, 24), dmgBonus: { all: rScale(r, 10, 20) } }),
     
-    description: "★3 基礎攻撃力401 / サブ:hpPct 35.19",
+    description: "★3 基礎攻撃力401 / サブ:hpPct 35.19 / キャラ切替時、次に登場するキャラの攻撃力+24〜48%(10s, CD20s)",
   }
 ];
 

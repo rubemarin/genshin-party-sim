@@ -389,8 +389,8 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
   arlecchino: {
     passive: ({ slot }) => ({
       dmgBonus: { pyro: 40 },
-      // 命の契約平均120%想定 (130〜155%開始→消耗の平均値, masque=2.38×1.20=2.856, C1 +1.00)
-      talentAdd: { normal: slot.constellation >= 1 ? 3.86 : 2.86 },
+      // 命の契約平均130%想定 (130〜155%開始＋2R目繰越で平均約130〜135%, masque=2.38×1.32=3.14, C1 +1.00)
+      talentAdd: { normal: slot.constellation >= 1 ? 4.14 : 3.14 },
     }),
     comboOverrides: {
       e: {
@@ -441,6 +441,41 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           { offset: 7.5, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
           { offset: 7.8, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
           { offset: 8.15, label: "赤死N3", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.2925, gauge: 1, icdGroup: "arle-na" },
+        ],
+      },
+      ca_m9: {
+        id: "ca_m9",
+        shortLabel: "CA m9",
+        name: "無凸m9溶解コンボ (CA + 1w3w2w3 / 2w2w5: 計18ヒット中9回溶解, E CT-15s)",
+        kind: "normal",
+        duration: 10.6,
+        reducesCd: { cdGroup: "skill", amount: 15.0 },
+        hits: [
+          // 本家 KQMsim Config: CA 1w3w2w3 / (citlali N2) / 2w2w5 (シトラリ2s氷付着に合わせて計9回溶解!)
+          { offset: 0.25, label: "重撃(契約回収)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 1.7952, gauge: 0, icdGroup: "none" },
+          // 1w (N1溶解)
+          { offset: 0.65, label: "赤死N1 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          // 3w (N1/N2/N3 -> N3溶解)
+          { offset: 1.25, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 1.55, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          { offset: 1.95, label: "赤死N3 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.2925, gauge: 1, icdGroup: "arle-na" },
+          // wait + 2w (N1/N2 -> N2溶解)
+          { offset: 2.85, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 3.15, label: "赤死N2 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          // 3 (N1/N2/N3 -> N3溶解)
+          { offset: 3.85, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 4.15, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          { offset: 4.55, label: "赤死N3 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.2925, gauge: 1, icdGroup: "arle-na" },
+          // 後半 2w2w5 (シトラリ氷追撃復帰後に5回溶解)
+          { offset: 6.05, label: "赤死N1 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 6.35, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          { offset: 6.95, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 7.25, label: "赤死N2 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          { offset: 7.85, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 8.15, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          { offset: 8.55, label: "赤死N3 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.2925, gauge: 1, icdGroup: "arle-na" },
+          { offset: 9.05, label: "赤死N4 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.46, gauge: 1, icdGroup: "none" },
+          { offset: 10.1, label: "赤死N1 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "none" },
         ],
       },
     },
@@ -760,6 +795,36 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           { offset: 0.5, label: "衡平な裁量 (1)", category: "charged", element: "hydro", scaleStat: "hp", multiplier: 0.1447, gauge: 1, icdGroup: "neuv-ca", hits: 8, hitInterval: 0.36 },
           { offset: 3.9, label: "衡平な裁量 (2)", category: "charged", element: "hydro", scaleStat: "hp", multiplier: 0.1447, gauge: 1, icdGroup: "neuv-ca", hits: 8, hitInterval: 0.36 },
           { offset: 7.3, label: "衡平な裁量 (3)", category: "charged", element: "hydro", scaleStat: "hp", multiplier: 0.1447, gauge: 1, icdGroup: "neuv-ca", hits: 8, hitInterval: 0.36 },
+        ],
+      },
+      ca_q_e_ca: {
+        id: "ca_q_e_ca",
+        shortLabel: "CA Q E CA",
+        name: "本家4CA前半: 重撃 → 爆発 → スキル → 重撃 (16ヒット + 爆発3ヒット + 水粒子4)",
+        kind: "burst",
+        duration: 9.8,
+        cooldown: 18,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        particles: [{ offset: 5.5, element: "hydro", count: 4 }],
+        hits: [
+          { offset: 0.45, label: "衡平な裁量 (1)", category: "charged", element: "hydro", scaleStat: "hp", multiplier: 0.1447, gauge: 1, icdGroup: "neuv-ca", hits: 8, hitInterval: 0.36 },
+          { offset: 3.9, label: "海よ、私は帰ってきた", category: "burst", element: "hydro", scaleStat: "hp", multiplier: 0.4006, gauge: 2, icdGroup: "none" },
+          { offset: 4.5, label: "激浪(1)", category: "burst", element: "hydro", scaleStat: "hp", multiplier: 0.1639, gauge: 1, icdGroup: "none" },
+          { offset: 4.9, label: "激浪(2)", category: "burst", element: "hydro", scaleStat: "hp", multiplier: 0.1639, gauge: 1, icdGroup: "none" },
+          { offset: 5.4, label: "涙よ、必ず報いよう", category: "skill", element: "hydro", scaleStat: "hp", multiplier: 0.2316, gauge: 1, icdGroup: "none" },
+          { offset: 6.3, label: "衡平な裁量 (2)", category: "charged", element: "hydro", scaleStat: "hp", multiplier: 0.1447, gauge: 1, icdGroup: "neuv-ca", hits: 8, hitInterval: 0.36 },
+        ],
+      },
+      "2ca": {
+        id: "2ca",
+        shortLabel: "2CA",
+        name: "本家4CA後半: 重撃・衡平な裁量 ×2セット (計16ヒット)",
+        kind: "charged",
+        duration: 7.0,
+        hits: [
+          { offset: 0.45, label: "衡平な裁量 (3)", category: "charged", element: "hydro", scaleStat: "hp", multiplier: 0.1447, gauge: 1, icdGroup: "neuv-ca", hits: 8, hitInterval: 0.36 },
+          { offset: 3.85, label: "衡平な裁量 (4)", category: "charged", element: "hydro", scaleStat: "hp", multiplier: 0.1447, gauge: 1, icdGroup: "neuv-ca", hits: 8, hitInterval: 0.36 },
         ],
       },
     },

@@ -135,11 +135,37 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
       currentGroupActions.push(combo.shortLabel);
 
-      // キャラチェンジ時間反映（Swap CD 1.00秒チェック + 切替ディレイ 0.15秒）
+      // キャラチェンジ時間反映（Swap CD 1.00秒チェック + 切替ディレイ 8f）
       if (lastActiveSlot >= 0 && lastActiveSlot !== slotIdx) {
         const swapReadyAt = lastSwapAt + SWAP_CD;
         if (swapReadyAt > currentTime + 0.005) {
           currentTime = swapReadyAt;
+        }
+        // 龍殺しの英傑譚: 装備キャラから別キャラへ切り替えた際、切替先キャラの攻撃力+24〜48% (10s, CD20s)
+        const prevWeapon = weapons[lastActiveSlot];
+        if (prevWeapon.id === "thrillingtalesofdragonslayers") {
+          const ttdsKey = `ttds:${lastActiveSlot}`;
+          const ttdsReady = cdReadyAt.get(ttdsKey) ?? -99;
+          if (currentTime >= ttdsReady) {
+            cdReadyAt.set(ttdsKey, currentTime + 20);
+            const r = Math.max(1, Math.min(5, slots[lastActiveSlot].refinement));
+            const atkPct = 24 + (r - 1) * 6;
+            scheduledBuffs.push({
+              id: `ttds:${lastActiveSlot}:${slotIdx}:${currentTime.toFixed(2)}`,
+              sourceSlot: slotIdx,
+              target: "self",
+              start: currentTime,
+              end: currentTime + 10.5,
+              spec: {
+                id: "ttds-atk",
+                label: `龍殺しの英傑譚 (攻撃力+${atkPct}%)`,
+                target: "self",
+                startOffset: 0,
+                duration: 10.5,
+                stats: { atkPct },
+              },
+            });
+          }
         }
         currentTime += SWAP_DELAY;
         lastSwapAt = currentTime;
@@ -214,6 +240,20 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         if (shouldTrigger) {
           let buffStats = tb.stats;
           let buffLabel = tb.label;
+          // 月を紡ぐ夜の歌4セット: 月兆1人(初照)=EM+60, 2人以上(満照)=EM+120
+          if (artifact.id === "silkenmoonsserenade") {
+            const moonsignIds = new Set([
+              "lauma", "nefer", "flins", "ineffa", "columbina", "zibai", "illuga", "linnea", "aino",
+            ]);
+            const msCount = chars.filter((c) => moonsignIds.has(c.id)).length;
+            if (msCount <= 1) {
+              buffStats = {
+                em: 60,
+                reactionDmgBonus: { lunarBloom: 10, lunarCharged: 10, lunarCrystallize: 10 },
+              };
+              buffLabel = "月を紡ぐ夜の歌4 (初照: チーム熟知+60 & 月反応+10%)";
+            }
+          }
           // 天からの贈り物4セット (celestialgift.go L94): 魔導キャラ2人以上でチーム元素ダメ+40%
           if (artifact.id === "celestialgift") {
             const hexIds = new Set([
@@ -346,20 +386,20 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       if (combo.offFields) {
         for (const ofSpec of combo.offFields) {
           const ofKey = `${slotIdx}:${ofSpec.id}`;
-          // 同IDの古いオフフィールドのうち、この時刻以降の未消化ヒットをキャンセル（再設置上書き）
+          // 同IDの古いオフフィールドのうち、このアクション開始時刻以降の未消化ヒットをキャンセル（再設置・リフレッシュ上書き）
           const prevList = offFieldEndMap.get(ofKey);
           if (prevList) {
             for (let i = prevList.length - 1; i >= 0; i--) {
-              if (prevList[i].time >= actionStart + ofSpec.startOffset) {
+              if (prevList[i].time >= actionStart) {
                 prevList[i].time = -999; // 無効化マーク
               }
             }
           }
           const created: ScheduledHit[] = [];
-          // 星電導パーティ時の八重神子 殺生櫻は持続+10s（kqmsim-develop/yaemiko/stellar.go準拠）
+          // 星電導パーティ時の八重神子 殺生櫻は持続+10s（kqmsim-develop/yaemiko/stellar.go準拠: 24s持続）
           const effectiveCount =
             hasStellarConduct && char.id === "yaemiko" && ofSpec.id === "yae-totems"
-              ? Math.max(ofSpec.count, 22)
+              ? Math.max(ofSpec.count, 25)
               : ofSpec.count;
           for (let i = 0; i < effectiveCount; i++) {
             const t = actionStart + ofSpec.startOffset + i * ofSpec.interval;
@@ -374,15 +414,26 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             scheduledHits.push(sh);
             created.push(sh);
 
-            // 八重神子 レベレーション: 2.5s毎（約3ヒットに1回）に強化(+0.8*ATK)＋星電導200%追撃
-            if (
-              hasStellarConduct &&
-              char.id === "yaemiko" &&
-              ofSpec.id === "yae-totems" &&
-              i % 3 === 1
-            ) {
+            if (ofSpec.particlePerTick) {
+              const chance = ofSpec.particlePerTick.chance ?? 1;
+              energyEvents.push({
+                time: t + 0.5,
+                kind: "particle",
+                slotIndex: slotIdx,
+                activeSlot: slotIdx,
+                element: ofSpec.particlePerTick.element,
+                count: ofSpec.particlePerTick.count * chance,
+                label: `${char.name} ${ofSpec.label}`,
+              });
+            }
+          }
+          // 八重神子 レベレーション: 2.5s ICD で独立に星電導200%追撃を発動 (kqmsim-develop/yaemiko/stellar.go準拠)
+          if (hasStellarConduct && char.id === "yaemiko" && ofSpec.id === "yae-totems") {
+            const stellarCount = 9; // 24s / 2.5s
+            for (let k = 0; k < stellarCount; k++) {
+              const stTime = actionStart + 2.5 + k * 2.5;
               const stellarHit: ScheduledHit = {
-                time: t + 0.2,
+                time: stTime,
                 rotationIndex: rIdx,
                 slotIndex: slotIdx,
                 activeSlot: slotIdx,
@@ -401,19 +452,6 @@ export function runSimulation(input: SimulationInput): SimulationResult {
               };
               scheduledHits.push(stellarHit);
               created.push(stellarHit);
-            }
-
-            if (ofSpec.particlePerTick) {
-              const chance = ofSpec.particlePerTick.chance ?? 1;
-              energyEvents.push({
-                time: t + 0.5,
-                kind: "particle",
-                slotIndex: slotIdx,
-                activeSlot: slotIdx,
-                element: ofSpec.particlePerTick.element,
-                count: ofSpec.particlePerTick.count * chance,
-                label: `${char.name} ${ofSpec.label}`,
-              });
             }
           }
           offFieldEndMap.set(ofKey, created);
@@ -711,7 +749,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         if (char.id === "vodyanitsa" || char.id === "nilou") {
           return Math.min(74444, stats.hp) * 12 + stats.hp * 0.5;
         }
-        if (char.id === "xianyun" || char.id === "shenhe" || char.id === "prune") {
+        if (char.id === "xianyun" || char.id === "shenhe" || char.id === "prune" || char.id === "valeriy") {
           return Math.min(4500, stats.atk) * 15 + stats.atk * 0.5;
         }
         if (
@@ -736,8 +774,28 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         const canVape = char.element === "pyro" && hasHydro;
         const canFwdVape = char.element === "hydro" && hasPyro && char.id === "mualani";
         let total = 0;
-        for (let i = 0; i < myHits.length; i++) {
-          const sh = myHits[i];
+        // ナヒーダは反応トリガー型滅浄三業 (1.858*ATK + 3.715*EM × 8回) を最適化評価に織り込む
+        const evalHits: { hit: HitSpec }[] =
+          char.id === "nahida"
+            ? [
+                ...myHits,
+                ...Array.from({ length: 8 }, () => ({
+                  hit: {
+                    offset: 0,
+                    label: "滅浄三業",
+                    category: "skill" as const,
+                    element: "dendro" as const,
+                    scaleStat: "atk" as const,
+                    multiplier: 1.858,
+                    emMultiplier: 3.715,
+                    gauge: 1.5,
+                    icdGroup: "none",
+                  },
+                })),
+              ]
+            : myHits;
+        for (let i = 0; i < evalHits.length; i++) {
+          const sh = evalHits[i];
           const fakeAura =
             canMelt && i % 2 === 0
               ? { applied: true, reaction: "melt" as const, ampMultiplier: 2.0 }
@@ -784,6 +842,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
 
   // 翠緑の影デバフなどの動的生成バフ（拡散発生時に追加）
   const dynamicRuntimeBuffs: ActiveTimelineBuff[] = [];
+  const nahidaSlotIdx = chars.findIndex((c) => c.id === "nahida");
+  let nahidaLastTrikarma = -99;
 
   const damageLogs: DamageEventLog[] = [];
   const charTotalDpr = [0, 0, 0, 0];
@@ -861,6 +921,55 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     const appliedBuffKeys = new Set<string>();
     const allBuffs = [...scheduledBuffs, ...dynamicRuntimeBuffs];
 
+    // ソースキャラの現時刻における実効ステータスを算出（チーム熟知バフ・攻撃バフ等をラウマQ/バレリーCA/申鶴E等へ正しく反映）
+    const sourceEffectiveCache = new Map<string, ComputedCharStats>();
+    const getEffectiveSourceStats = (srcSlot: number, excludeSpecId: string): ComputedCharStats => {
+      const cacheKey = `${srcSlot}:${excludeSpecId}`;
+      const cached = sourceEffectiveCache.get(cacheKey);
+      if (cached) return cached;
+
+      const base = optimizedStats[srcSlot];
+      const srcBuff = createEmptyStatBlock();
+      const srcApplied = new Set<string>();
+      for (const ob of allBuffs) {
+        if (sh.time < ob.start || sh.time > ob.end) continue;
+        if (ob.spec.id === excludeSpecId) continue;
+        if (ob.target === "self" && ob.sourceSlot !== srcSlot) continue;
+        if (ob.target === "active" && sh.activeSlot !== srcSlot) continue;
+        const dKey = `${ob.sourceSlot}:${ob.spec.id}`;
+        if (srcApplied.has(dKey)) continue;
+        srcApplied.add(dKey);
+        if (ob.spec.stats) {
+          mergeStatBlock(srcBuff, ob.spec.stats);
+        }
+        // 他キャラ由来の動的バフ（ニィロウA1/ナヒーダQ/スクロースA4等）は1段のみ反映し循環を防止
+        if (ob.spec.dynamic && ob.sourceSlot !== srcSlot) {
+          mergeStatBlock(
+            srcBuff,
+            ob.spec.dynamic({
+              sourceChar: chars[ob.sourceSlot],
+              sourceSlot: slots[ob.sourceSlot],
+              sourceStats: optimizedStats[ob.sourceSlot],
+              targetSlot: slots[srcSlot],
+              partySlots: slots,
+              partyElements,
+              stellarConductStacks: auraEngine.stellarConductStacks,
+              stellarSwirlStacks: auraEngine.stellarSwirlStacks,
+            }),
+          );
+        }
+      }
+      const eff: ComputedCharStats = {
+        ...base,
+        atk: base.atk + (base.baseAtk * srcBuff.atkPct) / 100 + srcBuff.atkFlat,
+        hp: base.hp + (base.baseHp * srcBuff.hpPct) / 100 + srcBuff.hpFlat,
+        def: base.def + (base.baseDef * srcBuff.defPct) / 100 + srcBuff.defFlat,
+        em: base.em + srcBuff.em,
+      };
+      sourceEffectiveCache.set(cacheKey, eff);
+      return eff;
+    };
+
     for (const b of allBuffs) {
       if (sh.time < b.start || sh.time > b.end) continue;
       if (b.target === "self" && b.sourceSlot !== slotIdx) continue;
@@ -879,7 +988,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           b.spec.dynamic({
             sourceChar: chars[b.sourceSlot],
             sourceSlot: slots[b.sourceSlot],
-            sourceStats: optimizedStats[b.sourceSlot],
+            sourceStats: getEffectiveSourceStats(b.sourceSlot, b.spec.id),
             targetSlot: slots[slotIdx],
             partySlots: slots,
             partyElements,
@@ -961,6 +1070,116 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         : undefined,
       formulaNote: out.formulaNote,
     });
+
+    // ナヒーダ 蘊種印・滅浄三業: 反応発生トリガー (本家 nahida/skill.go & burst.go 準拠: 2.5s ICD、雷1/2人で2.25s/2.13sに短縮)
+    const nahidaElectroCount = partyElements.filter((e) => e === "electro").length;
+    const nahidaTriIcd = nahidaElectroCount >= 2 ? 2.13 : nahidaElectroCount === 1 ? 2.25 : 2.5;
+    if (
+      nahidaSlotIdx >= 0 &&
+      auraRes.reaction &&
+      sh.time - nahidaLastTrikarma >= nahidaTriIcd
+    ) {
+      const seedActive = scheduledBuffs.some(
+        (b) =>
+          b.sourceSlot === nahidaSlotIdx &&
+          b.spec.id === "nahida-seed" &&
+          sh.time >= b.start &&
+          sh.time <= b.end,
+      );
+      if (seedActive) {
+        nahidaLastTrikarma = sh.time;
+        const triHit: HitSpec = {
+          offset: 0,
+          label: "滅浄三業",
+          category: "skill",
+          element: "dendro",
+          scaleStat: "atk",
+          multiplier: 1.858,
+          emMultiplier: 3.715,
+          gauge: 1.5,
+          icdGroup: "none",
+        };
+        const triAura = auraEngine.applyElement({
+          time: sh.time,
+          slotIndex: nahidaSlotIdx,
+          element: "dendro",
+          gauge: 1.5,
+          icdGroup: "none",
+        });
+        const nStats = optimizedStats[nahidaSlotIdx];
+        const nBuff = createEmptyStatBlock();
+        const nApplied = new Set<string>();
+        for (const b of allBuffs) {
+          if (sh.time < b.start || sh.time > b.end) continue;
+          if (b.target === "self" && b.sourceSlot !== nahidaSlotIdx) continue;
+          if (b.target === "active" && sh.activeSlot !== nahidaSlotIdx) continue;
+          const dKey = `${b.sourceSlot}:${b.spec.id}`;
+          if (nApplied.has(dKey)) continue;
+          nApplied.add(dKey);
+          if (b.spec.stats) mergeStatBlock(nBuff, b.spec.stats);
+          if (b.spec.dynamic) {
+            mergeStatBlock(
+              nBuff,
+              b.spec.dynamic({
+                sourceChar: chars[b.sourceSlot],
+                sourceSlot: slots[b.sourceSlot],
+                sourceStats: getEffectiveSourceStats(b.sourceSlot, b.spec.id),
+                targetSlot: slots[nahidaSlotIdx],
+                partySlots: slots,
+                partyElements,
+                stellarConductStacks: auraEngine.stellarConductStacks,
+                stellarSwirlStacks: auraEngine.stellarSwirlStacks,
+              }),
+            );
+          }
+        }
+        const triOut = computeHitDamage({
+          hit: triHit,
+          stats: nStats,
+          activeBuff: nBuff,
+          auraRes: triAura,
+          charLevel: slots[nahidaSlotIdx].level,
+          enemyLevel: settings.enemyLevel,
+          enemyBaseRes: settings.enemyBaseRes,
+          superconductActive: auraEngine.isSuperconductActive(),
+          polestarActive: auraEngine.isPolestarActive(),
+          stellarConductStacks: auraEngine.stellarConductStacks,
+          stellarSwirlStacks: auraEngine.stellarSwirlStacks,
+        });
+        charTotalDpr[nahidaSlotIdx] += triOut.expectedDmg;
+        if (rotIdx < charPerRotDpr[nahidaSlotIdx].length) {
+          charPerRotDpr[nahidaSlotIdx][rotIdx] += triOut.expectedDmg;
+        }
+        charByCategory[nahidaSlotIdx].skill =
+          (charByCategory[nahidaSlotIdx].skill ?? 0) + triOut.expectedDmg;
+        elementalTotals.dendro = (elementalTotals.dendro ?? 0) + triOut.expectedDmg;
+        damageLogs.push({
+          time: Number(sh.time.toFixed(2)),
+          rotationIndex: rotIdx,
+          slotIndex: nahidaSlotIdx,
+          charId: "nahida",
+          charName: chars[nahidaSlotIdx].name,
+          actionLabel: "滅浄三業",
+          hitLabel: "滅浄三業",
+          element: "dendro",
+          category: "skill",
+          reaction: triOut.reactionType,
+          expectedDmg: Math.round(triOut.expectedDmg),
+          minDmg: Math.round(triOut.minDmg),
+          maxDmg: Math.round(triOut.maxDmg),
+          critRate: Number(triOut.critRate.toFixed(1)),
+          critDmg: Number(triOut.critDmg.toFixed(1)),
+          atk: Math.round(nStats.atk + nStats.baseAtk * (nBuff.atkPct / 100) + nBuff.atkFlat),
+          hp: Math.round(nStats.hp + nStats.baseHp * (nBuff.hpPct / 100) + nBuff.hpFlat),
+          def: Math.round(nStats.def + nStats.baseDef * (nBuff.defPct / 100) + nBuff.defFlat),
+          em: Math.round(nStats.em + nBuff.em),
+          dmgBonusPct: Number(triOut.dmgBonusPct.toFixed(1)),
+          resMult: Number(triOut.resMult.toFixed(3)),
+          defMult: Number(triOut.defMult.toFixed(3)),
+          formulaNote: triOut.formulaNote,
+        });
+      }
+    }
   }
 
   auraEngine.advanceTo(totalDuration);

@@ -68,6 +68,29 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           { offset: 9.3, label: "廻狩貫鱗砲(4)", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 12.3739, gauge: 1, icdGroup: "none" },
         ],
       },
+      e_5cannon: {
+        id: "e_5cannon",
+        shortLabel: "E 5砲",
+        name: "懸狩り・宙の遊猟 (ループショット×10 + 廻狩貫鱗砲1237%×5 + A4強化×2 + 草粒子5)",
+        kind: "skill",
+        duration: 10.6,
+        cooldown: 18,
+        cdGroup: "skill",
+        particles: [{ offset: 1.8, element: "dendro", count: 5 }],
+        hits: [
+          // 本家 KQMsim Config: for c < 5 { attack:2; skill[hold=1]; } (5砲 + 燃焼でA4+320%ATK加算×2発)
+          { offset: 0.5, label: "ループショット", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 1.031, gauge: 1, icdGroup: "kinich-loop", hits: 2, hitInterval: 0.42 },
+          { offset: 1.7, label: "廻狩貫鱗砲(1) A4強化", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 15.5739, gauge: 1, icdGroup: "none" },
+          { offset: 2.5, label: "ループショット", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 1.031, gauge: 1, icdGroup: "kinich-loop", hits: 2, hitInterval: 0.42 },
+          { offset: 3.7, label: "廻狩貫鱗砲(2) A4強化", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 15.5739, gauge: 1, icdGroup: "none" },
+          { offset: 4.5, label: "ループショット", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 1.031, gauge: 1, icdGroup: "kinich-loop", hits: 2, hitInterval: 0.42 },
+          { offset: 5.7, label: "廻狩貫鱗砲(3)", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 12.3739, gauge: 1, icdGroup: "none" },
+          { offset: 6.5, label: "ループショット", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 1.031, gauge: 1, icdGroup: "kinich-loop", hits: 2, hitInterval: 0.42 },
+          { offset: 7.7, label: "廻狩貫鱗砲(4)", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 12.3739, gauge: 1, icdGroup: "none" },
+          { offset: 8.5, label: "ループショット", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 1.031, gauge: 1, icdGroup: "kinich-loop", hits: 2, hitInterval: 0.42 },
+          { offset: 9.7, label: "廻狩貫鱗砲(5)", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 12.3739, gauge: 1, icdGroup: "none" },
+        ],
+      },
       q: {
         id: "q",
         shortLabel: "Q",
@@ -377,6 +400,23 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           // 9×N1 (83.6%) + 9×重撃 (242.6%, ICDなし毎回蒸発!)
           { offset: 0.45, label: "胡桃 N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.836, gauge: 1, icdGroup: "hutao-na", hits: 9, hitInterval: 0.92 },
           { offset: 0.72, label: "胡桃 重撃 (蒸発)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.426, gauge: 1, icdGroup: "none", hits: 9, hitInterval: 0.92 },
+          { offset: 4.2, label: "血梅香", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.152, gauge: 1, icdGroup: "none", hits: 2, hitInterval: 4.0 },
+        ],
+      },
+      e_8n2c_2n1c: {
+        id: "e_8n2c_2n1c",
+        shortLabel: "E 8N2C 2N1C",
+        name: "蝶導来世 (8×N2CD + 2×N1C: 重撃10連毎回蒸発 + 血梅香 + 炎粒子3)",
+        kind: "charged",
+        duration: 9.2,
+        cooldown: 16,
+        cdGroup: "skill",
+        particles: [{ offset: 1.5, element: "pyro", count: 3 }],
+        hits: [
+          // 本家 KQMsim Config: 8×(N2CD) + 2×(N1C) = N1×10, N2×8, 重撃×10(ICDなし毎回蒸発!) + 血梅香×2
+          { offset: 0.35, label: "胡桃 N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.8365, gauge: 1, icdGroup: "hutao-na", hits: 10, hitInterval: 0.88 },
+          { offset: 0.55, label: "胡桃 N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.8609, gauge: 1, icdGroup: "hutao-na", hits: 8, hitInterval: 0.88 },
+          { offset: 0.78, label: "胡桃 重撃 (蒸発)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.4257, gauge: 1, icdGroup: "none", hits: 10, hitInterval: 0.88 },
           { offset: 4.2, label: "血梅香", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.152, gauge: 1, icdGroup: "none", hits: 2, hitInterval: 4.0 },
         ],
       },
@@ -702,6 +742,20 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           { offset: 8.15, label: "恩典の重撃", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 2.75, gauge: 1, icdGroup: "none" },
         ],
       },
+      n3c_7: {
+        id: "n3c_7",
+        shortLabel: "7(N3C)",
+        name: "燃焼溶解 7×(N3C) (本家Config準拠: 強化重撃7連すべて溶解)",
+        kind: "normal",
+        duration: 10.6,
+        hits: [
+          // 本家 KQMsim Config: 7 × (N1, N2, N3, 恩典の重撃) 約1.48s/セット、全重撃+一部通常が燃焼溶解(1.5x)
+          { offset: 0.30, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.055, gauge: 1, icdGroup: "wrio-na", hits: 7, hitInterval: 1.48 },
+          { offset: 0.58, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.024, gauge: 1, icdGroup: "wrio-na", hits: 7, hitInterval: 1.48 },
+          { offset: 0.92, label: "氷N3", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.331, gauge: 1, icdGroup: "wrio-na", hits: 7, hitInterval: 1.48 },
+          { offset: 1.32, label: "恩典の重撃 (溶解)", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 2.753, gauge: 1, icdGroup: "none", hits: 7, hitInterval: 1.48 },
+        ],
+      },
       n5c_stellar: {
         id: "n5c_stellar",
         shortLabel: "4(N5C)・星電導",
@@ -980,7 +1034,7 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
     },
   },
 
-  // ===================== ニィロウ (水 / 片手剣 / 豊穣の核 開花ダメ+400% & 熟知+100) =====================
+  // ===================== ニィロウ (水 / 片手剣 / 豊穣の核 開花ダメ+400% & 熟知+100 & C1水環18s) =====================
   nilou: {
     defaultMains: { sands: "hpPct", goblet: "hpPct", circlet: "hpPct" },
     subStatPriority: ["hpPct", "em", "er", "cr"],
@@ -988,19 +1042,19 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       "3e": {
         id: "3e",
         shortLabel: "3E",
-        name: "七域の舞 (豊穣の核: 開花ダメ最大+400% & チーム熟知+100 + 水粒子4)",
+        name: "七域の舞 (豊穣の核30s: 開花ダメ最大+400% & 熟知+100 + 水環18s + 水粒子4.5)",
         kind: "skill",
         duration: 1.8,
         cooldown: 18,
         cdGroup: "skill",
-        particles: [{ offset: 0.6, element: "hydro", count: 4 }],
+        particles: [{ offset: 0.6, element: "hydro", count: 4.5 }],
         buffs: [
           {
             id: "nilou-bountiful-core",
             label: "ニィロウ 豊穣の核 (開花ダメ最大+400% & 熟知+100)",
             target: "party",
             startOffset: 0.5,
-            duration: 24,
+            duration: 30,
             dynamic: ({ sourceStats }) => ({
               em: 100,
               reactionDmgBonus: {
@@ -1010,26 +1064,45 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           },
         ],
         hits: [
-          { offset: 0.4, label: "剣舞1", category: "skill", element: "hydro", scaleStat: "hp", multiplier: 0.06, gauge: 1, icdGroup: "none" },
-          { offset: 1.0, label: "剣舞2", category: "skill", element: "hydro", scaleStat: "hp", multiplier: 0.07, gauge: 1, icdGroup: "none" },
-          { offset: 1.6, label: "旋舞のステップ", category: "skill", element: "hydro", scaleStat: "hp", multiplier: 0.13, gauge: 1, icdGroup: "none" },
+          { offset: 0.27, label: "七域の舞", category: "skill", element: "hydro", scaleStat: "hp", multiplier: 0.0601, gauge: 1, icdGroup: "nilou-e" },
+          { offset: 0.62, label: "旋舞1", category: "skill", element: "hydro", scaleStat: "hp", multiplier: 0.0587, gauge: 1, icdGroup: "nilou-e" },
+          { offset: 1.05, label: "旋舞2", category: "skill", element: "hydro", scaleStat: "hp", multiplier: 0.0713, gauge: 1, icdGroup: "nilou-e" },
+          { offset: 1.55, label: "水輪", category: "skill", element: "hydro", scaleStat: "hp", multiplier: 0.1292, gauge: 1, icdGroup: "none" },
         ],
         offFields: [
           {
             id: "nilou-water-ring",
             label: "天を滌ぐ水環",
-            startOffset: 2.0,
-            interval: 1.2,
-            count: 10,
-            hit: { label: "水環付着", category: "skill", element: "hydro", scaleStat: "hp", multiplier: 0.01, gauge: 1, icdGroup: "none" },
+            // nilou/skill.go: 0.5s毎判定・ICD 1.9s、C1で18s持続 -> 約9〜10回水1U付着
+            startOffset: 2.2,
+            interval: 1.95,
+            count: 9,
+            hit: { label: "水環付着", category: "skill", element: "hydro", scaleStat: "hp", multiplier: 0.001, gauge: 1, icdGroup: "none" },
           },
+        ],
+      },
+      q: {
+        id: "q",
+        shortLabel: "Q",
+        name: "浮蓮の舞・遠夢聆泉 (HP18.4%+22.5% + 水付着×2)",
+        kind: "burst",
+        duration: 1.85,
+        cooldown: 18,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        hits: [
+          { offset: 1.25, label: "浮蓮の舞", category: "burst", element: "hydro", scaleStat: "hp", multiplier: 0.3318, gauge: 1, icdGroup: "none" },
+          { offset: 3.15, label: "永世の流転", category: "burst", element: "hydro", scaleStat: "hp", multiplier: 0.4055, gauge: 1, icdGroup: "none" },
         ],
       },
     },
   },
 
-  // ===================== 珊瑚宮心海 (水 / 法器 / 開花ドライバー: 豊穣の核高頻度水付着) =====================
+  // ===================== 珊瑚宮心海 (水 / 法器 / 開花ドライバー: 会心率-100%・化海月リフレッシュ・C1魚影) =====================
   kokomi: {
+    passive: () => ({
+      cr: -100, // 固有天賦: 会心率-100% / 治癒バフ+25%
+    }),
     comboOverrides: {
       e: {
         id: "e",
@@ -1061,16 +1134,44 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       },
       q_3n3: {
         id: "q_3n3",
-        shortLabel: "Q 3N3",
-        name: "海人の羽衣 3×N3 (HP加算通常 + 高頻度開花トリガー)",
+        shortLabel: "Q 5N3D",
+        name: "海人の羽衣 5×N3D (化海月更新 + 通常標準ICD + C1魚影5発)",
         kind: "burst",
-        duration: 8.5,
+        duration: 8.78,
         cooldown: 18,
         cdGroup: "burst",
         usesBurstEnergy: true,
         hits: [
-          { offset: 0.9, label: "海人の羽衣", category: "burst", element: "hydro", scaleStat: "hp", multiplier: 0.1875, gauge: 1, icdGroup: "none" },
-          { offset: 1.5, label: "羽衣通常", category: "normal", element: "hydro", scaleStat: "hp", multiplier: 0.145, gauge: 1, icdGroup: "none", hits: 14, hitInterval: 0.5 },
+          { offset: 0.82, label: "海人の羽衣", category: "burst", element: "hydro", scaleStat: "hp", multiplier: 0.1875, gauge: 2, icdGroup: "none" },
+          // 本家 KQMsim Config: 5 × (N1 14f, N2 30f, N3 26f, Dash 20f) = 1.50s/セット (通常は標準ICD 2.5s/3hit で草下地を維持!)
+          { offset: 1.48, label: "羽衣N1", category: "normal", element: "hydro", scaleStat: "hp", multiplier: 0.145, gauge: 1, icdGroup: "kokomi-na", hits: 5, hitInterval: 1.50 },
+          { offset: 1.72, label: "羽衣N2", category: "normal", element: "hydro", scaleStat: "hp", multiplier: 0.145, gauge: 1, icdGroup: "kokomi-na", hits: 5, hitInterval: 1.50 },
+          { offset: 2.15, label: "羽衣N3", category: "normal", element: "hydro", scaleStat: "hp", multiplier: 0.165, gauge: 1, icdGroup: "kokomi-na", hits: 5, hitInterval: 1.50 },
+          // 心海C1: 羽衣中のN3ごとに魚影(最大HP30%, ICDなし1U水付着!)
+          { offset: 2.32, label: "C1魚影 (水1U)", category: "normal", element: "hydro", scaleStat: "hp", multiplier: 0.30, gauge: 1, icdGroup: "none", hits: 5, hitInterval: 1.50 },
+        ],
+        offFields: [
+          // 心海A1: Q発動で化海月の継続時間を12sリフレッシュ!
+          {
+            id: "kokomi-jellyfish",
+            label: "化海月 (Q延長)",
+            startOffset: 2.0,
+            interval: 2.0,
+            count: 6,
+            hit: { label: "化海月波紋", category: "skill", element: "hydro", scaleStat: "atk", multiplier: 1.965, gauge: 1, icdGroup: "none" },
+          },
+        ],
+      },
+      n2c: {
+        id: "n2c",
+        shortLabel: "N2C",
+        name: "通常2段 + 重撃 (開花トリガー水付着)",
+        kind: "charged",
+        duration: 1.75,
+        hits: [
+          { offset: 0.25, label: "通常1", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 1.23, gauge: 1, icdGroup: "kokomi-na" },
+          { offset: 0.55, label: "通常2", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 1.11, gauge: 1, icdGroup: "kokomi-na" },
+          { offset: 1.35, label: "重撃 (水1U)", category: "charged", element: "hydro", scaleStat: "atk", multiplier: 2.67, gauge: 1, icdGroup: "none" },
         ],
       },
     },

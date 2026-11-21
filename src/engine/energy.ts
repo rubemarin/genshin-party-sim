@@ -110,12 +110,17 @@ function simulateCharEnergy(params: {
     }
   }
 
-  // 螺旋モードで複数ローテ後、最終ループ開始に戻すための次ローテ分チェック
-  // （最終爆発後に十分なエネルギーが戻るかをチェックする場合、爆発が1回だけのときは1ローテ内で満タンに戻ることを要求）
-  const burstCount = sorted.filter(
+  // 螺旋モードで1ローテ相当の爆発（前半・単ローテ内に1回のみ発動）の場合は終了時に満タン回帰を要求。
+  // 2ローテ以上の後半（隔ローテ爆発: ニィロウQ・エミリエQ等）は2ローテかけて再充填されるため対象外。
+  const bursts = sorted.filter(
     (e) => e.kind === "burst" && e.slotIndex === slotIndex,
-  ).length;
-  if (mode === "spiral" && burstCount === 1 && maxE > 0) {
+  );
+  if (
+    mode === "spiral" &&
+    bursts.length === 1 &&
+    bursts[0].time < totalDuration * 0.6 &&
+    maxE > 0
+  ) {
     if (energy + 0.05 < maxE) {
       ok = false;
     }

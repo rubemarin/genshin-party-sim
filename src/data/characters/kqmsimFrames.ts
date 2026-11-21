@@ -517,7 +517,7 @@ export const KQMSIM_COMBO_DURATIONS: Record<string, Record<string, number>> = {
   ayaka: { "2n2c": 5.8 }, // dash + 2*(N2C+dash)
   raiden: { q_combo: 9.5 }, // Q(110f=1.83s)+7s+hitlag
   tighnari: { e_3ca_q: 5.3 }, // E(20)+3*aim+Q(115)
-  kokomi: { q_3n3: 11.62 }, // Q(77)+5*(N1 14+N2 30+N3 60+dash 20) = 697f
-  nilou: { "3e": 2.62 }, // E(19)+N2(76)+E(62) = 157f
+  kokomi: { q_3n3: 8.78 }, // Q(77)+5*(N1 14+N2 30+N3->dash 26+dash 20) = 527f
+  nilou: { "3e": 2.02 }, // E(19)+N1(18)+N2(23)+E(61) = 121f
   mizuki: { e_float: 8.2 }, // 5s float + start/end/Q
 };
