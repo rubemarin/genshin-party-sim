@@ -94,8 +94,8 @@ export interface StatBlock {
   cr: number; // % (e.g. 5 = 5%)
   cd: number; // % (e.g. 50 = 50%)
   dmgBonus: Partial<Record<ElementType | "all" | AttackCategory, number>>;
-  flatDmg?: Partial<Record<ElementType | "all" | AttackCategory, number>>; // 実数ダメージ加算 (閑雲・ヴォジャニーツァ・申鶴等)
-  independentMult?: Partial<Record<ElementType | "all" | AttackCategory, number>>; // 独立乗算 (スカーク1.7x・ヌヴィレット1.6x等)
+  flatDmg?: Partial<Record<ElementType | "all" | AttackCategory | ReactionType, number>>; // 実数ダメージ加算 (閑雲・ヴォジャニーツァ・申鶴・ラウマ・イルーガ等)
+  independentMult?: Partial<Record<ElementType | "all" | AttackCategory, number>>; // 独立乗算 (スカーク1.7x・ヌヴィレット1.6x・ファルカ2.2x等)
   talentAdd?: Partial<Record<AttackCategory | "all", number>>; // 天賦倍率加算 (アルレッキーノ命の契約等)
   stellarDmgBonus: number; // 星反応ダメ+%
   stellarConductDmgBonus: number; // 星電導ダメ+%
@@ -327,7 +327,7 @@ export interface ComputedCharStats {
   cd: number;
   subRolls: Record<SubStatKey, number>;
   dmgBonus: Partial<Record<ElementType | "all" | AttackCategory, number>>;
-  flatDmg: Partial<Record<ElementType | "all" | AttackCategory, number>>;
+  flatDmg: Partial<Record<ElementType | "all" | AttackCategory | ReactionType, number>>;
   independentMult: Partial<Record<ElementType | "all" | AttackCategory, number>>;
   talentAdd: Partial<Record<AttackCategory | "all", number>>;
   stellarDmgBonus: number;

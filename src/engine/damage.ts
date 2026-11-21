@@ -143,6 +143,14 @@ export function computeHitDamage(params: {
     const critExp = 1 + (cr / 100) * (cd / 100);
     const critMax = 1 + cd / 100;
 
+    const stellarKey = isConduct ? "stellarConduct" : "stellarSwirl";
+    const stellarFlat =
+      (stats.flatDmg?.all ?? 0) +
+      (stats.flatDmg?.[stellarKey] ?? 0) +
+      (activeBuff.flatDmg?.all ?? 0) +
+      (activeBuff.flatDmg?.[stellarKey] ?? 0) +
+      (hit.customBonus?.flatDmg ?? 0);
+
     const basePart =
       coef *
         refVal *
@@ -150,16 +158,17 @@ export function computeHitDamage(params: {
         specialMult *
         (1 + baseDmgBonusPct / 100) *
         (1 + emBonus + stellarDmgBonusPct / 100) +
-      (hit.customBonus?.flatDmg ?? 0);
+      stellarFlat;
 
     const minDmg = basePart * resMult;
     const expectedDmg = basePart * critExp * resMult;
     const maxDmg = basePart * critMax * resMult;
 
     const label = isConduct ? `星電導(${stacks}層 係数${coef})` : `星拡散(${stacks}層)`;
+    const flatStr = stellarFlat > 0 ? ` + 実数加算(${Math.round(stellarFlat)})` : "";
     const formulaNote = `${label} × ${Math.round(refVal)} × ${(hit.multiplier * 100).toFixed(1)}%${
       specialMult !== 1 ? ` × 特殊${specialMult}x` : ""
-    } × (1 + 基礎${baseDmgBonusPct.toFixed(1)}%) × (1 + 熟知${(emBonus * 100).toFixed(1)}% + 星+${stellarDmgBonusPct.toFixed(1)}%) × 会心${critExp.toFixed(3)} × 耐性${resMult.toFixed(3)}`;
+    } × (1 + 基礎${baseDmgBonusPct.toFixed(1)}%) × (1 + 熟知${(emBonus * 100).toFixed(1)}% + 星+${stellarDmgBonusPct.toFixed(1)}%)${flatStr} × 会心${critExp.toFixed(3)} × 耐性${resMult.toFixed(3)}`;
 
     return {
       expectedDmg,
@@ -202,14 +211,25 @@ export function computeHitDamage(params: {
     const critExp = 1 + (cr / 100) * (cd / 100);
     const critMax = 1 + cd / 100;
 
+    const lunarFlat =
+      (stats.flatDmg?.all ?? 0) +
+      (stats.flatDmg?.lunar ?? 0) +
+      (stats.flatDmg?.[rType] ?? 0) +
+      (activeBuff.flatDmg?.all ?? 0) +
+      (activeBuff.flatDmg?.lunar ?? 0) +
+      (activeBuff.flatDmg?.[rType] ?? 0) +
+      (hit.customBonus?.flatDmg ?? 0);
+
+    const lunarBase =
+      refVal * hit.multiplier + (hit.emMultiplier ? em * hit.emMultiplier : 0);
+
     const basePart =
       coef *
-        refVal *
-        hit.multiplier *
+        lunarBase *
         specialMult *
         (1 + baseDmgBonusPct / 100) *
         (1 + emBonus + lunarDmgBonusPct / 100) +
-      (hit.customBonus?.flatDmg ?? 0);
+      lunarFlat;
 
     const minDmg = basePart * resMult;
     const expectedDmg = basePart * critExp * resMult;
@@ -221,7 +241,8 @@ export function computeHitDamage(params: {
         : hit.lunarType === "charged"
           ? "月感電"
           : "月結晶";
-    const formulaNote = `${label}(係数${coef}) × ${Math.round(refVal)} × ${(hit.multiplier * 100).toFixed(1)}% × (1 + 熟知${(emBonus * 100).toFixed(1)}% + 月+${lunarDmgBonusPct.toFixed(1)}%) × 会心${critExp.toFixed(3)} × 耐性${resMult.toFixed(3)}`;
+    const flatStr = lunarFlat > 0 ? ` + 実数加算(${Math.round(lunarFlat)})` : "";
+    const formulaNote = `${label}(係数${coef}) × ${Math.round(lunarBase)} × (1 + 基礎${baseDmgBonusPct.toFixed(1)}%) × (1 + 熟知${(emBonus * 100).toFixed(1)}% + 月+${lunarDmgBonusPct.toFixed(1)}%)${flatStr} × 会心${critExp.toFixed(3)} × 耐性${resMult.toFixed(3)}`;
 
     return {
       expectedDmg,
@@ -358,8 +379,11 @@ export function computeHitDamage(params: {
           (activeBuff.resShred.all ?? 0) -
           (activeBuff.resShred[transEl] ?? 0),
       );
+      const transFlat =
+        (stats.flatDmg?.[tType] ?? 0) + (activeBuff.flatDmg?.[tType] ?? 0);
       const transDmg =
-        LEVEL_MULTIPLIER_90 * rMult * (1 + emBonus + rBonus) * transRes;
+        (LEVEL_MULTIPLIER_90 * rMult * (1 + emBonus + rBonus) + transFlat) *
+        transRes;
       expectedDmg += transDmg;
       minDmg += transDmg;
       maxDmg += transDmg;

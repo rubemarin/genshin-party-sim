@@ -1,0 +1,960 @@
+import type { CharacterOverride } from "./overrides";
+
+export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
+  // ===================== ダニカ (雷 / 長柄 / A1氷雷耐性-30% & Q攻撃+400 & 星電導追撃) =====================
+  danika: {
+    defaultMains: { sands: "er", goblet: "atkPct", circlet: "cr" },
+    subStatPriority: ["er", "atkPct", "cr", "cd"],
+    comboOverrides: {
+      e: {
+        id: "e",
+        shortLabel: "E",
+        name: "元素スキル (A1氷雷耐性-30% + 星電導保護追撃 + 雷粒子4)",
+        kind: "skill",
+        duration: 0.65,
+        cooldown: 15,
+        cdGroup: "skill",
+        particles: [{ offset: 0.4, element: "electro", count: 4 }],
+        buffs: [
+          {
+            id: "danika-a1-shred",
+            label: "ダニカA1: 氷・雷耐性-30% (星電導)",
+            target: "party",
+            startOffset: 0.2,
+            duration: 20,
+            stats: { resShred: { cryo: 30, electro: 30 } },
+          },
+          {
+            id: "danika-a4-self",
+            label: "ダニカA4: 自身攻撃力+20%",
+            target: "self",
+            startOffset: 0.2,
+            duration: 25,
+            stats: { atkPct: 20 },
+          },
+        ],
+        hits: [
+          { offset: 0.35, label: "スキル初撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.7695, gauge: 1, icdGroup: "none" },
+          { offset: 0.55, label: "保護撃 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.2211, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+        ],
+        offFields: [
+          {
+            id: "danika-coord",
+            label: "ダニカ協調雷追撃",
+            startOffset: 1.8,
+            interval: 1.8,
+            count: 8,
+            hit: { label: "協調雷撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.6854, gauge: 1, icdGroup: "danika-e" },
+          },
+          {
+            id: "danika-purge-ssc",
+            label: "ダニカ浄化 (星電導)",
+            startOffset: 3.0,
+            interval: 3.0,
+            count: 5,
+            hit: { label: "浄化 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.4365, gauge: 0, icdGroup: "none", stellarType: "conduct" },
+          },
+        ],
+      },
+      q: {
+        id: "q",
+        shortLabel: "Q",
+        name: "元素爆発 (チーム攻撃+400 + 連続星電導)",
+        kind: "burst",
+        duration: 1.55,
+        cooldown: 18,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        buffs: [
+          {
+            id: "danika-q-atk",
+            label: "ダニカQ: チーム攻撃力加算 (最大+400)",
+            target: "party",
+            startOffset: 0.5,
+            duration: 18,
+            dynamic: ({ sourceStats, sourceSlot }) => {
+              const base = Math.min(400, sourceStats.atk * 0.1);
+              return { atkFlat: base * (sourceSlot.constellation >= 1 ? 1.5 : 1) };
+            },
+          },
+        ],
+        hits: [
+          { offset: 0.7, label: "爆発1段 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 0.7959, gauge: 1, icdGroup: "none", hits: 4, hitInterval: 0.14, stellarType: "conduct" },
+          { offset: 1.35, label: "爆発終撃 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.1933, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+        ],
+      },
+    },
+  },
+
+  // ===================== アナスターシャ (氷 / 弓 / 星電導・星拡散 超火力サブ&メイン) =====================
+  anastasia: {
+    passive: ({ stats }) => {
+      const baseB = Math.min(14, Math.floor((stats.atk / 100) * 0.7 * 100) / 100);
+      return {
+        stellarBaseDmgBonus: baseB,
+        stellarConductDmgBonus: 20,
+        stellarSwirlDmgBonus: 20,
+      };
+    },
+    comboOverrides: {
+      e: {
+        id: "e",
+        shortLabel: "E",
+        name: "極星の聖裁 (蒼星の聖冠10発 + A1会心ダメ+18% + 氷粒子5)",
+        kind: "skill",
+        duration: 0.6,
+        cooldown: 15,
+        cdGroup: "skill",
+        particles: [{ offset: 0.35, element: "cryo", count: 5 }],
+        buffs: [
+          {
+            id: "anastasia-a1-cd",
+            label: "アナスターシャA1: チーム会心ダメ+18% & 星基礎ダメ+14%",
+            target: "party",
+            startOffset: 0.2,
+            duration: 20,
+            dynamic: ({ sourceStats }) => ({
+              cd: 18,
+              stellarBaseDmgBonus: Math.min(14, Math.floor((sourceStats.atk / 100) * 0.7 * 100) / 100),
+            }),
+          },
+        ],
+        hits: [
+          { offset: 0.3, label: "極星の聖裁", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 2.8368, gauge: 1, icdGroup: "none" },
+        ],
+        offFields: [
+          {
+            id: "anastasia-crown-cryo",
+            label: "蒼星の聖冠 (氷)",
+            startOffset: 2.0,
+            interval: 1.97,
+            count: 9,
+            hit: { label: "蒼星の聖冠", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 1.152, gauge: 1, icdGroup: "anastasia-e" },
+          },
+          {
+            id: "anastasia-crown-ssc",
+            label: "蒼星の聖冠 (星反応)",
+            startOffset: 2.07,
+            interval: 1.97,
+            count: 9,
+            hit: { label: "蒼星の聖冠 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.8064, gauge: 0, icdGroup: "none", stellarType: "conduct" },
+          },
+        ],
+      },
+      q: {
+        id: "q",
+        shortLabel: "Q",
+        name: "新世界へ (チーム星反応ダメ+30% + 凱旋400.8% + 栄誉561.1% 星反応)",
+        kind: "burst",
+        duration: 1.82,
+        cooldown: 18,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        buffs: [
+          {
+            id: "anastasia-q-stellar",
+            label: "アナスターシャQ: チーム星反応ダメ+30%",
+            target: "party",
+            startOffset: 0.5,
+            duration: 20,
+            stats: { stellarDmgBonus: 30 },
+          },
+        ],
+        hits: [
+          { offset: 0.9, label: "新世界へ 初撃", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 3.6072, gauge: 1, icdGroup: "none" },
+          { offset: 1.4, label: "凱旋 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 4.008, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+          { offset: 1.75, label: "明けゆく永夜 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 5.6112, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+        ],
+      },
+      he_q_2n5_se: {
+        id: "he_q_2n5_se",
+        shortLabel: "hE Q 2N5 sE",
+        name: "栄誉モード完全コンボ (hE + 栄誉爆発 + 2N5星電導連撃 + 破滅sE)",
+        kind: "special",
+        duration: 9.2,
+        cooldown: 15,
+        cdGroup: "skill",
+        usesBurstEnergy: true,
+        particles: [{ offset: 0.4, element: "cryo", count: 5 }],
+        buffs: [
+          {
+            id: "anastasia-honor-buff",
+            label: "アナスターシャ栄誉: チーム会心ダメ+24% & 星反応ダメ+30%",
+            target: "party",
+            startOffset: 0.2,
+            duration: 20,
+            stats: { cd: 24, stellarDmgBonus: 30 },
+          },
+        ],
+        hits: [
+          { offset: 0.35, label: "極星の聖裁 (長押し)", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 2.8368, gauge: 1, icdGroup: "none" },
+          { offset: 1.9, label: "明けゆく永夜 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 5.6112, gauge: 2, icdGroup: "none", stellarType: "conduct" },
+          // 破滅スキル連撃 + 通常連撃中の星電導ヒット
+          { offset: 2.7, label: "栄誉連撃 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.65, gauge: 1, icdGroup: "anastasia-na", hits: 6, hitInterval: 0.45, stellarType: "conduct" },
+          { offset: 5.8, label: "凱旋追撃 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 4.008, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+          { offset: 6.8, label: "栄誉連撃2 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.65, gauge: 1, icdGroup: "anastasia-na", hits: 4, hitInterval: 0.45, stellarType: "conduct" },
+          { offset: 8.8, label: "破滅終撃 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 5.6112, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+        ],
+      },
+    },
+  },
+
+  // ===================== ヴェスナ (風 / 片手剣 / 星拡散メインアタッカー: A1最大1.6x + 基礎ダメ+14%) =====================
+  vesna: {
+    passive: ({ stats, partyElements }) => {
+      const baseB = Math.min(14, Math.floor((stats.atk / 100) * 0.7 * 100) / 100);
+      const cryoAnemo = (partyElements ?? []).filter((e) => e === "cryo" || e === "anemo").length;
+      const other = Math.max(0, (partyElements ?? []).length - cryoAnemo);
+      return {
+        stellarBaseDmgBonus: baseB,
+        atkPct: cryoAnemo * 6,
+        em: other * 25,
+      };
+    },
+    comboOverrides: {
+      e: {
+        id: "e",
+        shortLabel: "E",
+        name: "勝利の術 (星拡散モード起動 + 風粒子5)",
+        kind: "skill",
+        duration: 0.55,
+        cooldown: 15,
+        cdGroup: "skill",
+        particles: [{ offset: 0.35, element: "anemo", count: 5 }],
+        buffs: [
+          {
+            id: "vesna-ssw-base",
+            label: "ヴェスナ: チーム星拡散基礎ダメ+14%",
+            target: "party",
+            startOffset: 0.2,
+            duration: 18,
+            dynamic: ({ sourceStats }) => ({
+              stellarBaseDmgBonus: Math.min(14, Math.floor((sourceStats.atk / 100) * 0.7 * 100) / 100),
+            }),
+          },
+        ],
+        hits: [
+          { offset: 0.45, label: "勝利の術", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 0.72, gauge: 1, icdGroup: "none" },
+        ],
+      },
+      q: {
+        id: "q",
+        shortLabel: "Q",
+        name: "元素爆発 (星拡散 473.8% × A1 1.4x)",
+        kind: "burst",
+        duration: 1.5,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        hits: [
+          { offset: 1.0, label: "爆発 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 4.7376, specialMult: 1.4, gauge: 2, icdGroup: "none", stellarType: "swirl" },
+        ],
+      },
+      n3c: {
+        id: "n3c",
+        shortLabel: "星拡散連撃",
+        name: "風翔剣 Lv1→Lv2→Lv3×4＋フィニッシュ (星拡散・A1最大1.6x)",
+        kind: "special",
+        duration: 7.8,
+        hits: [
+          // Lv2 精霊 (201.6% 星拡散 × 1.2x)
+          { offset: 0.8, label: "風翔剣Lv2 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.016, specialMult: 1.2, gauge: 1, icdGroup: "none", stellarType: "swirl" },
+          // Lv3 精霊 DoT×4 (80.64%×4 × 1.4x) + 終撃 (282.24% × 1.4x) × 3セット
+          { offset: 1.6, label: "風翔剣Lv3連撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 0.8064, specialMult: 1.4, gauge: 1, icdGroup: "vesna-e", hits: 4, hitInterval: 0.16, stellarType: "swirl" },
+          { offset: 2.4, label: "風翔剣Lv3終撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.8224, specialMult: 1.4, gauge: 1, icdGroup: "none", stellarType: "swirl" },
+          { offset: 3.6, label: "風翔剣Lv3連撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 0.8064, specialMult: 1.5, gauge: 1, icdGroup: "vesna-e", hits: 4, hitInterval: 0.16, stellarType: "swirl" },
+          { offset: 4.4, label: "風翔剣Lv3終撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.8224, specialMult: 1.5, gauge: 1, icdGroup: "none", stellarType: "swirl" },
+          { offset: 5.6, label: "風翔剣Lv3連撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 0.8064, specialMult: 1.6, gauge: 1, icdGroup: "vesna-e", hits: 4, hitInterval: 0.16, stellarType: "swirl" },
+          { offset: 6.4, label: "風翔剣Lv3終撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.8224, specialMult: 1.6, gauge: 1, icdGroup: "none", stellarType: "swirl" },
+          // ピニオン追撃 (星拡散)
+          { offset: 1.2, label: "羽根追撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 0.5616, specialMult: 1.4, gauge: 0, icdGroup: "none", hits: 6, hitInterval: 1.0, stellarType: "swirl" },
+        ],
+      },
+    },
+  },
+
+  // ===================== ミティヤ (雷 / 法器 / プリズムシャード連撃 + 爆発1201%EM加算) =====================
+  mitya: {
+    passive: () => ({ cr: 15 }),
+    comboOverrides: {
+      e: {
+        id: "e",
+        shortLabel: "E",
+        name: "プリズム展開 (雷粒子5 + プリズムパルス)",
+        kind: "skill",
+        duration: 0.6,
+        cooldown: 12,
+        cdGroup: "skill",
+        particles: [{ offset: 0.4, element: "electro", count: 5 }],
+        hits: [
+          { offset: 0.35, label: "スキル長押し", category: "skill", element: "electro", scaleStat: "atk", multiplier: 2.3328, gauge: 1, icdGroup: "none" },
+        ],
+        offFields: [
+          {
+            id: "mitya-pulse",
+            label: "プリズムパルス",
+            startOffset: 1.5,
+            interval: 1.8,
+            count: 6,
+            hit: { label: "プリズムパルス", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.296, gauge: 1, icdGroup: "mitya-e" },
+          },
+        ],
+      },
+      q: {
+        id: "q",
+        shortLabel: "Q",
+        name: "元素爆発 (600.5%ATK + 1201%EM)",
+        kind: "burst",
+        duration: 1.5,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        hits: [
+          { offset: 0.9, label: "爆発 (EM+1201%)", category: "burst", element: "electro", scaleStat: "atk", multiplier: 6.0048, emMultiplier: 12.0096, gauge: 2, icdGroup: "none" },
+        ],
+      },
+      "3ca": {
+        id: "3ca",
+        shortLabel: "3CA",
+        name: "プリズムサージ & シャード連撃 (星電導連発)",
+        kind: "charged",
+        duration: 6.2,
+        hits: [
+          { offset: 0.6, label: "プリズムサージ", category: "charged", element: "electro", scaleStat: "atk", multiplier: 1.44, gauge: 1, icdGroup: "none", hits: 3, hitInterval: 1.8 },
+          { offset: 0.9, label: "プリズムシャード (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.656, gauge: 1, icdGroup: "mitya-ca", hits: 9, hitInterval: 0.6, stellarType: "conduct" },
+        ],
+      },
+    },
+  },
+
+  // ===================== バレリー (雷 / 片手剣 / 星電導特殊重撃 + 爆発継続) =====================
+  valeriy: {
+    comboOverrides: {
+      e: {
+        id: "e",
+        shortLabel: "E",
+        name: "元素スキル (シールド + 星電導特殊重撃 + 雷粒子4)",
+        kind: "skill",
+        duration: 1.1,
+        cooldown: 14,
+        cdGroup: "skill",
+        particles: [{ offset: 0.4, element: "electro", count: 4 }],
+        buffs: [
+          {
+            id: "valeriy-team-ssc",
+            label: "バレリー: チーム星電導ダメ+25%",
+            target: "party",
+            startOffset: 0.2,
+            duration: 15,
+            stats: { stellarConductDmgBonus: 25 },
+          },
+        ],
+        hits: [
+          { offset: 0.35, label: "スキル斬撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 2.988, gauge: 1, icdGroup: "none" },
+          { offset: 0.85, label: "特殊重撃 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 2.2, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+        ],
+      },
+      q: {
+        id: "q",
+        shortLabel: "Q",
+        name: "元素爆発 (243% + 連続星電導追撃)",
+        kind: "burst",
+        duration: 1.4,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        hits: [
+          { offset: 0.8, label: "爆発初撃", category: "burst", element: "electro", scaleStat: "atk", multiplier: 2.4322, gauge: 1, icdGroup: "none" },
+        ],
+        offFields: [
+          {
+            id: "valeriy-q-ssc",
+            label: "バレリー爆発追撃 (星電導)",
+            startOffset: 1.6,
+            interval: 1.5,
+            count: 6,
+            hit: { label: "爆発星電導", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.3133, gauge: 1, icdGroup: "valeriy-q", stellarType: "conduct" },
+          },
+        ],
+      },
+    },
+  },
+
+  // ===================== 夢見月瑞希 (風 / 法器 / 星拡散フロート: EM参照1000%星拡散連撃) =====================
+  mizuki: {
+    defaultMains: { sands: "em", goblet: "em", circlet: "em" },
+    subStatPriority: ["em", "cr", "cd", "er"],
+    passive: ({ stats, slot }) => ({
+      dmgBonus: slot.constellation >= 2 ? { cryo: stats.em * 0.04, pyro: stats.em * 0.04, hydro: stats.em * 0.04, electro: stats.em * 0.04 } : {},
+      stellarSwirlDmgBonus: 45,
+    }),
+    comboOverrides: {
+      e_float: {
+        id: "e_float",
+        shortLabel: "E 夢浮き",
+        name: "夢浮き連撃 (拡散ダメ大幅UP + 1000%星拡散追撃×6 + 風粒子4)",
+        kind: "skill",
+        duration: 6.5,
+        cooldown: 15,
+        cdGroup: "skill",
+        particles: [{ offset: 1.0, element: "anemo", count: 4 }],
+        buffs: [
+          {
+            id: "mizuki-swirl-buff",
+            label: "夢見月瑞希: 拡散/星拡散ダメ大幅UP & C2元素ダメバフ",
+            target: "party",
+            startOffset: 0.2,
+            duration: 12,
+            dynamic: ({ sourceStats, sourceSlot }) => ({
+              reactionDmgBonus: { swirl: Math.min(450, sourceStats.em * 0.45) },
+              stellarSwirlDmgBonus: Math.min(180, sourceStats.em * 0.18),
+              ...(sourceSlot.constellation >= 2
+                ? { dmgBonus: { cryo: sourceStats.em * 0.04, hydro: sourceStats.em * 0.04 } }
+                : {}),
+            }),
+          },
+        ],
+        hits: [
+          { offset: 0.6, label: "夢浮き風波", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 1.1, gauge: 1, icdGroup: "none", hits: 8, hitInterval: 0.72 },
+          // kqmsim-develop/mizuki/asc.go: AttackTagDirectStellarSwirl Mult: 10 (1000% EM/ATK)
+          { offset: 0.85, label: "夢見星拡散 (1000%)", category: "stellarSwirl", element: "anemo", scaleStat: "em", multiplier: 10.0, gauge: 0, icdGroup: "none", hits: 8, hitInterval: 0.72, stellarType: "swirl" },
+        ],
+      },
+    },
+  },
+
+  // ===================== 氷主人公 (氷 / 片手剣 / 星反応サポート & 粒子4) =====================
+  aethercryo: {
+    comboOverrides: {
+      e: {
+        id: "e",
+        shortLabel: "E",
+        name: "氷元素スキル (氷粒子4 + チーム星反応バフ)",
+        kind: "skill",
+        duration: 0.65,
+        cooldown: 12,
+        cdGroup: "skill",
+        particles: [{ offset: 0.4, element: "cryo", count: 4 }],
+        buffs: [
+          {
+            id: "aethercryo-stellar",
+            label: "氷主人公: チーム星反応ダメ+35% & 氷耐性-15%",
+            target: "party",
+            startOffset: 0.2,
+            duration: 18,
+            stats: { stellarDmgBonus: 35, resShred: { cryo: 15, anemo: 15, electro: 15 } },
+          },
+        ],
+        hits: [
+          { offset: 0.35, label: "氷スキル", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 2.8, gauge: 1, icdGroup: "none" },
+        ],
+      },
+      q: {
+        id: "q",
+        shortLabel: "Q",
+        name: "氷元素爆発 (継続氷付着 & 星反応追撃)",
+        kind: "burst",
+        duration: 1.4,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        hits: [
+          { offset: 0.8, label: "氷爆発初撃", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 3.2, gauge: 1, icdGroup: "none" },
+        ],
+        offFields: [
+          {
+            id: "aethercryo-q-dot",
+            label: "氷爆発追撃",
+            startOffset: 2.0,
+            interval: 1.5,
+            count: 8,
+            hit: { label: "氷追撃", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 1.35, gauge: 1, icdGroup: "aethercryo-q" },
+          },
+        ],
+      },
+    },
+  },
+
+  // ===================== コロンビーナ (水 / 法器 / 月反応中核: Q月ダメ+40%・重力波追撃・基礎+7%) =====================
+  columbina: {
+    defaultMains: { sands: "hpPct", goblet: "hpPct", circlet: "cr" },
+    subStatPriority: ["cr", "cd", "hpPct", "er"],
+    passive: ({ stats }) => ({
+      cr: 15, // A1: 3スタックで会心率+15%
+      stellarBaseDmgBonus: Math.min(7, (stats.hp / 1000) * 0.2),
+    }),
+    comboOverrides: {
+      e: {
+        id: "e",
+        shortLabel: "E",
+        name: "潮汐の引力 (継続水追撃 + 月反応重力波×6 + 水粒子5)",
+        kind: "skill",
+        duration: 0.65,
+        cooldown: 17,
+        cdGroup: "skill",
+        particles: [{ offset: 0.4, element: "hydro", count: 5 }],
+        buffs: [
+          {
+            id: "columbina-moonsign",
+            label: "コロンビーナ: チーム月反応基礎ダメ+7%",
+            target: "party",
+            startOffset: 0.2,
+            duration: 20,
+            dynamic: ({ sourceStats }) => ({
+              stellarBaseDmgBonus: Math.min(7, (sourceStats.hp / 1000) * 0.2),
+            }),
+          },
+        ],
+        hits: [
+          { offset: 0.35, label: "引力初撃", category: "skill", element: "hydro", scaleStat: "hp", multiplier: 0.301, gauge: 1, icdGroup: "none" },
+        ],
+        offFields: [
+          {
+            id: "columbina-dot",
+            label: "潮汐DoT",
+            startOffset: 2.0,
+            interval: 2.0,
+            count: 9,
+            hit: { label: "潮汐水波", category: "skill", element: "hydro", scaleStat: "hp", multiplier: 0.1685, gauge: 1, icdGroup: "columbina-e" },
+          },
+          {
+            id: "columbina-lunar-wave",
+            label: "重力波 (月反応)",
+            startOffset: 2.5,
+            interval: 2.8,
+            count: 6,
+            hit: { label: "重力波 (月結晶/月感電)", category: "lunar", element: "hydro", scaleStat: "hp", multiplier: 0.1588, gauge: 0, icdGroup: "none", lunarType: "crystallize" },
+          },
+        ],
+      },
+      q: {
+        id: "q",
+        shortLabel: "Q",
+        name: "月の領域 (チーム月反応ダメ+40% + 58%HP)",
+        kind: "burst",
+        duration: 1.5,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        buffs: [
+          {
+            id: "columbina-q-lunar",
+            label: "コロンビーナQ: チーム月反応ダメ+40%",
+            target: "party",
+            startOffset: 0.5,
+            duration: 20,
+            stats: {
+              reactionDmgBonus: { lunarBloom: 40, lunarCharged: 40, lunarCrystallize: 40 },
+            },
+          },
+        ],
+        hits: [
+          { offset: 0.9, label: "月の領域", category: "burst", element: "hydro", scaleStat: "hp", multiplier: 0.5803, gauge: 2, icdGroup: "none" },
+        ],
+      },
+    },
+  },
+
+  // ===================== ラウマ (草 / 法器 / 草水耐性-25% + 月開花会心10/20 + Q実数加算 400%EM/500%EM) =====================
+  lauma: {
+    defaultMains: { sands: "em", goblet: "em", circlet: "em" },
+    subStatPriority: ["em", "er", "cr", "cd"],
+    comboOverrides: {
+      he: {
+        id: "he",
+        shortLabel: "hE",
+        name: "霜林の聖域 (草・水耐性-25% + 継続草追撃 + 草粒子5)",
+        kind: "skill",
+        duration: 0.85,
+        cooldown: 12,
+        cdGroup: "skill",
+        particles: [{ offset: 0.45, element: "dendro", count: 5 }],
+        buffs: [
+          {
+            id: "lauma-shred-a1",
+            label: "ラウマ: 草・水耐性-25% & 月開花会心+10%/+20%",
+            target: "party",
+            startOffset: 0.2,
+            duration: 18,
+            stats: {
+              resShred: { dendro: 25, hydro: 25 },
+              cr: 10,
+              cd: 20,
+            },
+          },
+        ],
+        hits: [
+          { offset: 0.4, label: "霜林長押し (月開花)", category: "lunar", element: "dendro", scaleStat: "em", multiplier: 2.8454, gauge: 1, icdGroup: "none", lunarType: "bloom" },
+        ],
+        offFields: [
+          {
+            id: "lauma-sanctuary",
+            label: "霜林の聖域",
+            startOffset: 2.0,
+            interval: 2.0,
+            count: 7,
+            hit: { label: "霜林追撃", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 1.728, emMultiplier: 3.456, gauge: 1, icdGroup: "lauma-e" },
+          },
+        ],
+      },
+      q: {
+        id: "q",
+        shortLabel: "Q",
+        name: "聖歌 (開花+500%EM & 月開花+400%EM 実数ダメージ加算)",
+        kind: "burst",
+        duration: 1.5,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        buffs: [
+          {
+            id: "lauma-q-flat",
+            label: "ラウマQ: 開花+500%EM / 月開花+400%EM 実数加算",
+            target: "party",
+            startOffset: 0.5,
+            duration: 18,
+            dynamic: ({ sourceStats }) => ({
+              flatDmg: {
+                bloom: sourceStats.em * 5.0,
+                lunarBloom: sourceStats.em * 4.0,
+              },
+            }),
+          },
+        ],
+        hits: [
+          { offset: 0.9, label: "聖歌発動", category: "burst", element: "dendro", scaleStat: "em", multiplier: 2.736, gauge: 1, icdGroup: "none", lunarType: "bloom" },
+        ],
+      },
+    },
+  },
+
+  // ===================== ネフェル (草 / 法器 / 月開花メインアタッカー: 重撃幻影連撃) =====================
+  nefer: {
+    defaultMains: { sands: "em", goblet: "em", circlet: "cd" },
+    subStatPriority: ["cr", "cd", "em", "atkPct"],
+    passive: ({ stats }) => ({
+      stellarBaseDmgBonus: Math.min(14, (stats.em / 100) * 1.4),
+      reactionDmgBonus: { lunarBloom: 30 },
+    }),
+    comboOverrides: {
+      e: {
+        id: "e",
+        shortLabel: "E",
+        name: "幻影展開 (草粒子4)",
+        kind: "skill",
+        duration: 0.55,
+        cooldown: 8,
+        cdGroup: "skill",
+        particles: [{ offset: 0.35, element: "dendro", count: 4 }],
+        hits: [
+          { offset: 0.3, label: "スキル展開", category: "skill", element: "dendro", scaleStat: "em", multiplier: 1.8, gauge: 1, icdGroup: "none" },
+        ],
+      },
+      mabo: {
+        id: "mabo",
+        shortLabel: "月開花連撃",
+        name: "幻影重撃 6連 (各3ヒット=18発 月開花ダメージ)",
+        kind: "charged",
+        duration: 7.2,
+        particles: [{ offset: 3.5, element: "dendro", count: 4 }],
+        hits: [
+          // 6回の特殊重撃 × 各3ヒット (月開花扱い, EM参照)
+          { offset: 0.5, label: "幻影重撃・本撃 (月開花)", category: "lunar", element: "dendro", scaleStat: "em", multiplier: 2.65, gauge: 1, icdGroup: "nefer-ca", hits: 6, hitInterval: 1.1, lunarType: "bloom" },
+          { offset: 0.7, label: "幻影重撃・追撃1 (月開花)", category: "lunar", element: "dendro", scaleStat: "em", multiplier: 2.15, gauge: 0, icdGroup: "none", hits: 6, hitInterval: 1.1, lunarType: "bloom" },
+          { offset: 0.9, label: "幻影重撃・追撃2 (月開花)", category: "lunar", element: "dendro", scaleStat: "em", multiplier: 2.15, gauge: 0, icdGroup: "none", hits: 6, hitInterval: 1.1, lunarType: "bloom" },
+        ],
+      },
+      q: {
+        id: "q",
+        shortLabel: "Q",
+        name: "元素爆発 (月開花大ダメージ)",
+        kind: "burst",
+        duration: 1.5,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        hits: [
+          { offset: 0.9, label: "爆発 (月開花)", category: "lunar", element: "dendro", scaleStat: "em", multiplier: 6.2, gauge: 2, icdGroup: "none", lunarType: "bloom" },
+        ],
+      },
+    },
+  },
+
+  // ===================== 茲白 (岩 / 片手剣 / 防御参照 月結晶メインアタッカー) =====================
+  zibai: {
+    defaultMains: { sands: "defPct", goblet: "defPct", circlet: "cd" },
+    subStatPriority: ["cr", "cd", "defPct", "em"],
+    passive: ({ stats, partyElements }) => {
+      const geos = Math.max(0, (partyElements ?? []).filter((e) => e === "geo").length - 1);
+      const hydros = (partyElements ?? []).filter((e) => e === "hydro").length;
+      return {
+        defPct: geos * 15,
+        em: hydros * 60,
+        stellarBaseDmgBonus: Math.min(14, (stats.def / 100) * 0.7),
+      };
+    },
+    comboOverrides: {
+      e_combo: {
+        id: "e_combo",
+        shortLabel: "E 連撃",
+        name: "月結晶剣舞 (防御参照 月結晶連撃×12 + 岩粒子5)",
+        kind: "skill",
+        duration: 8.2,
+        cooldown: 15,
+        cdGroup: "skill",
+        particles: [{ offset: 0.5, element: "geo", count: 5 }],
+        hits: [
+          { offset: 0.5, label: "月結晶剣撃", category: "lunar", element: "geo", scaleStat: "def", multiplier: 1.65, gauge: 1, icdGroup: "zibai-na", hits: 8, hitInterval: 0.85, lunarType: "crystallize" },
+          { offset: 1.7, label: "駿馬踏破 (月結晶+60%DEF)", category: "lunar", element: "geo", scaleStat: "def", multiplier: 2.85, gauge: 1, icdGroup: "none", hits: 4, hitInterval: 1.85, lunarType: "crystallize" },
+        ],
+      },
+      q: {
+        id: "q",
+        shortLabel: "Q",
+        name: "元素爆発 (月結晶2連撃)",
+        kind: "burst",
+        duration: 1.5,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        hits: [
+          { offset: 0.8, label: "爆発1段 (月結晶)", category: "lunar", element: "geo", scaleStat: "def", multiplier: 2.4, gauge: 1, icdGroup: "none", lunarType: "crystallize" },
+          { offset: 1.2, label: "爆発2段 (月結晶)", category: "lunar", element: "geo", scaleStat: "def", multiplier: 3.4, gauge: 1, icdGroup: "none", lunarType: "crystallize" },
+        ],
+      },
+    },
+  },
+
+  // ===================== イルーガ (岩 / 長柄 / 月結晶特化サポ: Q実数加算567%EM + 会心/熟知) =====================
+  illuga: {
+    defaultMains: { sands: "em", goblet: "em", circlet: "em" },
+    subStatPriority: ["em", "er", "cr", "cd"],
+    comboOverrides: {
+      e: {
+        id: "e",
+        shortLabel: "E",
+        name: "元素スキル (岩粒子4)",
+        kind: "skill",
+        duration: 0.6,
+        cooldown: 15,
+        cdGroup: "skill",
+        particles: [{ offset: 0.4, element: "geo", count: 4 }],
+        hits: [
+          { offset: 0.35, label: "イルーガ E", category: "skill", element: "geo", scaleStat: "em", multiplier: 8.6861, gauge: 1, icdGroup: "none" },
+        ],
+      },
+      q: {
+        id: "q",
+        shortLabel: "Q",
+        name: "元素爆発 (月結晶+567%EM実数加算 + 岩+84%EM + 会心/熟知配布)",
+        kind: "burst",
+        duration: 1.45,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        buffs: [
+          {
+            id: "illuga-q-lcr",
+            label: "イルーガQ+A1+A4: 月結晶実数加算567%EM & 会心/熟知配布",
+            target: "party",
+            startOffset: 0.4,
+            duration: 20,
+            dynamic: ({ sourceStats, sourceSlot }) => {
+              const isC6 = sourceSlot.constellation >= 6;
+              return {
+                flatDmg: {
+                  lunarCrystallize: sourceStats.em * (4.0666 + 1.6),
+                  geo: sourceStats.em * (0.6048 + 0.24),
+                },
+                cr: isC6 ? 10 : 5,
+                cd: isC6 ? 30 : 10,
+                em: isC6 ? 80 : 50,
+              };
+            },
+          },
+        ],
+        hits: [
+          { offset: 0.85, label: "イルーガ Q", category: "burst", element: "geo", scaleStat: "em", multiplier: 14.8896, gauge: 1, icdGroup: "none" },
+        ],
+      },
+    },
+  },
+
+  // ===================== リンネア (岩 / 弓 / A1岩耐性-30% + 基礎ダメ+14% + 月結晶720%DEF連撃) =====================
+  linnea: {
+    defaultMains: { sands: "defPct", goblet: "defPct", circlet: "cd" },
+    subStatPriority: ["cr", "cd", "defPct", "er"],
+    passive: ({ stats }) => ({
+      stellarBaseDmgBonus: Math.min(14, (stats.def / 100) * 0.7),
+      em: stats.def * 0.05,
+    }),
+    comboOverrides: {
+      e: {
+        id: "e",
+        shortLabel: "E",
+        name: "ルミ召喚 (岩耐性-30% + 基礎+14% + 月結晶ミリオン720%DEF×3 + 岩粒子4)",
+        kind: "skill",
+        duration: 0.65,
+        cooldown: 15,
+        cdGroup: "skill",
+        particles: [{ offset: 0.4, element: "geo", count: 4 }],
+        buffs: [
+          {
+            id: "linnea-a1-a4",
+            label: "リンネア: 岩耐性-30% & 熟知配布 & 月結晶基礎ダメ+14%",
+            target: "party",
+            startOffset: 0.2,
+            duration: 20,
+            dynamic: ({ sourceStats }) => ({
+              resShred: { geo: 30 },
+              em: Math.round(sourceStats.def * 0.05),
+              stellarBaseDmgBonus: Math.min(14, (sourceStats.def / 100) * 0.7),
+            }),
+          },
+        ],
+        hits: [
+          { offset: 0.35, label: "ルミ強打", category: "skill", element: "geo", scaleStat: "def", multiplier: 1.728, gauge: 1, icdGroup: "none" },
+        ],
+        offFields: [
+          {
+            id: "linnea-lumi-lcr",
+            label: "ルミ・ミリオン (月結晶)",
+            startOffset: 2.2,
+            interval: 4.0,
+            count: 4,
+            hit: { label: "ルミ・ミリオン (月結晶)", category: "lunar", element: "geo", scaleStat: "def", multiplier: 3.6, gauge: 1, icdGroup: "none", lunarType: "crystallize" },
+          },
+        ],
+      },
+      q: {
+        id: "q",
+        shortLabel: "Q",
+        name: "元素爆発 (全体回復 & 防御参照支援)",
+        kind: "burst",
+        duration: 1.4,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        hits: [
+          { offset: 0.8, label: "リンネア Q", category: "burst", element: "geo", scaleStat: "def", multiplier: 2.88, gauge: 1, icdGroup: "none" },
+        ],
+      },
+    },
+  },
+
+  // ===================== フリンズ (雷 / 長柄 / 月感電メイン: 特殊爆発シンフォニー連発 + 基礎+14%) =====================
+  flins: {
+    passive: ({ stats }) => ({
+      stellarBaseDmgBonus: Math.min(14, (stats.atk / 100) * 0.7),
+      reactionDmgBonus: { lunarCharged: 20 }, // A1
+      em: Math.min(160, stats.atk * 0.08), // A4
+    }),
+    comboOverrides: {
+      e_q_combo: {
+        id: "e_q_combo",
+        shortLabel: "E sQ連撃",
+        name: "北国の嵐 (強化通常 + 特殊爆発シンフォニー×3 月感電 + 雷粒子6)",
+        kind: "special",
+        duration: 8.6,
+        cooldown: 16,
+        cdGroup: "skill",
+        usesBurstEnergy: true,
+        particles: [
+          { offset: 0.5, element: "electro", count: 3 },
+          { offset: 4.5, element: "electro", count: 3 },
+        ],
+        hits: [
+          { offset: 0.45, label: "スキル突進", category: "skill", element: "electro", scaleStat: "atk", multiplier: 3.2112, gauge: 1, icdGroup: "none" },
+          // 1回目の特殊爆発シンフォニー (128.6% + 追加187.1%, 月感電係数3.0x!)
+          { offset: 1.3, label: "雷鳴交響曲 (月感電)", category: "lunar", element: "electro", scaleStat: "atk", multiplier: 1.2862, gauge: 1, icdGroup: "none", lunarType: "charged" },
+          { offset: 1.55, label: "雷鳴交響曲・追加 (月感電)", category: "lunar", element: "electro", scaleStat: "atk", multiplier: 1.8709, gauge: 0, icdGroup: "none", lunarType: "charged" },
+          // 雷通常連撃
+          { offset: 2.2, label: "強化通常連撃", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.6, gauge: 1, icdGroup: "flins-na", hits: 6, hitInterval: 0.42 },
+          // 2回目の特殊爆発シンフォニー (月感電係数3.0x!)
+          { offset: 4.8, label: "雷鳴交響曲 (月感電)", category: "lunar", element: "electro", scaleStat: "atk", multiplier: 1.2862, gauge: 1, icdGroup: "none", lunarType: "charged" },
+          { offset: 5.05, label: "雷鳴交響曲・追加 (月感電)", category: "lunar", element: "electro", scaleStat: "atk", multiplier: 1.8709, gauge: 0, icdGroup: "none", lunarType: "charged" },
+          // 通常連撃2
+          { offset: 5.7, label: "強化通常連撃2", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.6, gauge: 1, icdGroup: "flins-na", hits: 5, hitInterval: 0.42 },
+          // 3回目の締めシンフォニー (月感電)
+          { offset: 7.9, label: "雷鳴交響曲・終 (月感電)", category: "lunar", element: "electro", scaleStat: "atk", multiplier: 1.2862, gauge: 1, icdGroup: "none", lunarType: "charged" },
+          { offset: 8.15, label: "雷鳴交響曲・終追加 (月感電)", category: "lunar", element: "electro", scaleStat: "atk", multiplier: 1.8709, gauge: 0, icdGroup: "none", lunarType: "charged" },
+        ],
+      },
+    },
+  },
+
+  // ===================== イネファ (雷 / 長柄 / A1月感電追撃65%×10 + A4熟知配布 + 基礎+14%) =====================
+  ineffa: {
+    passive: ({ stats }) => ({
+      stellarBaseDmgBonus: Math.min(14, (stats.atk / 100) * 0.7),
+    }),
+    comboOverrides: {
+      e: {
+        id: "e",
+        shortLabel: "E",
+        name: "ビルギッタ展開 (継続雷173% + A1月感電65%×10 + 雷粒子5)",
+        kind: "skill",
+        duration: 0.65,
+        cooldown: 16,
+        cdGroup: "skill",
+        particles: [{ offset: 0.4, element: "electro", count: 5 }],
+        buffs: [
+          {
+            id: "ineffa-moonsign",
+            label: "イネファ: チーム月感電基礎ダメ+14%",
+            target: "party",
+            startOffset: 0.2,
+            duration: 20,
+            dynamic: ({ sourceStats }) => ({
+              stellarBaseDmgBonus: Math.min(14, (sourceStats.atk / 100) * 0.7),
+            }),
+          },
+        ],
+        hits: [
+          { offset: 0.35, label: "スキル初撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.5552, gauge: 1, icdGroup: "none" },
+        ],
+        offFields: [
+          {
+            id: "ineffa-dot",
+            label: "ビルギッタ雷撃",
+            startOffset: 2.0,
+            interval: 2.0,
+            count: 9,
+            hit: { label: "ビルギッタ雷撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.728, gauge: 1, icdGroup: "ineffa-e" },
+          },
+          {
+            id: "ineffa-a1-lc",
+            label: "A1 過電流 (月感電)",
+            startOffset: 2.1,
+            interval: 2.0,
+            count: 9,
+            hit: { label: "A1 過電流 (月感電)", category: "lunar", element: "electro", scaleStat: "atk", multiplier: 0.65, gauge: 0, icdGroup: "none", lunarType: "charged" },
+          },
+        ],
+      },
+      q: {
+        id: "q",
+        shortLabel: "Q",
+        name: "元素爆発 (1218%雷 + A4チーム熟知6%ATK配布)",
+        kind: "burst",
+        duration: 1.5,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        buffs: [
+          {
+            id: "ineffa-a4-em",
+            label: "イネファA4: チーム熟知配布 (6% ATK)",
+            target: "party",
+            startOffset: 0.5,
+            duration: 20,
+            dynamic: ({ sourceStats }) => ({ em: Math.round(sourceStats.atk * 0.06) }),
+          },
+        ],
+        hits: [
+          { offset: 0.9, label: "爆発雷撃", category: "burst", element: "electro", scaleStat: "atk", multiplier: 12.1824, gauge: 2, icdGroup: "none" },
+        ],
+      },
+    },
+  },
+};

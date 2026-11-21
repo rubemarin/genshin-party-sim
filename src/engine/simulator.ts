@@ -624,13 +624,20 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       hasStellar: hasStellarConduct || hasStellarSwirl,
       evaluateScore: (stats) => {
         // ステータス参照型サポートは主要参照ステを優先
-        if (char.id === "vodyanitsa") {
-          return Math.min(65000, stats.hp) * 12 + stats.hp * 0.5;
+        if (char.id === "vodyanitsa" || char.id === "nilou") {
+          return Math.min(74444, stats.hp) * 12 + stats.hp * 0.5;
         }
-        if (char.id === "xianyun" || char.id === "shenhe") {
+        if (char.id === "xianyun" || char.id === "shenhe" || char.id === "prune") {
           return Math.min(4500, stats.atk) * 15 + stats.atk * 0.5;
         }
-        if (char.id === "citlali" || char.id === "sucrose" || char.id === "kazuha") {
+        if (
+          char.id === "citlali" ||
+          char.id === "sucrose" ||
+          char.id === "kazuha" ||
+          char.id === "lauma" ||
+          char.id === "illuga" ||
+          char.id === "mizuki"
+        ) {
           return stats.em * 10 + stats.atk * 0.2;
         }
         if (myHits.length === 0) {
@@ -640,16 +647,22 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         const emptyBuff = createEmptyStatBlock();
         // 溶解・蒸発メインアタッカーは一定割合の増幅反応を織り込んでEMサブステを適正配分
         const canMelt = char.element === "pyro" && hasCryo;
+        const canRevMelt = char.element === "cryo" && hasPyro;
         const canVape = char.element === "pyro" && hasHydro;
+        const canFwdVape = char.element === "hydro" && hasPyro && char.id === "mualani";
         let total = 0;
         for (let i = 0; i < myHits.length; i++) {
           const sh = myHits[i];
           const fakeAura =
             canMelt && i % 2 === 0
-              ? { applied: true, reaction: "melt" as const, amplifyingMult: 2.0 }
-              : canVape && i % 2 === 0
-                ? { applied: true, reaction: "vaporize" as const, amplifyingMult: 1.5 }
-                : { applied: false };
+              ? { applied: true, reaction: "melt" as const, ampMultiplier: 2.0 }
+              : canFwdVape
+                ? { applied: true, reaction: "vaporize" as const, ampMultiplier: 2.0 }
+                : canVape && i % 2 === 0
+                  ? { applied: true, reaction: "vaporize" as const, ampMultiplier: 1.5 }
+                  : canRevMelt && i % 2 === 0
+                    ? { applied: true, reaction: "melt" as const, ampMultiplier: 1.5 }
+                    : { applied: false };
           const out = computeHitDamage({
             hit: sh.hit,
             stats,

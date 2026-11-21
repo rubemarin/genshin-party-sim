@@ -1,4 +1,6 @@
 import type { CharacterDef, ComboActionDef, ElementType } from "../../types/sim";
+import { DPS_CHARACTER_OVERRIDES } from "./overrides_dps";
+import { REACTION_CHARACTER_OVERRIDES } from "./overrides_reactions";
 
 export interface CharacterOverride {
   passive?: CharacterDef["passive"];
@@ -105,9 +107,10 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
             duration: 20,
             dynamic: ({ sourceStats }) => {
               const flat = Math.max(0, Math.min(3500, ((sourceStats.hp - 40000) * 140) / 1000));
+              const flatSSw = Math.max(0, Math.min(6500, ((sourceStats.hp - 40000) * 260) / 1000));
               return {
-                resShred: { hydro: 30, cryo: 30 },
-                flatDmg: { cryo: flat, hydro: flat },
+                resShred: { hydro: 30, cryo: 30, anemo: 35 },
+                flatDmg: { cryo: flat, hydro: flat, stellarSwirl: flatSSw },
               };
             },
           },
@@ -452,7 +455,7 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       e: {
         id: "e",
         shortLabel: "E",
-        name: "名を呼ぶ刻 (焚曜の輪 + 炎粒子5)",
+        name: "名を呼ぶ刻 (焚曜の輪 2s毎炎追撃 + 炎粒子5)",
         kind: "skill",
         duration: 0.65,
         cooldown: 15,
@@ -460,6 +463,16 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
         particles: [{ offset: 0.4, element: "pyro", count: 5 }],
         hits: [
           { offset: 0.35, label: "焚曜の輪 初撃", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.3392, gauge: 1, icdGroup: "none" },
+        ],
+        offFields: [
+          {
+            id: "mavuika-ring",
+            label: "焚曜の輪",
+            startOffset: 2.2,
+            interval: 2.0,
+            count: 6,
+            hit: { label: "焚曜の輪 追撃", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 2.304, gauge: 1, icdGroup: "none" },
+          },
         ],
       },
       q_c8: {
@@ -478,6 +491,17 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
             startOffset: 1.5,
             duration: 18,
             stats: { dmgBonus: { all: 30 } },
+          },
+        ],
+        // 双駆輪切替で裏の焚曜の輪を停止（シトラリの氷を邪魔しない本家仕様）
+        offFields: [
+          {
+            id: "mavuika-ring",
+            label: "双駆輪切替",
+            startOffset: 0.1,
+            interval: 1,
+            count: 0,
+            hit: { label: "停止", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 0, gauge: 0 },
           },
         ],
         hits: [
@@ -1044,9 +1068,15 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
   },
 };
 
+export const ALL_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
+  ...CHARACTER_OVERRIDES,
+  ...REACTION_CHARACTER_OVERRIDES,
+  ...DPS_CHARACTER_OVERRIDES,
+};
+
 export function applyCharacterOverrides(chars: CharacterDef[]): CharacterDef[] {
   return chars.map((ch) => {
-    const ov = CHARACTER_OVERRIDES[ch.id];
+    const ov = ALL_CHARACTER_OVERRIDES[ch.id];
     if (!ov) return ch;
     const combos = ov.comboOverrides
       ? ch.combos.map((c) => ov.comboOverrides![c.id] ?? c)
