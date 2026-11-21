@@ -483,6 +483,36 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           target: "self",
           label: `${char.name} 帷の間の夜曲`,
         });
+      } else if (wid === "bloodsoakedruins") {
+        energyEvents.push({
+          time: rotStart + rotDur * 0.55,
+          kind: "flat",
+          slotIndex: sIdx,
+          activeSlot: sIdx,
+          flatAmount: 12 + (ref - 1),
+          target: "self",
+          label: `${char.name} 血染めの荒れ地`,
+        });
+      } else if (wid === "songofthevigil") {
+        energyEvents.push({
+          time: rotStart + rotDur * 0.5,
+          kind: "flat",
+          slotIndex: sIdx,
+          activeSlot: sIdx,
+          flatAmount: (3 + ref) * 2,
+          target: "self",
+          label: `${char.name} 武器エネルギー回復`,
+        });
+      } else if (wid === "frostbreath") {
+        energyEvents.push({
+          time: rotStart + rotDur * 0.5,
+          kind: "flat",
+          slotIndex: sIdx,
+          activeSlot: sIdx,
+          flatAmount: 4.5 + ref * 1.5,
+          target: "party",
+          label: `${char.name} 全体エネルギー回復`,
+        });
       }
     });
 
@@ -636,7 +666,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           char.id === "kazuha" ||
           char.id === "lauma" ||
           char.id === "illuga" ||
-          char.id === "mizuki"
+          char.id === "mizuki" ||
+          (char.id === "kokomi" && artifacts[slotIdx].id === "flowerofparadiselost")
         ) {
           return stats.em * 10 + stats.atk * 0.2;
         }
@@ -686,9 +717,14 @@ export function runSimulation(input: SimulationInput): SimulationResult {
   // =========================================================================
   // Pass 3: 本番タイムライン実行（元素付着・反応・動的バフ・ダメージ確定）
   // =========================================================================
+  const hasLunarCharged = chars.some((c) =>
+    c.id === "flins" || c.id === "ineffa" || c.id === "columbina",
+  ) && partyElements.includes("hydro") && partyElements.includes("electro");
+
   const auraEngine = new AuraEngine({
     hasStellarConduct,
     hasStellarSwirl,
+    hasLunarCharged,
     bossMode: settings.bossMode,
   });
 
@@ -718,26 +754,32 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       icdGroup: sh.hit.icdGroup,
     });
 
-    // 翠緑の影4セット: 拡散発動で対象元素耐性-40% (10秒)
+    // 翠緑の影4セット: 拡散発動で対象元素耐性-40% (10秒, 感電共存時は水・雷の二重拡散対応)
     if (
       auraRes.swirlElement &&
       artifacts[slotIdx].id === "viridescentvenerer"
     ) {
-      dynamicRuntimeBuffs.push({
-        id: `vv:${auraRes.swirlElement}:${sh.time.toFixed(2)}`,
-        sourceSlot: slotIdx,
-        target: "party",
-        start: sh.time,
-        end: sh.time + 10,
-        spec: {
-          id: `vv-${auraRes.swirlElement}`,
-          label: `翠緑4 (${auraRes.swirlElement}耐性-40%)`,
+      const swirlEls: ElementType[] = [auraRes.swirlElement];
+      if (auraRes.extraSwirlElement && auraRes.extraSwirlElement !== auraRes.swirlElement) {
+        swirlEls.push(auraRes.extraSwirlElement);
+      }
+      for (const swEl of swirlEls) {
+        dynamicRuntimeBuffs.push({
+          id: `vv:${swEl}:${sh.time.toFixed(2)}`,
+          sourceSlot: slotIdx,
           target: "party",
-          startOffset: 0,
-          duration: 10,
-          stats: { resShred: { [auraRes.swirlElement]: 40 } },
-        },
-      });
+          start: sh.time,
+          end: sh.time + 10,
+          spec: {
+            id: `vv-${swEl}`,
+            label: `翠緑4 (${swEl}耐性-40%)`,
+            target: "party",
+            startOffset: 0,
+            duration: 10,
+            stats: { resShred: { [swEl]: 40 } },
+          },
+        });
+      }
     }
 
     // 万葉A4: 拡散発動で熟知1あたり0.04%の元素ダメバフ (8秒)

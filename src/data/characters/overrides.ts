@@ -863,8 +863,17 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
     },
   },
 
-  // ===================== ドゥリン (炎 / 片手剣 / E固定エネ+33 + 白龍20連追撃 + A4 1.75x + 耐性-20〜35%) =====================
+  // ===================== ドゥリン (炎 / 片手剣 / E固定エネ+33 + 白龍20連追撃 + A4 1.75x + 耐性-20〜35% / 黒龍増幅+70%) =====================
   durin: {
+    passive: ({ partySlots, partyElements }) => {
+      const hexIds = new Set(["durin", "nicole", "varka", "klee", "albedo", "mona", "fischl", "sucrose", "razor", "venti", "lohen", "prune"]);
+      const hexCnt = partySlots.filter((s) => hexIds.has(s.charId)).length;
+      const isBlackMode = (partyElements ?? []).includes("cryo") || (partyElements ?? []).includes("hydro");
+      const ampBonus = isBlackMode ? (hexCnt >= 2 ? 70 : 40) : 0;
+      return {
+        reactionDmgBonus: ampBonus > 0 ? { melt: ampBonus, vaporize: ampBonus } : {},
+      };
+    },
     comboOverrides: {
       e: {
         id: "e",
@@ -963,17 +972,38 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
     },
   },
 
-  // ===================== フィッシュル (雷 / 弓 / オズ12連 + A4断罪の雷影 + C6追撃) =====================
+  // ===================== フィッシュル (雷 / 弓 / オズ12連 + A4断罪の雷影 + 魔導2人: 攻撃+45% & 熟知+180) =====================
   fischl: {
     comboOverrides: {
       e: {
         id: "e",
         shortLabel: "E",
-        name: "夜巡りの翼 (オズ12連 + A4落雷80%×10 + C6追撃)",
+        name: "夜巡りの翼 (オズ12連 + A4落雷80%×10 + 魔導2人バフ)",
         kind: "skill",
         duration: 0.55,
         cooldown: 12,
         cdGroup: "skill",
+        buffs: [
+          {
+            id: "fischl-hexerei-buff",
+            label: "フィッシュル魔導共鳴 (過負荷攻撃+22.5〜45% / 感電熟知+90〜180)",
+            target: "active",
+            startOffset: 0.3,
+            duration: 14,
+            dynamic: ({ sourceSlot, partySlots, partyElements }) => {
+              const hexIds = new Set(["durin", "nicole", "varka", "klee", "albedo", "mona", "fischl", "sucrose", "razor", "venti", "lohen", "prune"]);
+              const hexCnt = partySlots.filter((s) => hexIds.has(s.charId)).length;
+              if (hexCnt < 2) return {};
+              const mult = sourceSlot.constellation >= 6 ? 2.0 : 1.0;
+              const hasPyro = (partyElements ?? []).includes("pyro");
+              const hasHydro = (partyElements ?? []).includes("hydro");
+              return {
+                atkPct: hasPyro ? 22.5 * mult : 0,
+                em: hasHydro ? 90 * mult : 0,
+              };
+            },
+          },
+        ],
         hits: [
           { offset: 0.3, label: "オズ召喚", category: "skill", element: "electro", scaleStat: "atk", multiplier: 2.0772, gauge: 1, icdGroup: "none" },
         ],
@@ -1034,13 +1064,13 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
     },
   },
 
-  // ===================== モナ (水 / 法器 / Q星異 全ダメ+60% & C4会心率+15%) =====================
+  // ===================== モナ (水 / 法器 / Q星異 全ダメ+60% & 魔導延長14s・蒸発+15% & C2熟知+80 & C4率15/ダメ15) =====================
   mona: {
     comboOverrides: {
       q: {
         id: "q",
         shortLabel: "Q",
-        name: "星命定軌 (星異: チーム全ダメ+60% / C4会心率+15%)",
+        name: "星命定軌 (星異+60% 魔導延長14s / C2熟知+80 / C4率+15%ダメ+15%)",
         kind: "burst",
         duration: 1.85,
         cooldown: 15,
@@ -1049,15 +1079,25 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
         buffs: [
           {
             id: "mona-omen",
-            label: "モナQ 星異 (チーム全ダメ+60% & C4会心率+15%)",
+            label: "モナQ 星異+60% & 魔導強化 (延長14s・蒸発+15%) & C2/C4",
             target: "party",
             startOffset: 1.2,
-            duration: 9,
-            dynamic: ({ sourceSlot }) => ({
-              dmgBonus: { all: 60 },
-              cr: sourceSlot.constellation >= 4 ? 15 : 0,
-              reactionDmgBonus: sourceSlot.constellation >= 1 ? { vaporize: 15, electroCharged: 15, swirl: 15 } : {},
-            }),
+            duration: 14,
+            dynamic: ({ sourceSlot, partySlots }) => {
+              const hexIds = new Set(["durin", "nicole", "varka", "klee", "albedo", "mona", "fischl", "sucrose", "razor", "venti", "lohen", "prune"]);
+              const isHex = partySlots.filter((s) => hexIds.has(s.charId)).length >= 2;
+              return {
+                dmgBonus: { all: 60 },
+                cr: sourceSlot.constellation >= 4 ? 15 : 0,
+                cd: sourceSlot.constellation >= 4 && isHex ? 15 : 0,
+                em: sourceSlot.constellation >= 2 ? 80 : 0,
+                reactionDmgBonus: {
+                  vaporize: (sourceSlot.constellation >= 1 ? 15 : 0) + (isHex ? 15 : 0),
+                  electroCharged: sourceSlot.constellation >= 1 ? 15 : 0,
+                  swirl: sourceSlot.constellation >= 1 ? 15 : 0,
+                },
+              };
+            },
           },
         ],
         hits: [

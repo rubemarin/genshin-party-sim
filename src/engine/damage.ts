@@ -345,49 +345,80 @@ export function computeHitDamage(params: {
   let minDmg = nonCrit;
   let maxDmg = nonCrit * critMax;
 
-  // 付随する固定値反応（超開花・過負荷・感電・拡散・超電導・開花）
+  // 付随する固定値反応（超開花・過負荷・感電・月感電雷雲・拡散・超電導・開花）
   let transNote = "";
   if (auraRes.transformative) {
     const tType = auraRes.transformative;
-    const multMap: Partial<Record<ReactionType, number>> = {
-      superconduct: 0.5,
-      swirl: 0.6,
-      electroCharged: 1.2,
-      overload: 2.0,
-      bloom: 2.0,
-      hyperbloom: 3.0,
-      burgeon: 3.0,
-    };
-    const rMult = multMap[tType] ?? 0;
-    if (rMult > 0) {
-      const emBonus = (16 * em) / (em + 2000);
+    if (tType === "lunarCharged") {
+      // KQMsim (lunarcharged.go / reaction.go): 月感電雷雲反応ダメージ (会心あり・防御無視・係数1.8x相当の個人+チーム寄与平均)
+      const emBonus = (6 * em) / (em + 2000);
       const rBonus =
-        (stats.reactionDmgBonus[tType] ?? 0) / 100 +
-        (activeBuff.reactionDmgBonus[tType] ?? 0) / 100;
-      const transEl: ElementType =
-        tType === "swirl"
-          ? auraRes.swirlElement ?? "anemo"
-          : tType === "hyperbloom" || tType === "burgeon" || tType === "bloom"
-            ? "dendro"
-            : tType === "overload"
-              ? "pyro"
-              : tType === "superconduct"
-                ? "cryo"
-                : "electro";
-      const transRes = calcResistanceMult(
-        enemyBaseRes -
-          (activeBuff.resShred.all ?? 0) -
-          (activeBuff.resShred[transEl] ?? 0),
+        ((stats.reactionDmgBonus.lunarCharged ?? 0) +
+          (activeBuff.reactionDmgBonus.lunarCharged ?? 0) +
+          stats.stellarDmgBonus +
+          activeBuff.stellarDmgBonus) /
+        100;
+      const baseDmgB = (stats.stellarBaseDmgBonus + activeBuff.stellarBaseDmgBonus) / 100;
+      const lcRes = calcResistanceMult(
+        enemyBaseRes - (activeBuff.resShred.all ?? 0) - (activeBuff.resShred.electro ?? 0),
       );
-      const transFlat =
-        (stats.flatDmg?.[tType] ?? 0) + (activeBuff.flatDmg?.[tType] ?? 0);
+      const lcCd = cdBase + stats.stellarCdBonus + activeBuff.stellarCdBonus;
+      const lcCrit = 1 + (cr / 100) * (lcCd / 100);
       const transDmg =
-        (LEVEL_MULTIPLIER_90 * rMult * (1 + emBonus + rBonus) + transFlat) *
-        transRes;
+        LEVEL_MULTIPLIER_90 *
+        1.8 *
+        (1 + baseDmgB) *
+        (1 + emBonus + rBonus) *
+        lcCrit *
+        lcRes;
       expectedDmg += transDmg;
-      minDmg += transDmg;
-      maxDmg += transDmg;
-      transNote = ` + 反応(${Math.round(transDmg)})`;
+      minDmg += transDmg / Math.max(1, lcCrit);
+      maxDmg += (transDmg / Math.max(1, lcCrit)) * (1 + lcCd / 100);
+      transNote = ` + 月感電雷雲(${Math.round(transDmg)})`;
+    } else {
+      const multMap: Partial<Record<ReactionType, number>> = {
+        superconduct: 0.5,
+        swirl: 0.6,
+        electroCharged: 1.2,
+        overload: 2.0,
+        bloom: 2.0,
+        hyperbloom: 3.0,
+        burgeon: 3.0,
+      };
+      const rMult = multMap[tType] ?? 0;
+      if (rMult > 0) {
+        const emBonus = (16 * em) / (em + 2000);
+        const rBonus =
+          (stats.reactionDmgBonus[tType] ?? 0) / 100 +
+          (activeBuff.reactionDmgBonus[tType] ?? 0) / 100;
+        const transEl: ElementType =
+          tType === "swirl"
+            ? auraRes.swirlElement ?? "anemo"
+            : tType === "hyperbloom" || tType === "burgeon" || tType === "bloom"
+              ? "dendro"
+              : tType === "overload"
+                ? "pyro"
+                : tType === "superconduct"
+                  ? "cryo"
+                  : "electro";
+        const transRes = calcResistanceMult(
+          enemyBaseRes -
+            (activeBuff.resShred.all ?? 0) -
+            (activeBuff.resShred[transEl] ?? 0),
+        );
+        const transFlat =
+          (stats.flatDmg?.[tType] ?? 0) + (activeBuff.flatDmg?.[tType] ?? 0);
+        // ラウマA1 (開花会心率+15%, 会心ダメ100% -> 期待値1.15x)
+        const bloomCritMult = tType === "bloom" && transFlat > 0 ? 1.15 : 1.0;
+        const transDmg =
+          (LEVEL_MULTIPLIER_90 * rMult * (1 + emBonus + rBonus) + transFlat) *
+          bloomCritMult *
+          transRes;
+        expectedDmg += transDmg;
+        minDmg += transDmg;
+        maxDmg += transDmg * (bloomCritMult > 1 ? 2.0 : 1.0);
+        transNote = ` + 反応(${Math.round(transDmg)})`;
+      }
     }
   }
 

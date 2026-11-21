@@ -18,11 +18,14 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
         buffs: [
           {
             id: "danika-a1-shred",
-            label: "ダニカA1: 氷・雷耐性-30% (星電導)",
+            label: "ダニカA1: 氷・雷耐性-30% & 星電導基礎ダメ+14%",
             target: "party",
             startOffset: 0.2,
             duration: 20,
-            stats: { resShred: { cryo: 30, electro: 30 } },
+            dynamic: ({ sourceStats }) => ({
+              resShred: { cryo: 30, electro: 30 },
+              stellarBaseDmgBonus: Math.min(14, Math.floor((sourceStats.atk / 100) * 0.7 * 100) / 100),
+            }),
           },
           {
             id: "danika-a4-self",
@@ -273,19 +276,36 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
     },
   },
 
-  // ===================== ミティヤ (雷 / 法器 / プリズムシャード連撃 + 爆発1201%EM加算) =====================
+  // ===================== ミティヤ (雷 / 法器 / 熟知参照プリズム星電導連撃 + 基礎ダメ+14% + 爆発1201%EM) =====================
   mitya: {
-    passive: () => ({ cr: 15 }),
+    defaultMains: { sands: "em", goblet: "em", circlet: "cd" },
+    subStatPriority: ["cr", "cd", "em", "atkPct"],
+    passive: ({ stats }) => ({
+      cr: 15,
+      stellarBaseDmgBonus: Math.min(14, stats.em * 0.028),
+    }),
     comboOverrides: {
       e: {
         id: "e",
         shortLabel: "E",
-        name: "プリズム展開 (雷粒子5 + プリズムパルス)",
+        name: "プリズム展開 (雷粒子5 + チーム星電導基礎+14% + パルス)",
         kind: "skill",
         duration: 0.6,
         cooldown: 12,
         cdGroup: "skill",
         particles: [{ offset: 0.4, element: "electro", count: 5 }],
+        buffs: [
+          {
+            id: "mitya-stellar-base",
+            label: "ミティヤ: チーム星電導基礎ダメ+14%",
+            target: "party",
+            startOffset: 0.2,
+            duration: 20,
+            dynamic: ({ sourceStats }) => ({
+              stellarBaseDmgBonus: Math.min(14, sourceStats.em * 0.028),
+            }),
+          },
+        ],
         hits: [
           { offset: 0.35, label: "スキル長押し", category: "skill", element: "electro", scaleStat: "atk", multiplier: 2.3328, gauge: 1, icdGroup: "none" },
         ],
@@ -316,12 +336,13 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       "3ca": {
         id: "3ca",
         shortLabel: "3CA",
-        name: "プリズムサージ & シャード連撃 (星電導連発)",
+        name: "プリズム重撃連撃 (熟知参照403%×12発 星電導)",
         kind: "charged",
         duration: 6.2,
         hits: [
-          { offset: 0.6, label: "プリズムサージ", category: "charged", element: "electro", scaleStat: "atk", multiplier: 1.44, gauge: 1, icdGroup: "none", hits: 3, hitInterval: 1.8 },
-          { offset: 0.9, label: "プリズムシャード (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.656, gauge: 1, icdGroup: "mitya-ca", hits: 9, hitInterval: 0.6, stellarType: "conduct" },
+          { offset: 0.6, label: "プリズム重撃", category: "charged", element: "electro", scaleStat: "atk", multiplier: 3.024, gauge: 1, icdGroup: "none", hits: 3, hitInterval: 1.8 },
+          // mitya/prism.go: UseEM: true (熟知参照 星電導 403.2% × 12〜14発)
+          { offset: 0.85, label: "プリズムシャード (星電導/EM)", category: "stellarConduct", element: "electro", scaleStat: "em", multiplier: 4.032, gauge: 1, icdGroup: "mitya-ca", hits: 12, hitInterval: 0.46, stellarType: "conduct" },
         ],
       },
     },

@@ -80,9 +80,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/tulaytullahsremembrance.png",
     baseAtk: 674,
     subStat: { type: "cd", value: 44.1 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 20, 40), dmgBonus: { all: rScale(r, 16, 32) } }),
+    passiveStats: (r) => ({ dmgBonus: { normal: rScale(r, 48, 96) } }),
     
-    description: "★5 基礎攻撃力674 / サブ:cd 44.1",
+    description: "★5 基礎攻撃力674 / サブ:cd 44.1 / 通常ダメ+48%・攻撃速度+10%",
   },
   {
     id: "balladofthefjords",
@@ -197,8 +197,9 @@ export const WEAPONS: WeaponDef[] = [
     baseAtk: 542,
     subStat: { type: "em", value: 264.61 },
     passiveStats: (r, { element }) => ({ em: rScale(r, 32, 64), dmgBonus: { [element]: rScale(r, 20, 44) } }),
+    teamBuff: (r) => ({ em: rScale(r, 40, 48) }),
     
-    description: "★5 基礎攻撃力542 / サブ:em 264.61",
+    description: "★5 基礎攻撃力542 / サブ:em 264.61 / チーム熟知+40",
   },
   {
     id: "athousandblazingsuns",
@@ -419,9 +420,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/nocturnescurtaincall.png",
     baseAtk: 355,
     subStat: { type: "cd", value: 88.2 },
-    passiveStats: (r) => ({ hpPct: rScale(r, 24, 48), reactionDmgBonus: { lunarBloom: rScale(r, 30, 60), lunarCharged: rScale(r, 30, 60), lunarCrystallize: rScale(r, 30, 60) } }),
+    passiveStats: (r) => ({ hpPct: rScale(r, 24, 48), stellarCdBonus: rScale(r, 60, 140) }),
     
-    description: "★5 基礎攻撃力355 / サブ:cd 88.2",
+    description: "★5 基礎攻撃力355 / サブ:cd 88.2 / HP+24%・月反応会心ダメ+60%・エネ回復+14",
   },
   {
     id: "slingshot",
@@ -445,9 +446,10 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/wanderingevenstar.webp",
     baseAtk: 510,
     subStat: { type: "em", value: 165.38 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 12, 24), dmgBonus: { all: rScale(r, 10, 20) } }),
+    passiveStats: (r) => ({ atkFlat: rScale(r, 210, 420) }),
+    teamBuff: (r) => ({ atkFlat: rScale(r, 65, 130) }),
     
-    description: "★4 基礎攻撃力510 / サブ:em 165.38",
+    description: "★4 基礎攻撃力510 / サブ:em 165.38 / 熟知参照チーム攻撃力配布",
   },
   {
     id: "newbough",
@@ -549,9 +551,16 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/disasterandremorse.webp",
     baseAtk: 674,
     subStat: { type: "cr", value: 22.05 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 20, 40), dmgBonus: { all: rScale(r, 16, 32) } }),
+    passiveStats: (r) => ({
+      dmgBonus: {
+        normal: rScale(r, 60, 120),
+        charged: rScale(r, 60, 120),
+        skill: rScale(r, 60, 120),
+        burst: rScale(r, 60, 120),
+      },
+    }),
     
-    description: "★5 基礎攻撃力674 / サブ:cr 22.05",
+    description: "★5 基礎攻撃力674 / サブ:cr 22.05 / 通常・重撃・スキル・爆発ダメ+40〜70%",
   },
   {
     id: "scionoftheblazingsun",
@@ -601,9 +610,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/gestofthemightywolf.webp",
     baseAtk: 608,
     subStat: { type: "cr", value: 33.08 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 28, 56), dmgBonus: { all: rScale(r, 32, 64) } }),
+    passiveStats: (r) => ({ dmgBonus: { all: rScale(r, 30, 62) }, cd: rScale(r, 30, 62) }),
     
-    description: "★5 基礎攻撃力608 / サブ:cr 33.08",
+    description: "★5 基礎攻撃力608 / サブ:cr 33.08 / 4層 全ダメ+30%・魔導会心ダメ+30%・攻撃速度+10%",
   },
   {
     id: "wolffang",
@@ -678,9 +687,10 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/fracturedhalo.png",
     baseAtk: 608,
     subStat: { type: "cd", value: 66.15 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 20, 40), dmgBonus: { all: rScale(r, 16, 32) } }),
+    passiveStats: (r) => ({ atkPct: rScale(r, 24, 48) }),
+    teamBuff: (r) => ({ reactionDmgBonus: { lunarCharged: rScale(r, 40, 80) } }),
     
-    description: "★5 基礎攻撃力608 / サブ:cd 66.15",
+    description: "★5 基礎攻撃力608 / サブ:cd 66.15 / 攻撃+24%・チーム月感電ダメ+40%",
   },
   {
     id: "kagurasverity",
@@ -744,9 +754,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/starsealededict.webp",
     baseAtk: 355,
     subStat: { type: "cd", value: 88.2 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 20, 40), dmgBonus: { all: rScale(r, 16, 32) } }),
+    passiveStats: (r) => ({ em: rScale(r, 120, 240), stellarConductDmgBonus: rScale(r, 40, 80), stellarCdBonus: rScale(r, 36, 72) }),
     
-    description: "★5 基礎攻撃力355 / サブ:cd 88.2",
+    description: "★5 基礎攻撃力355 / サブ:cd 88.2 / 熟知+120・星電導ダメ+40%・星会心ダメ+36%",
   },
   {
     id: "flowingpurity",
@@ -770,9 +780,10 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/keyofkhajnisut.png",
     baseAtk: 542,
     subStat: { type: "hpPct", value: 66.15 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 20, 40), dmgBonus: { all: rScale(r, 16, 32) } }),
+    passiveStats: (r) => ({ hpPct: rScale(r, 20, 40), em: rScale(r, 250, 500) }),
+    teamBuff: (r) => ({ em: rScale(r, 145, 290) }),
     
-    description: "★5 基礎攻撃力542 / サブ:hpPct 66.15",
+    description: "★5 基礎攻撃力542 / サブ:hpPct 66.15 / HP+20%・HP参照チーム熟知配布(+145)",
   },
   {
     id: "echoesoftheheart",
@@ -887,9 +898,12 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/bloodsoakedruins.png",
     baseAtk: 674,
     subStat: { type: "cr", value: 22.05 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 20, 40), dmgBonus: { all: rScale(r, 16, 32) } }),
+    passiveStats: (r) => ({
+      cd: rScale(r, 28, 56),
+      reactionDmgBonus: { lunarCharged: rScale(r, 36, 84) },
+    }),
     
-    description: "★5 基礎攻撃力674 / サブ:cr 22.05",
+    description: "★5 基礎攻撃力674 / サブ:cr 22.05 / 月感電ダメ+36%・会心ダメ+28%・エネ回復+12",
   },
   {
     id: "verdict",
@@ -991,9 +1005,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/staffofhoma.png",
     baseAtk: 608,
     subStat: { type: "cd", value: 66.15 },
-    passiveStats: (r) => ({ hpPct: rScale(r, 20, 40), atkFlat: rScale(r, 160, 320) }),
+    passiveStats: (r) => ({ hpPct: rScale(r, 20, 40), atkFlat: rScale(r, 560, 1120) }),
     
-    description: "★5 基礎攻撃力608 / サブ:cd 66.15",
+    description: "★5 基礎攻撃力608 / サブ:cd 66.15 / HP+20%・HP50%以下攻撃力加算(1.8%HP)",
   },
   {
     id: "crimsonmoonssemblance",
@@ -1160,9 +1174,9 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/thunderingpulse.png",
     baseAtk: 608,
     subStat: { type: "cd", value: 66.15 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 20, 40), dmgBonus: { all: rScale(r, 16, 32) } }),
+    passiveStats: (r) => ({ atkPct: rScale(r, 20, 40), dmgBonus: { normal: rScale(r, 40, 80) } }),
     
-    description: "★5 基礎攻撃力608 / サブ:cd 66.15",
+    description: "★5 基礎攻撃力608 / サブ:cd 66.15 / 攻撃+20%・通常ダメ+40%",
   },
   {
     id: "symphonistofscents",
@@ -1214,9 +1228,10 @@ export const WEAPONS: WeaponDef[] = [
     icon: "assets/weapons/athameartis.webp",
     baseAtk: 608,
     subStat: { type: "cr", value: 33.08 },
-    passiveStats: (r) => ({ atkPct: rScale(r, 24, 48), cd: rScale(r, 28, 56) }),
+    passiveStats: (r) => ({ atkPct: rScale(r, 35, 70), cd: rScale(r, 16, 32) }),
+    teamBuff: (r) => ({ atkPct: rScale(r, 24, 48) }),
     
-    description: "★5 基礎攻撃力608 / サブ:cr 33.08",
+    description: "★5 基礎攻撃力608 / サブ:cr 33.08 / 爆発会心ダメ+16%・自身＆チーム攻撃バフ(魔導強化)",
   },
   {
     id: "thrillingtalesofdragonslayers",

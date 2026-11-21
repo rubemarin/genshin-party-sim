@@ -69,6 +69,7 @@ export type ReactionType =
   | "spread"
   | "freeze"
   | "crystallize"
+  | "burning"
   | "stellarConduct"
   | "stellarSwirl"
   | "lunarBloom"

@@ -37,7 +37,7 @@ export const ARTIFACT_SETS: ArtifactSetDef[] = [
     },
     "fourPieceTeamBuff": {
       "label": "千岩牢固4 (チーム攻撃力+20%)",
-      "duration": 12,
+      "duration": 20,
       "trigger": "skill",
       "stats": {
         "atkPct": 20
@@ -191,7 +191,7 @@ export const ARTIFACT_SETS: ArtifactSetDef[] = [
     },
     "fourPieceTeamBuff": {
       "label": "月を紡ぐ夜の歌4 (チーム熟知+120 & 月反応+10%)",
-      "duration": 12,
+      "duration": 20,
       "trigger": "skill",
       "stats": {
         "em": 120,
@@ -294,7 +294,7 @@ export const ARTIFACT_SETS: ArtifactSetDef[] = [
     },
     "fourPieceTeamBuff": {
       "label": "深林4 (草耐性-30%)",
-      "duration": 8,
+      "duration": 20,
       "trigger": "skill",
       "stats": {
         "resShred": {

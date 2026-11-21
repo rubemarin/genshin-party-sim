@@ -790,16 +790,19 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
     },
   },
 
-  // ===================== エミリエ (草 / 長柄 / 燃焼ルミドゥースLv2 + A1清露600%×3 + ダメ+36%) =====================
+  // ===================== エミリエ (草 / 長柄 / 燃焼ルミドゥースLv2 + A1清露600%×4 + C1スキル+20% + ダメ+36%) =====================
   emilie: {
-    passive: ({ stats }) => ({
-      dmgBonus: { all: Math.min(36, (stats.atk / 1000) * 15) }, // A4: 燃焼敵へ最大+36%
+    passive: ({ stats, slot }) => ({
+      dmgBonus: {
+        all: Math.min(36, (stats.atk / 1000) * 15), // A4: 燃焼敵へ最大+36%
+        skill: slot.constellation >= 1 ? 20 : 0, // C1: スキル&清露ダメ+20%
+      },
     }),
     comboOverrides: {
       e: {
         id: "e",
         shortLabel: "E",
-        name: "ルミドゥースの瓶 Lv2 (2連×10 + A1清露600%×3 + 草粒子5)",
+        name: "ルミドゥースの瓶 Lv2 (2連×11 + A1清露600%×4 + 草粒子5)",
         kind: "skill",
         duration: 0.6,
         cooldown: 14,
@@ -826,9 +829,9 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           {
             id: "emilie-a1",
             label: "A1 浸漬清露 (600%)",
-            startOffset: 4.5,
-            interval: 4.2,
-            count: 3,
+            startOffset: 3.8,
+            interval: 3.4,
+            count: 4,
             hit: { label: "浸漬清露 (A1)", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 6.0, gauge: 0, icdGroup: "none" },
           },
         ],
@@ -974,8 +977,9 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
     },
   },
 
-  // ===================== 魈 (風 / 長柄 / 2E粒子6 + 靖妖儺舞10落下: 落下ダメ+95%+A1平均+15%) =====================
+  // ===================== 魈 (風 / 長柄 / 2E粒子6〜9 + 靖妖儺舞11落下: 落下ダメ+110%) =====================
   xiao: {
+    constellationEnergy: (cons) => (cons >= 1 ? 15 : 0), // C1: 追加1回スキル分の粒子獲得相当
     comboOverrides: {
       "2e": {
         id: "2e",
@@ -997,7 +1001,7 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       q_10p: {
         id: "q_10p",
         shortLabel: "Q 10落下",
-        name: "靖妖儺舞 (高空落下404%×10, 落下ダメ+110%)",
+        name: "靖妖儺舞 (高空落下404%×11 + 衝突162%×5, 落下ダメ+110%)",
         kind: "burst",
         duration: 11.2,
         cooldown: 18,
@@ -1014,7 +1018,8 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           },
         ],
         hits: [
-          { offset: 1.4, label: "靖妖高空落下", category: "plunge", element: "anemo", scaleStat: "atk", multiplier: 4.0402, gauge: 1, icdGroup: "none", hits: 10, hitInterval: 0.98 },
+          { offset: 1.2, label: "靖妖高空落下", category: "plunge", element: "anemo", scaleStat: "atk", multiplier: 4.0402, gauge: 1, icdGroup: "none", hits: 11, hitInterval: 0.92 },
+          { offset: 1.1, label: "落下衝突ダメ", category: "plunge", element: "anemo", scaleStat: "atk", multiplier: 1.617, gauge: 0, icdGroup: "none", hits: 6, hitInterval: 1.84 },
         ],
       },
     },

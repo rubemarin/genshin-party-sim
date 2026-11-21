@@ -6103,9 +6103,9 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "flowerofparadiselost",
         "mains": {
-          "sands": "hpPct",
-          "goblet": "hydroDmg",
-          "circlet": "heal"
+          "sands": "em",
+          "goblet": "em",
+          "circlet": "em"
         }
       },
       {
@@ -10980,9 +10980,9 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "flowerofparadiselost",
         "mains": {
-          "sands": "hpPct",
-          "goblet": "hydroDmg",
-          "circlet": "heal"
+          "sands": "em",
+          "goblet": "em",
+          "circlet": "em"
         }
       },
       {

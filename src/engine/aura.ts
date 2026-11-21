@@ -22,6 +22,7 @@ export interface AuraApplicationResult {
   quickenType?: "aggravate" | "spread";
   transformative?: ReactionType;
   swirlElement?: ElementType;
+  extraSwirlElement?: ElementType; // 感電共存時の二重拡散（水＋雷）
   stellarConductTriggered?: boolean;
   stellarSwirlTriggered?: boolean;
   consumedAura?: ElementType;
@@ -42,10 +43,14 @@ export class AuraEngine {
   private icdMap = new Map<string, IcdTracker>();
   private currentTime = 0;
 
-  // 星電導 (Polestar Field)
+  // 星電導 (Polestar Field) / 月感電
   private hasStellarConduct: boolean;
   private hasStellarSwirl: boolean;
+  private hasLunarCharged: boolean;
   private bossMode: boolean;
+
+  // 燃焼 (Burning) オーラ状態
+  private burningUntil = -1;
 
   private polestarActiveUntil = -1;
   private polestarNextRefresh = -1;
@@ -67,10 +72,12 @@ export class AuraEngine {
   constructor(opts: {
     hasStellarConduct: boolean;
     hasStellarSwirl: boolean;
+    hasLunarCharged?: boolean;
     bossMode: boolean;
   }) {
     this.hasStellarConduct = opts.hasStellarConduct;
     this.hasStellarSwirl = opts.hasStellarSwirl;
+    this.hasLunarCharged = opts.hasLunarCharged ?? false;
     this.bossMode = opts.bossMode;
     this.recordSample(0);
   }
@@ -368,6 +375,12 @@ export class AuraEngine {
           consumedAura: "electro",
           detail: "過負荷",
         });
+      } else if (this.hasAura("dendro")) {
+        // 燃焼 (Burning): 炎+草で燃焼状態に入り、2U炎オーラ＆草オーラが継続維持される
+        this.setAura("pyro", Math.max(gauge, 2.0));
+        this.burningUntil = Math.max(this.burningUntil, this.currentTime + 2.5);
+        res.reaction = "burning";
+        res.consumedAura = "dendro";
       } else {
         this.setAura("pyro", gauge);
       }
@@ -411,16 +424,17 @@ export class AuraEngine {
       } else if (this.hasAura("electro")) {
         this.consumeAura("electro", 0.4);
         this.setAura("hydro", gauge);
-        res.reaction = "electroCharged";
-        res.transformative = "electroCharged";
+        const ecType: ReactionType = this.hasLunarCharged ? "lunarCharged" : "electroCharged";
+        res.reaction = ecType;
+        res.transformative = ecType;
         res.consumedAura = "electro";
         this.reactions.push({
           time: Number(this.currentTime.toFixed(2)),
-          type: "electroCharged",
+          type: ecType,
           triggerSlot: slotIndex,
           triggerElement: "hydro",
           consumedAura: "electro",
-          detail: "感電",
+          detail: this.hasLunarCharged ? "月感電 (雷雲)" : "感電",
         });
       } else if (this.hasAura("cryo")) {
         this.consumeAura("cryo", gauge);
@@ -448,6 +462,11 @@ export class AuraEngine {
     if (element === "cryo") {
       if (this.hasAura("pyro")) {
         this.consumeAura("pyro", gauge * 0.5);
+        // 燃焼中 (草オーラ残存) なら即座に再燃して炎オーラを維持 (燃焼溶解仕様)
+        if (this.hasAura("dendro") && this.currentTime <= this.burningUntil + 2.0) {
+          this.setAura("pyro", 1.5);
+          this.burningUntil = Math.max(this.burningUntil, this.currentTime + 2.0);
+        }
         res.reaction = "melt";
         res.ampMultiplier = 1.5;
         res.consumedAura = "pyro";
@@ -558,16 +577,17 @@ export class AuraEngine {
       } else if (this.hasAura("hydro")) {
         this.consumeAura("hydro", 0.4);
         this.setAura("electro", gauge);
-        res.reaction = "electroCharged";
-        res.transformative = "electroCharged";
+        const ecType: ReactionType = this.hasLunarCharged ? "lunarCharged" : "electroCharged";
+        res.reaction = ecType;
+        res.transformative = ecType;
         res.consumedAura = "hydro";
         this.reactions.push({
           time: Number(this.currentTime.toFixed(2)),
-          type: "electroCharged",
+          type: ecType,
           triggerSlot: slotIndex,
           triggerElement: "electro",
           consumedAura: "hydro",
-          detail: "感電",
+          detail: this.hasLunarCharged ? "月感電 (雷雲)" : "感電",
         });
       } else if (this.hasAura("pyro")) {
         this.consumeAura("pyro", gauge);
@@ -621,6 +641,13 @@ export class AuraEngine {
           consumedAura: "hydro",
           detail: `開花 (草原核: ${this.dendroCores})`,
         });
+      } else if (this.hasAura("pyro")) {
+        // 燃焼 (Burning): 草+炎で燃焼維持
+        this.setAura("dendro", Math.max(gauge, 1.0));
+        this.setAura("pyro", 2.0);
+        this.burningUntil = Math.max(this.burningUntil, this.currentTime + 2.5);
+        res.reaction = "burning";
+        res.consumedAura = "pyro";
       } else {
         this.setAura("dendro", gauge);
       }
@@ -628,7 +655,7 @@ export class AuraEngine {
       return res;
     }
 
-    // --- 7. 風（拡散 / 星拡散） ---
+    // --- 7. 風（拡散 / 星拡散 / 感電共存時の二重拡散） ---
     if (element === "anemo") {
       const swirlTargets: ElementType[] = ["pyro", "hydro", "electro", "cryo"];
       for (const t of swirlTargets) {
@@ -662,6 +689,19 @@ export class AuraEngine {
               consumedAura: t,
               detail: `拡散 (${t})`,
             });
+            // 感電共存 (hydro + electro) 時は水・雷の二重拡散が同時発動 (原神本家仕様)
+            if (t === "hydro" && this.hasAura("electro")) {
+              this.consumeAura("electro", gauge * 0.5);
+              res.extraSwirlElement = "electro";
+              this.reactions.push({
+                time: Number(this.currentTime.toFixed(2)),
+                type: "swirl",
+                triggerSlot: slotIndex,
+                triggerElement: "anemo",
+                consumedAura: "electro",
+                detail: "二重拡散 (electro)",
+              });
+            }
           }
           break;
         }
