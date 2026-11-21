@@ -122,13 +122,6 @@ export const WEAPONS: WeaponDef[] = [
     passiveStats: (r) => ({ atkPct: rScale(r, 32, 64), stellarConductDmgBonus: rScale(r, 40, 80) }),
     description: "★5両手剣 基礎攻撃力741 / 攻撃+16%+16%、フィールド上キャラの星電導反応ダメ+20%+20%（nanoka 7.2.52公式）。",
   },
-    passiveStats: (r) => ({ atkPct: rScale(r, 32, 64), stellarConductDmgBonus: rScale(r, 40, 80) }),
-    description: "★5両手剣 基礎攻撃力741 / 攻撃+16%+16%、フィールド上キャラの星電導反応ダメ+20%+20%（nanoka 7.2.52公式）。",
-  },
-    passiveStats: (r) => ({ atkPct: rScale(r, 24, 48), stellarConductDmgBonus: rScale(r, 30, 60) }),
-    
-    description: "★5 基礎攻撃力608 / サブ:atkPct 49.6",
-  },
   {
     id: "vividnotions",
     name: "ヴィヴィッド・ハート",
@@ -635,13 +628,6 @@ export const WEAPONS: WeaponDef[] = [
     passiveStats: (r) => ({ atkPct: rScale(r, 40, 80), stellarCdBonus: rScale(r, 40, 80) }),
     description: "★5弓 基礎攻撃力674 / 会心ダメ44.1%。白銀の夜明け（旧訳表記）。",
   },
-    passiveStats: (r) => ({ atkPct: rScale(r, 40, 80), stellarCdBonus: rScale(r, 40, 80) }),
-    description: "★5弓 基礎攻撃力674 / 会心ダメ44.1%。白銀の夜明け（旧訳表記）。",
-  },
-    passiveStats: (r) => ({ atkPct: rScale(r, 24, 48), stellarSwirlDmgBonus: rScale(r, 40, 80) }),
-    
-    description: "★5 基礎攻撃力608 / サブ:cd 66.2",
-  },
   {
     id: "silverdawn",
     name: "白銀の夜明け",
@@ -653,13 +639,6 @@ export const WEAPONS: WeaponDef[] = [
     subStat: { type: "cd", value: 44.1 },
     passiveStats: (r) => ({ atkPct: rScale(r, 40, 80), stellarCdBonus: rScale(r, 40, 80) }),
     description: "★5弓 基礎攻撃力674 / 会心ダメ44.1%。スキル・爆発後 攻撃力+40%、星反応会心ダメ+40%、エネルギー+10回復（nanoka 7.2.52公式）。",
-  },
-    passiveStats: (r) => ({ atkPct: rScale(r, 40, 80), stellarCdBonus: rScale(r, 40, 80) }),
-    description: "★5弓 基礎攻撃力674 / 会心ダメ44.1%。スキル・爆発後 攻撃力+40%、星反応会心ダメ+40%、エネルギー+10回復（nanoka 7.2.52公式）。",
-  },
-    passiveStats: (r) => ({ atkPct: rScale(r, 28, 56), stellarDmgBonus: rScale(r, 48, 96), cd: rScale(r, 24, 48) }),
-    
-    description: "★5 基礎攻撃力674 / サブ:cr 22.1",
   },
   {
     id: "whitelakefrostfeather",
