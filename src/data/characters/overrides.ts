@@ -1,7 +1,7 @@
 import type { CharacterDef, ComboActionDef, ElementType } from "../../types/sim";
 import { DPS_CHARACTER_OVERRIDES } from "./overrides_dps";
 import { REACTION_CHARACTER_OVERRIDES } from "./overrides_reactions";
-import { KQMSIM_ACTION_DURATIONS } from "./kqmsimFrames";
+import { KQMSIM_ACTION_DURATIONS, KQMSIM_COMBO_DURATIONS } from "./kqmsimFrames";
 
 export interface CharacterOverride {
   passive?: CharacterDef["passive"];
@@ -1130,14 +1130,20 @@ export function applyCharacterOverrides(chars: CharacterDef[]): CharacterDef[] {
         }
       }
     }
-    // kqmsim-develop 公式の ActionSwap フレーム時間を単発スキル(e)・単発爆発(q)へ同期
-    if (kqmDur) {
+    // kqmsim-develop 公式のフレーム時間（単発E/Q + 複合コンボ実フレーム）を同期
+    const kqmCombos = KQMSIM_COMBO_DURATIONS[ch.id];
+    if (kqmDur || kqmCombos) {
       combos = combos.map((c) => {
-        if (c.id === "e" && c.kind === "skill" && kqmDur.skill && c.duration < kqmDur.skill && c.duration < 1.3) {
-          return { ...c, duration: kqmDur.skill };
+        if (kqmCombos?.[c.id] != null) {
+          return { ...c, duration: kqmCombos[c.id] };
         }
-        if ((c.id === "q" || c.id === "q_swirl") && c.kind === "burst" && kqmDur.burst && c.duration < kqmDur.burst && c.duration < 2.6) {
-          return { ...c, duration: kqmDur.burst };
+        if (kqmDur) {
+          if (c.id === "e" && c.kind === "skill" && kqmDur.skill && c.duration < kqmDur.skill && c.duration < 1.3) {
+            return { ...c, duration: kqmDur.skill };
+          }
+          if ((c.id === "q" || c.id === "q_swirl") && c.kind === "burst" && kqmDur.burst && c.duration < kqmDur.burst && c.duration < 2.6) {
+            return { ...c, duration: kqmDur.burst };
+          }
         }
         return c;
       });

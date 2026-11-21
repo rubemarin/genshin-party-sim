@@ -92,7 +92,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
   const offFieldEndMap = new Map<string, ScheduledHit[]>(); // 同IDオフフィールド上書き用
   const activeSegments: { start: number; end: number; slotIndex: number }[] = [];
 
-  const SWAP_DELAY = 0.15; // キャラ切替アニメーション・入力ディレイ (約9F)
+  const SWAP_DELAY = 8 / 60; // KQMsim 標準 swap_delay=8 (8F = 0.133s)
   const SWAP_CD = 1.0; // 原神 / kqmsim 公式 キャラ切替クールタイム (60F = 1.00s)
 
   let currentTime = 0;
@@ -105,7 +105,6 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     const rotStart = currentTime;
     const steps = activeRotations[rIdx] ?? [];
     const rotStepLabels: string[] = [];
-    const rotUsedCds: { cdKey: string; cooldown: number }[] = [];
     let currentGroupSlot = -1;
     let currentGroupActions: string[] = [];
 
@@ -163,7 +162,6 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           currentTime = readyAt;
         }
         cdReadyAt.set(cdKey, currentTime + combo.cooldown);
-        rotUsedCds.push({ cdKey, cooldown: combo.cooldown });
       }
 
       const actionStart = currentTime;
@@ -428,62 +426,6 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     flushGroupLabel();
     if (rotStepLabels.length > 0) {
       rotationTextParts.push(rotStepLabels.join(" / "));
-    }
-
-    // ループ完結処理: 次ローテの先頭ステップ（最終ローテなら先頭ローテへの復帰）へ戻るための
-    // キャラ交代ディレイと、次ローテでも連続使用するスキル/爆発の律速CT消化をこのローテに含める
-    const nextSteps = activeRotations[rIdx + 1] ?? activeRotations[0];
-    const nextFirst = nextSteps?.[0];
-    if (nextFirst && nextFirst.slotIndex >= 0 && nextFirst.slotIndex < slots.length) {
-      if (lastActiveSlot >= 0 && lastActiveSlot !== nextFirst.slotIndex) {
-        const swapReadyAt = lastSwapAt + SWAP_CD;
-        if (swapReadyAt > currentTime + 0.005) {
-          currentTime = swapReadyAt;
-        }
-        currentTime += SWAP_DELAY;
-        lastSwapAt = currentTime;
-        lastActiveSlot = nextFirst.slotIndex;
-      }
-      // 次ローテにも同じ cdKey が登場するスキル/爆発の最長CT（ただしCT短縮を受けた後の実質CT）を満たすまで待機
-      const nextCdKeys = new Set<string>();
-      for (const ns of nextSteps) {
-        if (ns.slotIndex < 0 || ns.slotIndex >= slots.length) continue;
-        const nc = getCharCombos(chars[ns.slotIndex], slots[ns.slotIndex].constellation).find(
-          (c) => c.id === ns.comboId,
-        );
-        if (nc?.cooldown && nc.cooldown > 0) {
-          nextCdKeys.add(`${ns.slotIndex}:${nc.cdGroup || nc.id}`);
-        }
-      }
-      // 同一ローテ内に複数回同じスキルを撃ったものは除外し、1回撃ちスキルの律速CTのみをループ下限とする
-      const cdCounts = new Map<string, number>();
-      for (const item of rotUsedCds) {
-        cdCounts.set(item.cdKey, (cdCounts.get(item.cdKey) ?? 0) + 1);
-      }
-      let requiredLoopDur = 0;
-      for (const item of rotUsedCds) {
-        if (cdCounts.get(item.cdKey) === 1 && nextCdKeys.has(item.cdKey)) {
-          // 既に CT 短縮（アルレッキーノ等）が入っていればその残り時間で上書きされた cdReadyAt を尊重
-          const readyAt = cdReadyAt.get(item.cdKey) ?? 0;
-          const effCd = Math.min(item.cooldown, Math.max(0, readyAt - rotStart));
-          if (effCd > requiredLoopDur) requiredLoopDur = effCd;
-        }
-      }
-      // ただし次ローテ先頭の cdReadyAt は確実に待つ
-      const firstCombo = getCharCombos(chars[nextFirst.slotIndex], slots[nextFirst.slotIndex].constellation).find(
-        (c) => c.id === nextFirst.comboId,
-      );
-      if (firstCombo?.cooldown && firstCombo.cooldown > 0) {
-        const fKey = `${nextFirst.slotIndex}:${firstCombo.cdGroup || firstCombo.id}`;
-        const fReady = cdReadyAt.get(fKey) ?? 0;
-        if (fReady > currentTime + 0.01) {
-          currentTime = fReady;
-        }
-      }
-      const minLoopEnd = rotStart + requiredLoopDur;
-      if (minLoopEnd > currentTime + 0.01) {
-        currentTime = minLoopEnd;
-      }
     }
 
     const rotDur = Math.max(0.01, currentTime - rotStart);

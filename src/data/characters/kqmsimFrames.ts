@@ -483,3 +483,41 @@ export const KQMSIM_ACTION_DURATIONS: Record<string, { skill?: number; burst?: n
     "burst": 1.57
   }
 };
+
+// Calculated directly from kqmsim-develop/internal/characters/*/{attack,charge,skill,burst}.go
+// 60fps frame counts + HitlagHaltFrames for multi-hit composite combos
+export const KQMSIM_COMBO_DURATIONS: Record<string, Record<string, number>> = {
+  yaemiko: { "3e": 1.57 }, // 37f*2 + 20f = 94f
+  odette: { e: 0.68, se: 1.23, se_swirl: 1.23 }, // skill 41f, recast 74f
+  sandrone: { "3ca": 3.65 }, // 3x beam + N3
+  mitya: { "3ca": 8.25 }, // 3x(N3 112f + CA 53f) = 495f
+  anastasia: { he_q_2n5_se: 11.5 }, // hE + Q(109f) + 2xN5 + sE
+  vesna: { n3c: 10.98 }, // sE1+N1C+sE2+N1C+3*(sE3+N1C) = 659f
+  lohen: { e_combo: 10.62 }, // E(20f)+9*(N1 12+CA 32+hl 7)+2*sE(79) = 637f
+  varka: { e_combo: 11.83 }, // E(49)+5*(N1 22+Cw 64+hl)+N4sE+N1sE = 710f
+  zibai: { e_combo: 10.62 }, // E(28)+N0E(45)+3*(N4 133+sE 45+hl) = 637f
+  flins: { e_q_combo: 9.0 }, // E+2*(sE+symph+N4) = 540f
+  skirk: { e_3n5: 8.9 }, // E(21)+Q_skill(39)+3*(N5+dash+hl) = 534f
+  wriothesley: { n5c: 11.0, n5c_stellar: 14.8 }, // 3x/4x(N5 131+CA 49+dash 20+hl 22)
+  cyno: { q_combo: 14.42, q_combo_stellar: 18.43 }, // Q(84f)+1022f = 1106f
+  mualani: { e_3bite: 10.02 }, // E(5)+3x sharkBite3 + cancel(11) = 601f
+  neuvillette: { "3ca": 13.35 }, // 3x(charge 87f + beam 180f) = 801f
+  kinich: { e_4cannon: 10.83 }, // E(29)+4*(loop+scalespiker)+end = 650f
+  chasca: { e_4ca: 9.72 }, // E(6)+4*aim(135)+cancel(37) = 583f
+  arlecchino: { ca_6n3d: 10.0 }, // CA(42)+6*(N3 63+dash 20+hl 10) = 600f
+  clorinde: { e_6n3e: 8.02 }, // E(31)+6*(N3 32+lunge 24+hl 12)+end(42) = 481f
+  varesa: { plunge_combo: 10.08 }, // 2*(E+2*CP+volcanic)+CP = 605f
+  wanderer: { e_6n3: 9.8 }, // 10s windfavored state
+  navia: { "2e_n3": 8.75 }, // 2E + 2*N3D2
+  hutao: { e_9n1cd: 10.53 }, // E(29)+9*(N1 14+CA 33+dash 20) = 632f
+  klee: { "2e": 2.47, n1c_combo: 8.0 }, // 74f*2=148f
+  yoimiya: { e_3n5: 10.2 }, // E(31)+3*N5(180)+hl
+  lyney: { "4ca_q_e": 10.8 }, // 4*CA(110)+Q(108)+E(41)
+  ganyu: { "5ca": 10.2 }, // 5*CA(115)+aim
+  ayaka: { "2n2c": 5.8 }, // dash + 2*(N2C+dash)
+  raiden: { q_combo: 9.5 }, // Q(110f=1.83s)+7s+hitlag
+  tighnari: { e_3ca_q: 5.3 }, // E(20)+3*aim+Q(115)
+  kokomi: { q_3n3: 11.62 }, // Q(77)+5*(N1 14+N2 30+N3 60+dash 20) = 697f
+  nilou: { "3e": 2.62 }, // E(19)+N2(76)+E(62) = 157f
+  mizuki: { e_float: 8.2 }, // 5s float + start/end/Q
+};
