@@ -382,6 +382,17 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           { offset: 2.75, label: "霊骸の頭蓋", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 2.4192, gauge: 1, icdGroup: "none" },
         ],
       },
+      n2: {
+        id: "n2",
+        shortLabel: "N2",
+        name: "通常2段 (アルレッキーノ溶解後半用の氷下地張り直し)",
+        kind: "normal",
+        duration: 0.65,
+        hits: [
+          { offset: 0.25, label: "シトラリ通常1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.87, gauge: 1, icdGroup: "citlali-na" },
+          { offset: 0.55, label: "シトラリ通常2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.81, gauge: 1, icdGroup: "none" },
+        ],
+      },
     },
   },
 
@@ -478,6 +489,54 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           { offset: 10.1, label: "赤死N1 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "none" },
         ],
       },
+      ca_1w3w2w3: {
+        id: "ca_1w3w2w3",
+        shortLabel: "CA 1w3w2w3",
+        name: "無凸m9前半: CA + 1w + 3w + wait(12) + 2w + wait(6) + 3 (9通常中4溶解)",
+        kind: "normal",
+        duration: 4.9,
+        reducesCd: { cdGroup: "skill", amount: 7.5 },
+        hits: [
+          { offset: 0.25, label: "重撃(契約回収)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 1.7952, gauge: 0, icdGroup: "none" },
+          // 1w
+          { offset: 0.65, label: "赤死N1 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          // 3w
+          { offset: 1.25, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 1.55, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          { offset: 1.95, label: "赤死N3 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.2925, gauge: 1, icdGroup: "arle-na" },
+          // wait(12) + 2w
+          { offset: 2.75, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 3.05, label: "赤死N2 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          // wait(6) + 3
+          { offset: 3.75, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 4.05, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          { offset: 4.45, label: "赤死N3 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.2925, gauge: 1, icdGroup: "arle-na" },
+        ],
+      },
+      n2w2w5: {
+        id: "n2w2w5",
+        shortLabel: "2w2w5",
+        name: "無凸m9後半: 2w + 2w + 4 + wait(29) + 1 (シトラリN2後 9通常中5溶解)",
+        kind: "normal",
+        duration: 5.2,
+        reducesCd: { cdGroup: "skill", amount: 7.5 },
+        hits: [
+          // 2w
+          { offset: 0.35, label: "赤死N1 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 0.65, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          // 2w
+          { offset: 1.35, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 1.65, label: "赤死N2 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          // 4 (N4は本家2ヒット: 1打目非付着 + 2打目溶解)
+          { offset: 2.35, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 2.65, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          { offset: 3.05, label: "赤死N3 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.2925, gauge: 1, icdGroup: "arle-na" },
+          { offset: 3.55, label: "赤死N4(1)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.73, gauge: 1, icdGroup: "arle-na" },
+          { offset: 3.85, label: "赤死N4(2)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.73, gauge: 1, icdGroup: "arle-na" },
+          // wait(29) + 1 (シトラリ氷付着復帰後に溶解!)
+          { offset: 4.85, label: "赤死N1 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "none" },
+        ],
+      },
     },
   },
 
@@ -506,7 +565,7 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
             label: "焚曜の輪",
             startOffset: 1.75,
             interval: 2.0,
-            count: 6,
+            count: 7,
             hit: { label: "焚曜の輪 追撃", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 2.304, gauge: 1, icdGroup: "none" },
           },
         ],
@@ -905,10 +964,10 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       e: {
         id: "e",
         shortLabel: "E",
-        name: "風霊作成・陸参零捌 (翠緑拡散 + チーム熟知+50+20%EM)",
+        name: "風霊作成・陸参零捌 (C1 2チャージ + 翠緑拡散 + チーム熟知+50+20%EM)",
         kind: "skill",
         duration: 0.65,
-        cooldown: 15,
+        cooldown: 7.5,
         cdGroup: "skill",
         particles: [{ offset: 0.4, element: "anemo", count: 4 }],
         buffs: [
@@ -925,6 +984,41 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
         ],
         hits: [
           { offset: 0.35, label: "風霊作成", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 3.8016, gauge: 1, icdGroup: "none" },
+        ],
+      },
+      q: {
+        id: "q",
+        shortLabel: "Q",
+        name: "禁・風霊作成・七五同構弐型 (翠緑拡散 + チーム熟知+50+20%EM)",
+        kind: "burst",
+        duration: 0.78,
+        cooldown: 20,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        buffs: [
+          {
+            id: "sucrose-em-share",
+            label: "スクロースA1+A4: チーム熟知配布 (+50 + 20%EM)",
+            target: "party",
+            startOffset: 0.45,
+            duration: 10,
+            dynamic: ({ sourceStats }) => ({
+              em: 50 + Math.round(sourceStats.em * 0.2),
+            }),
+          },
+        ],
+        hits: [
+          { offset: 0.75, label: "風霊・初撃", category: "burst", element: "anemo", scaleStat: "atk", multiplier: 2.664, gauge: 1, icdGroup: "none" },
+        ],
+        offFields: [
+          {
+            id: "sucrose-q-dot",
+            label: "風霊継続拡散",
+            startOffset: 2.5,
+            interval: 2.0,
+            count: 3,
+            hit: { label: "風霊追撃", category: "burst", element: "anemo", scaleStat: "atk", multiplier: 2.664, gauge: 1, icdGroup: "none" },
+          },
         ],
       },
     },
@@ -1103,12 +1197,17 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       q: {
         id: "q",
         shortLabel: "Q",
-        name: "搏風秘道 (風耐性-30% + 風ダメ+32.4% + C6会心ダメ+40%)",
+        name: "搏風秘道 (風耐性-30% + 風ダメ+32.4% + C6会心ダメ+40% & サイクロン風粒子6)",
         kind: "burst",
         duration: 1.45,
         cooldown: 20,
         cdGroup: "burst",
         usesBurstEnergy: true,
+        particles: [
+          { offset: 3.0, element: "anemo", count: 2 },
+          { offset: 8.5, element: "anemo", count: 2 },
+          { offset: 14.0, element: "anemo", count: 2 },
+        ],
         buffs: [
           {
             id: "faruzan-q-buff",
@@ -1126,6 +1225,16 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
         ],
         hits: [
           { offset: 0.8, label: "搏風秘道", category: "burst", element: "anemo", scaleStat: "atk", multiplier: 6.7968, gauge: 2, icdGroup: "none" },
+        ],
+        offFields: [
+          {
+            id: "faruzan-c6-cyclone",
+            label: "C6 サイクロン",
+            startOffset: 3.0,
+            interval: 3.0,
+            count: 5,
+            hit: { label: "サイクロン (C6)", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 1.944, gauge: 1, icdGroup: "none" },
+          },
         ],
       },
     },
@@ -1168,7 +1277,18 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           },
         ],
         hits: [
-          { offset: 1.5, label: "星異破裂", category: "burst", element: "hydro", scaleStat: "atk", multiplier: 7.9632, gauge: 2, icdGroup: "none" },
+          { offset: 1.5, label: "星異破裂", category: "burst", element: "hydro", scaleStat: "atk", multiplier: 7.9632, gauge: 1, icdGroup: "none" },
+        ],
+      },
+      n1c: {
+        id: "n1c",
+        shortLabel: "N1C",
+        name: "通常1 + 重撃 (ムアラニPT本家途中差し込み: 魔導星異延長)",
+        kind: "charged",
+        duration: 1.15,
+        hits: [
+          { offset: 0.25, label: "モナ通常1", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 0.677, gauge: 1, icdGroup: "mona-na" },
+          { offset: 0.85, label: "モナ重撃", category: "charged", element: "hydro", scaleStat: "atk", multiplier: 2.695, gauge: 1, icdGroup: "none" },
         ],
       },
     },

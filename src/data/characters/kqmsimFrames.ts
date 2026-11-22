@@ -498,15 +498,15 @@ export const KQMSIM_COMBO_DURATIONS: Record<string, Record<string, number>> = {
   zibai: { e_combo: 10.62 }, // E(28)+N0E(45)+3*(N4 133+sE 45+hl) = 637f
   flins: { e_q_combo: 9.0 }, // E+2*(sE+symph+N4) = 540f
   skirk: { e_3n5: 8.9 }, // E(21)+Q_skill(39)+3*(N5+dash+hl) = 534f
-  wriothesley: { n5c: 11.0, n5c_stellar: 14.8 }, // 3x/4x(N5 131+CA 49+dash 20+hl 22)
+  wriothesley: { n5c: 11.0, n3c_7: 13.5, n5c_stellar: 14.8 }, // 3x/4x(N5+CA+dash+hl) / 7x(N3C+hl)
   cyno: { q_combo: 14.42, q_combo_stellar: 18.43 }, // Q(84f)+1022f = 1106f
-  mualani: { e_3bite: 10.02 }, // E(5)+3x sharkBite3 + cancel(11) = 601f
+  mualani: { e_3bite: 10.02, e_1bite_q: 6.0, e_1bite: 4.1 }, // E+sharkBite3+cancel(+Q 108f)
   neuvillette: { "3ca": 13.35 }, // 3x(charge 87f + beam 180f) = 801f
   kinich: { e_4cannon: 10.83 }, // E(29)+4*(loop+scalespiker)+end = 650f
   chasca: { e_4ca: 9.72 }, // E(6)+4*aim(135)+cancel(37) = 583f
   arlecchino: { ca_6n3d: 10.0 }, // CA(42)+6*(N3 63+dash 20+hl 10) = 600f
   clorinde: { e_6n3e: 8.02 }, // E(31)+6*(N3 32+lunge 24+hl 12)+end(42) = 481f
-  varesa: { plunge_combo: 10.08 }, // 2*(E+2*CP+volcanic)+CP = 605f
+  varesa: { plunge_combo: 11.55 }, // 2*(ECP ECP Q CP) = 693f
   wanderer: { e_6n3: 9.8 }, // 10s windfavored state
   navia: { "2e_n3": 8.75 }, // 2E + 2*N3D2
   hutao: { e_9n1cd: 10.53 }, // E(29)+9*(N1 14+CA 33+dash 20) = 632f
@@ -519,5 +519,6 @@ export const KQMSIM_COMBO_DURATIONS: Record<string, Record<string, number>> = {
   tighnari: { e_3ca_q: 5.3 }, // E(20)+3*aim+Q(115)
   kokomi: { q_3n3: 8.78 }, // Q(77)+5*(N1 14+N2 30+N3->dash 26+dash 20) = 527f
   nilou: { "3e": 2.02 }, // E(19)+N1(18)+N2(23)+E(61) = 121f
-  mizuki: { e_float: 8.2 }, // 5s float + start/end/Q
+  xiao: { q_10p: 14.8 }, // Q(66f)+12x high plunge(68f+hl) = 888f
+  mizuki: { e_float: 9.7 }, // Q(94f) + E(30f) + 5s float + swirl ticks
 };

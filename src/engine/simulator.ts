@@ -229,12 +229,20 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       }
 
-      // 聖遺物4セット チームバフ（旧貴族・深林・天からの贈り物など）
+      // 聖遺物4セット チームバフ（旧貴族・深林・千岩・天からの贈り物など）
       if (artifact.fourPieceTeamBuff) {
         const tb = artifact.fourPieceTeamBuff;
         const shouldTrigger =
           (tb.trigger === "burst" && combo.kind === "burst") ||
-          (tb.trigger === "skill" && combo.kind === "skill") ||
+          (tb.trigger === "skill" &&
+            (combo.kind === "skill" ||
+              // 深林4セットはスキル・爆発どちらでも起動
+              (artifact.id === "deepwoodmemories" && combo.kind === "burst") ||
+              // ファルザンC6の爆発は3s毎にスキル扱いのサイクロンを自動発動するため千岩4を起動
+              (artifact.id === "tenacityofthemillelith" &&
+                char.id === "faruzan" &&
+                slot.constellation >= 6 &&
+                combo.kind === "burst"))) ||
           (tb.trigger === "stellar" &&
             (combo.kind === "skill" || combo.kind === "burst"));
         if (shouldTrigger) {
@@ -699,6 +707,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     mode: settings.rotationMode,
     totalDuration,
     enemyParticlesEnabled: settings.enemyParticlesEnabled,
+    rotationCount: perRotationDuration.length,
   });
 
   // 武器のチームバフ（祭星者の眺め・岩峰・鶴鳴・シンフォニスト・白銀の湖・塵と光など）を常時パーティバフに登録
@@ -844,6 +853,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
   const dynamicRuntimeBuffs: ActiveTimelineBuff[] = [];
   const nahidaSlotIdx = chars.findIndex((c) => c.id === "nahida");
   let nahidaLastTrikarma = -99;
+  // 申鶴 氷翎: 1回のE発動ごとにキャラ別最大5スタック消費（本家仕様）
+  const shenheQuillUsed = new Map<string, number>();
 
   const damageLogs: DamageEventLog[] = [];
   const charTotalDpr = [0, 0, 0, 0];
@@ -983,19 +994,30 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         mergeStatBlock(activeBuff, b.spec.stats);
       }
       if (b.spec.dynamic) {
-        mergeStatBlock(
-          activeBuff,
-          b.spec.dynamic({
-            sourceChar: chars[b.sourceSlot],
-            sourceSlot: slots[b.sourceSlot],
-            sourceStats: getEffectiveSourceStats(b.sourceSlot, b.spec.id),
-            targetSlot: slots[slotIdx],
-            partySlots: slots,
-            partyElements,
-            stellarConductStacks: auraEngine.stellarConductStacks,
-            stellarSwirlStacks: auraEngine.stellarSwirlStacks,
-          }),
-        );
+        const dynBlock = b.spec.dynamic({
+          sourceChar: chars[b.sourceSlot],
+          sourceSlot: slots[b.sourceSlot],
+          sourceStats: getEffectiveSourceStats(b.sourceSlot, b.spec.id),
+          targetSlot: slots[slotIdx],
+          partySlots: slots,
+          partyElements,
+          stellarConductStacks: auraEngine.stellarConductStacks,
+          stellarSwirlStacks: auraEngine.stellarSwirlStacks,
+        });
+        // 申鶴 氷翎: 1回のE発動ごとにキャラ別最大5ヒットまで氷実数加算を適用（6ヒット目以降はA4ダメバフのみ）
+        if (b.spec.id === "shenhe-icy-quill" && sh.hit.element === "cryo") {
+          const qKey = `${b.id}:${slotIdx}`;
+          const used = shenheQuillUsed.get(qKey) ?? 0;
+          if (used < 5) {
+            shenheQuillUsed.set(qKey, used + 1);
+            mergeStatBlock(activeBuff, dynBlock);
+          } else {
+            const { flatDmg: _omit, ...rest } = dynBlock;
+            mergeStatBlock(activeBuff, rest);
+          }
+        } else {
+          mergeStatBlock(activeBuff, dynBlock);
+        }
       }
     }
 

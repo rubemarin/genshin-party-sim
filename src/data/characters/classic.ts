@@ -593,7 +593,7 @@ export const CLASSIC_CHARACTERS: CharacterDef[] = [
             label: "ベネットQ: 攻撃力バフ",
             target: "party",
             startOffset: 0.45,
-            duration: 12,
+            duration: 14.0, // bennett/burst.go: t=0..12s毎秒付与(持続2.1s) -> 実効14.0s
             dynamic: ({ sourceStats, sourceSlot }) => {
               // C1で+20%、C5で天賦13 (119%+20%=139%)、無凸101%
               const ratio = sourceSlot.constellation >= 5 ? 1.39 : sourceSlot.constellation >= 1 ? 1.21 : 1.01;

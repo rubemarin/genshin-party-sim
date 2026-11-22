@@ -1,18 +1,15 @@
 import type { CharacterOverride } from "./overrides";
 
 export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
-  // ===================== ムアラニ (水 / 法器 / サメくん3層噛みつき×3 毎回蒸発2.0x) =====================
+  // ===================== ムアラニ (水 / 法器 / サメくん3層噛みつき 毎回蒸発2.0x + Q A4 HP基礎加算) =====================
   mualani: {
     defaultMains: { sands: "hpPct", goblet: "hydroDmg", circlet: "cd" },
     subStatPriority: ["cr", "cd", "hpPct", "em"],
-    passive: () => ({
-      dmgBonus: { burst: 45 }, // A4: 夜魂バースト3層で爆発HP加算相当
-    }),
     comboOverrides: {
       e_3bite: {
         id: "e_3bite",
         shortLabel: "E 3噛み",
-        name: "ザブザブサメくん (3層噛みつき 62.5%HP×3 毎回蒸発2.0x + 水粒子5)",
+        name: "ザブザブサメくん (3層噛みつき 78.1%HP×3 毎回蒸発2.0x + 水粒子5)",
         kind: "normal",
         duration: 7.4,
         cooldown: 6,
@@ -28,14 +25,42 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       q: {
         id: "q",
         shortLabel: "Q",
-        name: "爆裂サメミサイル (105.2% HP 蒸発)",
+        name: "爆裂サメミサイル (105.2% + A4 2層30% = 135.2% HP 蒸発)",
         kind: "burst",
         duration: 1.6,
         cooldown: 15,
         cdGroup: "burst",
         usesBurstEnergy: true,
         hits: [
-          { offset: 1.2, label: "サメミサイル (A4+45%HP)", category: "burst", element: "hydro", scaleStat: "hp", multiplier: 1.5019, gauge: 1, icdGroup: "none" },
+          { offset: 1.2, label: "サメミサイル (A4+30%HP)", category: "burst", element: "hydro", scaleStat: "hp", multiplier: 1.3519, gauge: 1, icdGroup: "none" },
+        ],
+      },
+      e_1bite_q: {
+        id: "e_1bite_q",
+        shortLabel: "E 1噛み Q",
+        name: "本家ムアラニ前半: E + 3層噛みつき1回 + E解除 + 爆発 (蒸発2連 + 水粒子5)",
+        kind: "burst",
+        duration: 5.4,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        particles: [{ offset: 1.5, element: "hydro", count: 5 }],
+        hits: [
+          { offset: 1.9, label: "サメくん3層噛みつき(1)", category: "normal", element: "hydro", scaleStat: "hp", multiplier: 0.7812, gauge: 1, icdGroup: "none" },
+          { offset: 4.5, label: "サメミサイル (A4+30%HP)", category: "burst", element: "hydro", scaleStat: "hp", multiplier: 1.3519, gauge: 1, icdGroup: "none" },
+        ],
+      },
+      e_1bite: {
+        id: "e_1bite",
+        shortLabel: "E 1噛み",
+        name: "本家ムアラニ後半: E + 3層噛みつき1回 + E解除 (蒸発1発 + 水粒子5)",
+        kind: "normal",
+        duration: 3.6,
+        cooldown: 6,
+        cdGroup: "skill",
+        particles: [{ offset: 1.5, element: "hydro", count: 5 }],
+        hits: [
+          { offset: 2.0, label: "サメくん3層噛みつき(2)", category: "normal", element: "hydro", scaleStat: "hp", multiplier: 0.7812, gauge: 1, icdGroup: "none" },
         ],
       },
     },
@@ -684,6 +709,19 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           { offset: 4.7, label: "岩通常連撃2", category: "normal", element: "geo", scaleStat: "atk", multiplier: 1.85, gauge: 1, icdGroup: "navia-na", hits: 4, hitInterval: 0.52 },
         ],
       },
+      e_3n2: {
+        id: "e_3n2",
+        shortLabel: "E 3N2",
+        name: "本家ナヴィア: クリスタルショット(6層) + 岩通常3×N2D (岩粒子3.5)",
+        kind: "skill",
+        duration: 4.2,
+        particles: [{ offset: 0.4, element: "geo", count: 3.5 }],
+        hits: [
+          { offset: 0.45, label: "クリスタルショット(6層)", category: "skill", element: "geo", scaleStat: "atk", multiplier: 14.212, customBonus: { dmgPct: 45 }, gauge: 1, icdGroup: "none" },
+          { offset: 1.15, label: "岩通常N1", category: "normal", element: "geo", scaleStat: "atk", multiplier: 1.85, gauge: 1, icdGroup: "navia-na", hits: 3, hitInterval: 1.0 },
+          { offset: 1.55, label: "岩通常N2", category: "normal", element: "geo", scaleStat: "atk", multiplier: 1.71, gauge: 1, icdGroup: "navia-na", hits: 3, hitInterval: 1.0 },
+        ],
+      },
     },
   },
 
@@ -745,15 +783,15 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       n3c_7: {
         id: "n3c_7",
         shortLabel: "7(N3C)",
-        name: "燃焼溶解 7×(N3C) (本家Config準拠: 強化重撃7連すべて溶解)",
+        name: "燃焼溶解 7×(N3C) (本家Config準拠: 12.6s 強化重撃7連すべて溶解)",
         kind: "normal",
-        duration: 10.6,
+        duration: 12.6,
         hits: [
-          // 本家 KQMsim Config: 7 × (N1, N2, N3, 恩典の重撃) 約1.48s/セット、全重撃+一部通常が燃焼溶解(1.5x)
-          { offset: 0.30, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.055, gauge: 1, icdGroup: "wrio-na", hits: 7, hitInterval: 1.48 },
-          { offset: 0.58, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.024, gauge: 1, icdGroup: "wrio-na", hits: 7, hitInterval: 1.48 },
-          { offset: 0.92, label: "氷N3", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.331, gauge: 1, icdGroup: "wrio-na", hits: 7, hitInterval: 1.48 },
-          { offset: 1.32, label: "恩典の重撃 (溶解)", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 2.753, gauge: 1, icdGroup: "none", hits: 7, hitInterval: 1.48 },
+          // 本家 KQMsim Config: 7 × (N1, N2, N3, 恩典の重撃) 約1.75s/セット、全重撃+一部通常が燃焼溶解(1.5x)
+          { offset: 0.30, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.055, gauge: 1, icdGroup: "wrio-na", hits: 7, hitInterval: 1.75 },
+          { offset: 0.62, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.024, gauge: 1, icdGroup: "wrio-na", hits: 7, hitInterval: 1.75 },
+          { offset: 1.00, label: "氷N3", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.331, gauge: 1, icdGroup: "wrio-na", hits: 7, hitInterval: 1.75 },
+          { offset: 1.48, label: "恩典の重撃 (溶解)", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 2.753, gauge: 1, icdGroup: "none", hits: 7, hitInterval: 1.75 },
         ],
       },
       n5c_stellar: {
@@ -799,6 +837,17 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           { offset: 1.9, label: "霜華の矢・開花", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 3.917, gauge: 1, icdGroup: "none", hits: 5, hitInterval: 1.85 },
         ],
       },
+      "2ca": {
+        id: "2ca",
+        shortLabel: "2CA",
+        name: "霜華の矢 (230%+392%) × 2発 (本家R2追撃)",
+        kind: "charged",
+        duration: 3.85,
+        hits: [
+          { offset: 1.6, label: "霜華の矢・直撃", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 2.304, gauge: 1, icdGroup: "none", hits: 2, hitInterval: 1.85 },
+          { offset: 1.9, label: "霜華の矢・開花", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 3.917, gauge: 1, icdGroup: "none", hits: 2, hitInterval: 1.85 },
+        ],
+      },
     },
   },
 
@@ -822,6 +871,34 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           { offset: 6.3, label: "霜滅 綻放", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 3.032, gauge: 1, icdGroup: "none" },
         ],
       },
+      "3n2c": {
+        id: "3n2c",
+        shortLabel: "3(N2C)",
+        name: "本家綾華前半: 3×(N2C) (通常2段+重撃3連 × 3セット)",
+        kind: "normal",
+        duration: 5.4,
+        hits: [
+          { offset: 0.25, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.904, gauge: 1, icdGroup: "ayaka-na", hits: 3, hitInterval: 1.75 },
+          { offset: 0.55, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.962, gauge: 1, icdGroup: "ayaka-na", hits: 3, hitInterval: 1.75 },
+          { offset: 1.05, label: "氷重撃(1)", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 1.09, gauge: 1, icdGroup: "ayaka-ca", hits: 3, hitInterval: 1.75 },
+          { offset: 1.15, label: "氷重撃(2)", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 1.09, gauge: 1, icdGroup: "ayaka-ca", hits: 3, hitInterval: 1.75 },
+          { offset: 1.25, label: "氷重撃(3)", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 1.09, gauge: 1, icdGroup: "ayaka-ca", hits: 3, hitInterval: 1.75 },
+        ],
+      },
+      n2c: {
+        id: "n2c",
+        shortLabel: "N2C",
+        name: "本家綾華後半: 申鶴E後の N2C (通常2段+重撃3連)",
+        kind: "normal",
+        duration: 1.85,
+        hits: [
+          { offset: 0.25, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.904, gauge: 1, icdGroup: "ayaka-na" },
+          { offset: 0.55, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.962, gauge: 1, icdGroup: "ayaka-na" },
+          { offset: 1.05, label: "氷重撃(1)", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 1.09, gauge: 1, icdGroup: "ayaka-ca" },
+          { offset: 1.15, label: "氷重撃(2)", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 1.09, gauge: 1, icdGroup: "ayaka-ca" },
+          { offset: 1.25, label: "氷重撃(3)", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 1.09, gauge: 1, icdGroup: "ayaka-ca" },
+        ],
+      },
     },
   },
 
@@ -835,21 +912,22 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       q_combo: {
         id: "q_combo",
         shortLabel: "Q 連撃",
-        name: "聖儀・煢狼の行進 (通常連撃×18 + 強化E×3 + 渡荒の雷×9 + 雷粒子5)",
+        name: "聖儀・煢狼の行進 (本家14.1s: 通常連撃×24 + 強化E×4 + 渡荒の雷×12 + 雷粒子6.5)",
         kind: "burst",
-        duration: 10.2,
+        duration: 13.8,
         cooldown: 20,
         cdGroup: "burst",
         usesBurstEnergy: true,
         particles: [
           { offset: 2.5, element: "electro", count: 1.5 },
-          { offset: 5.5, element: "electro", count: 1.5 },
-          { offset: 8.5, element: "electro", count: 2.0 },
+          { offset: 5.8, element: "electro", count: 1.5 },
+          { offset: 9.1, element: "electro", count: 1.5 },
+          { offset: 12.4, element: "electro", count: 2.0 },
         ],
         hits: [
-          { offset: 1.2, label: "冥祭通常", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.48, gauge: 1, icdGroup: "cyno-na", hits: 18, hitInterval: 0.48 },
-          { offset: 2.5, label: "秘儀・冥途渡し (末路)", category: "skill", element: "electro", scaleStat: "atk", multiplier: 2.82, customBonus: { dmgPct: 35 }, gauge: 1, icdGroup: "none", hits: 3, hitInterval: 3.1 },
-          { offset: 2.7, label: "渡荒の雷 (A1×3)", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.0, gauge: 1, icdGroup: "cyno-a1", hits: 9, hitInterval: 1.0 },
+          { offset: 1.1, label: "冥祭通常", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.48, gauge: 1, icdGroup: "cyno-na", hits: 24, hitInterval: 0.50 },
+          { offset: 2.5, label: "秘儀・冥途渡し (末路)", category: "skill", element: "electro", scaleStat: "atk", multiplier: 2.82, customBonus: { dmgPct: 35 }, gauge: 1, icdGroup: "none", hits: 4, hitInterval: 3.3 },
+          { offset: 2.7, label: "渡荒の雷 (A1×3)", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.0, gauge: 1, icdGroup: "cyno-a1", hits: 12, hitInterval: 0.95 },
         ],
       },
       q_combo_stellar: {
@@ -992,14 +1070,39 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       q: {
         id: "q",
         shortLabel: "Q",
-        name: "香りの演出 (Lv3 391%×4発)",
+        name: "香りの演出 (Lv3 391%×4発 + Lv2瓶自動再召喚 + A1清露×4 + 草粒子5)",
         kind: "burst",
         duration: 1.5,
         cooldown: 13.5,
         cdGroup: "burst",
         usesBurstEnergy: true,
+        particles: [
+          { offset: 4.5, element: "dendro", count: 1 },
+          { offset: 7.5, element: "dendro", count: 1 },
+          { offset: 10.5, element: "dendro", count: 1 },
+          { offset: 13.5, element: "dendro", count: 1 },
+          { offset: 16.5, element: "dendro", count: 1 },
+        ],
         hits: [
           { offset: 1.2, label: "ルミドゥースLv3", category: "burst", element: "dendro", scaleStat: "atk", multiplier: 3.91, gauge: 1, icdGroup: "emilie-q", hits: 4, hitInterval: 0.7 },
+        ],
+        offFields: [
+          {
+            id: "emilie-lv2",
+            label: "ルミドゥースLv2 (Q引継)",
+            startOffset: 4.2,
+            interval: 1.5,
+            count: 11,
+            hit: { label: "清露の香×2", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 3.02, gauge: 1, icdGroup: "emilie-e" },
+          },
+          {
+            id: "emilie-a1",
+            label: "A1 浸漬清露 (600%)",
+            startOffset: 5.2,
+            interval: 3.4,
+            count: 4,
+            hit: { label: "浸漬清露 (A1)", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 6.0, gauge: 0, icdGroup: "none" },
+          },
         ],
       },
     },
@@ -1200,10 +1303,10 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       },
       q_10p: {
         id: "q_10p",
-        shortLabel: "Q 10落下",
-        name: "靖妖儺舞 (高空落下404%×11 + 衝突162%×5, 落下ダメ+110%)",
+        shortLabel: "Q 12落下",
+        name: "靖妖儺舞 (本家12高空落下: 404%×12 + 衝突162%×6, 落下ダメ+110%)",
         kind: "burst",
-        duration: 11.2,
+        duration: 13.4,
         cooldown: 18,
         cdGroup: "burst",
         usesBurstEnergy: true,
@@ -1218,8 +1321,8 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           },
         ],
         hits: [
-          { offset: 1.2, label: "靖妖高空落下", category: "plunge", element: "anemo", scaleStat: "atk", multiplier: 4.0402, gauge: 1, icdGroup: "none", hits: 11, hitInterval: 0.92 },
-          { offset: 1.1, label: "落下衝突ダメ", category: "plunge", element: "anemo", scaleStat: "atk", multiplier: 1.617, gauge: 0, icdGroup: "none", hits: 6, hitInterval: 1.84 },
+          { offset: 1.2, label: "靖妖高空落下", category: "plunge", element: "anemo", scaleStat: "atk", multiplier: 4.0402, gauge: 1, icdGroup: "none", hits: 12, hitInterval: 1.02 },
+          { offset: 1.1, label: "落下衝突ダメ", category: "plunge", element: "anemo", scaleStat: "atk", multiplier: 1.617, gauge: 0, icdGroup: "none", hits: 6, hitInterval: 2.04 },
         ],
       },
     },

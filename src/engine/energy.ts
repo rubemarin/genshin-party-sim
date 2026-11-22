@@ -42,12 +42,14 @@ function simulateCharEnergy(params: {
   erPct: number;
   mode: RotationMode;
   totalDuration: number;
+  rotationCount?: number;
 }): { ok: boolean; timeline: EnergyPoint[]; flatGained: number; particlesGen: number } {
-  const { slotIndex, char, events, erPct, mode, totalDuration } = params;
+  const { slotIndex, char, events, erPct, mode, totalDuration, rotationCount = 1 } = params;
   const maxE = char.energyCost;
   const erMult = erPct / 100;
 
   let energy = mode === "spiral" ? maxE : 0;
+  let totalCycleGain = 0;
   let ok = true;
   let flatGained = 0;
   let particlesGen = 0;
@@ -70,6 +72,7 @@ function simulateCharEnergy(params: {
       const isOnField = ev.activeSlot === slotIndex;
       const base = particleBaseEnergy(ev.element, char.element, isOnField);
       const gain = base * ev.count * erMult;
+      totalCycleGain += gain;
       energy = Math.min(maxE, energy + gain);
       timeline.push({
         time: Number(ev.time.toFixed(2)),
@@ -83,6 +86,7 @@ function simulateCharEnergy(params: {
         (ev.target === "self" && ev.slotIndex === slotIndex);
       if (applies) {
         flatGained += ev.flatAmount;
+        totalCycleGain += ev.flatAmount;
         energy = Math.min(maxE, energy + ev.flatAmount);
         timeline.push({
           time: Number(ev.time.toFixed(2)),
@@ -110,19 +114,22 @@ function simulateCharEnergy(params: {
     }
   }
 
-  // 螺旋モードで1ローテ相当の爆発（前半・単ローテ内に1回のみ発動）の場合は終了時に満タン回帰を要求。
-  // 2ローテ以上の後半（隔ローテ爆発: ニィロウQ・エミリエQ等）は2ローテかけて再充填されるため対象外。
+  // 螺旋モードで1回だけ爆発する場合のループ継続判定:
+  // - 単ローテ計算 (rotationCount <= 1): ローテ終了時に満タン回帰を要求
+  // - 複数ローテ計算 (rotationCount >= 2): 隔ローテ爆発（2ローテに1回）なので、
+  //   2ローテ全体の獲得エネルギー総量が maxE 以上であれば次サイクルの同タイミングで再充填可能
   const bursts = sorted.filter(
     (e) => e.kind === "burst" && e.slotIndex === slotIndex,
   );
-  if (
-    mode === "spiral" &&
-    bursts.length === 1 &&
-    bursts[0].time < totalDuration * 0.6 &&
-    maxE > 0
-  ) {
-    if (energy + 0.05 < maxE) {
-      ok = false;
+  if (mode === "spiral" && bursts.length === 1 && maxE > 0) {
+    if (rotationCount <= 1) {
+      if (energy + 0.05 < maxE) {
+        ok = false;
+      }
+    } else {
+      if (totalCycleGain + 0.05 < maxE) {
+        ok = false;
+      }
     }
   }
 
@@ -144,8 +151,9 @@ export function computePartyEnergy(params: {
   mode: RotationMode;
   totalDuration: number;
   enemyParticlesEnabled: boolean;
+  rotationCount?: number;
 }): CharEnergySummary[] {
-  const { chars, events, mode, totalDuration, enemyParticlesEnabled } = params;
+  const { chars, events, mode, totalDuration, enemyParticlesEnabled, rotationCount = 1 } = params;
 
   const allEvents = [...events];
   // 敵HP粒子（螺旋・単体ボス標準: 約6.0秒ごとに無色1粒子相当 = 18sローテで3粒子）
@@ -182,6 +190,7 @@ export function computePartyEnergy(params: {
         erPct: 100,
         mode,
         totalDuration,
+        rotationCount,
       });
       return {
         slotIndex,
@@ -203,6 +212,7 @@ export function computePartyEnergy(params: {
       erPct: 100,
       mode,
       totalDuration,
+      rotationCount,
     });
     if (at100.ok) {
       return {
@@ -229,6 +239,7 @@ export function computePartyEnergy(params: {
         erPct: mid,
         mode,
         totalDuration,
+        rotationCount,
       });
       if (test.ok) {
         hi = mid;
@@ -245,6 +256,7 @@ export function computePartyEnergy(params: {
       erPct: reqEr,
       mode,
       totalDuration,
+      rotationCount,
     });
 
     return {
