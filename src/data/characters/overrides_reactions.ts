@@ -91,14 +91,11 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
 
   // ===================== アナスターシャ (氷 / 弓 / 星電導・星拡散 超火力サブ&メイン) =====================
   anastasia: {
-    passive: ({ stats }) => {
-      const baseB = Math.min(14, Math.floor((stats.atk / 100) * 0.7 * 100) / 100);
-      return {
-        stellarBaseDmgBonus: baseB,
-        stellarConductDmgBonus: 20,
-        stellarSwirlDmgBonus: 20,
-      };
-    },
+    passive: () => ({
+      // 星基礎ダメ+14%は E/hE のチームバフ側で適用し本人二重加算を防止
+      stellarConductDmgBonus: 20,
+      stellarSwirlDmgBonus: 20,
+    }),
     comboOverrides: {
       e: {
         id: "e",
@@ -181,12 +178,23 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
         particles: [{ offset: 0.4, element: "cryo", count: 5 }],
         buffs: [
           {
-            id: "anastasia-honor-buff",
-            label: "アナスターシャ栄誉: チーム会心ダメ+24% & 星反応ダメ+30%",
+            id: "anastasia-a1-cd",
+            label: "アナスターシャ栄誉: チーム会心ダメ+24% & 星基礎ダメ+14%",
             target: "party",
             startOffset: 0.2,
             duration: 20,
-            stats: { cd: 24, stellarDmgBonus: 30 },
+            dynamic: ({ sourceStats }) => ({
+              cd: 24,
+              stellarBaseDmgBonus: Math.min(14, Math.floor((sourceStats.atk / 100) * 0.7 * 100) / 100),
+            }),
+          },
+          {
+            id: "anastasia-q-stellar",
+            label: "アナスターシャQ: チーム星反応ダメ+30%",
+            target: "party",
+            startOffset: 0.2,
+            duration: 20,
+            stats: { stellarDmgBonus: 30 },
           },
         ],
         hits: [
@@ -204,12 +212,11 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
 
   // ===================== ヴェスナ (風 / 片手剣 / 星拡散メインアタッカー: A1最大1.6x + 基礎ダメ+14%) =====================
   vesna: {
-    passive: ({ stats, partyElements }) => {
-      const baseB = Math.min(14, Math.floor((stats.atk / 100) * 0.7 * 100) / 100);
+    passive: ({ partyElements }) => {
+      // 星拡散基礎ダメ+14%は E のチームバフ (vesna-ssw-base) 側で適用し本人二重加算を防止
       const cryoAnemo = (partyElements ?? []).filter((e) => e === "cryo" || e === "anemo").length;
       const other = Math.max(0, (partyElements ?? []).length - cryoAnemo);
       return {
-        stellarBaseDmgBonus: baseB,
         atkPct: cryoAnemo * 6,
         em: other * 25,
       };
@@ -285,9 +292,9 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
   mitya: {
     defaultMains: { sands: "em", goblet: "em", circlet: "cd" },
     subStatPriority: ["cr", "cd", "em", "atkPct"],
-    passive: ({ stats }) => ({
+    passive: () => ({
+      // 星電導基礎ダメ+14%は E のチームバフ (mitya-stellar-base) 側で適用し本人二重加算を防止
       cr: 15,
-      stellarBaseDmgBonus: Math.min(14, stats.em * 0.028),
     }),
     comboOverrides: {
       e: {
@@ -452,8 +459,8 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
   mizuki: {
     defaultMains: { sands: "em", goblet: "em", circlet: "em" },
     subStatPriority: ["em", "cr", "cd", "er"],
-    passive: ({ stats, slot }) => ({
-      dmgBonus: slot.constellation >= 2 ? { cryo: stats.em * 0.04, pyro: stats.em * 0.04, hydro: stats.em * 0.04, electro: stats.em * 0.04 } : {},
+    passive: () => ({
+      // C2元素ダメバフは E 夢浮きのチームバフ (mizuki-swirl-buff) 側で適用し本人二重加算を防止
       stellarSwirlDmgBonus: 45,
     }),
     comboOverrides: {
@@ -477,7 +484,14 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
               reactionDmgBonus: { swirl: Math.min(450, sourceStats.em * 0.45) },
               stellarSwirlDmgBonus: Math.min(180, sourceStats.em * 0.18),
               ...(sourceSlot.constellation >= 2
-                ? { dmgBonus: { cryo: sourceStats.em * 0.04, hydro: sourceStats.em * 0.04 } }
+                ? {
+                    dmgBonus: {
+                      cryo: sourceStats.em * 0.04,
+                      hydro: sourceStats.em * 0.04,
+                      pyro: sourceStats.em * 0.04,
+                      electro: sourceStats.em * 0.04,
+                    },
+                  }
                 : {}),
             }),
           },
@@ -497,7 +511,7 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
     subStatPriority: ["cr", "cd", "atkPct", "er"],
     passive: ({ stats }) => ({
       em: Math.min(160, stats.atk * 0.08), // A4: 攻撃力8%を熟知に変換 (最大+160)
-      stellarBaseDmgBonus: Math.min(7, (stats.atk / 100) * 0.35), // 固有天賦: 星反応基礎ダメ最大+7%
+      // 星反応基礎ダメ+7%は E のチームバフ (aethercryo-stellar) 側で適用し本人二重加算を防止
     }),
     constellationEnergy: (cons) => (cons >= 1 ? 15 : 0), // C1: 星反応ダメ毎にエネルギー+5 (0.5s ICD)
     comboOverrides: {
@@ -626,9 +640,8 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
   columbina: {
     defaultMains: { sands: "hpPct", goblet: "hpPct", circlet: "cr" },
     subStatPriority: ["cr", "cd", "hpPct", "er"],
-    passive: ({ stats }) => ({
-      cr: 15, // A1: 3スタックで会心率+15%
-      stellarBaseDmgBonus: Math.min(7, (stats.hp / 1000) * 0.2),
+    passive: () => ({
+      cr: 15, // A1: 3スタックで会心率+15% (月反応基礎ダメ+7%はEのチームバフ側で適用し二重加算を防止)
     }),
     comboOverrides: {
       e: {
@@ -939,10 +952,7 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
   linnea: {
     defaultMains: { sands: "defPct", goblet: "defPct", circlet: "cd" },
     subStatPriority: ["cr", "cd", "defPct", "er"],
-    passive: ({ stats }) => ({
-      stellarBaseDmgBonus: Math.min(14, (stats.def / 100) * 0.7),
-      em: stats.def * 0.05,
-    }),
+    // 月結晶基礎ダメ+14%および熟知配布(DEF*5%)は E のチームバフ (linnea-a1-a4) 側で適用し本人二重加算を防止
     comboOverrides: {
       e: {
         id: "e",
@@ -1040,9 +1050,7 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
 
   // ===================== イネファ (雷 / 長柄 / A1月感電追撃65%×10 + A4熟知配布 + 基礎+14%) =====================
   ineffa: {
-    passive: ({ stats }) => ({
-      stellarBaseDmgBonus: Math.min(14, (stats.atk / 100) * 0.7),
-    }),
+    // 月感電基礎ダメ+14%は E のチームバフ (ineffa-moonsign) 側で適用し本人二重加算を防止
     comboOverrides: {
       e: {
         id: "e",

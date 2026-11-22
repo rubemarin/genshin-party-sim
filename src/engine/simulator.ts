@@ -711,12 +711,19 @@ export function runSimulation(input: SimulationInput): SimulationResult {
   });
 
   // 武器のチームバフ（祭星者の眺め・岩峰・鶴鳴・シンフォニスト・白銀の湖・塵と光など）を常時パーティバフに登録
+  // 本家ソースで「装備者以外の味方のみ」と規定されている武器は装備者自身を除外して二重加算を防止
+  const teamBuffExcludesSelfWeapons = new Set([
+    "athameartis",             // 黒蝕 (athameartis.go L130: active.Index() == w.char.Index() は除外)
+    "wanderingevenstar",       // 彷徨える星 (wanderingevenstar.go L57: 装備者本人は除外)
+    "athousandfloatingdreams", // 千夜に浮かぶ夢 (athousandfloatingdreams.go L28: 装備者本人は除外)
+  ]);
   weapons.forEach((weapon, sIdx) => {
     if (weapon.teamBuff) {
       const tbStats = weapon.teamBuff(slots[sIdx].refinement, {
         element: chars[sIdx].element,
         hasStellar: hasStellarConduct || hasStellarSwirl,
       });
+      const excludesSelf = teamBuffExcludesSelfWeapons.has(weapon.id);
       scheduledBuffs.push({
         id: `weapon-team:${sIdx}:${weapon.id}`,
         sourceSlot: sIdx,
@@ -729,7 +736,12 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           target: "party",
           startOffset: 0,
           duration: totalDuration + 10,
-          stats: tbStats,
+          ...(excludesSelf
+            ? {
+                dynamic: ({ sourceSlot, targetSlot }) =>
+                  sourceSlot === targetSlot ? {} : tbStats,
+              }
+            : { stats: tbStats }),
         },
       });
     }
@@ -942,12 +954,14 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       const base = optimizedStats[srcSlot];
       const srcBuff = createEmptyStatBlock();
       const srcApplied = new Set<string>();
-      for (const ob of allBuffs) {
+      for (let bi = allBuffs.length - 1; bi >= 0; bi--) {
+        const ob = allBuffs[bi];
         if (sh.time < ob.start || sh.time > ob.end) continue;
         if (ob.spec.id === excludeSpecId) continue;
         if (ob.target === "self" && ob.sourceSlot !== srcSlot) continue;
         if (ob.target === "active" && sh.activeSlot !== srcSlot) continue;
-        const dKey = `${ob.sourceSlot}:${ob.spec.id}`;
+        const isGlobalUnique = ob.spec.id.startsWith("art4:") || ob.spec.id.startsWith("vv-");
+        const dKey = isGlobalUnique ? ob.spec.id : `${ob.sourceSlot}:${ob.spec.id}`;
         if (srcApplied.has(dKey)) continue;
         srcApplied.add(dKey);
         if (ob.spec.stats) {
@@ -981,12 +995,16 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       return eff;
     };
 
-    for (const b of allBuffs) {
+    // 最新のバフ掛け直しを優先して重複排除（申鶴2回目Eの氷翎リフレッシュ等を正しく反映）
+    // 聖遺物4セット(art4:*)・翠緑デバフ(vv-*)はパーティ全体で1重のみ有効
+    for (let bi = allBuffs.length - 1; bi >= 0; bi--) {
+      const b = allBuffs[bi];
       if (sh.time < b.start || sh.time > b.end) continue;
       if (b.target === "self" && b.sourceSlot !== slotIdx) continue;
       if (b.target === "active" && sh.activeSlot !== slotIdx) continue;
 
-      const dedupeKey = `${b.sourceSlot}:${b.spec.id}`;
+      const isGlobalUnique = b.spec.id.startsWith("art4:") || b.spec.id.startsWith("vv-");
+      const dedupeKey = isGlobalUnique ? b.spec.id : `${b.sourceSlot}:${b.spec.id}`;
       if (appliedBuffKeys.has(dedupeKey)) continue;
       appliedBuffKeys.add(dedupeKey);
 

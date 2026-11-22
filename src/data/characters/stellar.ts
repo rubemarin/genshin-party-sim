@@ -168,10 +168,9 @@ export const STELLAR_CHARACTERS: CharacterDef[] = [
     defaultArtifactId: "heart_of_the_furnace",
     defaultMains: { sands: "atkPct", goblet: "atkPct", circlet: "cd" },
     subStatPriority: ["cr", "cd", "atkPct", "em"],
-    passive: ({ stats, slot }) => {
-      const baseB = Math.min(14, Math.floor(((stats.atk / 100) * 0.7) * 100) / 100);
+    passive: ({ slot }) => {
+      // 星基礎ダメ+14%は E のチームバフ (odette-team-star) 側で適用し本人二重加算を防止
       return {
-        stellarBaseDmgBonus: baseB,
         stellarDmgBonus: slot.constellation >= 2 ? 25 : 0,
         stellarCdBonus: slot.constellation >= 6 ? 40 : 0,
       };

@@ -331,8 +331,7 @@ export const ARTIFACT_SETS: ArtifactSetDef[] = [
       "atkPct": 18
     },
     "fourPiece": {
-      "atkPct": 12,
-      "stellarDmgBonus": 50
+      "atkPct": 12
     },
     "fourPieceTeamBuff": {
       "label": "炉炎溶錬の心4 (チーム星反応ダメ+50%)",

@@ -19,12 +19,11 @@ export const CLASSIC_CHARACTERS: CharacterDef[] = [
     subStatPriority: ["cr", "cd", "atkPct", "em"],
     constellationEnergy: (cons) => (cons >= 1 ? 24 : 0),
     passive: ({ stats, slot }) => {
-      // A4: 熟知1につき殺生櫻ダメ+0.15%
+      // A4: 熟知1につき殺生櫻ダメ+0.15% (C4雷ダメ+20%は3Eのチームバフ側で適用し二重加算を防止)
       const skillBonus = Number((stats.em * 0.15).toFixed(2));
-      const c4Electro = slot.constellation >= 4 ? 20 : 0;
       const c6DefShred = slot.constellation >= 6 ? 60 : 0;
       return {
-        dmgBonus: { skill: skillBonus, electro: c4Electro },
+        dmgBonus: { skill: skillBonus },
         defShred: c6DefShred,
       };
     },
