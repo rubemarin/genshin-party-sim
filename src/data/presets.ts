@@ -4965,7 +4965,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-2",
     "name": "[無凸餅] クレー(1凸) / ドゥリン / シュヴルーズ / フィッシュル",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 134645,
+    "sheetRefDps": 129476,
     "updatedAt": "2025-12-03",
     "mode": "spiral",
     "slots": [
@@ -4979,7 +4979,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -4992,7 +4992,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -5016,7 +5016,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "atkPct",
+          "sands": "em",
           "goblet": "electroDmg",
           "circlet": "cr"
         }
@@ -5057,7 +5057,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-mochi-2-r1-6",
           "slotIndex": 0,
-          "comboId": "2e"
+          "comboId": "e"
         },
         {
           "uid": "mutotsu-mochi-2-r1-7",
@@ -5104,7 +5104,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-mochi-2-r2-6",
           "slotIndex": 0,
-          "comboId": "2e"
+          "comboId": "e"
         },
         {
           "uid": "mutotsu-mochi-2-r2-7",
@@ -6402,7 +6402,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-3",
     "name": "[無凸餅] 胡桃(1凸) / 夜蘭 / モナ(4凸) / フィッシュル",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 156720,
+    "sheetRefDps": 156708,
     "updatedAt": "2022-06-01",
     "mode": "spiral",
     "slots": [
@@ -6436,7 +6436,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "mona",
         "constellation": 4,
         "level": 90,
-        "weaponId": "prototypeamber",
+        "weaponId": "favoniuscodex",
         "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
@@ -6455,7 +6455,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "electroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       }
     ],
@@ -6484,10 +6484,15 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-mochi-3-r1-4",
           "slotIndex": 2,
-          "comboId": "e"
+          "comboId": "n1c"
         },
         {
           "uid": "mutotsu-mochi-3-r1-5",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6",
           "slotIndex": 0,
           "comboId": "e_8n2c_2n1c"
         }
@@ -6516,10 +6521,15 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-mochi-3-r2-4",
           "slotIndex": 2,
-          "comboId": "e"
+          "comboId": "n1c"
         },
         {
           "uid": "mutotsu-mochi-3-r2-5",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6",
           "slotIndex": 0,
           "comboId": "e_8n2c_2n1c"
         }

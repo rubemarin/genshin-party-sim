@@ -1210,6 +1210,59 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           },
         ],
       },
+      q: {
+        id: "q",
+        shortLabel: "Q",
+        name: "至夜の幻現 (オズ再召喚 + A4断罪の雷影 + 魔導共鳴バフ)",
+        kind: "burst",
+        duration: 1.05,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        buffs: [
+          {
+            id: "fischl-hexerei-buff",
+            label: "フィッシュル魔導共鳴 (過負荷攻撃+22.5〜45% / 感電熟知+90〜180)",
+            target: "active",
+            startOffset: 0.4,
+            duration: 14,
+            dynamic: ({ sourceSlot, partySlots, partyElements }) => {
+              const hexIds = new Set(["durin", "nicole", "varka", "klee", "albedo", "mona", "fischl", "sucrose", "razor", "venti", "lohen", "prune"]);
+              const hexCnt = partySlots.filter((s) => hexIds.has(s.charId)).length;
+              if (hexCnt < 2) return {};
+              const mult = sourceSlot.constellation >= 6 ? 2.0 : 1.0;
+              const hasPyro = (partyElements ?? []).includes("pyro");
+              const hasHydro = (partyElements ?? []).includes("hydro");
+              return {
+                atkPct: hasPyro ? 22.5 * mult : 0,
+                em: hasHydro ? 90 * mult : 0,
+              };
+            },
+          },
+        ],
+        hits: [
+          { offset: 0.4, label: "至夜の幻現・落雷", category: "burst", element: "electro", scaleStat: "atk", multiplier: 3.744, gauge: 2, icdGroup: "none" },
+        ],
+        offFields: [
+          {
+            id: "fischl-oz",
+            label: "オズ連撃 (Q召喚)",
+            startOffset: 1.1,
+            interval: 1.0,
+            count: 12,
+            particlePerTick: { element: "electro", count: 0.67 },
+            hit: { label: "オズ攻撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.5984, gauge: 1, icdGroup: "fischl-oz" },
+          },
+          {
+            id: "fischl-a4",
+            label: "A4 断罪の雷影",
+            startOffset: 1.5,
+            interval: 1.2,
+            count: 10,
+            hit: { label: "断罪の雷影 (A4)", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.8, gauge: 1, icdGroup: "none" },
+          },
+        ],
+      },
     },
   },
 

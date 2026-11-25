@@ -594,6 +594,20 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
   klee: {
     passive: () => ({ dmgBonus: { charged: 50 } }),
     comboOverrides: {
+      e: {
+        id: "e",
+        shortLabel: "E",
+        name: "ボンボン爆弾×1 (跳ね3回 + ブービートラップ + 炎粒子4)",
+        kind: "skill",
+        duration: 1.23,
+        cooldown: 10,
+        cdGroup: "skill",
+        particles: [{ offset: 0.4, element: "pyro", count: 4 }],
+        hits: [
+          { offset: 0.35, label: "ボンボン爆弾", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.714, gauge: 1, icdGroup: "klee-e", hits: 3, hitInterval: 0.22 },
+          { offset: 1.0, label: "ブービートラップ", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 0.59, gauge: 1, icdGroup: "klee-mine", hits: 4, hitInterval: 0.12 },
+        ],
+      },
       "2e": {
         id: "2e",
         shortLabel: "2E",

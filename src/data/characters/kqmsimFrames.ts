@@ -509,8 +509,8 @@ export const KQMSIM_COMBO_DURATIONS: Record<string, Record<string, number>> = {
   varesa: { plunge_combo: 11.55 }, // 2*(ECP ECP Q CP) = 693f
   wanderer: { e_6n3: 9.8 }, // 10s windfavored state
   navia: { "2e_n3": 8.75 }, // 2E + 2*N3D2
-  hutao: { e_9n1cd: 10.53 }, // E(29)+9*(N1 14+CA 33+dash 20) = 632f
-  klee: { "2e": 2.47, n1c_combo: 8.0 }, // 74f*2=148f
+  hutao: { e_9n1cd: 10.53, e_8n2c_2n1c: 10.8 }, // E(29)+8*(N2CD)+N1CJ+N1CD
+  klee: { "2e": 2.47, e: 1.23, n1c_combo: 9.2 }, // E(74f), 5*(N3+boom)=9.2s
   yoimiya: { e_3n5: 10.2 }, // E(31)+3*N5(180)+hl
   lyney: { "4ca_q_e": 10.8 }, // 4*CA(110)+Q(108)+E(41)
   ganyu: { "5ca": 10.2 }, // 5*CA(115)+aim
