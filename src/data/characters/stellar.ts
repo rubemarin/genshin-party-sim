@@ -191,7 +191,7 @@ export const STELLAR_CHARACTERS: CharacterDef[] = [
             label: "オデット: チーム星反応ダメ+60% & 基礎ダメ+14%",
             target: "party",
             startOffset: 0.2,
-            duration: 16,
+            duration: 20,
             dynamic: ({ sourceStats, sourceSlot }) => {
               const baseB = Math.min(
                 14,

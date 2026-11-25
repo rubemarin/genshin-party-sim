@@ -89,18 +89,16 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
     },
   },
 
-  // ===================== アナスターシャ (氷 / 弓 / 星電導・星拡散 超火力サブ&メイン) =====================
+  // ===================== アナスターシャ (氷 / 弓 / 星電導・星拡散 V4 7.2.53準拠) =====================
   anastasia: {
     passive: () => ({
-      // 星基礎ダメ+14%は E/hE のチームバフ側で適用し本人二重加算を防止
-      stellarConductDmgBonus: 20,
-      stellarSwirlDmgBonus: 20,
+      // 星基礎ダメ+14%とA1偉勲(会心ダメ+12%/封印分配)は E/hE/Q(栄光) のバフ側で適用
     }),
     comboOverrides: {
       e: {
         id: "e",
         shortLabel: "E",
-        name: "極星の聖裁 (蒼星の聖冠10発 + A1会心ダメ+18% + 氷粒子5)",
+        name: "極星の聖裁 (慈愛: 蒼星の聖冠9発 + A1会心ダメ+18% + 氷粒子5)",
         kind: "skill",
         duration: 0.6,
         cooldown: 15,
@@ -120,7 +118,7 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           },
         ],
         hits: [
-          { offset: 0.3, label: "極星の聖裁", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 2.8368, gauge: 1, icdGroup: "none" },
+          { offset: 0.3, label: "極星の聖裁", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 2.1276, gauge: 1, icdGroup: "none" },
         ],
         offFields: [
           {
@@ -144,7 +142,7 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       q: {
         id: "q",
         shortLabel: "Q",
-        name: "新世界へ (チーム星反応ダメ+30% + 凱旋400.8% + 栄誉561.1% 星反応)",
+        name: "新世界へ (慈愛爆発: チーム星反応ダメ+30% + 凱旋400.8%)",
         kind: "burst",
         duration: 1.82,
         cooldown: 18,
@@ -163,48 +161,254 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
         hits: [
           { offset: 0.9, label: "新世界へ 初撃", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 3.6072, gauge: 1, icdGroup: "none" },
           { offset: 1.4, label: "凱旋 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 4.008, gauge: 1, icdGroup: "none", stellarType: "conduct" },
-          { offset: 1.75, label: "明けゆく永夜 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 5.6112, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+          { offset: 1.75, label: "明けゆく極夜 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 5.6112, gauge: 1, icdGroup: "none", stellarType: "conduct" },
         ],
       },
-      he_q_2n5_se: {
-        id: "he_q_2n5_se",
-        shortLabel: "hE Q 2N5 sE",
-        name: "栄誉モード完全コンボ (hE + 栄誉爆発 + 2N5星電導連撃 + 破滅sE)",
-        kind: "special",
-        duration: 9.2,
+      he: {
+        id: "he",
+        shortLabel: "hE",
+        name: "極星の聖裁・長押し (栄光の加護 + A1偉勲会心ダメ+12% + 氷粒子5)",
+        kind: "skill",
+        duration: 0.65,
         cooldown: 15,
         cdGroup: "skill",
-        usesBurstEnergy: true,
-        particles: [{ offset: 0.4, element: "cryo", count: 5 }],
+        particles: [{ offset: 0.35, element: "cryo", count: 5 }],
         buffs: [
           {
             id: "anastasia-a1-cd",
-            label: "アナスターシャ栄誉: チーム会心ダメ+24% & 星基礎ダメ+14%",
+            label: "アナスターシャA1偉勲: チーム会心ダメ+12% & 星基礎ダメ+14%",
             target: "party",
             startOffset: 0.2,
             duration: 20,
             dynamic: ({ sourceStats }) => ({
-              cd: 24,
+              cd: 12,
               stellarBaseDmgBonus: Math.min(14, Math.floor((sourceStats.atk / 100) * 0.7 * 100) / 100),
             }),
-          },
-          {
-            id: "anastasia-q-stellar",
-            label: "アナスターシャQ: チーム星反応ダメ+30%",
-            target: "party",
-            startOffset: 0.2,
-            duration: 20,
-            stats: { stellarDmgBonus: 30 },
           },
         ],
         hits: [
           { offset: 0.35, label: "極星の聖裁 (長押し)", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 2.8368, gauge: 1, icdGroup: "none" },
-          { offset: 1.9, label: "明けゆく永夜 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 5.6112, gauge: 2, icdGroup: "none", stellarType: "conduct" },
-          // 破滅スキル連撃 + 通常連撃中の星電導ヒット
-          { offset: 2.7, label: "栄誉連撃 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.65, gauge: 1, icdGroup: "anastasia-na", hits: 6, hitInterval: 0.45, stellarType: "conduct" },
-          { offset: 5.8, label: "凱旋追撃 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 4.008, gauge: 1, icdGroup: "none", stellarType: "conduct" },
-          { offset: 6.8, label: "栄誉連撃2 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.65, gauge: 1, icdGroup: "anastasia-na", hits: 4, hitInterval: 0.45, stellarType: "conduct" },
-          { offset: 8.8, label: "破滅終撃 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 5.6112, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+        ],
+      },
+      q_honor: {
+        id: "q_honor",
+        shortLabel: "Q(栄光)",
+        name: "明けゆく極夜 (栄光爆発 561.1% + 他3名封印で本人会心ダメ+36%/計+48%)",
+        kind: "burst",
+        duration: 1.85,
+        cooldown: 18,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        buffs: [
+          {
+            id: "anastasia-seal-cd",
+            label: "アナスターシャ封印分配: 本人会心ダメ追加+36% (A1と計+48%)",
+            target: "self",
+            startOffset: 0.4,
+            duration: 16,
+            stats: { cd: 36 },
+          },
+        ],
+        hits: [
+          { offset: 1.15, label: "明けゆく極夜 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 5.6112, gauge: 2, icdGroup: "none", stellarType: "conduct" },
+        ],
+      },
+      n3: {
+        id: "n3",
+        shortLabel: "N3",
+        name: "栄光 槍通常3段 (V4: N1 78.0% / N2 59.1%+81.7% / N3 99.2%)",
+        kind: "normal",
+        duration: 1.28,
+        hits: [
+          { offset: 0.22, label: "栄光N1 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.7801, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 0.50, label: "栄光N2 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.5913, gauge: 1, icdGroup: "anastasia-na" },
+          { offset: 0.62, label: "栄光N2 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.8174, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 1.00, label: "栄光N3 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.9922, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+        ],
+      },
+      n5: {
+        id: "n5",
+        shortLabel: "N5",
+        name: "栄光 槍通常5段 (V4: N1-N5 星電導計510.7% + 氷292.6%)",
+        kind: "normal",
+        duration: 3.0,
+        hits: [
+          { offset: 0.22, label: "栄光N1 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.7801, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 0.50, label: "栄光N2 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.5913, gauge: 1, icdGroup: "anastasia-na" },
+          { offset: 0.62, label: "栄光N2 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.8174, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 1.00, label: "栄光N3 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.9922, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 1.48, label: "栄光N4 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.5295, gauge: 1, icdGroup: "anastasia-na", hits: 2, hitInterval: 0.14 },
+          { offset: 1.82, label: "栄光N4 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.134, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 2.30, label: "栄光N5 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.6378, gauge: 1, icdGroup: "anastasia-na", hits: 2, hitInterval: 0.16 },
+          { offset: 2.70, label: "栄光N5 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.3837, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+        ],
+      },
+      se1: {
+        id: "se1",
+        shortLabel: "sE1",
+        name: "蒼星の聖勅・殲滅 1段目 (V4: 氷48.1%×5 + 星電導120.2%)",
+        kind: "special",
+        duration: 1.05,
+        hits: [
+          { offset: 0.15, label: "殲滅1段 (氷)", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 0.481, gauge: 1, icdGroup: "anastasia-se1", hits: 5, hitInterval: 0.12 },
+          { offset: 0.85, label: "殲滅1段 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.2024, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+        ],
+      },
+      se2: {
+        id: "se2",
+        shortLabel: "sE2",
+        name: "蒼星の聖勅・殲滅 2段目 (V4: 星電導200.4%)",
+        kind: "special",
+        duration: 0.75,
+        hits: [
+          { offset: 0.45, label: "殲滅2段 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.004, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+        ],
+      },
+      se3: {
+        id: "se3",
+        shortLabel: "sE3",
+        name: "蒼星の聖勅・殲滅 3段目 (V4: 星電導280.6% / 加護停止解除)",
+        kind: "special",
+        duration: 0.85,
+        hits: [
+          { offset: 0.55, label: "殲滅3段 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.8056, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+        ],
+      },
+      he_n3_q_3n5_se12: {
+        id: "he_n3_q_3n5_se12",
+        shortLabel: "hE N3 Q 3N5 sE1 sE2",
+        name: "栄光V4標準コンボ (hE N3 Q 3N5 sE1 sE2 / 14.58s)",
+        kind: "special",
+        duration: 14.58,
+        cooldown: 18,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        particles: [{ offset: 0.35, element: "cryo", count: 5 }],
+        buffs: [
+          {
+            id: "anastasia-a1-cd",
+            label: "アナスターシャA1偉勲: チーム会心ダメ+12% & 星基礎ダメ+14%",
+            target: "party",
+            startOffset: 0.2,
+            duration: 20,
+            dynamic: ({ sourceStats }) => ({
+              cd: 12,
+              stellarBaseDmgBonus: Math.min(14, Math.floor((sourceStats.atk / 100) * 0.7 * 100) / 100),
+            }),
+          },
+          {
+            id: "anastasia-seal-cd",
+            label: "アナスターシャ封印分配: 本人会心ダメ追加+36% (A1と計+48%)",
+            target: "self",
+            startOffset: 2.33,
+            duration: 16,
+            stats: { cd: 36 },
+          },
+        ],
+        hits: [
+          // hE (0.00 - 0.65)
+          { offset: 0.35, label: "極星の聖裁 (長押し)", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 2.8368, gauge: 1, icdGroup: "none" },
+          // N3 (0.65 - 1.93)
+          { offset: 0.87, label: "栄光N1 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.7801, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 1.15, label: "栄光N2 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.5913, gauge: 1, icdGroup: "anastasia-na" },
+          { offset: 1.27, label: "栄光N2 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.8174, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 1.65, label: "栄光N3 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.9922, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          // Q 明けゆく極夜 (1.93 - 3.78)
+          { offset: 3.08, label: "明けゆく極夜 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 5.6112, gauge: 2, icdGroup: "none", stellarType: "conduct" },
+          // N5 #1 (3.78 - 6.78)
+          { offset: 4.00, label: "栄光N1 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.7801, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 4.28, label: "栄光N2 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.5913, gauge: 1, icdGroup: "anastasia-na" },
+          { offset: 4.40, label: "栄光N2 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.8174, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 4.78, label: "栄光N3 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.9922, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 5.26, label: "栄光N4 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.5295, gauge: 1, icdGroup: "anastasia-na", hits: 2, hitInterval: 0.14 },
+          { offset: 5.60, label: "栄光N4 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.134, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 6.08, label: "栄光N5 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.6378, gauge: 1, icdGroup: "anastasia-na", hits: 2, hitInterval: 0.16 },
+          { offset: 6.48, label: "栄光N5 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.3837, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          // N5 #2 (6.78 - 9.78)
+          { offset: 7.00, label: "栄光N1 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.7801, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 7.28, label: "栄光N2 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.5913, gauge: 1, icdGroup: "anastasia-na" },
+          { offset: 7.40, label: "栄光N2 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.8174, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 7.78, label: "栄光N3 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.9922, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 8.26, label: "栄光N4 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.5295, gauge: 1, icdGroup: "anastasia-na", hits: 2, hitInterval: 0.14 },
+          { offset: 8.60, label: "栄光N4 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.134, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 9.08, label: "栄光N5 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.6378, gauge: 1, icdGroup: "anastasia-na", hits: 2, hitInterval: 0.16 },
+          { offset: 9.48, label: "栄光N5 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.3837, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          // N5 #3 (9.78 - 12.78)
+          { offset: 10.00, label: "栄光N1 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.7801, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 10.28, label: "栄光N2 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.5913, gauge: 1, icdGroup: "anastasia-na" },
+          { offset: 10.40, label: "栄光N2 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.8174, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 10.78, label: "栄光N3 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.9922, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 11.26, label: "栄光N4 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.5295, gauge: 1, icdGroup: "anastasia-na", hits: 2, hitInterval: 0.14 },
+          { offset: 11.60, label: "栄光N4 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.134, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 12.08, label: "栄光N5 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.6378, gauge: 1, icdGroup: "anastasia-na", hits: 2, hitInterval: 0.16 },
+          { offset: 12.48, label: "栄光N5 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.3837, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          // sE1 (12.78 - 13.83)
+          { offset: 12.93, label: "殲滅1段 (氷)", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 0.481, gauge: 1, icdGroup: "anastasia-se1", hits: 5, hitInterval: 0.12 },
+          { offset: 13.63, label: "殲滅1段 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.2024, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+          // sE2 (13.83 - 14.58)
+          { offset: 14.28, label: "殲滅2段 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.004, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+        ],
+      },
+      he_q_7n3d_se12: {
+        id: "he_q_7n3d_se12",
+        shortLabel: "hE Q 7N3d sE1 sE2",
+        name: "栄光V4上位コンボ (hE Q 2[N3d] N3 sE1 N3 sE2 2[N3d] N3 / 13.26s)",
+        kind: "special",
+        duration: 13.26,
+        cooldown: 18,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        particles: [{ offset: 0.35, element: "cryo", count: 5 }],
+        buffs: [
+          {
+            id: "anastasia-a1-cd",
+            label: "アナスターシャA1偉勲: チーム会心ダメ+12% & 星基礎ダメ+14%",
+            target: "party",
+            startOffset: 0.2,
+            duration: 20,
+            dynamic: ({ sourceStats }) => ({
+              cd: 12,
+              stellarBaseDmgBonus: Math.min(14, Math.floor((sourceStats.atk / 100) * 0.7 * 100) / 100),
+            }),
+          },
+          {
+            id: "anastasia-seal-cd",
+            label: "アナスターシャ封印分配: 本人会心ダメ追加+36% (A1と計+48%)",
+            target: "self",
+            startOffset: 1.05,
+            duration: 16,
+            stats: { cd: 36 },
+          },
+        ],
+        hits: [
+          // hE (0.00 - 0.65)
+          { offset: 0.35, label: "極星の聖裁 (長押し)", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 2.8368, gauge: 1, icdGroup: "none" },
+          // Q 明けゆく極夜 (0.65 - 2.50)
+          { offset: 1.80, label: "明けゆく極夜 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 5.6112, gauge: 2, icdGroup: "none", stellarType: "conduct" },
+          // 2[N3d] + N3 (2.50 - 6.34)
+          ...[2.50, 3.78, 5.06].flatMap((t0) => [
+            { offset: t0 + 0.22, label: "栄光N1 (星電導)", category: "stellarConduct" as const, element: "cryo" as const, scaleStat: "atk" as const, multiplier: 0.7801, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" as const },
+            { offset: t0 + 0.50, label: "栄光N2 (氷)", category: "normal" as const, element: "cryo" as const, scaleStat: "atk" as const, multiplier: 0.5913, gauge: 1, icdGroup: "anastasia-na" },
+            { offset: t0 + 0.62, label: "栄光N2 (星電導)", category: "stellarConduct" as const, element: "cryo" as const, scaleStat: "atk" as const, multiplier: 0.8174, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" as const },
+            { offset: t0 + 1.00, label: "栄光N3 (星電導)", category: "stellarConduct" as const, element: "cryo" as const, scaleStat: "atk" as const, multiplier: 0.9922, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" as const },
+          ]),
+          // sE1 (6.34 - 7.39)
+          { offset: 6.49, label: "殲滅1段 (氷)", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 0.481, gauge: 1, icdGroup: "anastasia-se1", hits: 5, hitInterval: 0.12 },
+          { offset: 7.19, label: "殲滅1段 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.2024, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+          // N3 (7.39 - 8.67)
+          { offset: 7.61, label: "栄光N1 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.7801, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 7.89, label: "栄光N2 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.5913, gauge: 1, icdGroup: "anastasia-na" },
+          { offset: 8.01, label: "栄光N2 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.8174, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 8.39, label: "栄光N3 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.9922, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" },
+          // sE2 (8.67 - 9.42)
+          { offset: 9.12, label: "殲滅2段 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.004, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+          // 2[N3d] + N3 (9.42 - 13.26)
+          ...[9.42, 10.70, 11.98].flatMap((t0) => [
+            { offset: t0 + 0.22, label: "栄光N1 (星電導)", category: "stellarConduct" as const, element: "cryo" as const, scaleStat: "atk" as const, multiplier: 0.7801, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" as const },
+            { offset: t0 + 0.50, label: "栄光N2 (氷)", category: "normal" as const, element: "cryo" as const, scaleStat: "atk" as const, multiplier: 0.5913, gauge: 1, icdGroup: "anastasia-na" },
+            { offset: t0 + 0.62, label: "栄光N2 (星電導)", category: "stellarConduct" as const, element: "cryo" as const, scaleStat: "atk" as const, multiplier: 0.8174, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" as const },
+            { offset: t0 + 1.00, label: "栄光N3 (星電導)", category: "stellarConduct" as const, element: "cryo" as const, scaleStat: "atk" as const, multiplier: 0.9922, gauge: 1, icdGroup: "anastasia-na", stellarType: "conduct" as const },
+          ]),
         ],
       },
     },

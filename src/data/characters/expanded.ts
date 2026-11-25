@@ -149,40 +149,6 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
             "stellarType": "conduct"
           }
         ]
-      },
-      {
-        "id": "he_q_2n5_se",
-        "shortLabel": "2N5+sE",
-        "name": "氷の女皇 強化2N5 + 聖冠星電導連撃 (Lv10公式)",
-        "kind": "normal",
-        "duration": 7.5,
-        "hits": [
-          {
-            "offset": 0.3,
-            "label": "強化氷連撃 (112.9%〜)",
-            "category": "normal",
-            "element": "cryo",
-            "scaleStat": "atk",
-            "multiplier": 1.25,
-            "gauge": 1,
-            "icdGroup": "anastasia-n",
-            "hits": 10,
-            "hitInterval": 0.5
-          },
-          {
-            "offset": 1,
-            "label": "強化星電導連撃",
-            "category": "stellarConduct",
-            "element": "cryo",
-            "scaleStat": "atk",
-            "multiplier": 1.95,
-            "gauge": 1,
-            "icdGroup": "none",
-            "hits": 6,
-            "hitInterval": 1,
-            "stellarType": "conduct"
-          }
-        ]
       }
     ]
   },

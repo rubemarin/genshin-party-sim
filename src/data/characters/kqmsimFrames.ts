@@ -491,7 +491,7 @@ export const KQMSIM_COMBO_DURATIONS: Record<string, Record<string, number>> = {
   odette: { e: 0.68, se: 1.23, se_swirl: 1.23 }, // skill 41f, recast 74f
   sandrone: { "3ca": 3.65 }, // 3x beam + N3
   mitya: { "3ca": 8.25 }, // 3x(N3 112f + CA 53f) = 495f
-  anastasia: { he_q_2n5_se: 11.5 }, // hE + Q(109f) + 2xN5 + sE
+  anastasia: { he: 0.65, q_honor: 1.85, n3: 1.28, n5: 3.0, se1: 1.05, se2: 0.75, se3: 0.85, he_n3_q_3n5_se12: 14.58, he_q_7n3d_se12: 13.26 }, // V4 Honor combos (41.6s / 38.8s 2-rot)
   vesna: { n3c: 10.98 }, // sE1+N1C+sE2+N1C+3*(sE3+N1C) = 659f
   lohen: { e_combo: 10.62 }, // E(20f)+9*(N1 12+CA 32+hl 7)+2*sE(79) = 637f
   varka: { e_combo: 11.83 }, // E(49)+5*(N1 22+Cw 64+hl)+N4sE+N1sE = 710f

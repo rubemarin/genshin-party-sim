@@ -163,7 +163,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-21",
     "name": "[無凸餅] アナスターシャ / オデット / 八重神子(1凸) / ダニカ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 361844,
+    "sheetRefDps": 311604,
     "updatedAt": "2026-12-16",
     "mode": "spiral",
     "slots": [
@@ -222,68 +222,34 @@ export const PRESET_TEAMS: SavedTeam[] = [
     ],
     "rotations": [
       [
-        {
-          "uid": "t20r1-2-0",
-          "slotIndex": 2,
-          "comboId": "3e"
-        },
-        {
-          "uid": "t20r1-1-1",
-          "slotIndex": 1,
-          "comboId": "e"
-        },
-        {
-          "uid": "t20r1-1-2",
-          "slotIndex": 1,
-          "comboId": "se"
-        },
-        {
-          "uid": "t20r1-3-3",
-          "slotIndex": 3,
-          "comboId": "e"
-        },
-        {
-          "uid": "t20r1-3-4",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
-          "uid": "t20r1-0-7",
-          "slotIndex": 0,
-          "comboId": "he_q_2n5_se"
-        }
+        { "uid": "t20r1-2-0", "slotIndex": 2, "comboId": "3e" },
+        { "uid": "t20r1-1-1", "slotIndex": 1, "comboId": "e" },
+        { "uid": "t20r1-1-2", "slotIndex": 1, "comboId": "se" },
+        { "uid": "t20r1-3-3", "slotIndex": 3, "comboId": "e" },
+        { "uid": "t20r1-3-4", "slotIndex": 3, "comboId": "q" },
+        { "uid": "t20r1-0-5", "slotIndex": 0, "comboId": "he" },
+        { "uid": "t20r1-0-6", "slotIndex": 0, "comboId": "n3" },
+        { "uid": "t20r1-0-7", "slotIndex": 0, "comboId": "q_honor" },
+        { "uid": "t20r1-0-8", "slotIndex": 0, "comboId": "n5" },
+        { "uid": "t20r1-0-9", "slotIndex": 0, "comboId": "n5" },
+        { "uid": "t20r1-0-10", "slotIndex": 0, "comboId": "n5" },
+        { "uid": "t20r1-0-11", "slotIndex": 0, "comboId": "se1" },
+        { "uid": "t20r1-0-12", "slotIndex": 0, "comboId": "se2" }
       ],
       [
-        {
-          "uid": "t20r2-2-0",
-          "slotIndex": 2,
-          "comboId": "3e"
-        },
-        {
-          "uid": "t20r2-1-1",
-          "slotIndex": 1,
-          "comboId": "e"
-        },
-        {
-          "uid": "t20r2-1-2",
-          "slotIndex": 1,
-          "comboId": "se"
-        },
-        {
-          "uid": "t20r2-3-3",
-          "slotIndex": 3,
-          "comboId": "e"
-        },
-        {
-          "uid": "t20r2-3-4",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
-          "uid": "t20r2-0-7",
-          "slotIndex": 0,
-          "comboId": "he_q_2n5_se"
-        }
+        { "uid": "t20r2-2-0", "slotIndex": 2, "comboId": "3e" },
+        { "uid": "t20r2-1-1", "slotIndex": 1, "comboId": "e" },
+        { "uid": "t20r2-1-2", "slotIndex": 1, "comboId": "se" },
+        { "uid": "t20r2-3-3", "slotIndex": 3, "comboId": "e" },
+        { "uid": "t20r2-3-4", "slotIndex": 3, "comboId": "q" },
+        { "uid": "t20r2-0-5", "slotIndex": 0, "comboId": "he" },
+        { "uid": "t20r2-0-6", "slotIndex": 0, "comboId": "n3" },
+        { "uid": "t20r2-0-7", "slotIndex": 0, "comboId": "q_honor" },
+        { "uid": "t20r2-0-8", "slotIndex": 0, "comboId": "n5" },
+        { "uid": "t20r2-0-9", "slotIndex": 0, "comboId": "n5" },
+        { "uid": "t20r2-0-10", "slotIndex": 0, "comboId": "n5" },
+        { "uid": "t20r2-0-11", "slotIndex": 0, "comboId": "se1" },
+        { "uid": "t20r2-0-12", "slotIndex": 0, "comboId": "se2" }
       ]
     ]
   },

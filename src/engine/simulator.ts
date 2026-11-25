@@ -89,6 +89,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
 
   const cdReadyAt = new Map<string, number>(); // `${slotIndex}:${cdGroup}` -> readyTime
   const favoniusReadyAt = new Map<number, number>(); // slotIndex -> readyTime
+  const silverdawnReadyAt = new Map<number, number>(); // slotIndex -> readyTime (15s CD)
   const offFieldEndMap = new Map<string, ScheduledHit[]>(); // 同IDオフフィールド上書き用
   const activeSegments: { start: number; end: number; slotIndex: number }[] = [];
 
@@ -362,17 +363,21 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       // 白銀の夜明け (Silverdawn) 等: 15秒に1回エネルギー+10回復
       if (
         (weapon.id === "silverdawn" || weapon.id === "silverafternoon") &&
-        (combo.kind === "skill" || combo.kind === "burst")
+        (combo.kind === "skill" || combo.kind === "burst" || combo.kind === "special")
       ) {
-        energyEvents.push({
-          time: actionStart + 1.5,
-          kind: "flat",
-          slotIndex: slotIdx,
-          activeSlot: slotIdx,
-          flatAmount: 10,
-          target: "self",
-          label: `${char.name} 白銀の夜明け`,
-        });
+        const ready = silverdawnReadyAt.get(slotIdx) ?? 0;
+        if (actionStart >= ready) {
+          silverdawnReadyAt.set(slotIdx, actionStart + 15);
+          energyEvents.push({
+            time: actionStart + 1.5,
+            kind: "flat",
+            slotIndex: slotIdx,
+            activeSlot: slotIdx,
+            flatAmount: 10,
+            target: "self",
+            label: `${char.name} 白銀の夜明け`,
+          });
+        }
       }
 
       // 固定エネルギー獲得
