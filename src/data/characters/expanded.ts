@@ -432,7 +432,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
     "element": "geo",
     "weaponType": "polearm",
     "rarity": 4,
-    "icon": "assets/characters/illuga.png",
+    "icon": "assets/characters/illuga.webp",
     "energyCost": 60,
     "base": {
       "hp": 11962.41,
@@ -4404,7 +4404,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
     "element": "geo",
     "weaponType": "bow",
     "rarity": 5,
-    "icon": "assets/characters/linnea.png",
+    "icon": "assets/characters/linnea.webp",
     "energyCost": 60,
     "base": {
       "hp": 9894.7,
@@ -6127,7 +6127,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
     "element": "geo",
     "weaponType": "sword",
     "rarity": 5,
-    "icon": "assets/characters/zibai.png",
+    "icon": "assets/characters/zibai.webp",
     "energyCost": 60,
     "base": {
       "hp": 12919.44,
