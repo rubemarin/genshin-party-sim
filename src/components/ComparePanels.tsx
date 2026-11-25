@@ -1,6 +1,10 @@
-import { Download, Play, Trash2, Upload } from "lucide-react";
+import { ArrowDownWideNarrow, Download, Play, Trash2, Upload } from "lucide-react";
 import { useMemo, useState } from "react";
 import { getArtifactById } from "../data/artifacts";
+import {
+  compareTeamsByYoungest,
+  getTeamReleaseInfo,
+} from "../data/characterReleaseDates";
 import { getCharacterById } from "../data/characters";
 import { getWeaponById, WEAPONS } from "../data/weapons";
 import { assetUrl, CHAR_SLOT_COLORS } from "../engine/constants";
@@ -371,6 +375,7 @@ export function TeamComparePanel({
   const [categoryFilter, setCategoryFilter] = useState<
     "all" | "mutotsu-mochi" | "mutotsu-nonmochi" | "custom"
   >("mutotsu-mochi");
+  const [sortOrder, setSortOrder] = useState<"youngest" | "oldest">("youngest");
   const [search, setSearch] = useState("");
   const [selectedIds, setSelectedIds] = useState<string[]>(() =>
     teams.slice(0, 6).map((t) => t.id),
@@ -378,20 +383,22 @@ export function TeamComparePanel({
 
   const visibleTeams = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return teams.filter((t) => {
-      const cat = t.category ?? "custom";
-      if (categoryFilter !== "all" && cat !== categoryFilter) return false;
-      if (!q) return true;
-      const charText = t.slots
-        .map((s) => {
-          const c = getCharacterById(s.charId);
-          return `${c.name} ${c.enName}`;
-        })
-        .join(" ")
-        .toLowerCase();
-      return t.name.toLowerCase().includes(q) || charText.includes(q);
-    });
-  }, [teams, categoryFilter, search]);
+    return teams
+      .filter((t) => {
+        const cat = t.category ?? "custom";
+        if (categoryFilter !== "all" && cat !== categoryFilter) return false;
+        if (!q) return true;
+        const charText = t.slots
+          .map((s) => {
+            const c = getCharacterById(s.charId);
+            return `${c.name} ${c.enName}`;
+          })
+          .join(" ")
+          .toLowerCase();
+        return t.name.toLowerCase().includes(q) || charText.includes(q);
+      })
+      .sort((a, b) => compareTeamsByYoungest(a.slots, b.slots, sortOrder));
+  }, [teams, categoryFilter, search, sortOrder]);
 
   const toggleId = (id: string) => {
     setSelectedIds((prev) =>
@@ -474,6 +481,15 @@ export function TeamComparePanel({
         />
         <button
           type="button"
+          onClick={() => setSortOrder((o) => (o === "youngest" ? "oldest" : "youngest"))}
+          className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-slate-200 hover:bg-slate-800"
+          title="PT内4人のうち一番若い（新しい）キャラの実装日で並び替え"
+        >
+          <ArrowDownWideNarrow className="h-3.5 w-3.5 text-sky-400" />
+          <span>{sortOrder === "youngest" ? "登録日: 若い順(新→古)" : "登録日: 古い順(古→新)"}</span>
+        </button>
+        <button
+          type="button"
           onClick={() => setSelectedIds(visibleTeams.slice(0, 12).map((t) => t.id))}
           className="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-slate-200 hover:bg-slate-700"
         >
@@ -491,11 +507,13 @@ export function TeamComparePanel({
       <div className="flex max-h-48 flex-wrap gap-1.5 overflow-y-auto rounded-lg border border-slate-800/80 bg-slate-950/50 p-2">
         {visibleTeams.map((t) => {
           const checked = selectedIds.includes(t.id);
+          const rel = getTeamReleaseInfo(t.slots);
           return (
             <button
               key={t.id}
               type="button"
               onClick={() => toggleId(t.id)}
+              title={`PT登録日: ${rel.date} (最若キャラ: ${rel.youngestCharName})`}
               className={`flex items-center gap-2 rounded-lg border px-2 py-1 text-xs transition ${
                 checked
                   ? "border-sky-500 bg-sky-500/20 text-sky-200"
@@ -512,6 +530,7 @@ export function TeamComparePanel({
                   />
                 ))}
               </div>
+              <span className="font-mono text-[10px] text-slate-500">{rel.date}</span>
               <span className="font-medium">{t.name}</span>
             </button>
           );
@@ -621,6 +640,7 @@ export function TeamDatabasePanel({
   const [dbFilter, setDbFilter] = useState<
     "mutotsu-mochi" | "mutotsu-nonmochi" | "custom" | "all"
   >("mutotsu-mochi");
+  const [sortOrder, setSortOrder] = useState<"youngest" | "oldest">("youngest");
   const [dbQuery, setDbQuery] = useState("");
 
   const mochiTeams = useMemo(
@@ -634,14 +654,16 @@ export function TeamDatabasePanel({
 
   const filterList = (list: SavedTeam[]) => {
     const q = dbQuery.trim().toLowerCase();
-    if (!q) return list;
-    return list.filter((t) => {
-      const chars = t.slots
-        .map((s) => `${getCharacterById(s.charId).name} ${getCharacterById(s.charId).enName}`)
-        .join(" ")
-        .toLowerCase();
-      return t.name.toLowerCase().includes(q) || chars.includes(q);
-    });
+    const filtered = !q
+      ? [...list]
+      : list.filter((t) => {
+          const chars = t.slots
+            .map((s) => `${getCharacterById(s.charId).name} ${getCharacterById(s.charId).enName}`)
+            .join(" ")
+            .toLowerCase();
+          return t.name.toLowerCase().includes(q) || chars.includes(q);
+        });
+    return filtered.sort((a, b) => compareTeamsByYoungest(a.slots, b.slots, sortOrder));
   };
   const handleExportAll = () => {
     const blob = new Blob([JSON.stringify(savedTeams, null, 2)], {
@@ -669,64 +691,73 @@ export function TeamDatabasePanel({
     e.target.value = "";
   };
 
-  const renderCard = (team: SavedTeam, isPreset: boolean) => (
-    <div
-      key={team.id}
-      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/75 p-3"
-    >
-      <div className="flex items-center gap-3">
-        <div className="flex -space-x-2">
-          {team.slots.map((s, idx) => (
-            <img
-              key={idx}
-              src={assetUrl(getCharacterById(s.charId).icon)}
-              alt=""
-              className="h-10 w-10 rounded-full border-2 border-slate-900 object-cover"
-            />
-          ))}
-        </div>
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-bold text-slate-100">{team.name}</span>
-            {isPreset && (
-              <span className="rounded bg-indigo-500/20 px-1.5 py-0.5 text-[10px] text-indigo-300">
-                プリセット
+  const renderCard = (team: SavedTeam, isPreset: boolean) => {
+    const rel = getTeamReleaseInfo(team.slots);
+    return (
+      <div
+        key={team.id}
+        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/75 p-3"
+      >
+        <div className="flex items-center gap-3">
+          <div className="flex -space-x-2">
+            {team.slots.map((s, idx) => (
+              <img
+                key={idx}
+                src={assetUrl(getCharacterById(s.charId).icon)}
+                alt=""
+                className="h-10 w-10 rounded-full border-2 border-slate-900 object-cover"
+              />
+            ))}
+          </div>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm font-bold text-slate-100">{team.name}</span>
+              {isPreset && (
+                <span className="rounded bg-indigo-500/20 px-1.5 py-0.5 text-[10px] text-indigo-300">
+                  プリセット
+                </span>
+              )}
+              <span
+                className="rounded border border-slate-700/80 bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] text-sky-300"
+                title={`PT内4人で一番若いキャラ: ${rel.youngestCharName}`}
+              >
+                登録日 {rel.date} ({rel.youngestCharName})
               </span>
-            )}
-          </div>
-          <div className="text-[11px] text-slate-400">
-            {team.slots
-              .map(
-                (s) =>
-                  `${getCharacterById(s.charId).name}(C${s.constellation})`,
-              )
-              .join(" / ")}
+            </div>
+            <div className="text-[11px] text-slate-400">
+              {team.slots
+                .map(
+                  (s) =>
+                    `${getCharacterById(s.charId).name}(C${s.constellation})`,
+                )
+                .join(" / ")}
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => onLoadTeam(team)}
-          className="flex items-center gap-1 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-sky-400"
-        >
-          <Play className="h-3.5 w-3.5" />
-          読み込み
-        </button>
-        {!isPreset && (
+        <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => onDeleteTeam(team.id)}
-            className="rounded-lg border border-rose-900/60 bg-rose-950/40 p-1.5 text-rose-300 hover:bg-rose-900/50"
-            aria-label="削除"
+            onClick={() => onLoadTeam(team)}
+            className="flex items-center gap-1 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-sky-400"
           >
-            <Trash2 className="h-3.5 w-3.5" />
+            <Play className="h-3.5 w-3.5" />
+            読み込み
           </button>
-        )}
+          {!isPreset && (
+            <button
+              type="button"
+              onClick={() => onDeleteTeam(team.id)}
+              className="rounded-lg border border-rose-900/60 bg-rose-950/40 p-1.5 text-rose-300 hover:bg-rose-900/50"
+              aria-label="削除"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <section className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/80 p-4">
@@ -789,6 +820,15 @@ export function TeamDatabasePanel({
           placeholder="キャラ名で検索..."
           className="min-w-44 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:outline-none"
         />
+        <button
+          type="button"
+          onClick={() => setSortOrder((o) => (o === "youngest" ? "oldest" : "youngest"))}
+          className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-slate-200 hover:bg-slate-800"
+          title="PT内4人のうち一番若い（新しい）キャラの実装日で並び替え"
+        >
+          <ArrowDownWideNarrow className="h-3.5 w-3.5 text-sky-400" />
+          <span>{sortOrder === "youngest" ? "登録日: 若い順(新→古)" : "登録日: 古い順(古→新)"}</span>
+        </button>
       </div>
 
       {(dbFilter === "custom" || dbFilter === "all") && (

@@ -22,6 +22,10 @@ import { PartySetup } from "./components/PartySetup";
 import { RotationBuilder } from "./components/RotationBuilder";
 import { SettingsModal } from "./components/SettingsModal";
 import { getArtifactById } from "./data/artifacts";
+import {
+  compareTeamsByYoungest,
+  getTeamReleaseInfo,
+} from "./data/characterReleaseDates";
 import { getCharacterById } from "./data/characters";
 import { PRESET_TEAMS } from "./data/presets";
 import { getWeaponById } from "./data/weapons";
@@ -139,17 +143,20 @@ export default function App() {
 
   const handleSaveTeam = () => {
     const name = teamName.trim() || "無題の編成";
+    const release = getTeamReleaseInfo(slots);
     const newTeam: SavedTeam = {
       id: `team-${Date.now()}`,
       name,
-      updatedAt: new Date().toISOString().slice(0, 10),
+      updatedAt: release.date,
       mode: settings.rotationMode,
       slots: slots.map((s) => ({ ...s, mains: { ...s.mains } })),
       rotations: rotations
         .slice(0, settings.rotationCount)
         .map((rot) => rot.map((st) => ({ ...st }))),
     };
-    setSavedTeams((prev) => [newTeam, ...prev]);
+    setSavedTeams((prev) =>
+      [newTeam, ...prev].sort((a, b) => compareTeamsByYoungest(a.slots, b.slots, "youngest")),
+    );
     setSaveToast("保存しました！");
     setTimeout(() => setSaveToast(""), 2000);
   };
@@ -234,24 +241,26 @@ export default function App() {
                 </option>
                 {savedTeams.length > 0 && (
                   <optgroup label={`保存済み編成 (${savedTeams.length})`}>
-                    {savedTeams.map((t) => (
-                      <option key={t.id} value={t.id}>
-                        {t.name}
-                      </option>
-                    ))}
+                    {[...savedTeams]
+                      .sort((a, b) => compareTeamsByYoungest(a.slots, b.slots, "youngest"))
+                      .map((t) => (
+                        <option key={t.id} value={t.id}>
+                          [{getTeamReleaseInfo(t.slots).date}] {t.name}
+                        </option>
+                      ))}
                   </optgroup>
                 )}
-                <optgroup label="無凸餅 (45編成)">
+                <optgroup label="無凸餅 (45編成・若い順)">
                   {PRESET_TEAMS.filter((t) => t.category === "mutotsu-mochi").map((t) => (
                     <option key={t.id} value={t.id}>
-                      {t.name}
+                      [{t.updatedAt}] {t.name}
                     </option>
                   ))}
                 </optgroup>
-                <optgroup label="無凸餅なし (34編成)">
+                <optgroup label="無凸餅なし (34編成・若い順)">
                   {PRESET_TEAMS.filter((t) => t.category === "mutotsu-nonmochi").map((t) => (
                     <option key={t.id} value={t.id}>
-                      {t.name}
+                      [{t.updatedAt}] {t.name}
                     </option>
                   ))}
                 </optgroup>
