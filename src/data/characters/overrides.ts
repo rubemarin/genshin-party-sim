@@ -641,33 +641,55 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
     },
   },
 
-  // ===================== 嘉明 (炎 / 両手剣 / E落下414.7%×6 毎回溶解 + C6率20/ダメ40) =====================
+  // ===================== 嘉明 (炎 / 両手剣 / 本家最新: Q+踏雲献瑞×7 (溶解6+炎残し1) + C2攻撃20% + C4エネ+14 + C6率20/ダメ40) =====================
   gaming: {
+    defaultMains: { sands: "em", goblet: "pyroDmg", circlet: "cd" },
     passive: ({ slot }) => ({
+      atkPct: slot.constellation >= 2 ? 20 : 0, // C2: 超過回復時 攻撃力+20% (5s, 閑雲Q+C1で常時維持)
       dmgBonus: { plunge: 20 }, // A4: HP50%以上で踏雲献瑞ダメ+20%
       cr: slot.constellation >= 6 ? 20 : 0,
       cd: slot.constellation >= 6 ? 40 : 0,
     }),
-    constellationEnergy: (cons) => (cons >= 4 ? 10 : 0),
+    constellationEnergy: (cons) => (cons >= 4 ? 14 : 0), // C4: 踏雲献瑞命中ごとにエネルギー+2 (×7発)
     comboOverrides: {
+      e: {
+        id: "e",
+        shortLabel: "E落下",
+        name: "瑞獣登楼・初手E+低空落下 (炎下地付与 + 炎粒子2)",
+        kind: "skill",
+        duration: 1.45,
+        cooldown: 6,
+        cdGroup: "skill",
+        particles: [{ offset: 0.9, element: "pyro", count: 2 }],
+        hits: [
+          { offset: 0.9, label: "踏雲献瑞 (初手E落下)", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
+        ],
+      },
       q_6e: {
         id: "q_6e",
-        shortLabel: "Q 6(E落下)",
-        name: "燦炎金猊舞 + 瑞獣登楼・踏雲献瑞×6 (毎回溶解)",
+        shortLabel: "Q 7(E落下)",
+        name: "燦炎金猊舞 + 踏雲献瑞×7 (本家最新Config: 爆発+溶解6連+7発目炎残し)",
         kind: "burst",
-        duration: 12.2,
+        duration: 13.0,
         cooldown: 15,
         cdGroup: "burst",
         usesBurstEnergy: true,
         particles: [
-          { offset: 2.3, element: "pyro", count: 2 },
-          { offset: 6.1, element: "pyro", count: 2 },
-          { offset: 9.9, element: "pyro", count: 2 },
+          { offset: 2.1, element: "pyro", count: 2 },
+          { offset: 5.4, element: "pyro", count: 2 },
+          { offset: 9.0, element: "pyro", count: 2 },
+          { offset: 12.6, element: "pyro", count: 2 },
         ],
         hits: [
-          { offset: 0.75, label: "ウェンツァイ激突", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 6.6672, gauge: 1, icdGroup: "none" },
-          // シトラリ2.0s氷付着と噛み合う 1.95s 間隔で 6発落下
-          { offset: 2.15, label: "踏雲献瑞 (E落下)", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none", hits: 6, hitInterval: 1.95 },
+          // 本家最新 KQMsim Config (19.75s): Q激突 + 溶解6落下(plunge 1〜6) + 炎残し7発目(plunge 7, R2翠緑用)
+          { offset: 0.70, label: "ウェンツァイ激突", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 6.6672, gauge: 1, icdGroup: "none" },
+          { offset: 2.05, label: "踏雲献瑞 (1)", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
+          { offset: 3.65, label: "踏雲献瑞 (2)", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
+          { offset: 5.35, label: "踏雲献瑞 (3)", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
+          { offset: 7.15, label: "踏雲献瑞 (4)", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
+          { offset: 9.00, label: "踏雲献瑞 (5)", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
+          { offset: 11.10, label: "踏雲献瑞 (6)", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
+          { offset: 12.55, label: "踏雲献瑞 (7・炎残し)", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
         ],
       },
     },

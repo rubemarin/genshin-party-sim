@@ -4023,7 +4023,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "em",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -4060,7 +4060,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "scrolloftheheroofcindercity",
         "mains": {
-          "sands": "em",
+          "sands": "er",
           "goblet": "em",
           "circlet": "em"
         }
@@ -9088,7 +9088,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "em",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -9125,7 +9125,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "scrolloftheheroofcindercity",
         "mains": {
-          "sands": "em",
+          "sands": "er",
           "goblet": "em",
           "circlet": "em"
         }
