@@ -406,7 +406,7 @@ export const STELLAR_CHARACTERS: CharacterDef[] = [
     enablesStellarConduct: true,
     defaultWeaponId: "favonius_lance",
     defaultArtifactId: "noblesse_oblige",
-    defaultMains: { sands: "er", goblet: "electroDmg", circlet: "cr" },
+    defaultMains: { sands: "er", goblet: "atkPct", circlet: "cr" },
     subStatPriority: ["cr", "cd", "atkPct", "er"],
     constellationEnergy: (cons) => (cons >= 1 ? 15 : 0),
     passive: ({ stats }) => {

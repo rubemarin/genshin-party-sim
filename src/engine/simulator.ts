@@ -845,6 +845,10 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           if (char.id === "xianyun" || char.id === "shenhe" || char.id === "prune" || char.id === "valeriy") {
             return Math.min(4500, stats.atk) * 15 + stats.atk * 0.5;
           }
+          if (char.id === "danika") {
+            // ダニカはQチーム攻撃力バフ上限(攻撃力4000で+400)＆シールド吸収量を最優先
+            return Math.min(4000, stats.atk) * 15 + stats.atk * 0.5;
+          }
           if (
             char.id === "citlali" ||
             char.id === "sucrose" ||

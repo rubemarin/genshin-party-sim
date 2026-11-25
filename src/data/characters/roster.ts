@@ -2795,7 +2795,7 @@ export const ROSTER_CHARACTERS: CharacterDef[] = [
     "defaultArtifactId": "emblemofseveredfate",
     "defaultMains": {
       "sands": "atkPct",
-      "goblet": "anemoDmg",
+      "goblet": "atkPct",
       "circlet": "cr"
     },
     "subStatPriority": [

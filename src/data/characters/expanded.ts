@@ -279,7 +279,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
     "defaultArtifactId": "aubadeofmorningstarandmoon",
     "defaultMains": {
       "sands": "atkPct",
-      "goblet": "electroDmg",
+      "goblet": "atkPct",
       "circlet": "cr"
     },
     "subStatPriority": [
@@ -1987,7 +1987,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
     "defaultMains": {
       "sands": "er",
       "goblet": "atkPct",
-      "circlet": "cr"
+      "circlet": "atkPct"
     },
     "subStatPriority": [
       "er",
@@ -3417,7 +3417,7 @@ export const EXPANDED_CHARACTERS: CharacterDef[] = [
     "defaultArtifactId": "nightoftheskysunveiling",
     "defaultMains": {
       "sands": "atkPct",
-      "goblet": "electroDmg",
+      "goblet": "atkPct",
       "circlet": "cr"
     },
     "subStatPriority": [

@@ -1,18 +1,19 @@
 import type { CharacterOverride } from "./overrides";
 
 export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
-  // ===================== ダニカ (雷 / 長柄 / A1氷雷耐性-30% & Q攻撃+400 & 星電導追撃) =====================
+  // ===================== ダニカ (雷 / 両手剣 / サポート: A1氷雷耐性-30% & Qチーム攻撃+400 & シールド / nanoka 7.2.53準拠) =====================
   danika: {
-    defaultMains: { sands: "er", goblet: "atkPct", circlet: "cr" },
+    defaultMains: { sands: "er", goblet: "atkPct", circlet: "atkPct" },
     subStatPriority: ["er", "atkPct", "cr", "cd"],
+    constellationEnergy: (cons) => (cons >= 1 ? 20 : 0), // C1: 護衛の意思発動でエネルギー+20回復(14s CD)
     comboOverrides: {
       e: {
         id: "e",
-        shortLabel: "E",
-        name: "元素スキル (A1氷雷耐性-30% + 星電導保護追撃 + 雷粒子4)",
+        shortLabel: "sE",
+        name: "塵を払う錨 / 護衛の意思 (シールド + A1氷雷耐性-30% + 雷の錨追撃 + 雷粒子4)",
         kind: "skill",
         duration: 0.65,
-        cooldown: 15,
+        cooldown: 16,
         cdGroup: "skill",
         particles: [{ offset: 0.4, element: "electro", count: 4 }],
         buffs: [
@@ -21,7 +22,7 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
             label: "ダニカA1: 氷・雷耐性-30% & 星電導基礎ダメ+14%",
             target: "party",
             startOffset: 0.2,
-            duration: 20,
+            duration: 25,
             dynamic: ({ sourceStats }) => ({
               resShred: { cryo: 30, electro: 30 },
               stellarBaseDmgBonus: Math.min(14, Math.floor((sourceStats.atk / 100) * 0.7 * 100) / 100),
@@ -29,7 +30,7 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           },
           {
             id: "danika-a4-self",
-            label: "ダニカA4: 自身攻撃力+20%",
+            label: "ダニカA4(侍女の護衛): 自身攻撃力+20%",
             target: "self",
             startOffset: 0.2,
             duration: 25,
@@ -37,32 +38,25 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           },
         ],
         hits: [
-          { offset: 0.35, label: "スキル初撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.7695, gauge: 1, icdGroup: "none" },
-          { offset: 0.55, label: "保護撃 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.2211, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+          { offset: 0.35, label: "塵を払う錨", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.7695, gauge: 1, icdGroup: "none" },
+          { offset: 0.55, label: "護衛の意思 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.2211, gauge: 1, icdGroup: "none", stellarType: "conduct" },
         ],
         offFields: [
+          // 待機中「雷の錨」追加攻撃: 1.5s毎に雷元素スキルダメージ68.54% (掃討の意思はメイン運用専用のためサポート時は不発)
           {
             id: "danika-coord",
-            label: "ダニカ協調雷追撃",
-            startOffset: 1.8,
-            interval: 1.8,
-            count: 8,
-            hit: { label: "協調雷撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.6854, gauge: 1, icdGroup: "danika-e" },
-          },
-          {
-            id: "danika-purge-ssc",
-            label: "ダニカ浄化 (星電導)",
-            startOffset: 3.0,
-            interval: 3.0,
-            count: 5,
-            hit: { label: "浄化 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.4365, gauge: 0, icdGroup: "none", stellarType: "conduct" },
+            label: "雷の錨 追撃",
+            startOffset: 1.5,
+            interval: 1.5,
+            count: 12,
+            hit: { label: "雷の錨 追加攻撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.6854, gauge: 1, icdGroup: "danika-e" },
           },
         ],
       },
       q: {
         id: "q",
         shortLabel: "Q",
-        name: "元素爆発 (チーム攻撃+400 + 連続星電導)",
+        name: "世祓いの儀 (侍女の護衛: チーム攻撃+10%最大400/20s + 1/5段星電導)",
         kind: "burst",
         duration: 1.55,
         cooldown: 18,
@@ -71,19 +65,22 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
         buffs: [
           {
             id: "danika-q-atk",
-            label: "ダニカQ: チーム攻撃力加算 (最大+400)",
+            label: "ダニカQ(侍女の護衛): チーム攻撃力加算 (C0最大+400 / C1最大+800)",
             target: "party",
             startOffset: 0.5,
-            duration: 18,
+            duration: 20,
             dynamic: ({ sourceStats, sourceSlot }) => {
               const base = Math.min(400, sourceStats.atk * 0.1);
-              return { atkFlat: base * (sourceSlot.constellation >= 1 ? 1.5 : 1) };
+              return { atkFlat: base * (sourceSlot.constellation >= 1 ? 2 : 1) };
             },
           },
         ],
         hits: [
-          { offset: 0.7, label: "爆発1段 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 0.7959, gauge: 1, icdGroup: "none", hits: 4, hitInterval: 0.14, stellarType: "conduct" },
-          { offset: 1.35, label: "爆発終撃 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.1933, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+          { offset: 0.65, label: "世祓いの儀 1段", category: "burst", element: "electro", scaleStat: "atk", multiplier: 1.3461, gauge: 1, icdGroup: "danika-q" },
+          { offset: 0.70, label: "世祓いの儀 1段 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 0.7959, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+          { offset: 0.88, label: "世祓いの儀 2-4段", category: "burst", element: "electro", scaleStat: "atk", multiplier: 0.2125, gauge: 1, icdGroup: "danika-q", hits: 3, hitInterval: 0.12 },
+          { offset: 1.30, label: "世祓いの儀 5段", category: "burst", element: "electro", scaleStat: "atk", multiplier: 1.5587, gauge: 1, icdGroup: "danika-q" },
+          { offset: 1.35, label: "世祓いの儀 5段 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.1933, gauge: 1, icdGroup: "none", stellarType: "conduct" },
         ],
       },
     },

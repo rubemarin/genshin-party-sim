@@ -58,7 +58,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "er",
           "goblet": "atkPct",
-          "circlet": "cr"
+          "circlet": "atkPct"
         }
       }
     ],
@@ -202,7 +202,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -216,40 +216,144 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "er",
           "goblet": "atkPct",
-          "circlet": "cr"
+          "circlet": "atkPct"
         }
       }
     ],
     "rotations": [
       [
-        { "uid": "t20r1-2-0", "slotIndex": 2, "comboId": "3e" },
-        { "uid": "t20r1-1-1", "slotIndex": 1, "comboId": "e" },
-        { "uid": "t20r1-1-2", "slotIndex": 1, "comboId": "se" },
-        { "uid": "t20r1-3-3", "slotIndex": 3, "comboId": "e" },
-        { "uid": "t20r1-3-4", "slotIndex": 3, "comboId": "q" },
-        { "uid": "t20r1-0-5", "slotIndex": 0, "comboId": "he" },
-        { "uid": "t20r1-0-6", "slotIndex": 0, "comboId": "n3" },
-        { "uid": "t20r1-0-7", "slotIndex": 0, "comboId": "q_honor" },
-        { "uid": "t20r1-0-8", "slotIndex": 0, "comboId": "n5" },
-        { "uid": "t20r1-0-9", "slotIndex": 0, "comboId": "n5" },
-        { "uid": "t20r1-0-10", "slotIndex": 0, "comboId": "n5" },
-        { "uid": "t20r1-0-11", "slotIndex": 0, "comboId": "se1" },
-        { "uid": "t20r1-0-12", "slotIndex": 0, "comboId": "se2" }
+        {
+          "uid": "t20r1-2-0",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "t20r1-1-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "t20r1-1-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "t20r1-3-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "t20r1-3-4",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "t20r1-0-5",
+          "slotIndex": 0,
+          "comboId": "he"
+        },
+        {
+          "uid": "t20r1-0-6",
+          "slotIndex": 0,
+          "comboId": "n3"
+        },
+        {
+          "uid": "t20r1-0-7",
+          "slotIndex": 0,
+          "comboId": "q_honor"
+        },
+        {
+          "uid": "t20r1-0-8",
+          "slotIndex": 0,
+          "comboId": "n5"
+        },
+        {
+          "uid": "t20r1-0-9",
+          "slotIndex": 0,
+          "comboId": "n5"
+        },
+        {
+          "uid": "t20r1-0-10",
+          "slotIndex": 0,
+          "comboId": "n5"
+        },
+        {
+          "uid": "t20r1-0-11",
+          "slotIndex": 0,
+          "comboId": "se1"
+        },
+        {
+          "uid": "t20r1-0-12",
+          "slotIndex": 0,
+          "comboId": "se2"
+        }
       ],
       [
-        { "uid": "t20r2-2-0", "slotIndex": 2, "comboId": "3e" },
-        { "uid": "t20r2-1-1", "slotIndex": 1, "comboId": "e" },
-        { "uid": "t20r2-1-2", "slotIndex": 1, "comboId": "se" },
-        { "uid": "t20r2-3-3", "slotIndex": 3, "comboId": "e" },
-        { "uid": "t20r2-3-4", "slotIndex": 3, "comboId": "q" },
-        { "uid": "t20r2-0-5", "slotIndex": 0, "comboId": "he" },
-        { "uid": "t20r2-0-6", "slotIndex": 0, "comboId": "n3" },
-        { "uid": "t20r2-0-7", "slotIndex": 0, "comboId": "q_honor" },
-        { "uid": "t20r2-0-8", "slotIndex": 0, "comboId": "n5" },
-        { "uid": "t20r2-0-9", "slotIndex": 0, "comboId": "n5" },
-        { "uid": "t20r2-0-10", "slotIndex": 0, "comboId": "n5" },
-        { "uid": "t20r2-0-11", "slotIndex": 0, "comboId": "se1" },
-        { "uid": "t20r2-0-12", "slotIndex": 0, "comboId": "se2" }
+        {
+          "uid": "t20r2-2-0",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "t20r2-1-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "t20r2-1-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "t20r2-3-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "t20r2-3-4",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "t20r2-0-5",
+          "slotIndex": 0,
+          "comboId": "he"
+        },
+        {
+          "uid": "t20r2-0-6",
+          "slotIndex": 0,
+          "comboId": "n3"
+        },
+        {
+          "uid": "t20r2-0-7",
+          "slotIndex": 0,
+          "comboId": "q_honor"
+        },
+        {
+          "uid": "t20r2-0-8",
+          "slotIndex": 0,
+          "comboId": "n5"
+        },
+        {
+          "uid": "t20r2-0-9",
+          "slotIndex": 0,
+          "comboId": "n5"
+        },
+        {
+          "uid": "t20r2-0-10",
+          "slotIndex": 0,
+          "comboId": "n5"
+        },
+        {
+          "uid": "t20r2-0-11",
+          "slotIndex": 0,
+          "comboId": "se1"
+        },
+        {
+          "uid": "t20r2-0-12",
+          "slotIndex": 0,
+          "comboId": "se2"
+        }
       ]
     ]
   },
@@ -296,7 +400,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -310,7 +414,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "er",
           "goblet": "atkPct",
-          "circlet": "cr"
+          "circlet": "atkPct"
         }
       }
     ],
@@ -730,7 +834,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -744,7 +848,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "er",
           "goblet": "atkPct",
-          "circlet": "cr"
+          "circlet": "atkPct"
         }
       }
     ],
@@ -932,7 +1036,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "er",
           "goblet": "atkPct",
-          "circlet": "cr"
+          "circlet": "atkPct"
         }
       }
     ],
@@ -1070,7 +1174,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "er",
           "goblet": "atkPct",
-          "circlet": "cr"
+          "circlet": "atkPct"
         }
       }
     ],
@@ -1184,7 +1288,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -1332,7 +1436,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -1771,7 +1875,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -1784,7 +1888,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "noblesseoblige",
         "mains": {
           "sands": "er",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cr"
         }
       }
@@ -1959,7 +2063,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -2258,7 +2362,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "noblesseoblige",
         "mains": {
           "sands": "er",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cr"
         }
       }
@@ -4160,7 +4264,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "aubadeofmorningstarandmoon",
         "mains": {
           "sands": "defPct",
-          "goblet": "geoDmg",
+          "goblet": "defPct",
           "circlet": "cr"
         }
       }
@@ -4407,7 +4511,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "nightoftheskysunveiling",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cr"
         }
       },
@@ -4420,7 +4524,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "aubadeofmorningstarandmoon",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cr"
         }
       },
@@ -4548,7 +4652,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "aubadeofmorningstarandmoon",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cr"
         }
       },
@@ -6545,7 +6649,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -6974,7 +7078,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -6987,7 +7091,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "noblesseoblige",
         "mains": {
           "sands": "er",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cr"
         }
       }
@@ -7162,7 +7266,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -7461,7 +7565,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "noblesseoblige",
         "mains": {
           "sands": "er",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cr"
         }
       }
@@ -9235,7 +9339,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "aubadeofmorningstarandmoon",
         "mains": {
           "sands": "defPct",
-          "goblet": "geoDmg",
+          "goblet": "defPct",
           "circlet": "cr"
         }
       }
@@ -9482,7 +9586,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "nightoftheskysunveiling",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cr"
         }
       },
@@ -9495,7 +9599,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "aubadeofmorningstarandmoon",
         "mains": {
           "sands": "atkPct",
-          "goblet": "electroDmg",
+          "goblet": "atkPct",
           "circlet": "cr"
         }
       },
