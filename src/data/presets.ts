@@ -9074,7 +9074,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-46",
     "name": "[無凸餅なし] 嘉明 / ニコ / 閑雲 / シトラリ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 128111,
+    "sheetRefDps": 106463,
     "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
@@ -9082,8 +9082,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "gaming",
         "constellation": 6,
         "level": 90,
-        "weaponId": "fruitfulhook",
-        "refinement": 5,
+        "weaponId": "serpentspine",
+        "refinement": 1,
         "artifactSetId": "crimsonwitchofflames",
         "mains": {
           "sands": "em",
