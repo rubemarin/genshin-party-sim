@@ -524,43 +524,38 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
     comboOverrides: {
       e_3n5: {
         id: "e_3n5",
-        shortLabel: "E 3N5",
-        name: "焔硝の庭火 3×N5 (独立乗算1.62x + 炎粒子4)",
+        shortLabel: "N1 E 3N5D N1",
+        name: "焔硝の庭火 N1+E+3×(N5D)+N1 (独立乗算1.62x + 7ヒット/セットICD準拠 + 炎粒子4)",
         kind: "normal",
-        duration: 9.2,
+        duration: 11.4,
         cooldown: 18,
         cdGroup: "skill",
         particles: [
-          { offset: 1.0, element: "pyro", count: 1 },
-          { offset: 3.0, element: "pyro", count: 1 },
-          { offset: 5.0, element: "pyro", count: 1 },
-          { offset: 7.0, element: "pyro", count: 1 },
+          { offset: 1.4, element: "pyro", count: 1 },
+          { offset: 3.6, element: "pyro", count: 1 },
+          { offset: 5.8, element: "pyro", count: 1 },
+          { offset: 8.0, element: "pyro", count: 1 },
         ],
         hits: [
-          // 1セット N1×2(1.27), N2(1.22), N3(1.59), N4×2(1.66), N5(1.89) × 3セット
-          { offset: 0.5, label: "N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.272, gauge: 1, icdGroup: "yoi-na" },
-          { offset: 0.95, label: "N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.22, gauge: 1, icdGroup: "yoi-na" },
-          { offset: 1.45, label: "N3 (蒸発)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.586, gauge: 1, icdGroup: "yoi-na" },
-          { offset: 2.05, label: "N4", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.656, gauge: 1, icdGroup: "yoi-na" },
-          { offset: 2.65, label: "N5 (蒸発)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.889, gauge: 1, icdGroup: "yoi-na" },
-          // Set 2
-          { offset: 3.4, label: "N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.272, gauge: 1, icdGroup: "yoi-na" },
-          { offset: 3.85, label: "N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.22, gauge: 1, icdGroup: "yoi-na" },
-          { offset: 4.35, label: "N3 (蒸発)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.586, gauge: 1, icdGroup: "yoi-na" },
-          { offset: 4.95, label: "N4", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.656, gauge: 1, icdGroup: "yoi-na" },
-          { offset: 5.55, label: "N5 (蒸発)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.889, gauge: 1, icdGroup: "yoi-na" },
-          // Set 3
-          { offset: 6.3, label: "N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.272, gauge: 1, icdGroup: "yoi-na" },
-          { offset: 6.75, label: "N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.22, gauge: 1, icdGroup: "yoi-na" },
-          { offset: 7.25, label: "N3 (蒸発)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.586, gauge: 1, icdGroup: "yoi-na" },
-          { offset: 7.85, label: "N4", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.656, gauge: 1, icdGroup: "yoi-na" },
-          { offset: 8.45, label: "N5 (蒸発)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.889, gauge: 1, icdGroup: "yoi-na" },
+          // 1セット N1×2(63.6%×2), N2(122%), N3(158.6%), N4×2(82.8%×2), N5(188.9%) → 3ヒットICDで N1-1 / N3 / N5 が蒸発・過負荷
+          ...[0.9, 4.15, 7.4].flatMap((t0) => [
+            { offset: t0 + 0.00, label: "N1-1 (蒸発)", category: "normal" as const, element: "pyro" as const, scaleStat: "atk" as const, multiplier: 0.636, gauge: 1, icdGroup: "yoi-na" },
+            { offset: t0 + 0.14, label: "N1-2", category: "normal" as const, element: "pyro" as const, scaleStat: "atk" as const, multiplier: 0.636, gauge: 1, icdGroup: "yoi-na" },
+            { offset: t0 + 0.55, label: "N2", category: "normal" as const, element: "pyro" as const, scaleStat: "atk" as const, multiplier: 1.22, gauge: 1, icdGroup: "yoi-na" },
+            { offset: t0 + 1.05, label: "N3 (蒸発)", category: "normal" as const, element: "pyro" as const, scaleStat: "atk" as const, multiplier: 1.586, gauge: 1, icdGroup: "yoi-na" },
+            { offset: t0 + 1.65, label: "N4-1", category: "normal" as const, element: "pyro" as const, scaleStat: "atk" as const, multiplier: 0.828, gauge: 1, icdGroup: "yoi-na" },
+            { offset: t0 + 1.82, label: "N4-2", category: "normal" as const, element: "pyro" as const, scaleStat: "atk" as const, multiplier: 0.828, gauge: 1, icdGroup: "yoi-na" },
+            { offset: t0 + 2.45, label: "N5 (蒸発)", category: "normal" as const, element: "pyro" as const, scaleStat: "atk" as const, multiplier: 1.889, gauge: 1, icdGroup: "yoi-na" },
+          ]),
+          // 末尾 N1 (attack:1)
+          { offset: 10.65, label: "N1-1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.636, gauge: 1, icdGroup: "yoi-na" },
+          { offset: 10.79, label: "N1-2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.636, gauge: 1, icdGroup: "yoi-na" },
         ],
       },
     },
   },
 
-  // ===================== リネ (炎 / 弓 / A4炎統一ダメ+100% + 4CA+Q+5層E) =====================
+  // ===================== リネ (炎 / 弓 / A4炎統一ダメ+100% + 5CA+Q+5層E) =====================
   lyney: {
     passive: ({ partyElements }) => {
       const otherPyro = Math.min(2, Math.max(0, (partyElements ?? []).filter((e) => e === "pyro").length - 1));
@@ -578,13 +573,35 @@ export const DPS_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
         usesBurstEnergy: true,
         particles: [{ offset: 8.8, element: "pyro", count: 5 }],
         hits: [
-          // 4×プロップアロー (311%) + 4×プロップ花火 (212% + A1 80% = 292%)
           { offset: 1.5, label: "プロップアロー", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 3.11, gauge: 1, icdGroup: "none", hits: 4, hitInterval: 1.65 },
           { offset: 2.1, label: "プロップ花火 (A1)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.92, gauge: 1, icdGroup: "lyney-hat", hits: 4, hitInterval: 1.65 },
-          // Q (277% + 花火745%)
           { offset: 7.7, label: "大魔術・ミラクルパレード", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 10.22, gauge: 1, icdGroup: "none" },
-          // E 5層 (301% + 5*95.8% = 780%)
           { offset: 8.8, label: "ビウィルダリングライト (5層)", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 7.8, gauge: 1, icdGroup: "none" },
+        ],
+      },
+      "5ca_q_e": {
+        id: "5ca_q_e",
+        shortLabel: "3CA Q 2CA E",
+        name: "最新コンボ 3CA + Q即キャンセル + 2CA + 5層E (C1追加ハット込 + 炎粒子5)",
+        kind: "charged",
+        duration: 12.22,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        particles: [{ offset: 11.7, element: "pyro", count: 5 }],
+        hits: [
+          // 前半 3CA (aim:3 = 5.55s) + C1追加ハット1体
+          { offset: 1.72, label: "プロップアロー", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 3.1104, gauge: 1, icdGroup: "none", hits: 3, hitInterval: 1.85 },
+          { offset: 2.35, label: "プロップ花火 (A1/C1)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.9232, gauge: 1, icdGroup: "lyney-hat", hits: 4, hitInterval: 1.35 },
+          // Q + delay(11) + 即キャンセル (5.55 - 7.70s) + Q召喚ハット花火
+          { offset: 6.45, label: "大魔術・ミラクルパレード", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 2.772, gauge: 2, icdGroup: "none" },
+          { offset: 7.25, label: "ミラクルパレード 花火", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 7.452, gauge: 1, icdGroup: "none" },
+          { offset: 7.60, label: "プロップ花火 (Q召喚)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.9232, gauge: 1, icdGroup: "lyney-hat" },
+          // 後半 2CA (7.70 - 11.40s)
+          { offset: 9.42, label: "プロップアロー", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 3.1104, gauge: 1, icdGroup: "none", hits: 2, hitInterval: 1.85 },
+          { offset: 10.05, label: "プロップ花火 (A1)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.9232, gauge: 1, icdGroup: "lyney-hat", hits: 2, hitInterval: 1.60 },
+          // 5層E (11.40 - 12.22s)
+          { offset: 11.75, label: "ビウィルダリングライト (5層)", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 7.8016, gauge: 1, icdGroup: "none" },
         ],
       },
     },

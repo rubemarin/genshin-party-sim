@@ -1072,6 +1072,21 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           { offset: 0.35, label: "白炎スキル", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.9008, gauge: 1, icdGroup: "none" },
         ],
       },
+      "2e": {
+        id: "2e",
+        shortLabel: "2E",
+        name: "元素スキル×2 (白龍モード転換 + エネ+33 + 炎粒子4)",
+        kind: "skill",
+        duration: 1.3,
+        cooldown: 12,
+        cdGroup: "skill",
+        particles: [{ offset: 0.4, element: "pyro", count: 4 }],
+        flatEnergy: [{ offset: 0.4, amount: 33, target: "self" }],
+        hits: [
+          { offset: 0.35, label: "白炎スキル 1段", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.9008, gauge: 1, icdGroup: "none" },
+          { offset: 0.95, label: "白炎スキル 2段", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.9008, gauge: 1, icdGroup: "durin-e" },
+        ],
+      },
       q: {
         id: "q",
         shortLabel: "Q",
@@ -1150,6 +1165,36 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
         ],
         hits: [
           { offset: 0.55, label: "マグナムブレット", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 5.08, gauge: 1, icdGroup: "none" },
+        ],
+      },
+      "3he": {
+        id: "3he",
+        shortLabel: "3hE",
+        name: "C4 近迫阻止射撃・速 ×3 (マグナム1発 + 長押し2発 + 炎雷バフ)",
+        kind: "skill",
+        duration: 1.5,
+        cooldown: 15,
+        cdGroup: "skill",
+        particles: [{ offset: 0.4, element: "pyro", count: 4 }],
+        buffs: [
+          {
+            id: "chevreuse-overload",
+            label: "シュヴルーズ A1耐性-40% & A4攻撃+40% & C6炎雷+60%",
+            target: "party",
+            startOffset: 0.2,
+            duration: 18,
+            dynamic: ({ sourceSlot, partyElements }) => {
+              const onlyPyroElectro = (partyElements ?? []).every((e) => e === "pyro" || e === "electro");
+              const res = onlyPyroElectro ? { pyro: 40, electro: 40 } : {};
+              const c6 = sourceSlot.constellation >= 6 ? { pyro: 60, electro: 60 } : {};
+              return { resShred: res, atkPct: 40, dmgBonus: c6 };
+            },
+          },
+        ],
+        hits: [
+          { offset: 0.35, label: "マグナムブレット", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 5.08, gauge: 1, icdGroup: "none" },
+          { offset: 0.85, label: "近迫阻止射撃 (2発目)", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 2.398, gauge: 1, icdGroup: "none" },
+          { offset: 1.32, label: "近迫阻止射撃 (3発目)", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 2.398, gauge: 1, icdGroup: "none" },
         ],
       },
     },
