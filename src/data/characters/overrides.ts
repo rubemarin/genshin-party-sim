@@ -527,9 +527,9 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       n2w2w5: {
         id: "n2w2w5",
         shortLabel: "2w2w5",
-        name: "溶解後半: 2w + 2w + 5 (シトラリN1後 N1/N2/N3の3溶解 + N4×2 + N5)",
+        name: "溶解後半: 2w + 2w + 4 + wait(21) + N5 (シトラリN1後 N1/N2/N3/N5の4溶解・計9溶解)",
         kind: "normal",
-        duration: 4.95,
+        duration: 5.07,
         reducesCd: { cdGroup: "skill", amount: 7.5 },
         hits: [
           // 2w #1: シトラリN1の氷をN1で溶解⑥
@@ -538,13 +538,13 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           // 2w #2: N1非付着 → N2でイツパパ(13.41s)を溶解⑦
           { offset: 1.25, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
           { offset: 1.55, label: "赤死N2 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
-          // 4 + 1 (= N1, N2, N3, N4×2, N5): N3でイツパパ(15.38s)を溶解⑧、N5は17.35sイツパパ前の非溶解
+          // 4 + wait(21) + 1 (= N1, N2, N3, N4×2, wait, N5): N3でイツパパ(15.38s)を溶解⑧、N4-2までベネットバフ維持しつつN5で17.35sイツパパを溶解⑨
           { offset: 2.25, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
           { offset: 2.55, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
           { offset: 3.15, label: "赤死N3 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.2925, gauge: 1, icdGroup: "arle-na" },
           { offset: 3.60, label: "赤死N4(1)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.73, gauge: 1, icdGroup: "arle-na" },
           { offset: 3.80, label: "赤死N4(2)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.73, gauge: 1, icdGroup: "arle-na" },
-          { offset: 4.18, label: "赤死N5", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.374, gauge: 1, icdGroup: "arle-na" },
+          { offset: 4.35, label: "赤死N5 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.374, gauge: 1, icdGroup: "arle-na" },
         ],
       },
     },

@@ -6156,7 +6156,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-6",
     "name": "[無凸餅] アルレッキーノ / ベネット / スクロース / シトラリ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 145664,
+    "sheetRefDps": 146520,
     "updatedAt": "2025-01-01",
     "mode": "spiral",
     "slots": [
