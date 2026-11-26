@@ -382,6 +382,16 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           { offset: 2.75, label: "霊骸の頭蓋", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 2.4192, gauge: 1, icdGroup: "none" },
         ],
       },
+      n1: {
+        id: "n1",
+        shortLabel: "N1",
+        name: "通常1段 (アルレッキーノ溶解後半用の氷下地張り直し)",
+        kind: "normal",
+        duration: 0.35,
+        hits: [
+          { offset: 0.2, label: "シトラリ通常1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.87, gauge: 1, icdGroup: "none" },
+        ],
+      },
       n2: {
         id: "n2",
         shortLabel: "N2",
@@ -492,49 +502,49 @@ export const CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
       ca_1w3w2w3: {
         id: "ca_1w3w2w3",
         shortLabel: "CA 1w3w2w3",
-        name: "無凸m9前半: CA + 1w + 3w + wait(12) + 2w + wait(6) + 3 (9通常中4溶解)",
+        name: "溶解前半: CA + 1w + 3w + wait(12) + 2w + wait(2) + 3 (CA/N1/N3/N2/N3の5溶解)",
         kind: "normal",
-        duration: 4.9,
+        duration: 5.15,
         reducesCd: { cdGroup: "skill", amount: 7.5 },
         hits: [
-          { offset: 0.25, label: "重撃(契約回収)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 1.7952, gauge: 0, icdGroup: "none" },
-          // 1w
-          { offset: 0.65, label: "赤死N1 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
-          // 3w
-          { offset: 1.25, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
-          { offset: 1.55, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
-          { offset: 1.95, label: "赤死N3 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.2925, gauge: 1, icdGroup: "arle-na" },
-          // wait(12) + 2w
-          { offset: 2.75, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
-          { offset: 3.05, label: "赤死N2 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
-          // wait(6) + 3
-          { offset: 3.75, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
-          { offset: 4.05, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
-          { offset: 4.45, label: "赤死N3 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.2925, gauge: 1, icdGroup: "arle-na" },
+          // CA: シトラリQ氷嵐(2U)を溶解①
+          { offset: 0.25, label: "重撃(契約回収・溶解)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 1.7952, gauge: 1, icdGroup: "none" },
+          // 1w: 霊骸(7.41s)をN1で溶解② → 直後のイツパパ(7.50s)で氷再付着
+          { offset: 0.85, label: "赤死N1 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          // 3w: N1/N2非付着 → N3でイツパパを溶解③
+          { offset: 1.30, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 1.60, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          { offset: 2.00, label: "赤死N3 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.2925, gauge: 1, icdGroup: "arle-na" },
+          // wait(12) + 2w: 2.5s ICDリセットをN2に合わせてイツパパ(9.47s)を溶解④
+          { offset: 3.05, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 3.40, label: "赤死N2 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          // wait(2) + 3: N1/N2非付着 → N3でイツパパ(11.44s)を溶解⑤
+          { offset: 4.05, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 4.35, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          { offset: 4.90, label: "赤死N3 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.2925, gauge: 1, icdGroup: "arle-na" },
         ],
       },
       n2w2w5: {
         id: "n2w2w5",
         shortLabel: "2w2w5",
-        name: "無凸m9後半: 2w + 2w + 4 + wait(29) + 1 (シトラリN2後 9通常中5溶解)",
+        name: "溶解後半: 2w + 2w + 5 (シトラリN1後 N1/N2/N3の3溶解 + N4×2 + N5)",
         kind: "normal",
-        duration: 5.2,
+        duration: 4.95,
         reducesCd: { cdGroup: "skill", amount: 7.5 },
         hits: [
-          // 2w
-          { offset: 0.35, label: "赤死N1 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
-          { offset: 0.65, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
-          // 2w
-          { offset: 1.35, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
-          { offset: 1.65, label: "赤死N2 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
-          // 4 (N4は本家2ヒット: 1打目非付着 + 2打目溶解)
-          { offset: 2.35, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
-          { offset: 2.65, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
-          { offset: 3.05, label: "赤死N3 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.2925, gauge: 1, icdGroup: "arle-na" },
-          { offset: 3.55, label: "赤死N4(1)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.73, gauge: 1, icdGroup: "arle-na" },
-          { offset: 3.85, label: "赤死N4(2)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.73, gauge: 1, icdGroup: "arle-na" },
-          // wait(29) + 1 (シトラリ氷付着復帰後に溶解!)
-          { offset: 4.85, label: "赤死N1 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "none" },
+          // 2w #1: シトラリN1の氷をN1で溶解⑥
+          { offset: 0.30, label: "赤死N1 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 0.60, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          // 2w #2: N1非付着 → N2でイツパパ(13.41s)を溶解⑦
+          { offset: 1.25, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 1.55, label: "赤死N2 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          // 4 + 1 (= N1, N2, N3, N4×2, N5): N3でイツパパ(15.38s)を溶解⑧、N5は17.35sイツパパ前の非溶解
+          { offset: 2.25, label: "赤死N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.939, gauge: 1, icdGroup: "arle-na" },
+          { offset: 2.55, label: "赤死N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.03, gauge: 1, icdGroup: "arle-na" },
+          { offset: 3.15, label: "赤死N3 (溶解)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.2925, gauge: 1, icdGroup: "arle-na" },
+          { offset: 3.60, label: "赤死N4(1)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.73, gauge: 1, icdGroup: "arle-na" },
+          { offset: 3.80, label: "赤死N4(2)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.73, gauge: 1, icdGroup: "arle-na" },
+          { offset: 4.18, label: "赤死N5", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.374, gauge: 1, icdGroup: "arle-na" },
         ],
       },
     },

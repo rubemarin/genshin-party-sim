@@ -6156,7 +6156,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-6",
     "name": "[無凸餅] アルレッキーノ / ベネット / スクロース / シトラリ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 153020,
+    "sheetRefDps": 145664,
     "updatedAt": "2025-01-01",
     "mode": "spiral",
     "slots": [
@@ -6182,8 +6182,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "noblesseoblige",
         "mains": {
           "sands": "er",
-          "goblet": "hpPct",
-          "circlet": "heal"
+          "goblet": "pyroDmg",
+          "circlet": "cr"
         }
       },
       {
@@ -6207,7 +6207,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "scrolloftheheroofcindercity",
         "mains": {
-          "sands": "em",
+          "sands": "er",
           "goblet": "em",
           "circlet": "em"
         }
@@ -6253,7 +6253,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-mochi-6-r1-7",
           "slotIndex": 3,
-          "comboId": "n2"
+          "comboId": "n1"
         },
         {
           "uid": "mutotsu-mochi-6-r1-8",
@@ -6300,7 +6300,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-mochi-6-r2-7",
           "slotIndex": 3,
-          "comboId": "n2"
+          "comboId": "n1"
         },
         {
           "uid": "mutotsu-mochi-6-r2-8",
@@ -11195,7 +11195,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-nonmochi-51-r1-7",
           "slotIndex": 3,
-          "comboId": "n2"
+          "comboId": "n1"
         },
         {
           "uid": "mutotsu-nonmochi-51-r1-8",
@@ -11242,7 +11242,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-nonmochi-51-r2-7",
           "slotIndex": 3,
-          "comboId": "n2"
+          "comboId": "n1"
         },
         {
           "uid": "mutotsu-nonmochi-51-r2-8",
