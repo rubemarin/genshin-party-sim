@@ -486,6 +486,64 @@ export const REACTION_CHARACTER_OVERRIDES: Record<string, CharacterOverride> = {
           { offset: 1.8, label: "羽根追撃", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 0.5616, gauge: 1, icdGroup: "vesna-pinion", hits: 6, hitInterval: 1.3 },
         ],
       },
+      q_se_combo: {
+        id: "q_se_combo",
+        shortLabel: "2[N1C sE] Q sE3 2[N1C sE3]",
+        name: "星拡散連撃(Qあり): 2[N1C sE] + Q sE3 + 2[N1C sE3] (風翔剣Lv2+Q+Lv3×3 + 風粒子3)",
+        kind: "burst",
+        duration: 11.05,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        particles: [
+          { offset: 1.2, element: "anemo", count: 1 },
+          { offset: 5.5, element: "anemo", count: 1 },
+          { offset: 8.5, element: "anemo", count: 1 },
+        ],
+        hits: [
+          // 1〜2段目: N1C sE1 → N1C sE2 (Lv2 精霊 201.6% 星拡散 × 1.2x)
+          { offset: 2.6, label: "風翔剣Lv2 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.016, specialMult: 1.2, gauge: 0, icdGroup: "none", stellarType: "swirl" },
+          // 3段目: Q (473.76% 星拡散 × 1.4x) → sE3
+          { offset: 4.2, label: "爆発 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 4.7376, specialMult: 1.4, gauge: 2, icdGroup: "none", stellarType: "swirl" },
+          { offset: 5.4, label: "風翔剣Lv3連撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 0.8064, specialMult: 1.4, gauge: 0, icdGroup: "vesna-e", hits: 4, hitInterval: 0.16, stellarType: "swirl" },
+          { offset: 6.05, label: "風翔剣Lv3終撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.8224, specialMult: 1.4, gauge: 0, icdGroup: "none", stellarType: "swirl" },
+          // 4段目: N1C sE3
+          { offset: 7.6, label: "風翔剣Lv3連撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 0.8064, specialMult: 1.45, gauge: 0, icdGroup: "vesna-e", hits: 4, hitInterval: 0.16, stellarType: "swirl" },
+          { offset: 8.25, label: "風翔剣Lv3終撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.8224, specialMult: 1.45, gauge: 0, icdGroup: "none", stellarType: "swirl" },
+          // 5段目: N1C sE3
+          { offset: 9.8, label: "風翔剣Lv3連撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 0.8064, specialMult: 1.5, gauge: 0, icdGroup: "vesna-e", hits: 4, hitInterval: 0.16, stellarType: "swirl" },
+          { offset: 10.45, label: "風翔剣Lv3終撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.8224, specialMult: 1.5, gauge: 0, icdGroup: "none", stellarType: "swirl" },
+          // ピニオン追撃 (本家R1実測: 8ヒット)
+          { offset: 1.0, label: "羽根追撃", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 0.5616, gauge: 1, icdGroup: "vesna-pinion", hits: 8, hitInterval: 1.2 },
+        ],
+      },
+      n3c_se_combo: {
+        id: "n3c_se_combo",
+        shortLabel: "2[N1C sE] N3C sE3 2[N1C sE3]",
+        name: "星拡散連撃(Qなし): 2[N1C sE] + N3C sE3 + 2[N1C sE3] (風翔剣Lv2+Lv3×3 + 風粒子3)",
+        kind: "special",
+        duration: 11.45,
+        particles: [
+          { offset: 1.2, element: "anemo", count: 1 },
+          { offset: 5.7, element: "anemo", count: 1 },
+          { offset: 8.7, element: "anemo", count: 1 },
+        ],
+        hits: [
+          // 1〜2段目: N1C sE1 → N1C sE2 (Lv2 精霊 201.6% 星拡散 × 1.2x)
+          { offset: 2.6, label: "風翔剣Lv2 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.016, specialMult: 1.2, gauge: 0, icdGroup: "none", stellarType: "swirl" },
+          // 3段目: N3C sE3
+          { offset: 5.7, label: "風翔剣Lv3連撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 0.8064, specialMult: 1.4, gauge: 0, icdGroup: "vesna-e", hits: 4, hitInterval: 0.16, stellarType: "swirl" },
+          { offset: 6.35, label: "風翔剣Lv3終撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.8224, specialMult: 1.4, gauge: 0, icdGroup: "none", stellarType: "swirl" },
+          // 4段目: N1C sE3
+          { offset: 7.9, label: "風翔剣Lv3連撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 0.8064, specialMult: 1.45, gauge: 0, icdGroup: "vesna-e", hits: 4, hitInterval: 0.16, stellarType: "swirl" },
+          { offset: 8.55, label: "風翔剣Lv3終撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.8224, specialMult: 1.45, gauge: 0, icdGroup: "none", stellarType: "swirl" },
+          // 5段目: N1C sE3
+          { offset: 10.1, label: "風翔剣Lv3連撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 0.8064, specialMult: 1.5, gauge: 0, icdGroup: "vesna-e", hits: 4, hitInterval: 0.16, stellarType: "swirl" },
+          { offset: 10.75, label: "風翔剣Lv3終撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.8224, specialMult: 1.5, gauge: 0, icdGroup: "none", stellarType: "swirl" },
+          // ピニオン追撃 (本家R2実測: 10〜12ヒット)
+          { offset: 1.0, label: "羽根追撃", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 0.5616, gauge: 1, icdGroup: "vesna-pinion", hits: 10, hitInterval: 1.0 },
+        ],
+      },
     },
   },
 

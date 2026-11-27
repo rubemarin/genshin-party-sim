@@ -1642,12 +1642,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-mochi-37-r1-7",
           "slotIndex": 0,
-          "comboId": "q"
-        },
-        {
-          "uid": "mutotsu-mochi-37-r1-8",
-          "slotIndex": 0,
-          "comboId": "n3c"
+          "comboId": "q_se_combo"
         }
       ],
       [
@@ -1689,7 +1684,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-mochi-37-r2-7",
           "slotIndex": 0,
-          "comboId": "n3c"
+          "comboId": "n3c_se_combo"
         }
       ]
     ]
