@@ -2,3 +2,13 @@ node_modules
 dist
 .DS_Store
 *.log
+
+# KQM参照資料（ローカル管理・GitHubアップロード対象外）
+kqm_references/*
+!kqm_references/README.md
+!kqm_references/source/
+!kqm_references/configs/
+kqm_references/source/*
+!kqm_references/source/.gitkeep
+kqm_references/configs/*
+!kqm_references/configs/.gitkeep
