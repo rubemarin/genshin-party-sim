@@ -411,7 +411,19 @@ export function DamageDashboard({ slots, settings, result, teamName }: Props) {
       color: ELEMENT_COLORS[el],
     }));
 
-  const subKeys: SubStatKey[] = ["cr", "cd", "atkPct", "hpPct", "em", "er"];
+  const subKeys: SubStatKey[] = [
+    "cr",
+    "cd",
+    "atkPct",
+    "hpPct",
+    "defPct",
+    "em",
+    "er",
+    "atkFlat",
+    "hpFlat",
+    "defFlat",
+  ];
+  const activeFreeRolls = settings.freeRolls ?? CALC_STANDARDS[settings.standard].freeRolls;
 
   return (
     <section className="space-y-4">
@@ -420,7 +432,7 @@ export function DamageDashboard({ slots, settings, result, teamName }: Props) {
         <div>
           <h2 className="text-sm font-bold text-slate-100">ダメージ計算サマリー</h2>
           <p className="text-[11px] text-slate-400">
-            {CALC_STANDARDS[settings.standard].label} ・ 敵Lv.{settings.enemyLevel} ・ 基礎耐性 {settings.enemyBaseRes}%
+            {settings.standard.toUpperCase()}基準 (固定2×10 + 自由{activeFreeRolls}) ・ 敵Lv.{settings.enemyLevel} ・ 基礎耐性 {settings.enemyBaseRes}%
           </p>
         </div>
 
@@ -546,12 +558,23 @@ export function DamageDashboard({ slots, settings, result, teamName }: Props) {
                     <span>ER {sum.stats.er.toFixed(1)}%</span>
                   </div>
                   <div className="mt-1 flex flex-wrap gap-1 text-[10px] text-slate-500">
-                    <span>自動配分ロール:</span>
-                    {subKeys.map((k) => (
-                      <span key={k} className="rounded bg-slate-900 px-1 text-slate-400">
-                        {SUB_STAT_LABELS[k]}:{sum.stats.subRolls[k]}
-                      </span>
-                    ))}
+                    <span>ロール(固定2×10+自由{activeFreeRolls}):</span>
+                    {subKeys.map((k) => {
+                      const cnt = sum.stats.subRolls[k];
+                      const isAllocated = cnt > 2;
+                      return (
+                        <span
+                          key={k}
+                          className={`rounded px-1 ${
+                            isAllocated
+                              ? "bg-sky-950/70 font-semibold text-sky-300"
+                              : "bg-slate-900 text-slate-500"
+                          }`}
+                        >
+                          {SUB_STAT_LABELS[k]}:{cnt}
+                        </span>
+                      );
+                    })}
                   </div>
                 </div>
               </div>

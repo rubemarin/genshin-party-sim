@@ -100,11 +100,14 @@ export const CIRCLET_OPTIONS: MainStatType[] = [
   "heal",
 ];
 
-/** KQM / LBS 共通 1ロール平均値 (5★聖遺物 avg = 0.85 × max) */
+/** KQM / LBS 共通 1ロール平均値 (5★聖遺物 avg = 0.85 × max、実数値3種含む全10種) */
 export const SUB_ROLL_VALUE: Record<SubStatKey, number> = {
   atkPct: 4.96,
   hpPct: 4.96,
   defPct: 6.2,
+  atkFlat: 16.54,
+  hpFlat: 253.94,
+  defFlat: 19.68,
   em: 19.82,
   er: 5.51,
   cr: 3.31,
@@ -115,13 +118,16 @@ export const SUB_STAT_LABELS: Record<SubStatKey, string> = {
   atkPct: "攻撃%",
   hpPct: "HP%",
   defPct: "防御%",
+  atkFlat: "攻撃実数",
+  hpFlat: "HP実数",
+  defFlat: "防御実数",
   em: "熟知",
   er: "チャージ",
   cr: "会心率",
   cd: "会心ダメ",
 };
 
-/** 固定2ロール分の実数値（花HP4780 / 羽ATK311 とは別に加算） */
+/** 花HP4780 / 羽ATK311 (サブステ実数値の固定2ロールは subRolls 経由で加算) */
 export const FIXED_FLOWER_HP = 4780;
 export const FIXED_PLUME_ATK = 311;
 export const FIXED_FLAT_SUBS = {
@@ -132,8 +138,8 @@ export const FIXED_FLAT_SUBS = {
 
 export interface StandardRule {
   label: string;
-  fixedPerSub: number; // 各サブステの固定ロール数
-  freeRolls: number; // 自由配分ロール総数
+  fixedPerSub: number; // 各サブステの固定ロール数 (実数値含む全10種)
+  freeRolls: number; // 自由配分ロール総数 (初期設定: 20)
   maxFreePerStat: number; // 1つのサブステに振れる自由ロール上限（メイン重複なし時）
   maxFreePerPiece: number; // 1部位あたりの最大追加ロール
 }
@@ -147,9 +153,9 @@ export const CALC_STANDARDS: Record<CalcStandard, StandardRule> = {
     maxFreePerPiece: 2,
   },
   lbs: {
-    label: "LBS基準 (固定2×10 + 自由22 / ER優先)",
+    label: "LBS基準 (固定2×10 + 自由20 / ER優先)",
     fixedPerSub: 2,
-    freeRolls: 22,
+    freeRolls: 20,
     maxFreePerStat: 15,
     maxFreePerPiece: 3,
   },

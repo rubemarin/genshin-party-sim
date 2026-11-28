@@ -916,6 +916,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         partySlots: slots,
         partyElements,
         standard: settings.standard,
+        freeRolls: settings.freeRolls,
         requiredEr: reqEr,
         hasStellar: hasStellarConduct || hasStellarSwirl,
         evaluateScore: (stats) => {

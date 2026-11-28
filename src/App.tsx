@@ -40,10 +40,11 @@ import type {
 type ViewTab = "calc" | "weapon" | "cons" | "compare" | "database";
 
 const STORAGE_TEAMS_KEY = "genshin-party-sim:saved-teams:v1";
-const STORAGE_SETTINGS_KEY = "genshin-party-sim:settings:v1";
+const STORAGE_SETTINGS_KEY = "genshin-party-sim:settings:v2";
 
 const DEFAULT_SETTINGS: SimSettings = {
   standard: "lbs",
+  freeRolls: 20,
   rotationMode: "spiral",
   rotationCount: 2,
   enemyLevel: 110,

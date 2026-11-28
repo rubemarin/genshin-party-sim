@@ -51,13 +51,54 @@ export function SettingsModal({ open, settings, onChange, onClose }: Props) {
               }
               className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100"
             >
-              <option value="kqm">KQM基準 (固定2×10 + 自由20ロール)</option>
-              <option value="lbs">LBS基準 (固定2×10 + 自由22ロール / ER優先緩和)</option>
+              <option value="kqm">KQM基準 (固定2×10 + 自由20ロール / 1部位上限2)</option>
+              <option value="lbs">LBS基準 (固定2×10 + 自由20ロール / ER優先緩和)</option>
             </select>
             <span className="text-[11px] text-slate-400">
-              必要チャージ効率を先に確保し、残りの自由ロールを期待値ダメージ最大になるよう自動配分します。
+              実数値3種（攻撃実数・HP実数・防御実数）を含む全10サブステに固定2ロール（計20ロール）を割り当てた上で、自由ロールを必要ER優先→期待値最大で自動配分します。
             </span>
           </label>
+
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="font-semibold text-slate-200">
+                自由ロール総数（全キャラ共通）
+              </span>
+              <div className="flex gap-1">
+                {[18, 20, 22, 24].map((r) => {
+                  const cur = settings.freeRolls ?? 20;
+                  return (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => onChange({ ...settings, freeRolls: r })}
+                      className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold transition ${
+                        cur === r
+                          ? "border-sky-500 bg-sky-500/20 text-sky-300"
+                          : "border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200"
+                      }`}
+                    >
+                      {r}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <input
+              type="number"
+              min={0}
+              max={35}
+              step={1}
+              value={settings.freeRolls ?? 20}
+              onChange={(e) =>
+                onChange({
+                  ...settings,
+                  freeRolls: Math.max(0, Math.min(35, Math.round(Number(e.target.value) || 0))),
+                })
+              }
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-slate-100"
+            />
+          </div>
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">

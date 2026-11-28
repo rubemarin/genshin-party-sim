@@ -32,6 +32,9 @@ export type SubStatKey =
   | "atkPct"
   | "hpPct"
   | "defPct"
+  | "atkFlat"
+  | "hpFlat"
+  | "defFlat"
   | "em"
   | "er"
   | "cr"
@@ -299,6 +302,7 @@ export interface RotationStep {
 
 export interface SimSettings {
   standard: CalcStandard; // kqm | lbs
+  freeRolls?: number; // 自由ロール総数（初期値 20）
   rotationMode: RotationMode; // spiral | yukai
   rotationCount: number; // 1-4 (spiral) or 1-6 (yukai)
   enemyLevel: number; // 90 or 100

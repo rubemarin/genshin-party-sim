@@ -1,6 +1,5 @@
 import {
   CALC_STANDARDS,
-  FIXED_FLAT_SUBS,
   FIXED_FLOWER_HP,
   FIXED_PLUME_ATK,
   MAIN_STAT_VALUES,
@@ -200,6 +199,9 @@ export function getMaxFreeRollsForStat(
 ): number {
   const rule = CALC_STANDARDS[standard];
   let mainDupes = 0;
+  // 花(HP実数)・羽(攻撃実数)の固定メインステ重複を考慮
+  if (stat === "hpFlat") mainDupes++;
+  if (stat === "atkFlat") mainDupes++;
   if (mains.sands === stat) mainDupes++;
   if (mains.goblet === stat) mainDupes++;
   if (mains.circlet === stat) mainDupes++;
@@ -245,9 +247,9 @@ export function buildCharStats(params: {
   block.cr = 5;
   block.cd = 50;
   block.em = char.base.em;
-  block.hpFlat = FIXED_FLOWER_HP + FIXED_FLAT_SUBS.hpFlat;
-  block.atkFlat = FIXED_PLUME_ATK + FIXED_FLAT_SUBS.atkFlat;
-  block.defFlat = FIXED_FLAT_SUBS.defFlat;
+  block.hpFlat = FIXED_FLOWER_HP;
+  block.atkFlat = FIXED_PLUME_ATK;
+  block.defFlat = 0;
 
   // 突破ボーナス
   for (const [k, v] of Object.entries(char.ascension)) {
@@ -297,10 +299,13 @@ export function buildCharStats(params: {
   applyMainStat(block, slot.mains.goblet);
   applyMainStat(block, slot.mains.circlet);
 
-  // サブステロール (固定 + 自由)
+  // サブステロール (実数値3種含む全10種: 固定2×10 + 自由ロール)
   block.atkPct += subRolls.atkPct * SUB_ROLL_VALUE.atkPct;
   block.hpPct += subRolls.hpPct * SUB_ROLL_VALUE.hpPct;
   block.defPct += subRolls.defPct * SUB_ROLL_VALUE.defPct;
+  block.atkFlat += subRolls.atkFlat * SUB_ROLL_VALUE.atkFlat;
+  block.hpFlat += subRolls.hpFlat * SUB_ROLL_VALUE.hpFlat;
+  block.defFlat += subRolls.defFlat * SUB_ROLL_VALUE.defFlat;
   block.em += subRolls.em * SUB_ROLL_VALUE.em;
   block.er += subRolls.er * SUB_ROLL_VALUE.er;
   block.cr += subRolls.cr * SUB_ROLL_VALUE.cr;
@@ -409,6 +414,7 @@ export function optimizeSubstats(params: {
   partySlots: PartySlotConfig[];
   partyElements: ElementType[];
   standard: CalcStandard;
+  freeRolls?: number;
   requiredEr: number;
   hasStellar: boolean;
   evaluateScore: (stats: ComputedCharStats) => number;
@@ -421,6 +427,7 @@ export function optimizeSubstats(params: {
     partySlots,
     partyElements,
     standard,
+    freeRolls,
     requiredEr,
     hasStellar,
     evaluateScore,
@@ -429,17 +436,21 @@ export function optimizeSubstats(params: {
   const rule = CALC_STANDARDS[standard];
   const fixed = rule.fixedPerSub;
 
+  // 固定ロール: 実数値(攻撃実数/HP実数/防御実数)を含む全10種 × 2 = 20ロール
   const rolls: Record<SubStatKey, number> = {
     atkPct: fixed,
     hpPct: fixed,
     defPct: fixed,
+    atkFlat: fixed,
+    hpFlat: fixed,
+    defFlat: fixed,
     em: fixed,
     er: fixed,
     cr: fixed,
     cd: fixed,
   };
 
-  let remaining = rule.freeRolls;
+  let remaining = Math.max(0, Math.round(freeRolls ?? rule.freeRolls));
 
   // 1. まず必要 ER に達するまで ER ロールを優先配分
   const baseCheck = buildCharStats({
@@ -468,15 +479,29 @@ export function optimizeSubstats(params: {
   }
 
   // 2. 残りの自由ロールを火力最大化の貪欲法で1ロールずつ割り振り
-  const candidates: SubStatKey[] =
+  // HP%/攻撃%/防御% が候補のキャラは上限到達後の余剰分を実数値へも振れるようにする
+  const baseCandidates: SubStatKey[] =
     char.subStatPriority.length > 0
-      ? char.subStatPriority
+      ? [...char.subStatPriority]
       : ["cr", "cd", "atkPct", "em"];
+  const candidates: SubStatKey[] = [...baseCandidates];
+  if (baseCandidates.includes("hpPct") && !candidates.includes("hpFlat")) {
+    candidates.push("hpFlat");
+  }
+  if (baseCandidates.includes("atkPct") && !candidates.includes("atkFlat")) {
+    candidates.push("atkFlat");
+  }
+  if (baseCandidates.includes("defPct") && !candidates.includes("defFlat")) {
+    candidates.push("defFlat");
+  }
 
   const freeUsed: Record<SubStatKey, number> = {
     atkPct: 0,
     hpPct: 0,
     defPct: 0,
+    atkFlat: 0,
+    hpFlat: 0,
+    defFlat: 0,
     em: 0,
     er: rolls.er - fixed,
     cr: 0,
