@@ -287,10 +287,14 @@ export interface PartySlotConfig {
   };
 }
 
+export const WAIT_COMBO_ID = "__wait__";
+
 export interface RotationStep {
   uid: string;
-  slotIndex: number; // 0-3
+  slotIndex: number; // 0-3 (waitステップ時は -1 = 出場中キャラのまま待機、0-3 = 指定キャラで待機)
   comboId: string;
+  waitSec?: number; // comboId === "__wait__" 時の待機時間(秒)
+  waitFrames?: number; // comboId === "__wait__" 時のフレーム指定(60fps)
 }
 
 export interface SimSettings {

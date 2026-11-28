@@ -6,6 +6,7 @@ import {
   mergeStatBlock,
   optimizeSubstats,
 } from "./stats";
+import { WAIT_COMBO_ID } from "../types/sim";
 import type {
   ArtifactSetDef,
   AttackCategory,
@@ -121,6 +122,86 @@ export function runSimulation(input: SimulationInput): SimulationResult {
 
     for (const step of steps) {
       const slotIdx = step.slotIndex;
+
+      // 待機アクション wait() の処理（秒 / フレーム指定対応・オーラ減衰・追撃・CD消化・粒子受取を反映）
+      if (step.comboId === WAIT_COMBO_ID) {
+        const waitDur = Math.max(
+          0,
+          step.waitFrames != null
+            ? step.waitFrames / 60
+            : (step.waitSec ?? 0.5),
+        );
+        const waitLabel =
+          step.waitFrames != null
+            ? `wait(${step.waitFrames}f)`
+            : `wait(${Number(waitDur.toFixed(2))}s)`;
+
+        if (slotIdx >= 0 && slotIdx < slots.length) {
+          if (currentGroupSlot !== slotIdx) {
+            flushGroupLabel();
+            currentGroupSlot = slotIdx;
+          }
+          currentGroupActions.push(waitLabel);
+
+          if (lastActiveSlot >= 0 && lastActiveSlot !== slotIdx) {
+            const swapReadyAt = lastSwapAt + SWAP_CD;
+            if (swapReadyAt > currentTime + 0.005) {
+              currentTime = swapReadyAt;
+            }
+            const prevWeapon = weapons[lastActiveSlot];
+            if (prevWeapon.id === "thrillingtalesofdragonslayers") {
+              const ttdsKey = `ttds:${lastActiveSlot}`;
+              const ttdsReady = cdReadyAt.get(ttdsKey) ?? -99;
+              if (currentTime >= ttdsReady) {
+                cdReadyAt.set(ttdsKey, currentTime + 20);
+                const r = Math.max(1, Math.min(5, slots[lastActiveSlot].refinement));
+                const atkPct = 24 + (r - 1) * 6;
+                scheduledBuffs.push({
+                  id: `ttds:${lastActiveSlot}:${slotIdx}:${currentTime.toFixed(2)}`,
+                  sourceSlot: slotIdx,
+                  target: "self",
+                  start: currentTime,
+                  end: currentTime + 10.5,
+                  spec: {
+                    id: "ttds-atk",
+                    label: `龍殺しの英傑譚 (攻撃力+${atkPct}%)`,
+                    target: "self",
+                    startOffset: 0,
+                    duration: 10.5,
+                    stats: { atkPct },
+                  },
+                });
+              }
+            }
+            currentTime += SWAP_DELAY;
+            lastSwapAt = currentTime;
+          } else if (lastActiveSlot < 0) {
+            lastSwapAt = -99;
+          }
+          lastActiveSlot = slotIdx;
+        } else {
+          if (currentGroupSlot >= 0) {
+            currentGroupActions.push(waitLabel);
+          } else {
+            rotStepLabels.push(waitLabel);
+          }
+        }
+
+        const activeSlotDuringWait =
+          slotIdx >= 0 && slotIdx < slots.length ? slotIdx : lastActiveSlot;
+        if (waitDur > 0) {
+          if (activeSlotDuringWait >= 0) {
+            activeSegments.push({
+              start: currentTime,
+              end: currentTime + waitDur,
+              slotIndex: activeSlotDuringWait,
+            });
+          }
+          currentTime += waitDur;
+        }
+        continue;
+      }
+
       if (slotIdx < 0 || slotIdx >= slots.length) continue;
       const char = chars[slotIdx];
       const slot = slots[slotIdx];

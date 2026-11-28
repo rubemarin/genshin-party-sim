@@ -1,7 +1,8 @@
-import { AlertTriangle, Copy, GripVertical, Trash2, X } from "lucide-react";
+import { AlertTriangle, Clock, Copy, GripVertical, Plus, Trash2, X } from "lucide-react";
 import { useState } from "react";
 import { getCharacterById } from "../data/characters";
 import { assetUrl, CHAR_SLOT_COLORS } from "../engine/constants";
+import { WAIT_COMBO_ID } from "../types/sim";
 import type {
   PartySlotConfig,
   RotationMode,
@@ -21,6 +22,11 @@ interface Props {
   onChangeRotations: (next: RotationStep[][]) => void;
 }
 
+type WaitUnit = "sec" | "frame";
+
+const QUICK_WAITS_SEC = [0.2, 0.5, 1.0, 2.0];
+const QUICK_WAITS_FRAME = [6, 12, 21, 30, 60];
+
 export function RotationBuilder({
   slots,
   rotations,
@@ -34,6 +40,9 @@ export function RotationBuilder({
 }: Props) {
   const [activeRotIdx, setActiveRotIdx] = useState(0);
   const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const [waitUnit, setWaitUnit] = useState<WaitUnit>("frame");
+  const [waitInputSec, setWaitInputSec] = useState<number>(0.5);
+  const [waitInputFrames, setWaitInputFrames] = useState<number>(12);
 
   const safeIdx = Math.min(activeRotIdx, rotationCount - 1);
   const currentSteps = rotations[safeIdx] ?? [];
@@ -53,6 +62,84 @@ export function RotationBuilder({
       comboId,
     };
     updateCurrentSteps([...currentSteps, step]);
+  };
+
+  const addWaitStep = (
+    slotIndex: number,
+    opts?: { sec?: number; frames?: number },
+  ) => {
+    let step: RotationStep;
+    if (opts?.frames != null) {
+      const f = Math.max(1, Math.round(opts.frames));
+      step = {
+        uid: `wait-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        slotIndex,
+        comboId: WAIT_COMBO_ID,
+        waitFrames: f,
+        waitSec: Number((f / 60).toFixed(4)),
+      };
+    } else if (opts?.sec != null) {
+      const s = Math.max(0.01, Number(opts.sec.toFixed(2)));
+      step = {
+        uid: `wait-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        slotIndex,
+        comboId: WAIT_COMBO_ID,
+        waitSec: s,
+      };
+    } else if (waitUnit === "frame") {
+      const f = Math.max(1, Math.round(waitInputFrames || 1));
+      step = {
+        uid: `wait-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        slotIndex,
+        comboId: WAIT_COMBO_ID,
+        waitFrames: f,
+        waitSec: Number((f / 60).toFixed(4)),
+      };
+    } else {
+      const s = Math.max(0.01, Number((waitInputSec || 0.1).toFixed(2)));
+      step = {
+        uid: `wait-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        slotIndex,
+        comboId: WAIT_COMBO_ID,
+        waitSec: s,
+      };
+    }
+    updateCurrentSteps([...currentSteps, step]);
+  };
+
+  const updateWaitStepValue = (index: number, rawVal: number) => {
+    const target = currentSteps[index];
+    if (!target || target.comboId !== WAIT_COMBO_ID) return;
+    const val = Number.isFinite(rawVal) ? rawVal : 0;
+    const next = [...currentSteps];
+    if (target.waitFrames != null) {
+      const f = Math.max(0, Math.round(val));
+      next[index] = { ...target, waitFrames: f, waitSec: Number((f / 60).toFixed(4)) };
+    } else {
+      const s = Math.max(0, Number(val.toFixed(2)));
+      next[index] = { ...target, waitSec: s };
+    }
+    updateCurrentSteps(next);
+  };
+
+  const toggleWaitStepUnit = (index: number) => {
+    const target = currentSteps[index];
+    if (!target || target.comboId !== WAIT_COMBO_ID) return;
+    const next = [...currentSteps];
+    if (target.waitFrames != null) {
+      const sec = Number((target.waitFrames / 60).toFixed(2));
+      const { waitFrames: _removed, ...rest } = target;
+      next[index] = { ...rest, waitSec: sec };
+    } else {
+      const sec = target.waitSec ?? 0.5;
+      const frames = Math.max(1, Math.round(sec * 60));
+      next[index] = {
+        ...target,
+        waitFrames: frames,
+        waitSec: Number((frames / 60).toFixed(4)),
+      };
+    }
+    updateCurrentSteps(next);
   };
 
   const removeStep = (index: number) => {
@@ -75,6 +162,15 @@ export function RotationBuilder({
       uid: `cp-${safeIdx}-${i}-${Date.now()}`,
     }));
     updateCurrentSteps(cloned);
+  };
+
+  // 直前の実出場キャラ（共通waitを飛ばして判定）
+  const findPrevActiveSlot = (index: number): number => {
+    for (let j = index - 1; j >= 0; j--) {
+      const prev = currentSteps[j];
+      if (prev && prev.slotIndex >= 0) return prev.slotIndex;
+    }
+    return -1;
   };
 
   return (
@@ -175,7 +271,7 @@ export function RotationBuilder({
       </div>
 
       {/* キャラ別コンボボタンパレット */}
-      <div className="mb-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
+      <div className="mb-2.5 grid grid-cols-2 gap-2 lg:grid-cols-4">
         {slots.map((slot, slotIdx) => {
           const char = getCharacterById(slot.charId);
           const slotColor = CHAR_SLOT_COLORS[slotIdx];
@@ -210,32 +306,252 @@ export function RotationBuilder({
                     </span>
                   </button>
                 ))}
+                <button
+                  type="button"
+                  title={`${char.name} 出場状態で待機を追加（粒子受取・バフ/付着タイミング調整用。追加後にチップ内で数値変更可）`}
+                  onClick={() => addWaitStep(slotIdx)}
+                  className="inline-flex items-center gap-1 rounded-md border border-amber-500/40 bg-amber-950/40 px-2 py-1 text-xs font-semibold text-amber-200 transition hover:border-amber-400 hover:bg-amber-500/25 active:scale-95"
+                >
+                  <Clock className="h-3 w-3 text-amber-400" />
+                  wait(
+                  {waitUnit === "frame"
+                    ? `${waitInputFrames}f`
+                    : `${waitInputSec}s`}
+                  )
+                </button>
               </div>
             </div>
           );
         })}
       </div>
 
+      {/* 待機アクション wait() 設定＆クイック追加バー */}
+      <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-amber-500/25 bg-amber-950/15 px-3 py-2 text-xs">
+        <div className="flex items-center gap-1.5 font-semibold text-amber-300">
+          <Clock className="h-3.5 w-3.5" />
+          <span>待機 wait()</span>
+        </div>
+
+        <div className="flex rounded-md border border-slate-700 bg-slate-950 p-0.5 text-[11px]">
+          <button
+            type="button"
+            onClick={() => setWaitUnit("frame")}
+            className={`rounded px-2 py-0.5 font-medium transition ${
+              waitUnit === "frame"
+                ? "bg-amber-500 text-slate-950"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            フレーム (f)
+          </button>
+          <button
+            type="button"
+            onClick={() => setWaitUnit("sec")}
+            className={`rounded px-2 py-0.5 font-medium transition ${
+              waitUnit === "sec"
+                ? "bg-amber-500 text-slate-950"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            秒 (s)
+          </button>
+        </div>
+
+        <div className="flex items-center gap-1">
+          {waitUnit === "frame" ? (
+            <>
+              <input
+                type="number"
+                min={1}
+                max={600}
+                step={1}
+                value={waitInputFrames}
+                onChange={(e) => setWaitInputFrames(Math.max(1, Number(e.target.value) || 1))}
+                className="w-16 rounded-md border border-slate-700 bg-slate-950 px-2 py-1 text-right font-mono text-xs text-amber-200 focus:border-amber-400 focus:outline-none"
+                aria-label="待機フレーム数"
+              />
+              <span className="font-mono text-[11px] text-slate-400">
+                f ({(waitInputFrames / 60).toFixed(2)}s)
+              </span>
+            </>
+          ) : (
+            <>
+              <input
+                type="number"
+                min={0.05}
+                max={15}
+                step={0.05}
+                value={waitInputSec}
+                onChange={(e) => setWaitInputSec(Math.max(0.01, Number(e.target.value) || 0.05))}
+                className="w-16 rounded-md border border-slate-700 bg-slate-950 px-2 py-1 text-right font-mono text-xs text-amber-200 focus:border-amber-400 focus:outline-none"
+                aria-label="待機秒数"
+              />
+              <span className="font-mono text-[11px] text-slate-400">
+                s ({Math.round(waitInputSec * 60)}f)
+              </span>
+            </>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => addWaitStep(-1)}
+          title="現在の出場キャラのまま待機を追加（キャラ切替なし）"
+          className="inline-flex items-center gap-1 rounded-md border border-amber-500/60 bg-amber-500/20 px-2.5 py-1 font-semibold text-amber-200 transition hover:bg-amber-500/35 active:scale-95"
+        >
+          <Plus className="h-3.5 w-3.5" />
+          wait() 追加
+        </button>
+
+        <div className="ml-auto flex flex-wrap items-center gap-1">
+          <span className="mr-1 text-[10px] text-slate-400">クイック:</span>
+          {waitUnit === "frame"
+            ? QUICK_WAITS_FRAME.map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  onClick={() => addWaitStep(-1, { frames: f })}
+                  className="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 font-mono text-[11px] text-slate-300 transition hover:border-amber-400 hover:text-amber-200"
+                >
+                  {f}f
+                </button>
+              ))
+            : QUICK_WAITS_SEC.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => addWaitStep(-1, { sec: s })}
+                  className="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 font-mono text-[11px] text-slate-300 transition hover:border-amber-400 hover:text-amber-200"
+                >
+                  {s}s
+                </button>
+              ))}
+        </div>
+      </div>
+
       {/* 並んだローテチップ（ドラッグ並び替え＆クリック削除） */}
       <div className="min-h-16 rounded-lg border border-slate-800 bg-slate-950/90 p-2.5">
         {currentSteps.length === 0 ? (
           <div className="py-3 text-center text-xs text-slate-500">
-            上のキャラ別コンボボタンを押して、ローテーションを並べてください（チップはドラッグで並び替え、×で削除できます）
+            上のキャラ別コンボボタンや wait() ボタンを押して、ローテーションを並べてください（チップはドラッグで並び替え、×で削除できます）
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-1.5">
             {currentSteps.map((step, i) => {
+              const isWait = step.comboId === WAIT_COMBO_ID;
+              const prevActiveSlot = findPrevActiveSlot(i);
+
+              if (isWait) {
+                const assignedSlot =
+                  step.slotIndex >= 0 ? slots[step.slotIndex] : undefined;
+                const assignedChar = assignedSlot
+                  ? getCharacterById(assignedSlot.charId)
+                  : undefined;
+                const slotColor =
+                  step.slotIndex >= 0 ? CHAR_SLOT_COLORS[step.slotIndex] : "#f59e0b";
+                const isSwap =
+                  step.slotIndex >= 0 &&
+                  prevActiveSlot >= 0 &&
+                  prevActiveSlot !== step.slotIndex;
+                const isFrame = step.waitFrames != null;
+                const displayVal = isFrame
+                  ? step.waitFrames ?? 12
+                  : step.waitSec ?? 0.5;
+                const approxSec = isFrame
+                  ? ((step.waitFrames ?? 0) / 60).toFixed(2)
+                  : (step.waitSec ?? 0.5).toFixed(2);
+
+                return (
+                  <div key={step.uid} className="flex items-center gap-1.5">
+                    {isSwap && (
+                      <span
+                        title="キャラチェンジ時間 (+0.13s / 切替CT 1.0s適用)"
+                        className="rounded bg-slate-800/90 px-1.5 py-0.5 font-mono text-[9px] text-slate-400"
+                      >
+                        ⇄切替
+                      </span>
+                    )}
+                    <div
+                      draggable
+                      onDragStart={() => setDragIndex(i)}
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={() => handleDropStep(i)}
+                      className={`group flex cursor-grab items-center gap-1 rounded-lg border bg-amber-950/40 px-2 py-1 text-xs shadow-xs transition active:cursor-grabbing ${
+                        dragIndex === i
+                          ? "border-amber-400 opacity-50"
+                          : "border-amber-500/45 hover:border-amber-400"
+                      }`}
+                      style={{ borderLeft: `3px solid ${slotColor}` }}
+                      title={`待機アクション (${approxSec}s / ${Math.round(Number(approxSec) * 60)}f) — 数値を直接変更できます`}
+                    >
+                      <GripVertical className="h-3 w-3 text-amber-500/70" />
+                      {assignedChar ? (
+                        <img
+                          src={assetUrl(assignedChar.icon)}
+                          alt={assignedChar.name}
+                          className="h-4 w-4 rounded-sm object-cover"
+                        />
+                      ) : (
+                        <Clock className="h-3.5 w-3.5 text-amber-400" />
+                      )}
+                      <span className="font-mono text-[11px] font-bold text-amber-200">
+                        wait(
+                      </span>
+                      <input
+                        type="number"
+                        min={isFrame ? 1 : 0.01}
+                        max={isFrame ? 600 : 15}
+                        step={isFrame ? 1 : 0.05}
+                        value={displayVal}
+                        onClick={(e) => e.stopPropagation()}
+                        onMouseDown={(e) => e.stopPropagation()}
+                        onChange={(e) => updateWaitStepValue(i, Number(e.target.value))}
+                        className="w-12 rounded border border-amber-500/40 bg-slate-950/90 px-1 py-0 text-right font-mono text-[11px] font-semibold text-amber-100 focus:border-amber-300 focus:outline-none"
+                        aria-label="待機時間を編集"
+                      />
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleWaitStepUnit(i);
+                        }}
+                        title="クリックで フレーム(f) ⇔ 秒(s) を切替"
+                        className="rounded bg-amber-500/20 px-1 py-0 font-mono text-[10px] font-bold text-amber-300 hover:bg-amber-500/35"
+                      >
+                        {isFrame ? "f" : "s"}
+                      </button>
+                      <span className="font-mono text-[11px] font-bold text-amber-200">
+                        )
+                      </span>
+                      {isFrame && (
+                        <span className="font-mono text-[9px] text-amber-300/70">
+                          {approxSec}s
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => removeStep(i)}
+                        className="ml-0.5 rounded p-0.5 text-amber-400/70 hover:bg-slate-800 hover:text-rose-400"
+                        aria-label="削除"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              }
+
               const slot = slots[step.slotIndex];
               if (!slot) return null;
               const char = getCharacterById(slot.charId);
               const combo = char.combos.find((c) => c.id === step.comboId);
               const slotColor = CHAR_SLOT_COLORS[step.slotIndex];
-              const isSwap = i > 0 && currentSteps[i - 1]?.slotIndex !== step.slotIndex;
+              const isSwap = prevActiveSlot >= 0 && prevActiveSlot !== step.slotIndex;
               return (
                 <div key={step.uid} className="flex items-center gap-1.5">
                   {isSwap && (
                     <span
-                      title="キャラチェンジ時間 (+0.15s / 切替CT 1.0s適用)"
+                      title="キャラチェンジ時間 (+0.13s / 切替CT 1.0s適用)"
                       className="rounded bg-slate-800/90 px-1.5 py-0.5 font-mono text-[9px] text-slate-400"
                     >
                       ⇄切替
