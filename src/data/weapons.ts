@@ -7,6 +7,18 @@ function rScale(r: number, r1: number, r5: number): number {
 
 export const WEAPONS: WeaponDef[] = [
   {
+    id: "tamayurateinoohanashi",
+    name: "玉響停の御話",
+    enName: "Tamayuratei no Ohanashi",
+    category: "polearm",
+    rarity: 4,
+    icon: "assets/weapons/favoniuslance.png",
+    baseAtk: 565,
+    subStat: { type: "er", value: 30.63 },
+    passiveStats: (r) => ({ atkPct: rScale(r, 20, 40) }),
+    description: "★4 基礎攻撃力565 / サブ:er 30.63 / スキル発動後10秒間、攻撃力+40%(R5)",
+  },
+  {
     id: "thecatch",
     name: "「漁獲」",
     enName: "\"The Catch\"",

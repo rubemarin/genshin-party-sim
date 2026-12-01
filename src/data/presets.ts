@@ -5,8 +5,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-20",
     "name": "[無凸餅] 氷主人公 / アナスターシャ / オデット / ダニカ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 303107,
-    "updatedAt": "2026-12-16",
+    "sheetRefDps": 252891,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -32,7 +32,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -163,8 +163,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-21",
     "name": "[無凸餅] アナスターシャ / オデット / 八重神子(1凸) / ダニカ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 311604,
-    "updatedAt": "2026-12-16",
+    "sheetRefDps": 370772,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -190,7 +190,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -361,8 +361,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-31",
     "name": "[無凸餅] ミティヤ / オデット / 八重神子(1凸) / ダニカ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 289393,
-    "updatedAt": "2026-12-16",
+    "sheetRefDps": 307180,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -388,7 +388,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -509,8 +509,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-38",
     "name": "[無凸餅] ヴェスナ / アナスターシャ / オデット / ヴォジャニーツァ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 269429,
-    "updatedAt": "2026-12-16",
+    "sheetRefDps": 268752,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -549,7 +549,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -652,8 +652,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-39",
     "name": "[無凸餅] ヴェスナ / アナスターシャ / オデット / ヴォジャニーツァ #2",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 295407,
-    "updatedAt": "2026-12-16",
+    "sheetRefDps": 295392,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -795,8 +795,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-18",
     "name": "[無凸餅] サンドローネ / オデット / 八重神子(1凸) / ダニカ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 298087,
-    "updatedAt": "2026-12-16",
+    "sheetRefDps": 272857,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -822,7 +822,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -846,7 +846,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "tenacityofthemillelith",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -983,8 +983,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-14",
     "name": "[無凸餅] リオセスリ(1凸) / オデット / 八重神子(1凸) / ダニカ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 335610,
-    "updatedAt": "2026-12-16",
+    "sheetRefDps": 323634,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -1010,7 +1010,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -1034,7 +1034,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "tenacityofthemillelith",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -1121,8 +1121,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-25",
     "name": "[無凸餅] セノ(1凸) / オデット / 八重神子(1凸) / ダニカ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 272550,
-    "updatedAt": "2026-12-16",
+    "sheetRefDps": 252690,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -1148,7 +1148,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -1249,8 +1249,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-29",
     "name": "[無凸餅] ミティヤ / オデット / 八重神子(1凸) / バレリー",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 231976,
-    "updatedAt": "2026-11-04",
+    "sheetRefDps": 216152,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -1276,7 +1276,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -1300,7 +1300,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "noblesseoblige",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "cr"
         }
@@ -1424,7 +1424,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -1448,7 +1448,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "noblesseoblige",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "cr"
         }
@@ -1545,8 +1545,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-37",
     "name": "[無凸餅] ヴェスナ / 氷主人公 / オデット / ヴォジャニーツァ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 279852,
-    "updatedAt": "2026-09-23",
+    "sheetRefDps": 264933,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -1585,7 +1585,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -1693,8 +1693,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-15",
     "name": "[無凸餅] スカーク / エスコフィエ / フリーナ / ヴォジャニーツァ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 263235,
-    "updatedAt": "2026-09-23",
+    "sheetRefDps": 231398,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -1707,7 +1707,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "cryoDmg",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -1718,7 +1718,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "noblesseoblige",
         "mains": {
-          "sands": "atkPct",
+          "sands": "er",
           "goblet": "cryoDmg",
           "circlet": "cr"
         }
@@ -1831,8 +1831,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-17",
     "name": "[無凸餅] サンドローネ / オデット / 八重神子(1凸) / アリョーシャ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 270429,
-    "updatedAt": "2026-08-12",
+    "sheetRefDps": 241024,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -1858,7 +1858,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -2019,8 +2019,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-19",
     "name": "[無凸餅] 氷主人公 / オデット / 八重神子(1凸) / エスコフィエ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 243480,
-    "updatedAt": "2026-08-12",
+    "sheetRefDps": 231468,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -2046,7 +2046,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -2070,7 +2070,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "tenacityofthemillelith",
         "mains": {
-          "sands": "atkPct",
+          "sands": "er",
           "goblet": "cryoDmg",
           "circlet": "cr"
         }
@@ -2157,8 +2157,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-36",
     "name": "[無凸餅] 夢見月瑞希(2凸) / ファルザン / オデット / 氷主人公",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 222418,
-    "updatedAt": "2026-08-12",
+    "sheetRefDps": 213166,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -2171,7 +2171,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "em",
           "goblet": "em",
-          "circlet": "em"
+          "circlet": "cr"
         }
       },
       {
@@ -2197,7 +2197,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -2305,8 +2305,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-24",
     "name": "[無凸餅] セノ(1凸) / オデット / 八重神子(1凸) / アリョーシャ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 221824,
-    "updatedAt": "2026-08-12",
+    "sheetRefDps": 215893,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -2332,7 +2332,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -2433,8 +2433,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-13",
     "name": "[無凸餅] リオセスリ(1凸) / オデット / 八重神子(1凸) / ニコ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 249205,
-    "updatedAt": "2026-08-12",
+    "sheetRefDps": 242810,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -2460,7 +2460,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -2561,8 +2561,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-16",
     "name": "[無凸餅] ローエン / ドゥリン / ニコ / シロネン",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 199531,
-    "updatedAt": "2026-06-09",
+    "sheetRefDps": 191486,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -2588,7 +2588,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -2599,7 +2599,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -2612,7 +2612,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "scrolloftheheroofcindercity",
         "mains": {
-          "sands": "er",
+          "sands": "defPct",
           "goblet": "defPct",
           "circlet": "cr"
         }
@@ -2684,8 +2684,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-35",
     "name": "[無凸餅] ファルカ / プルーネ / ドゥリン / ニコ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 213601,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 206584,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -2697,7 +2697,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "adaycarvedfromrisingwinds",
         "mains": {
           "sands": "atkPct",
-          "goblet": "anemoDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -2709,7 +2709,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "viridescentvenerer",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "cr"
         }
@@ -2724,7 +2724,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -2735,7 +2735,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -2810,10 +2810,10 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-mochi-27",
-    "name": "[無凸餅] ヴァレサ / ドゥリン / ニコ / シュヴルーズ",
+    "name": "[無凸餅] ヴァレサ / イアンサ / ドゥリン / シュヴルーズ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 174248,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 153956,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -2826,7 +2826,20 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "electroDmg",
-          "circlet": "cd"
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "iansan",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "tamayurateinoohanashi",
+        "refinement": 5,
+        "artifactSetId": "scrolloftheheroofcindercity",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
         }
       },
       {
@@ -2839,20 +2852,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cr"
-        }
-      },
-      {
-        "charId": "nicole",
-        "constellation": 0,
-        "level": 90,
-        "weaponId": "angelosheptades",
-        "refinement": 1,
-        "artifactSetId": "celestialgift",
-        "mains": {
-          "sands": "er",
-          "goblet": "atkPct",
-          "circlet": "atkPct"
+          "circlet": "cd"
         }
       },
       {
@@ -2925,21 +2925,85 @@ export const PRESET_TEAMS: SavedTeam[] = [
         },
         {
           "uid": "mutotsu-mochi-27-r2-3",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
-          "uid": "mutotsu-mochi-27-r2-4",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "mutotsu-mochi-27-r2-5",
+          "uid": "mutotsu-mochi-27-r2-4",
           "slotIndex": 1,
           "comboId": "q"
         },
         {
-          "uid": "mutotsu-mochi-27-r2-6",
+          "uid": "mutotsu-mochi-27-r2-5",
+          "slotIndex": 0,
+          "comboId": "plunge_combo"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-27-r3-0",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-27-r3-1",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-27-r3-2",
+          "slotIndex": 3,
+          "comboId": "he"
+        },
+        {
+          "uid": "mutotsu-mochi-27-r3-3",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-27-r3-4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-27-r3-5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-27-r3-6",
+          "slotIndex": 0,
+          "comboId": "plunge_combo"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-27-r4-0",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-27-r4-1",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-27-r4-2",
+          "slotIndex": 3,
+          "comboId": "he"
+        },
+        {
+          "uid": "mutotsu-mochi-27-r4-3",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-27-r4-4",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-27-r4-5",
           "slotIndex": 0,
           "comboId": "plunge_combo"
         }
@@ -2950,8 +3014,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-34",
     "name": "[無凸餅] チャスカ / ドゥリン / ニコ / シトラリ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 172388,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 171023,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -2977,7 +3041,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -3001,7 +3065,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "scrolloftheheroofcindercity",
         "mains": {
-          "sands": "em",
+          "sands": "er",
           "goblet": "em",
           "circlet": "em"
         }
@@ -3088,8 +3152,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-40",
     "name": "[無凸餅] ナヴィア(1凸) / シロネン / ドゥリン / ニコ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 167939,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 160685,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -3113,7 +3177,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "scrolloftheheroofcindercity",
         "mains": {
-          "sands": "er",
+          "sands": "defPct",
           "goblet": "defPct",
           "circlet": "cr"
         }
@@ -3128,7 +3192,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -3139,7 +3203,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -3246,8 +3310,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-44",
     "name": "[無凸餅] キィニチ / エミリエ(1凸) / ドゥリン / ニコ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 208810,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 187864,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -3273,7 +3337,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "dendroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -3284,9 +3348,9 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "adaycarvedfromrisingwinds",
         "mains": {
-          "sands": "atkPct",
+          "sands": "er",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -3297,7 +3361,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -3374,8 +3438,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-12",
     "name": "[無凸餅] リオセスリ(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 162161,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 159712,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -3401,7 +3465,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -3412,7 +3476,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -3427,7 +3491,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "dendroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       }
     ],
@@ -3502,8 +3566,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-10",
     "name": "[無凸餅] 甘雨(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 158608,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 150911,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -3527,9 +3591,9 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "adaycarvedfromrisingwinds",
         "mains": {
-          "sands": "atkPct",
+          "sands": "er",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -3540,7 +3604,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -3555,7 +3619,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "dendroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       }
     ],
@@ -3655,8 +3719,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-22",
     "name": "[無凸餅] 雷電将軍 / ドゥリン / ニコ / シュヴルーズ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 142258,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 133886,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -3682,7 +3746,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -3693,7 +3757,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -3803,8 +3867,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-33",
     "name": "[無凸餅] 放浪者(1凸) / ファルザン / ドゥリン / ニコ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 147258,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 141854,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -3817,7 +3881,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "anemoDmg",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -3843,7 +3907,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -3854,7 +3918,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -3936,8 +4000,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-32",
     "name": "[無凸餅] 魈(1凸) / ファルザン / ドゥリン / ニコ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 134241,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 129271,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -3948,7 +4012,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "longnightsoath",
         "mains": {
-          "sands": "atkPct",
+          "sands": "er",
           "goblet": "anemoDmg",
           "circlet": "cd"
         }
@@ -3976,7 +4040,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -3987,7 +4051,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -4074,8 +4138,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-1",
     "name": "[無凸餅] 嘉明 / ニコ / 閑雲(1凸) / シトラリ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 150579,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 158183,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -4207,8 +4271,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-41",
     "name": "[無凸餅] 茲白 / イルーガ / コロンビーナ / リンネア",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 259202,
-    "updatedAt": "2026-04-08",
+    "sheetRefDps": 249011,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -4232,7 +4296,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "silkenmoonsserenade",
         "mains": {
-          "sands": "er",
+          "sands": "em",
           "goblet": "em",
           "circlet": "cr"
         }
@@ -4245,7 +4309,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "aubadeofmorningstarandmoon",
         "mains": {
-          "sands": "hpPct",
+          "sands": "er",
           "goblet": "hpPct",
           "circlet": "cr"
         }
@@ -4345,8 +4409,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-45",
     "name": "[無凸餅] ネフェル / ラウマ / コロンビーナ / ナヒーダ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 226746,
-    "updatedAt": "2026-01-14",
+    "sheetRefDps": 227642,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -4359,7 +4423,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "em",
           "goblet": "em",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -4370,7 +4434,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "silkenmoonsserenade",
         "mains": {
-          "sands": "em",
+          "sands": "er",
           "goblet": "em",
           "circlet": "cr"
         }
@@ -4383,7 +4447,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "aubadeofmorningstarandmoon",
         "mains": {
-          "sands": "hpPct",
+          "sands": "er",
           "goblet": "hpPct",
           "circlet": "cr"
         }
@@ -4397,7 +4461,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "deepwoodmemories",
         "mains": {
           "sands": "em",
-          "goblet": "dendroDmg",
+          "goblet": "em",
           "circlet": "cr"
         }
       }
@@ -4493,8 +4557,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-28",
     "name": "[無凸餅] フリンズ / イネファ / コロンビーナ / スクロース",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 204194,
-    "updatedAt": "2026-01-14",
+    "sheetRefDps": 194216,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -4507,7 +4571,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -4531,7 +4595,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "silkenmoonsserenade",
         "mains": {
-          "sands": "hpPct",
+          "sands": "er",
           "goblet": "hpPct",
           "circlet": "cr"
         }
@@ -4600,11 +4664,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "mutotsu-mochi-28-r2-3",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
           "uid": "mutotsu-mochi-28-r2-4",
           "slotIndex": 0,
           "comboId": "e_q_combo"
@@ -4621,8 +4680,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-23",
     "name": "[無凸餅] セノ(1凸) / イネファ / コロンビーナ / シロネン",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 133556,
-    "updatedAt": "2026-01-14",
+    "sheetRefDps": 122304,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -4635,7 +4694,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "em",
           "goblet": "electroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -4659,7 +4718,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "silkenmoonsserenade",
         "mains": {
-          "sands": "hpPct",
+          "sands": "er",
           "goblet": "hpPct",
           "circlet": "cr"
         }
@@ -4672,7 +4731,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "scrolloftheheroofcindercity",
         "mains": {
-          "sands": "er",
+          "sands": "defPct",
           "goblet": "defPct",
           "circlet": "cr"
         }
@@ -4754,8 +4813,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-26",
     "name": "[無凸餅] クロリンデ(1凸) / フィッシュル / ドゥリン / シュヴルーズ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 147330,
-    "updatedAt": "2025-12-03",
+    "sheetRefDps": 139299,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -4766,7 +4825,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "fragmentofharmonicwhimsy",
         "mains": {
-          "sands": "atkPct",
+          "sands": "er",
           "goblet": "electroDmg",
           "circlet": "cd"
         }
@@ -4892,8 +4951,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-5",
     "name": "[無凸餅] リネ(1凸) / ドゥリン / シュヴルーズ / フィッシュル",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 147517,
-    "updatedAt": "2025-12-03",
+    "sheetRefDps": 143912,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -4943,7 +5002,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "em",
+          "sands": "er",
           "goblet": "electroDmg",
           "circlet": "cr"
         }
@@ -5030,8 +5089,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-2",
     "name": "[無凸餅] クレー(1凸) / ドゥリン / シュヴルーズ / フィッシュル",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 129476,
-    "updatedAt": "2025-12-03",
+    "sheetRefDps": 119995,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -5068,7 +5127,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "noblesseoblige",
         "mains": {
-          "sands": "hpPct",
+          "sands": "er",
           "goblet": "hpPct",
           "circlet": "hpPct"
         }
@@ -5081,7 +5140,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "em",
+          "sands": "er",
           "goblet": "electroDmg",
           "circlet": "cr"
         }
@@ -5188,8 +5247,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-4",
     "name": "[無凸餅] 宵宮(1凸) / 夜蘭 / ドゥリン / フィッシュル",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 120349,
-    "updatedAt": "2025-12-03",
+    "sheetRefDps": 120781,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -5331,8 +5390,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-43",
     "name": "[無凸餅] 珊瑚宮心海(1凸) / ニィロウ(1凸) / ナヒーダ / ラウマ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 106964,
-    "updatedAt": "2025-09-10",
+    "sheetRefDps": 103047,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -5343,7 +5402,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "flowerofparadiselost",
         "mains": {
-          "sands": "em",
+          "sands": "er",
           "goblet": "em",
           "circlet": "em"
         }
@@ -5504,8 +5563,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-11",
     "name": "[無凸餅] 神里綾華(1凸) / エスコフィエ / 申鶴(1凸) / フリーナ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 130171,
-    "updatedAt": "2025-05-07",
+    "sheetRefDps": 109416,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -5542,7 +5601,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "noblesseoblige",
         "mains": {
-          "sands": "atkPct",
+          "sands": "er",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -5555,7 +5614,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "tenacityofthemillelith",
         "mains": {
-          "sands": "hpPct",
+          "sands": "er",
           "goblet": "hpPct",
           "circlet": "cr"
         }
@@ -5692,8 +5751,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-7",
     "name": "[無凸餅] マーヴィカ / ベネット / シロネン / シトラリ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 213534,
-    "updatedAt": "2025-01-01",
+    "sheetRefDps": 205841,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -5719,7 +5778,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "er",
           "goblet": "hpPct",
-          "circlet": "heal"
+          "circlet": "cr"
         }
       },
       {
@@ -5730,7 +5789,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "archaicpetra",
         "mains": {
-          "sands": "er",
+          "sands": "defPct",
           "goblet": "defPct",
           "circlet": "cr"
         }
@@ -5743,7 +5802,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "scrolloftheheroofcindercity",
         "mains": {
-          "sands": "em",
+          "sands": "er",
           "goblet": "em",
           "circlet": "em"
         }
@@ -5830,8 +5889,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-8",
     "name": "[無凸餅] ヌヴィレット / フリーナ / シロネン / シトラリ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 118738,
-    "updatedAt": "2025-01-01",
+    "sheetRefDps": 123544,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -5843,8 +5902,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "marechausseehunter",
         "mains": {
           "sands": "hpPct",
-          "goblet": "hydroDmg",
-          "circlet": "cd"
+          "goblet": "hpPct",
+          "circlet": "cr"
         }
       },
       {
@@ -5855,7 +5914,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "goldentroupe",
         "mains": {
-          "sands": "hpPct",
+          "sands": "er",
           "goblet": "hpPct",
           "circlet": "cr"
         }
@@ -5988,8 +6047,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-9",
     "name": "[無凸餅] ムアラニ / モナ(2凸) / マーヴィカ / スクロース",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 162261,
-    "updatedAt": "2025-01-01",
+    "sheetRefDps": 143045,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -6028,7 +6087,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -6151,8 +6210,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-6",
     "name": "[無凸餅] アルレッキーノ / ベネット / スクロース / シトラリ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 146520,
-    "updatedAt": "2025-01-01",
+    "sheetRefDps": 145744,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -6309,8 +6368,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-42",
     "name": "[無凸餅] ティナリ(2凸) / ナヒーダ / フィッシュル / 八重神子(1凸)",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 90067,
-    "updatedAt": "2022-11-02",
+    "sheetRefDps": 78912,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -6321,9 +6380,9 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 1,
         "artifactSetId": "wandererstroupe",
         "mains": {
-          "sands": "em",
+          "sands": "er",
           "goblet": "dendroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -6335,8 +6394,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "deepwoodmemories",
         "mains": {
           "sands": "em",
-          "goblet": "dendroDmg",
-          "circlet": "cr"
+          "goblet": "em",
+          "circlet": "cd"
         }
       },
       {
@@ -6349,7 +6408,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "electroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -6467,8 +6526,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-3",
     "name": "[無凸餅] 胡桃(1凸) / 夜蘭 / モナ(4凸) / フィッシュル",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 156708,
-    "updatedAt": "2022-06-01",
+    "sheetRefDps": 151238,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -6492,7 +6551,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "emblemofseveredfate",
         "mains": {
-          "sands": "hpPct",
+          "sands": "er",
           "goblet": "hydroDmg",
           "circlet": "cr"
         }
@@ -6632,7 +6691,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -6656,7 +6715,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "noblesseoblige",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "cr"
         }
@@ -6751,10 +6810,10 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-nonmochi-73",
-    "name": "[無凸餅なし] ヴェスナ / ファルザン / オデット / ヴォジャニーツァ",
+    "name": "[無凸餅なし] ヴェスナ / 氷主人公 / オデット / ヴォジャニーツァ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 192041,
-    "updatedAt": "2026-09-23",
+    "sheetRefDps": 216458,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -6771,16 +6830,16 @@ export const PRESET_TEAMS: SavedTeam[] = [
         }
       },
       {
-        "charId": "faruzan",
+        "charId": "aethercryo",
         "constellation": 6,
         "level": 90,
-        "weaponId": "favoniuswarbow",
+        "weaponId": "exaiphanesblade",
         "refinement": 5,
-        "artifactSetId": "viridescentvenerer",
+        "artifactSetId": "noblesseoblige",
         "mains": {
-          "sands": "er",
-          "goblet": "anemoDmg",
-          "circlet": "cr"
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
         }
       },
       {
@@ -6793,7 +6852,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -6820,37 +6879,37 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-nonmochi-73-r1-1",
           "slotIndex": 1,
-          "comboId": "q"
+          "comboId": "n2c_swirl"
         },
         {
           "uid": "mutotsu-nonmochi-73-r1-2",
-          "slotIndex": 2,
-          "comboId": "e"
+          "slotIndex": 1,
+          "comboId": "q_swirl"
         },
         {
           "uid": "mutotsu-nonmochi-73-r1-3",
           "slotIndex": 2,
-          "comboId": "se_swirl"
-        },
-        {
-          "uid": "mutotsu-nonmochi-73-r1-4",
-          "slotIndex": 3,
           "comboId": "e"
         },
         {
+          "uid": "mutotsu-nonmochi-73-r1-4",
+          "slotIndex": 2,
+          "comboId": "se_swirl"
+        },
+        {
           "uid": "mutotsu-nonmochi-73-r1-5",
-          "slotIndex": 0,
+          "slotIndex": 3,
           "comboId": "e"
         },
         {
           "uid": "mutotsu-nonmochi-73-r1-6",
           "slotIndex": 0,
-          "comboId": "q"
+          "comboId": "e"
         },
         {
           "uid": "mutotsu-nonmochi-73-r1-7",
           "slotIndex": 0,
-          "comboId": "n3c"
+          "comboId": "q_se_combo"
         }
       ],
       [
@@ -6862,32 +6921,37 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-nonmochi-73-r2-1",
           "slotIndex": 1,
-          "comboId": "q"
+          "comboId": "n2c_swirl"
         },
         {
           "uid": "mutotsu-nonmochi-73-r2-2",
-          "slotIndex": 2,
-          "comboId": "e"
+          "slotIndex": 1,
+          "comboId": "q_swirl"
         },
         {
           "uid": "mutotsu-nonmochi-73-r2-3",
           "slotIndex": 2,
-          "comboId": "se_swirl"
-        },
-        {
-          "uid": "mutotsu-nonmochi-73-r2-4",
-          "slotIndex": 3,
           "comboId": "e"
         },
         {
+          "uid": "mutotsu-nonmochi-73-r2-4",
+          "slotIndex": 2,
+          "comboId": "se_swirl"
+        },
+        {
           "uid": "mutotsu-nonmochi-73-r2-5",
-          "slotIndex": 0,
+          "slotIndex": 3,
           "comboId": "e"
         },
         {
           "uid": "mutotsu-nonmochi-73-r2-6",
           "slotIndex": 0,
-          "comboId": "n3c"
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-73-r2-7",
+          "slotIndex": 0,
+          "comboId": "n3c_se_combo"
         }
       ]
     ]
@@ -6896,8 +6960,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-58",
     "name": "[無凸餅なし] スカーク / エスコフィエ / フリーナ / ヴォジャニーツァ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 190682,
-    "updatedAt": "2026-09-23",
+    "sheetRefDps": 169986,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -6910,7 +6974,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "cryoDmg",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -6921,9 +6985,9 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "noblesseoblige",
         "mains": {
-          "sands": "atkPct",
+          "sands": "er",
           "goblet": "cryoDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -6936,7 +7000,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "hpPct",
           "goblet": "hpPct",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -7034,8 +7098,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-60",
     "name": "[無凸餅なし] サンドローネ / オデット / 八重神子(1凸) / アリョーシャ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 188312,
-    "updatedAt": "2026-08-12",
+    "sheetRefDps": 192266,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -7061,7 +7125,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -7222,8 +7286,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-61",
     "name": "[無凸餅なし] 氷主人公 / オデット / 八重神子(1凸) / エスコフィエ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 217435,
-    "updatedAt": "2026-08-12",
+    "sheetRefDps": 205377,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -7249,7 +7313,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -7360,8 +7424,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-72",
     "name": "[無凸餅なし] 夢見月瑞希(2凸) / ファルザン / オデット / 氷主人公",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 180599,
-    "updatedAt": "2026-08-12",
+    "sheetRefDps": 172014,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -7374,7 +7438,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "em",
           "goblet": "em",
-          "circlet": "em"
+          "circlet": "cd"
         }
       },
       {
@@ -7400,7 +7464,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -7508,8 +7572,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-63",
     "name": "[無凸餅なし] セノ(1凸) / オデット / 八重神子(1凸) / アリョーシャ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 155929,
-    "updatedAt": "2026-08-12",
+    "sheetRefDps": 151567,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -7535,7 +7599,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -7561,7 +7625,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "er",
           "goblet": "atkPct",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       }
     ],
@@ -7636,8 +7700,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-57",
     "name": "[無凸餅なし] リオセスリ(1凸) / オデット / 八重神子(1凸) / ニコ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 211550,
-    "updatedAt": "2026-08-12",
+    "sheetRefDps": 200607,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -7663,7 +7727,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -7764,8 +7828,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-59",
     "name": "[無凸餅なし] ローエン / ドゥリン / ニコ / シロネン",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 136586,
-    "updatedAt": "2026-06-09",
+    "sheetRefDps": 126520,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -7791,7 +7855,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -7802,7 +7866,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -7815,7 +7879,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "scrolloftheheroofcindercity",
         "mains": {
-          "sands": "er",
+          "sands": "defPct",
           "goblet": "defPct",
           "circlet": "cr"
         }
@@ -7887,8 +7951,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-71",
     "name": "[無凸餅なし] ファルカ / プルーネ / ドゥリン / ニコ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 152417,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 148596,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -7900,7 +7964,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "adaycarvedfromrisingwinds",
         "mains": {
           "sands": "atkPct",
-          "goblet": "anemoDmg",
+          "goblet": "atkPct",
           "circlet": "cd"
         }
       },
@@ -7912,7 +7976,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "viridescentvenerer",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "cr"
         }
@@ -7938,7 +8002,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -8013,10 +8077,10 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-nonmochi-65",
-    "name": "[無凸餅なし] ヴァレサ / ドゥリン / ニコ / シュヴルーズ",
+    "name": "[無凸餅なし] ヴァレサ / イアンサ / ドゥリン / シュヴルーズ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 129335,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 127304,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -8029,7 +8093,20 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "electroDmg",
-          "circlet": "cd"
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "iansan",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "tamayurateinoohanashi",
+        "refinement": 5,
+        "artifactSetId": "scrolloftheheroofcindercity",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
         }
       },
       {
@@ -8037,25 +8114,12 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "wolffang",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "adaycarvedfromrisingwinds",
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cr"
-        }
-      },
-      {
-        "charId": "nicole",
-        "constellation": 0,
-        "level": 90,
-        "weaponId": "oathsworneye",
-        "refinement": 5,
-        "artifactSetId": "celestialgift",
-        "mains": {
-          "sands": "er",
-          "goblet": "atkPct",
-          "circlet": "atkPct"
+          "circlet": "cd"
         }
       },
       {
@@ -8128,21 +8192,85 @@ export const PRESET_TEAMS: SavedTeam[] = [
         },
         {
           "uid": "mutotsu-nonmochi-65-r2-3",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
-          "uid": "mutotsu-nonmochi-65-r2-4",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "mutotsu-nonmochi-65-r2-5",
+          "uid": "mutotsu-nonmochi-65-r2-4",
           "slotIndex": 1,
           "comboId": "q"
         },
         {
-          "uid": "mutotsu-nonmochi-65-r2-6",
+          "uid": "mutotsu-nonmochi-65-r2-5",
+          "slotIndex": 0,
+          "comboId": "plunge_combo"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-65-r3-0",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-65-r3-1",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-65-r3-2",
+          "slotIndex": 3,
+          "comboId": "he"
+        },
+        {
+          "uid": "mutotsu-nonmochi-65-r3-3",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-65-r3-4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-65-r3-5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-65-r3-6",
+          "slotIndex": 0,
+          "comboId": "plunge_combo"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-65-r4-0",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-65-r4-1",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-65-r4-2",
+          "slotIndex": 3,
+          "comboId": "he"
+        },
+        {
+          "uid": "mutotsu-nonmochi-65-r4-3",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-65-r4-4",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-65-r4-5",
           "slotIndex": 0,
           "comboId": "plunge_combo"
         }
@@ -8153,8 +8281,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-70",
     "name": "[無凸餅なし] チャスカ / ドゥリン / ニコ / シトラリ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 114139,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 91124,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -8180,7 +8308,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -8204,7 +8332,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "scrolloftheheroofcindercity",
         "mains": {
-          "sands": "em",
+          "sands": "er",
           "goblet": "em",
           "circlet": "em"
         }
@@ -8291,8 +8419,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-74",
     "name": "[無凸餅なし] ナヴィア(1凸) / シロネン / ドゥリン / ニコ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 118330,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 114738,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -8316,7 +8444,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "scrolloftheheroofcindercity",
         "mains": {
-          "sands": "er",
+          "sands": "defPct",
           "goblet": "defPct",
           "circlet": "cr"
         }
@@ -8342,7 +8470,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -8449,8 +8577,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-78",
     "name": "[無凸餅なし] キィニチ / エミリエ(1凸) / ドゥリン / ニコ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 144426,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 131130,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -8476,7 +8604,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "dendroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -8487,7 +8615,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "adaycarvedfromrisingwinds",
         "mains": {
-          "sands": "atkPct",
+          "sands": "er",
           "goblet": "pyroDmg",
           "circlet": "cr"
         }
@@ -8500,7 +8628,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -8577,8 +8705,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-55",
     "name": "[無凸餅なし] 甘雨(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 116326,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 111431,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -8591,7 +8719,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "em",
           "goblet": "cryoDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -8602,7 +8730,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "adaycarvedfromrisingwinds",
         "mains": {
-          "sands": "atkPct",
+          "sands": "er",
           "goblet": "pyroDmg",
           "circlet": "cr"
         }
@@ -8615,7 +8743,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -8630,7 +8758,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "dendroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       }
     ],
@@ -8730,8 +8858,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-62",
     "name": "[無凸餅なし] 雷電将軍 / ドゥリン / ニコ / シュヴルーズ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 112628,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 101441,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -8757,7 +8885,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -8768,7 +8896,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -8878,8 +9006,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-69",
     "name": "[無凸餅なし] 放浪者(1凸) / ファルザン / ドゥリン / ニコ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 114665,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 107422,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -8892,7 +9020,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "anemoDmg",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -8929,7 +9057,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -9011,8 +9139,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-68",
     "name": "[無凸餅なし] 魈(1凸) / ファルザン / ドゥリン / ニコ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 111265,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 107407,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -9023,7 +9151,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "longnightsoath",
         "mains": {
-          "sands": "atkPct",
+          "sands": "er",
           "goblet": "anemoDmg",
           "circlet": "cd"
         }
@@ -9062,7 +9190,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "er",
+          "sands": "atkPct",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -9149,8 +9277,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-46",
     "name": "[無凸餅なし] 嘉明 / ニコ / 閑雲 / シトラリ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 106463,
-    "updatedAt": "2026-05-20",
+    "sheetRefDps": 112107,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -9282,8 +9410,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-75",
     "name": "[無凸餅なし] 茲白 / イルーガ / コロンビーナ / リンネア",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 200063,
-    "updatedAt": "2026-04-08",
+    "sheetRefDps": 197378,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -9296,7 +9424,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "defPct",
           "goblet": "defPct",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -9307,7 +9435,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "silkenmoonsserenade",
         "mains": {
-          "sands": "er",
+          "sands": "em",
           "goblet": "em",
           "circlet": "cr"
         }
@@ -9320,9 +9448,9 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "aubadeofmorningstarandmoon",
         "mains": {
-          "sands": "hpPct",
+          "sands": "er",
           "goblet": "hpPct",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -9335,7 +9463,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "defPct",
           "goblet": "defPct",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       }
     ],
@@ -9420,8 +9548,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-79",
     "name": "[無凸餅なし] ネフェル / ラウマ / コロンビーナ / ナヒーダ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 167324,
-    "updatedAt": "2026-01-14",
+    "sheetRefDps": 160109,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -9445,7 +9573,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "silkenmoonsserenade",
         "mains": {
-          "sands": "em",
+          "sands": "er",
           "goblet": "em",
           "circlet": "cr"
         }
@@ -9458,7 +9586,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "aubadeofmorningstarandmoon",
         "mains": {
-          "sands": "hpPct",
+          "sands": "er",
           "goblet": "hpPct",
           "circlet": "cr"
         }
@@ -9472,7 +9600,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "deepwoodmemories",
         "mains": {
           "sands": "em",
-          "goblet": "dendroDmg",
+          "goblet": "em",
           "circlet": "cr"
         }
       }
@@ -9568,8 +9696,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-66",
     "name": "[無凸餅なし] フリンズ / イネファ / コロンビーナ / スクロース",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 156345,
-    "updatedAt": "2026-01-14",
+    "sheetRefDps": 150334,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -9595,7 +9723,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -9606,9 +9734,9 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "silkenmoonsserenade",
         "mains": {
-          "sands": "hpPct",
+          "sands": "er",
           "goblet": "hpPct",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -9675,11 +9803,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "mutotsu-nonmochi-66-r2-3",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
           "uid": "mutotsu-nonmochi-66-r2-4",
           "slotIndex": 0,
           "comboId": "e_q_combo"
@@ -9696,8 +9819,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-64",
     "name": "[無凸餅なし] クロリンデ(1凸) / フィッシュル / ドゥリン / シュヴルーズ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 114806,
-    "updatedAt": "2025-12-03",
+    "sheetRefDps": 104842,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -9710,7 +9833,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "electroDmg",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -9834,8 +9957,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-50",
     "name": "[無凸餅なし] リネ(1凸) / ドゥリン / シュヴルーズ / フィッシュル",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 117748,
-    "updatedAt": "2025-12-03",
+    "sheetRefDps": 111805,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -9861,7 +9984,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -9885,7 +10008,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "em",
+          "sands": "er",
           "goblet": "electroDmg",
           "circlet": "cr"
         }
@@ -9972,8 +10095,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-47",
     "name": "[無凸餅なし] クレー(1凸) / ドゥリン / シュヴルーズ / フィッシュル",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 114262,
-    "updatedAt": "2025-12-03",
+    "sheetRefDps": 110805,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -10010,7 +10133,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "noblesseoblige",
         "mains": {
-          "sands": "hpPct",
+          "sands": "er",
           "goblet": "hpPct",
           "circlet": "hpPct"
         }
@@ -10023,7 +10146,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
-          "sands": "atkPct",
+          "sands": "er",
           "goblet": "electroDmg",
           "circlet": "cr"
         }
@@ -10130,8 +10253,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-49",
     "name": "[無凸餅なし] 宵宮(1凸) / 夜蘭 / ドゥリン / フィッシュル",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 107951,
-    "updatedAt": "2025-12-03",
+    "sheetRefDps": 106707,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -10144,7 +10267,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -10170,7 +10293,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -10273,8 +10396,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-77",
     "name": "[無凸餅なし] 珊瑚宮心海(1凸) / ニィロウ(1凸) / ナヒーダ / ラウマ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 89419,
-    "updatedAt": "2025-09-10",
+    "sheetRefDps": 86951,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -10285,7 +10408,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "flowerofparadiselost",
         "mains": {
-          "sands": "em",
+          "sands": "er",
           "goblet": "em",
           "circlet": "em"
         }
@@ -10313,7 +10436,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "em",
           "goblet": "em",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -10446,8 +10569,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-56",
     "name": "[無凸餅なし] 神里綾華(1凸) / エスコフィエ / 申鶴(1凸) / フリーナ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 116082,
-    "updatedAt": "2025-05-07",
+    "sheetRefDps": 97101,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -10473,7 +10596,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "cryoDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -10484,7 +10607,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "noblesseoblige",
         "mains": {
-          "sands": "atkPct",
+          "sands": "er",
           "goblet": "atkPct",
           "circlet": "atkPct"
         }
@@ -10497,9 +10620,9 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "tenacityofthemillelith",
         "mains": {
-          "sands": "hpPct",
+          "sands": "er",
           "goblet": "hpPct",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       }
     ],
@@ -10634,8 +10757,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-52",
     "name": "[無凸餅なし] マーヴィカ / ベネット / シロネン / シトラリ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 152436,
-    "updatedAt": "2025-01-01",
+    "sheetRefDps": 145821,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -10672,7 +10795,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "archaicpetra",
         "mains": {
-          "sands": "er",
+          "sands": "defPct",
           "goblet": "defPct",
           "circlet": "cr"
         }
@@ -10685,7 +10808,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "scrolloftheheroofcindercity",
         "mains": {
-          "sands": "em",
+          "sands": "er",
           "goblet": "em",
           "circlet": "em"
         }
@@ -10772,8 +10895,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-53",
     "name": "[無凸餅なし] ヌヴィレット / フリーナ / シロネン / シトラリ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 95563,
-    "updatedAt": "2025-01-01",
+    "sheetRefDps": 90235,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -10785,7 +10908,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "marechausseehunter",
         "mains": {
           "sands": "hpPct",
-          "goblet": "hydroDmg",
+          "goblet": "hpPct",
           "circlet": "cd"
         }
       },
@@ -10797,9 +10920,9 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "goldentroupe",
         "mains": {
-          "sands": "hpPct",
+          "sands": "er",
           "goblet": "hpPct",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -10930,8 +11053,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-54",
     "name": "[無凸餅なし] ムアラニ / モナ(2凸) / マーヴィカ / スクロース",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 140562,
-    "updatedAt": "2025-01-01",
+    "sheetRefDps": 126688,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -10970,7 +11093,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "pyroDmg",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       },
       {
@@ -11093,8 +11216,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-51",
     "name": "[無凸餅なし] アルレッキーノ / ベネット / スクロース / シトラリ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 129199,
-    "updatedAt": "2025-01-01",
+    "sheetRefDps": 108641,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -11120,7 +11243,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "er",
           "goblet": "hpPct",
-          "circlet": "heal"
+          "circlet": "cr"
         }
       },
       {
@@ -11144,7 +11267,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "scrolloftheheroofcindercity",
         "mains": {
-          "sands": "em",
+          "sands": "er",
           "goblet": "em",
           "circlet": "em"
         }
@@ -11251,8 +11374,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-76",
     "name": "[無凸餅なし] ティナリ(2凸) / ナヒーダ / フィッシュル / 八重神子(1凸)",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 78178,
-    "updatedAt": "2022-11-02",
+    "sheetRefDps": 72614,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -11263,9 +11386,9 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "wandererstroupe",
         "mains": {
-          "sands": "em",
+          "sands": "er",
           "goblet": "dendroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -11277,8 +11400,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "artifactSetId": "deepwoodmemories",
         "mains": {
           "sands": "em",
-          "goblet": "dendroDmg",
-          "circlet": "cr"
+          "goblet": "em",
+          "circlet": "cd"
         }
       },
       {
@@ -11291,7 +11414,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "electroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -11304,7 +11427,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "electroDmg",
-          "circlet": "cd"
+          "circlet": "cr"
         }
       }
     ],
@@ -11409,8 +11532,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-nonmochi-48",
     "name": "[無凸餅なし] 胡桃(1凸) / 夜蘭 / モナ(2凸) / フィッシュル",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 126486,
-    "updatedAt": "2022-06-01",
+    "sheetRefDps": 119142,
+    "updatedAt": "2026-12-01T12:07:52.607Z",
     "mode": "spiral",
     "slots": [
       {
@@ -11423,7 +11546,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "hpPct",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
@@ -11434,7 +11557,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "refinement": 5,
         "artifactSetId": "emblemofseveredfate",
         "mains": {
-          "sands": "hpPct",
+          "sands": "er",
           "goblet": "hydroDmg",
           "circlet": "cr"
         }
@@ -11462,7 +11585,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "atkPct",
           "goblet": "electroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       }
     ],
