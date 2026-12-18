@@ -402,31 +402,57 @@ export function PartySetup({ slots, onChangeSlot }: Props) {
                 ))}
 
               {modal.kind === "weapon" &&
-                (filteredItems as typeof WEAPONS).map((w) => (
-                  <button
-                    key={w.id}
-                    type="button"
-                    onClick={() => handleSelectWeapon(modal.slotIndex, w.id)}
-                    className="flex items-start gap-2.5 rounded-xl border border-slate-800 bg-slate-950/70 p-2 text-left transition hover:border-amber-500 hover:bg-slate-800/70"
-                  >
-                    <img
-                      src={assetUrl(w.icon)}
-                      alt={w.name}
-                      className="h-11 w-11 shrink-0 rounded-lg object-contain"
-                    />
-                    <div className="min-w-0">
-                      <div className="truncate text-xs font-semibold text-slate-100">
-                        {w.name}
+                ([5, 4, 3] as const).map((rarity) => {
+                  const group = (filteredItems as typeof WEAPONS).filter(
+                    (w) => w.rarity === rarity,
+                  );
+                  if (group.length === 0) return null;
+                  const rarityStyle =
+                    rarity === 5
+                      ? "border-amber-500/40 bg-amber-500/10 text-amber-300"
+                      : rarity === 4
+                        ? "border-purple-500/40 bg-purple-500/10 text-purple-300"
+                        : "border-sky-500/40 bg-sky-500/10 text-sky-300";
+                  return (
+                    <div key={rarity} className="col-span-full space-y-2">
+                      <div
+                        className={`flex items-center justify-between rounded-lg border px-2.5 py-1 text-xs font-semibold ${rarityStyle}`}
+                      >
+                        <span>★{rarity} 武器（新しい順）</span>
+                        <span className="text-[10px] opacity-80">
+                          {group.length}種
+                        </span>
                       </div>
-                      <div className="text-[10px] text-amber-400">
-                        ★{w.rarity} / 基礎ATK {w.baseAtk}
-                      </div>
-                      <div className="mt-0.5 line-clamp-2 text-[10px] text-slate-400">
-                        {w.description}
+                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                        {group.map((w) => (
+                          <button
+                            key={w.id}
+                            type="button"
+                            onClick={() => handleSelectWeapon(modal.slotIndex, w.id)}
+                            className="flex items-start gap-2.5 rounded-xl border border-slate-800 bg-slate-950/70 p-2 text-left transition hover:border-amber-500 hover:bg-slate-800/70"
+                          >
+                            <img
+                              src={assetUrl(w.icon)}
+                              alt={w.name}
+                              className="h-11 w-11 shrink-0 rounded-lg object-contain"
+                            />
+                            <div className="min-w-0">
+                              <div className="truncate text-xs font-semibold text-slate-100">
+                                {w.name}
+                              </div>
+                              <div className="text-[10px] text-amber-400">
+                                ★{w.rarity} / 基礎ATK {w.baseAtk}
+                              </div>
+                              <div className="mt-0.5 line-clamp-2 text-[10px] text-slate-400">
+                                {w.description}
+                              </div>
+                            </div>
+                          </button>
+                        ))}
                       </div>
                     </div>
-                  </button>
-                ))}
+                  );
+                })}
 
               {modal.kind === "artifact" &&
                 (filteredItems as typeof ARTIFACT_SETS).map((a) => (
