@@ -228,43 +228,69 @@ export default function App() {
           <>
             {/* プリセット読込 & 編成保存バー */}
             <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+              {/* 無凸餅 プリセット選択 */}
               <select
-                aria-label="プリセット編成"
+                aria-label="無凸餅プリセット編成"
                 value=""
                 onChange={(e) => {
                   const found = allTeams.find((t) => t.id === e.target.value);
                   if (found) handleLoadTeam(found);
                 }}
-                className="max-w-xs rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-200 sm:max-w-sm"
+                className="max-w-xs rounded-lg border border-sky-700/70 bg-slate-950 px-2.5 py-1.5 text-xs text-sky-100 focus:border-sky-400 focus:outline-none sm:max-w-sm"
               >
                 <option value="" disabled>
-                  無凸餅(45) / 無凸餅なし(34) から編成を選択...
+                  無凸餅 ({PRESET_TEAMS.filter((t) => t.category === "mutotsu-mochi").length}編成) を選択...
                 </option>
-                {savedTeams.length > 0 && (
-                  <optgroup label={`保存済み編成 (${savedTeams.length})`}>
-                    {[...savedTeams]
-                      .sort((a, b) => compareTeamsByYoungest(a.slots, b.slots, "youngest"))
-                      .map((t) => (
-                        <option key={t.id} value={t.id}>
-                          [{getTeamReleaseInfo(t.slots).date}] {t.name}
-                        </option>
-                      ))}
-                  </optgroup>
-                )}
-                <optgroup label="無凸餅 (45編成・若い順)">
-                  {PRESET_TEAMS.filter((t) => t.category === "mutotsu-mochi").map((t) => (
+                {PRESET_TEAMS.filter((t) => t.category === "mutotsu-mochi").map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name} [{getTeamReleaseInfo(t.slots).date}]
+                  </option>
+                ))}
+              </select>
+
+              {/* 無凸餅なし プリセット選択 */}
+              <select
+                aria-label="無凸餅なしプリセット編成"
+                value=""
+                onChange={(e) => {
+                  const found = allTeams.find((t) => t.id === e.target.value);
+                  if (found) handleLoadTeam(found);
+                }}
+                className="max-w-xs rounded-lg border border-emerald-700/70 bg-slate-950 px-2.5 py-1.5 text-xs text-emerald-100 focus:border-emerald-400 focus:outline-none sm:max-w-sm"
+              >
+                <option value="" disabled>
+                  無凸餅なし ({PRESET_TEAMS.filter((t) => t.category === "mutotsu-nonmochi").length}編成) を選択...
+                </option>
+                {PRESET_TEAMS.filter((t) => t.category === "mutotsu-nonmochi").map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name} [{getTeamReleaseInfo(t.slots).date}]
+                  </option>
+                ))}
+              </select>
+
+              {/* 独自に保存した編成（常時表示） */}
+              <select
+                aria-label="保存済み編成"
+                value=""
+                disabled={savedTeams.length === 0}
+                onChange={(e) => {
+                  const found = allTeams.find((t) => t.id === e.target.value);
+                  if (found) handleLoadTeam(found);
+                }}
+                className="max-w-xs rounded-lg border border-amber-700/70 bg-slate-950 px-2.5 py-1.5 text-xs text-amber-100 focus:border-amber-400 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 sm:max-w-sm"
+              >
+                <option value="" disabled>
+                  {savedTeams.length > 0
+                    ? `保存済み編成 (${savedTeams.length}編成) を選択...`
+                    : "保存済み編成 (0件・未保存)"}
+                </option>
+                {[...savedTeams]
+                  .sort((a, b) => compareTeamsByYoungest(a.slots, b.slots, "youngest"))
+                  .map((t) => (
                     <option key={t.id} value={t.id}>
-                      [{t.updatedAt}] {t.name}
+                      {t.name} [{getTeamReleaseInfo(t.slots).date}]
                     </option>
                   ))}
-                </optgroup>
-                <optgroup label="無凸餅なし (34編成・若い順)">
-                  {PRESET_TEAMS.filter((t) => t.category === "mutotsu-nonmochi").map((t) => (
-                    <option key={t.id} value={t.id}>
-                      [{t.updatedAt}] {t.name}
-                    </option>
-                  ))}
-                </optgroup>
               </select>
 
               <input

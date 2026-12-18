@@ -1,0 +1,44 @@
+import type { CharacterDef } from "../../../types/sim";
+import { vesna } from "./vesna";
+import { kazuha } from "./kazuha";
+import { sucrose } from "./sucrose";
+import { chasca } from "./chasca";
+import { varka } from "./varka";
+import { faruzan } from "./faruzan";
+import { prune } from "./prune";
+import { mizuki } from "./mizuki";
+import { wanderer } from "./wanderer";
+import { xianyun } from "./xianyun";
+import { xiao } from "./xiao";
+import { venti } from "./venti";
+import { jean } from "./jean";
+import { aetheranemo } from "./aetheranemo";
+import { ifa } from "./ifa";
+import { jahoda } from "./jahoda";
+import { lynette } from "./lynette";
+import { shikanoinheizou } from "./shikanoinheizou";
+import { sayu } from "./sayu";
+import { lanyan } from "./lanyan";
+
+export const ANEMO_CHARACTERS: CharacterDef[] = [
+  vesna,
+  kazuha,
+  sucrose,
+  chasca,
+  varka,
+  faruzan,
+  prune,
+  mizuki,
+  wanderer,
+  xianyun,
+  xiao,
+  venti,
+  jean,
+  aetheranemo,
+  ifa,
+  jahoda,
+  lynette,
+  shikanoinheizou,
+  sayu,
+  lanyan,
+];

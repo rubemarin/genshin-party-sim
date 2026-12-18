@@ -159,6 +159,16 @@ export class AuraEngine {
     return this.polestarActiveUntil >= this.currentTime;
   }
 
+  public isBurningActive(): boolean {
+    return this.burningUntil >= this.currentTime;
+  }
+
+  public hasElementalAura(el: ElementType): boolean {
+    if (el === "pyro" && this.burningUntil >= this.currentTime) return true;
+    if (el === "dendro" && this.quickenAura && this.quickenAura.gauge > 0.01) return true;
+    return this.hasAura(el);
+  }
+
   public isSuperconductActive(): boolean {
     return this.superconductUntil >= this.currentTime;
   }

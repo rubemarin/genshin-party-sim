@@ -1,0 +1,42 @@
+import type { CharacterDef } from "../../../types/sim";
+import { bennett } from "./bennett";
+import { arlecchino } from "./arlecchino";
+import { klee } from "./klee";
+import { chevreuse } from "./chevreuse";
+import { durin } from "./durin";
+import { nicole } from "./nicole";
+import { mavuika } from "./mavuika";
+import { lyney } from "./lyney";
+import { gaming } from "./gaming";
+import { yoimiya } from "./yoimiya";
+import { hutao } from "./hutao";
+import { dehya } from "./dehya";
+import { diluc } from "./diluc";
+import { aetherpyro } from "./aetherpyro";
+import { amber } from "./amber";
+import { thoma } from "./thoma";
+import { yanfei } from "./yanfei";
+import { xiangling } from "./xiangling";
+import { xinyan } from "./xinyan";
+
+export const PYRO_CHARACTERS: CharacterDef[] = [
+  bennett,
+  arlecchino,
+  klee,
+  chevreuse,
+  durin,
+  nicole,
+  mavuika,
+  lyney,
+  gaming,
+  yoimiya,
+  hutao,
+  dehya,
+  diluc,
+  aetherpyro,
+  amber,
+  thoma,
+  yanfei,
+  xiangling,
+  xinyan,
+];

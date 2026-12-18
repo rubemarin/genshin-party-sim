@@ -460,6 +460,55 @@ export function DamageDashboard({ slots, settings, result, teamName }: Props) {
         </div>
       </div>
 
+      {/* 戦闘フィールド状況サマリー（位置座標・敵HP・被弾/シールド） */}
+      {result.combatSummary && (
+        <div className="grid grid-cols-1 gap-2 rounded-xl border border-slate-800 bg-slate-900/80 p-3 text-xs sm:grid-cols-3">
+          <div className="rounded-lg bg-slate-950/70 px-3 py-2">
+            <div className="text-[10px] font-semibold text-slate-400">戦闘距離 / 2D座標</div>
+            <div className="mt-0.5 font-mono text-sm font-bold text-sky-300">
+              {result.combatSummary.distanceToEnemy.toFixed(1)}m
+              <span className="ml-2 text-[10px] font-normal text-slate-400">
+                自({result.combatSummary.playerPos.x},{result.combatSummary.playerPos.y}) → 敵(
+                {result.combatSummary.enemyPos.x},{result.combatSummary.enemyPos.y})
+              </span>
+            </div>
+          </div>
+          <div className="rounded-lg bg-slate-950/70 px-3 py-2">
+            <div className="text-[10px] font-semibold text-slate-400">敵HP状況</div>
+            <div className="mt-0.5 font-mono text-sm font-bold text-rose-300">
+              {result.combatSummary.enemyMaxHp > 0 ? (
+                <>
+                  残 {result.combatSummary.enemyFinalHpPct.toFixed(1)}%
+                  <span className="ml-2 text-[10px] font-normal text-slate-400">
+                    {result.combatSummary.timeToKillSec !== undefined
+                      ? `初回討伐 ${result.combatSummary.timeToKillSec.toFixed(1)}s / ${result.combatSummary.enemyWavesCleared}体撃破`
+                      : `最大 ${(result.combatSummary.enemyMaxHp / 10000).toFixed(0)}万`}
+                  </span>
+                </>
+              ) : (
+                <span className="text-slate-300">無限HPモード</span>
+              )}
+            </div>
+          </div>
+          <div className="rounded-lg bg-slate-950/70 px-3 py-2">
+            <div className="text-[10px] font-semibold text-slate-400">被弾・シールド状況</div>
+            <div className="mt-0.5 font-mono text-sm font-bold text-emerald-300">
+              {result.combatSummary.enemyAttackEnabled ? (
+                <>
+                  被弾 {result.combatSummary.damageTakenCount}回
+                  <span className="ml-2 text-[10px] font-normal text-slate-400">
+                    盾吸収 {result.combatSummary.shieldAbsorbedCount} / 回避{" "}
+                    {result.combatSummary.dodgedCount}
+                  </span>
+                </>
+              ) : (
+                <span className="text-slate-400">敵攻撃 OFF（無被弾）</span>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* 横長サマリーメイングリッド (左: 4キャラ2×2 / 右: 編成DPS & 円グラフ & ローテ) */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
         {/* 左側: 4キャラカード */}

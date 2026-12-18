@@ -504,37 +504,77 @@ export function TeamComparePanel({
         </button>
       </div>
 
-      <div className="flex max-h-48 flex-wrap gap-1.5 overflow-y-auto rounded-lg border border-slate-800/80 bg-slate-950/50 p-2">
-        {visibleTeams.map((t) => {
-          const checked = selectedIds.includes(t.id);
-          const rel = getTeamReleaseInfo(t.slots);
-          return (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => toggleId(t.id)}
-              title={`PT登録日: ${rel.date} (最若キャラ: ${rel.youngestCharName})`}
-              className={`flex items-center gap-2 rounded-lg border px-2 py-1 text-xs transition ${
-                checked
-                  ? "border-sky-500 bg-sky-500/20 text-sky-200"
-                  : "border-slate-800 bg-slate-950 text-slate-400 hover:border-slate-700"
-              }`}
-            >
-              <div className="flex -space-x-1.5">
-                {t.slots.map((s, i) => (
-                  <img
-                    key={i}
-                    src={assetUrl(getCharacterById(s.charId).icon)}
-                    alt=""
-                    className="h-5 w-5 rounded-full border border-slate-900 object-cover"
-                  />
-                ))}
+      <div className="max-h-56 space-y-2.5 overflow-y-auto rounded-lg border border-slate-800/80 bg-slate-950/50 p-2">
+        {(categoryFilter === "all"
+          ? ([
+              {
+                key: "mutotsu-mochi",
+                label: "無凸餅",
+                color: "text-sky-400",
+                items: visibleTeams.filter((t) => t.category === "mutotsu-mochi"),
+              },
+              {
+                key: "mutotsu-nonmochi",
+                label: "無凸餅なし",
+                color: "text-emerald-400",
+                items: visibleTeams.filter((t) => t.category === "mutotsu-nonmochi"),
+              },
+              {
+                key: "custom",
+                label: "保存済み",
+                color: "text-amber-400",
+                items: visibleTeams.filter(
+                  (t) =>
+                    t.category !== "mutotsu-mochi" &&
+                    t.category !== "mutotsu-nonmochi",
+                ),
+              },
+            ] as const).filter((g) => g.items.length > 0)
+          : [{ key: "single", label: "", color: "", items: visibleTeams }]
+        ).map((group, gIdx) => (
+          <div
+            key={group.key}
+            className={gIdx > 0 ? "border-t border-slate-800 pt-2" : ""}
+          >
+            {group.label && (
+              <div className={`mb-1.5 text-[11px] font-bold ${group.color}`}>
+                {group.label} ({group.items.length})
               </div>
-              <span className="font-mono text-[10px] text-slate-500">{rel.date}</span>
-              <span className="font-medium">{t.name}</span>
-            </button>
-          );
-        })}
+            )}
+            <div className="flex flex-wrap gap-1.5">
+              {group.items.map((t) => {
+                const checked = selectedIds.includes(t.id);
+                const rel = getTeamReleaseInfo(t.slots);
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => toggleId(t.id)}
+                    title={`PT登録日: ${rel.date} (最若キャラ: ${rel.youngestCharName})`}
+                    className={`flex items-center gap-2 rounded-lg border px-2 py-1 text-xs transition ${
+                      checked
+                        ? "border-sky-500 bg-sky-500/20 text-sky-200"
+                        : "border-slate-800 bg-slate-950 text-slate-400 hover:border-slate-700"
+                    }`}
+                  >
+                    <div className="flex -space-x-1.5">
+                      {t.slots.map((s, i) => (
+                        <img
+                          key={i}
+                          src={assetUrl(getCharacterById(s.charId).icon)}
+                          alt=""
+                          className="h-5 w-5 rounded-full border border-slate-900 object-cover"
+                        />
+                      ))}
+                    </div>
+                    <span className="font-medium">{t.name}</span>
+                    <span className="font-mono text-[10px] text-slate-500">{rel.date}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
 
       <div className="space-y-3">

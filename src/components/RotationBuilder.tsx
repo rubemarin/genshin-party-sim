@@ -56,12 +56,28 @@ export function RotationBuilder({
   };
 
   const addCombo = (slotIndex: number, comboId: string) => {
+    const slot = slots[slotIndex];
+    const char = slot ? getCharacterById(slot.charId) : undefined;
+    const combo = char?.combos.find((c) => c.id === comboId);
     const step: RotationStep = {
       uid: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       slotIndex,
       comboId,
+      ...(combo?.normalSequence ? { normalCount: 1 } : {}),
     };
     updateCurrentSteps([...currentSteps, step]);
+  };
+
+  const updateNormalCount = (index: number, rawVal: number, maxN: number) => {
+    const target = currentSteps[index];
+    if (!target) return;
+    const clamped = Math.max(
+      1,
+      Math.min(maxN, Math.round(Number.isFinite(rawVal) ? rawVal : 1)),
+    );
+    const next = [...currentSteps];
+    next[index] = { ...target, normalCount: clamped };
+    updateCurrentSteps(next);
   };
 
   const addWaitStep = (
@@ -547,6 +563,21 @@ export function RotationBuilder({
               const combo = char.combos.find((c) => c.id === step.comboId);
               const slotColor = CHAR_SLOT_COLORS[step.slotIndex];
               const isSwap = prevActiveSlot >= 0 && prevActiveSlot !== step.slotIndex;
+              const normalSeq = combo?.normalSequence;
+              const maxN = normalSeq?.length ?? 0;
+              const clampedN =
+                maxN > 0
+                  ? Math.max(1, Math.min(maxN, Math.round(step.normalCount ?? 1)))
+                  : 0;
+              const displayDur =
+                normalSeq && clampedN > 0
+                  ? Number(
+                      normalSeq
+                        .slice(0, clampedN)
+                        .reduce((sum, seg) => sum + seg.stepDuration, 0)
+                        .toFixed(2),
+                    )
+                  : combo?.duration;
               return (
                 <div key={step.uid} className="flex items-center gap-1.5">
                   {isSwap && (
@@ -575,12 +606,34 @@ export function RotationBuilder({
                       alt={char.name}
                       className="h-5 w-5 rounded-sm object-cover"
                     />
-                    <span className="font-bold text-slate-100">
-                      {combo?.shortLabel ?? step.comboId}
-                    </span>
-                    {combo && (
+                    {maxN > 0 ? (
+                      <div className="flex items-center gap-0.5 font-mono text-xs font-bold text-sky-200">
+                        <span>N(</span>
+                        <input
+                          type="number"
+                          min={1}
+                          max={maxN}
+                          step={1}
+                          value={clampedN}
+                          onClick={(e) => e.stopPropagation()}
+                          onMouseDown={(e) => e.stopPropagation()}
+                          onChange={(e) =>
+                            updateNormalCount(i, Number(e.target.value), maxN)
+                          }
+                          title={`通常攻撃回数 (1〜${maxN}、上限超過時は自動で${maxN})`}
+                          className="w-9 rounded border border-sky-500/50 bg-slate-950 px-1 py-0 text-center font-mono text-[11px] font-bold text-sky-100 focus:border-sky-300 focus:outline-none"
+                          aria-label="通常攻撃回数"
+                        />
+                        <span>)</span>
+                      </div>
+                    ) : (
+                      <span className="font-bold text-slate-100">
+                        {combo?.shortLabel ?? step.comboId}
+                      </span>
+                    )}
+                    {displayDur != null && (
                       <span className="font-mono text-[9px] text-slate-400">
-                        {combo.duration}s
+                        {displayDur}s
                       </span>
                     )}
                     <button

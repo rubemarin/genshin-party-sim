@@ -1,4 +1,5 @@
 import { AuraEngine } from "./aura";
+import { calcArrowFlightSec, CombatFieldEngine } from "./combatState";
 import { computeHitDamage } from "./damage";
 import { computePartyEnergy, type EnergyTimelineEvent } from "./energy";
 import {
@@ -7,6 +8,18 @@ import {
   optimizeSubstats,
 } from "./stats";
 import { WAIT_COMBO_ID } from "../types/sim";
+import {
+  analyzePartyWeaponFlags,
+  getHealActionSpanSec,
+  HEXEREI_CHAR_IDS,
+  isBurstAction,
+  isNatlanCharId,
+  isSkillAction,
+  isTravelerId,
+  rPick,
+  rScale,
+  SELF_SHIELD_CHAR_IDS,
+} from "../data/weapons/utils";
 import type {
   ArtifactSetDef,
   AttackCategory,
@@ -25,6 +38,7 @@ import type {
   StatBlock,
   TimelineWarning,
   WeaponDef,
+  WeaponRuntimeState,
 } from "../types/sim";
 
 interface ScheduledHit {
@@ -34,6 +48,11 @@ interface ScheduledHit {
   activeSlot: number;
   actionLabel: string;
   hit: HitSpec;
+  mityaShardMeta?: {
+    caId: number;
+    shotIndex: number;
+    isLast: boolean;
+  };
 }
 
 interface ActiveTimelineBuff {
@@ -87,12 +106,30 @@ export function runSimulation(input: SimulationInput): SimulationResult {
   const scheduledBuffs: ActiveTimelineBuff[] = [];
   const energyEvents: EnergyTimelineEvent[] = [];
   const warnings: TimelineWarning[] = [];
+  type ScheduledCombatEvent =
+    | { time: number; kind: "shield"; slotIndex: number; duration: number; label: string }
+    | { time: number; kind: "heal"; slotIndex: number; targetSlot: number; pctOfMax: number; label: string }
+    | { time: number; kind: "drain"; slotIndex: number; targetSlot: number; pctOfMax: number; minHpPct: number; label: string };
+  const scheduledCombatEvents: ScheduledCombatEvent[] = [];
 
   const cdReadyAt = new Map<string, number>(); // `${slotIndex}:${cdGroup}` -> readyTime
   const favoniusReadyAt = new Map<number, number>(); // slotIndex -> readyTime
-  const silverdawnReadyAt = new Map<number, number>(); // slotIndex -> readyTime (15s CD)
   const offFieldEndMap = new Map<string, ScheduledHit[]>(); // 同IDオフフィールド上書き用
   const activeSegments: { start: number; end: number; slotIndex: number }[] = [];
+
+  // 武器共通フック用のパーティ特性・ランタイム状態・爆発消費時刻
+  const hasStellar = hasStellarConduct || hasStellarSwirl;
+  const slotPartyFlags = chars.map((c) => analyzePartyWeaponFlags(slots, c.id));
+  const weaponActionStates: WeaponRuntimeState[] = slots.map(() => ({ data: {} }));
+  const artifactActionStates: WeaponRuntimeState[] = slots.map(() => ({ data: {} }));
+  const burstTimesBySlot: number[][] = slots.map(() => []);
+  const expireBuffPrefix = (slotIndex: number, idPrefix: string, atTime: number) => {
+    for (const b of scheduledBuffs) {
+      if (b.sourceSlot === slotIndex && b.spec.id.startsWith(idPrefix) && b.end > atTime) {
+        b.end = Math.max(b.start, atTime);
+      }
+    }
+  };
 
   const SWAP_DELAY = 8 / 60; // KQMsim 標準 swap_delay=8 (8F = 0.133s)
   const SWAP_CD = 1.0; // 原神 / kqmsim 公式 キャラ切替クールタイム (60F = 1.00s)
@@ -149,6 +186,17 @@ export function runSimulation(input: SimulationInput): SimulationResult {
               currentTime = swapReadyAt;
             }
             const prevWeapon = weapons[lastActiveSlot];
+            if (prevWeapon.onSwapOut) {
+              const prevSlot = lastActiveSlot;
+              prevWeapon.onSwapOut({
+                time: currentTime,
+                slotIndex: prevSlot,
+                refinement: slots[prevSlot].refinement,
+                char: chars[prevSlot],
+                state: weaponActionStates[prevSlot],
+                expireBuffPrefix: (prefix, atTime) => expireBuffPrefix(prevSlot, prefix, atTime),
+              });
+            }
             if (prevWeapon.id === "thrillingtalesofdragonslayers") {
               const ttdsKey = `ttds:${lastActiveSlot}`;
               const ttdsReady = cdReadyAt.get(ttdsKey) ?? -99;
@@ -208,8 +256,43 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       const weapon = weapons[slotIdx];
       const artifact = artifacts[slotIdx];
       const combos = getCharCombos(char, slot.constellation);
-      const combo = combos.find((c) => c.id === step.comboId);
-      if (!combo) continue;
+      const resolvedComboId =
+        char.id === "mitya" && (step.comboId === "ca5" || step.comboId === "ca4")
+          ? "ca"
+          : char.id === "navia" && (step.comboId === "e_3n2" || step.comboId === "2e_n3")
+            ? "e"
+            : char.id === "nefer" && step.comboId === "mabo"
+              ? "ca"
+              : step.comboId;
+      const baseCombo = combos.find((c) => c.id === resolvedComboId);
+      if (!baseCombo) continue;
+
+      // 可変回数通常攻撃 N(x): 1〜最大段数へクランプして動的展開
+      let combo: ComboActionDef = baseCombo;
+      if (baseCombo.normalSequence && baseCombo.normalSequence.length > 0) {
+        const maxN = baseCombo.normalSequence.length;
+        const rawN = step.normalCount ?? 1;
+        const clampedN = Math.max(
+          1,
+          Math.min(maxN, Math.round(Number.isFinite(rawN) ? rawN : 1)),
+        );
+        let accDur = 0;
+        const seqHits: HitSpec[] = [];
+        for (let si = 0; si < clampedN; si++) {
+          const seg = baseCombo.normalSequence[si];
+          for (const h of seg.hits) {
+            seqHits.push({ ...h, offset: accDur + h.offset });
+          }
+          accDur += seg.stepDuration;
+        }
+        combo = {
+          ...baseCombo,
+          shortLabel: `N(${clampedN})`,
+          name: `通常攻撃 N(${clampedN})`,
+          duration: Number(accDur.toFixed(2)),
+          hits: seqHits,
+        };
+      }
 
       if (currentGroupSlot !== slotIdx) {
         flushGroupLabel();
@@ -225,6 +308,17 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
         // 龍殺しの英傑譚: 装備キャラから別キャラへ切り替えた際、切替先キャラの攻撃力+24〜48% (10s, CD20s)
         const prevWeapon = weapons[lastActiveSlot];
+        if (prevWeapon.onSwapOut) {
+          const prevSlot = lastActiveSlot;
+          prevWeapon.onSwapOut({
+            time: currentTime,
+            slotIndex: prevSlot,
+            refinement: slots[prevSlot].refinement,
+            char: chars[prevSlot],
+            state: weaponActionStates[prevSlot],
+            expireBuffPrefix: (prefix, atTime) => expireBuffPrefix(prevSlot, prefix, atTime),
+          });
+        }
         if (prevWeapon.id === "thrillingtalesofdragonslayers") {
           const ttdsKey = `ttds:${lastActiveSlot}`;
           const ttdsReady = cdReadyAt.get(ttdsKey) ?? -99;
@@ -251,6 +345,34 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
         currentTime += SWAP_DELAY;
         lastSwapAt = currentTime;
+        // 新キャラ登場時フック（流浪楽章など）
+        if (weapon.onSwapIn) {
+          weapon.onSwapIn({
+            time: currentTime,
+            slotIndex: slotIdx,
+            refinement: slot.refinement,
+            char,
+            state: weaponActionStates[slotIdx],
+            addBuff: (b) => {
+              scheduledBuffs.push({
+                id: `wpn-in:${slotIdx}:${b.id}:${b.start.toFixed(2)}`,
+                sourceSlot: slotIdx,
+                target: b.target,
+                start: b.start,
+                end: b.start + b.duration,
+                spec: {
+                  id: `wpn:${b.id}`,
+                  label: b.label,
+                  target: b.target,
+                  startOffset: 0,
+                  duration: b.duration,
+                  stats: b.stats,
+                  dynamic: b.dynamic,
+                },
+              });
+            },
+          });
+        }
       } else if (lastActiveSlot < 0) {
         lastSwapAt = -99;
       }
@@ -289,6 +411,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
 
       // 爆発エネルギー消費イベント
       if (combo.usesBurstEnergy && char.energyCost > 0) {
+        burstTimesBySlot[slotIdx].push(actionStart + 0.05);
         energyEvents.push({
           time: actionStart + 0.05,
           kind: "burst",
@@ -311,8 +434,69 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       }
 
-      // 聖遺物4セット チームバフ（旧貴族・深林・千岩・天からの贈り物など）
-      if (artifact.fourPieceTeamBuff) {
+      // 聖遺物4セット アクション発動フック（旧貴族・天からの贈り物・追憶のしめ縄・炎魔女・残響の森・歴史の遺物等）
+      if (artifact.onAction) {
+        const flags = slotPartyFlags[slotIdx];
+        artifact.onAction({
+          time: actionStart,
+          slotIndex: slotIdx,
+          char,
+          slot,
+          combo,
+          partyChars: chars,
+          partySlots: slots,
+          partyElements,
+          hasStellar,
+          hasHexerei: flags.hasHexerei,
+          isHexereiChar: HEXEREI_CHAR_IDS.has(char.id),
+          hasHealer: flags.hasHealer,
+          hasHpChange: flags.hasHpChange,
+          hasBondOfLife: flags.hasBondOfLife,
+          hasSelfShield: flags.hasSelfShield,
+          isLowHp: flags.isLowHp,
+          moonsignCount: flags.moonsignCount,
+          hasNightsoul: isNatlanCharId(char.id),
+          onFieldSeconds: activeSegments.reduce(
+            (sum, seg) =>
+              seg.slotIndex === slotIdx && seg.start < actionStart
+                ? sum + Math.max(0, Math.min(seg.end, actionStart) - seg.start)
+                : sum,
+            0,
+          ),
+          rotationMode: settings.rotationMode,
+          state: artifactActionStates[slotIdx],
+          addBuff: (b) => {
+            const specId = b.target === "party" ? `art4:${b.id}` : `art4-self:${b.id}`;
+            scheduledBuffs.push({
+              id: `art4:${slotIdx}:${b.id}:${b.start.toFixed(2)}`,
+              sourceSlot: slotIdx,
+              target: b.target,
+              start: b.start,
+              end: b.start + b.duration,
+              spec: {
+                id: specId,
+                label: b.label,
+                target: b.target,
+                startOffset: 0,
+                duration: b.duration,
+                stats: b.stats,
+                dynamic: b.dynamic,
+              },
+            });
+          },
+          addFlatEnergy: (amount, offsetSec = 0.2, label) => {
+            energyEvents.push({
+              time: actionStart + offsetSec,
+              kind: "flat",
+              slotIndex: slotIdx,
+              activeSlot: slotIdx,
+              flatAmount: amount,
+              target: "self",
+              label: label ?? `${char.name} ${artifact.name}`,
+            });
+          },
+        });
+      } else if (artifact.fourPieceTeamBuff) {
         const tb = artifact.fourPieceTeamBuff;
         const shouldTrigger =
           (tb.trigger === "burst" && combo.kind === "burst") ||
@@ -374,6 +558,104 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       }
 
+      // 武器アクション発動フック（三日月の含光・蒼耀・天空の刃・蝶の羽化・海淵・船渠剣・赦罪・静水流転・霧切・新たなる枝等）
+      if (weapon.onAction) {
+        const flags = slotPartyFlags[slotIdx];
+        weapon.onAction({
+          time: actionStart,
+          slotIndex: slotIdx,
+          refinement: slot.refinement,
+          char,
+          slot,
+          combo,
+          partyChars: chars,
+          partySlots: slots,
+          partyElements,
+          hasStellar,
+          hasHexerei: flags.hasHexerei,
+          hasHealer: flags.hasHealer,
+          hasHpChange: flags.hasHpChange,
+          hasBondOfLife: flags.hasBondOfLife,
+          hasSelfShield: flags.hasSelfShield,
+          isLowHp: flags.isLowHp,
+          moonsignCount: flags.moonsignCount,
+          hasNightsoul: isNatlanCharId(char.id),
+          onFieldSeconds: activeSegments.reduce(
+            (sum, seg) => (seg.slotIndex === slotIdx && seg.start < actionStart ? sum + Math.max(0, Math.min(seg.end, actionStart) - seg.start) : sum),
+            0,
+          ),
+          rotationMode: settings.rotationMode,
+          state: weaponActionStates[slotIdx],
+          addBuff: (b) => {
+            scheduledBuffs.push({
+              id: `wpn:${slotIdx}:${b.id}:${b.start.toFixed(2)}`,
+              sourceSlot: slotIdx,
+              target: b.target,
+              start: b.start,
+              end: b.start + b.duration,
+              spec: {
+                id: `wpn:${b.id}`,
+                label: b.label,
+                target: b.target,
+                startOffset: 0,
+                duration: b.duration,
+                stats: b.stats,
+                dynamic: b.dynamic,
+              },
+            });
+          },
+          addFlatEnergy: (amount, offsetSec = 0.2, label) => {
+            if (amount <= 0) return;
+            energyEvents.push({
+              time: actionStart + offsetSec,
+              kind: "flat",
+              slotIndex: slotIdx,
+              activeSlot: slotIdx,
+              flatAmount: amount,
+              target: "self",
+              label: label ?? `${char.name} ${weapon.name}`,
+            });
+          },
+        });
+      }
+
+      // パーティ全体アクション通知フック（タイダル・シャドーのヒーラー治療連動等）
+      for (let wSlot = 0; wSlot < slots.length; wSlot++) {
+        const wDef = weapons[wSlot];
+        if (!wDef.onPartyAction) continue;
+        wDef.onPartyAction({
+          time: actionStart,
+          ownerSlot: wSlot,
+          actorSlot: slotIdx,
+          refinement: slots[wSlot].refinement,
+          ownerChar: chars[wSlot],
+          actorChar: char,
+          combo,
+          partyChars: chars,
+          partySlots: slots,
+          hasHealer: slotPartyFlags[wSlot].hasHealer,
+          state: weaponActionStates[wSlot],
+          addBuff: (b) => {
+            scheduledBuffs.push({
+              id: `wpn:${wSlot}:${b.id}:${b.start.toFixed(2)}`,
+              sourceSlot: wSlot,
+              target: b.target,
+              start: b.start,
+              end: b.start + b.duration,
+              spec: {
+                id: `wpn:${b.id}`,
+                label: b.label,
+                target: b.target,
+                startOffset: 0,
+                duration: b.duration,
+                stats: b.stats,
+                dynamic: b.dynamic,
+              },
+            });
+          },
+        });
+      }
+
       // コンボ固有バフ
       if (combo.buffs) {
         for (const b of combo.buffs) {
@@ -384,6 +666,106 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             start: actionStart + b.startOffset,
             end: actionStart + b.startOffset + b.duration,
             spec: b,
+          });
+        }
+      }
+
+      // 戦闘フィールド用イベント（シールド・回復・自傷）をタイムラインへ登録
+      if (SELF_SHIELD_CHAR_IDS.has(char.id) && (isSkillAction(combo) || isBurstAction(combo))) {
+        scheduledCombatEvents.push({
+          time: actionStart + 0.2,
+          kind: "shield",
+          slotIndex: slotIdx,
+          duration: char.id === "zhongli" ? 20 : 12,
+          label: `${char.name}シールド`,
+        });
+      }
+      const healSpan = getHealActionSpanSec(char.id, combo);
+      if (healSpan !== null) {
+        const ticks = Math.max(1, Math.floor(healSpan / 2) + 1);
+        for (let t = 0; t < ticks; t++) {
+          scheduledCombatEvents.push({
+            time: actionStart + 0.4 + t * 2.0,
+            kind: "heal",
+            slotIndex: slotIdx,
+            targetSlot: -1, // チーム全体回復（単体回復でも出場中を確実にカバー）
+            pctOfMax: 18,
+            label: `${char.name}回復`,
+          });
+        }
+      }
+      if (
+        (weapon.id === "prototypeamber" || weapon.id === "prototype_amber") &&
+        isBurstAction(combo)
+      ) {
+        const pct = rScale(slot.refinement, 4, 6);
+        for (let t = 0; t < 3; t++) {
+          scheduledCombatEvents.push({
+            time: actionStart + 2.0 * (t + 1),
+            kind: "heal",
+            slotIndex: slotIdx,
+            targetSlot: -1,
+            pctOfMax: pct,
+            label: "試作金珀回復",
+          });
+        }
+      }
+      if (char.id === "furina" && isSkillAction(combo)) {
+        // 本家サロン3体合計: 毎秒約2.4%HP消費 × 4人 (21s持続・下限50%)
+        for (let t = 0; t < 14; t++) {
+          scheduledCombatEvents.push({
+            time: actionStart + 1.5 + t * 1.5,
+            kind: "drain",
+            slotIndex: slotIdx,
+            targetSlot: -1,
+            pctOfMax: 3.6,
+            minHpPct: 50,
+            label: "フリーナ自傷",
+          });
+        }
+      } else if (char.id === "neuvillette" && (combo.kind === "charged" || combo.id.includes("ca"))) {
+        // ヌヴィレット重撃自傷: 3s間の自傷合計-40% (下限50%) ※源水の雫吸収回復はneuvState側で吸収数×16%を動的実行
+        for (let t = 0; t < 5; t++) {
+          scheduledCombatEvents.push({
+            time: actionStart + 0.6 + t * 0.5,
+            kind: "drain",
+            slotIndex: slotIdx,
+            targetSlot: slotIdx,
+            pctOfMax: 8,
+            minHpPct: 50,
+            label: "ヌヴィレット重撃自傷",
+          });
+        }
+      } else if (char.id === "hutao" && isSkillAction(combo)) {
+        scheduledCombatEvents.push({
+          time: actionStart + 0.1,
+          kind: "drain",
+          slotIndex: slotIdx,
+          targetSlot: slotIdx,
+          pctOfMax: 30,
+          minHpPct: 1,
+          label: "胡桃自傷",
+        });
+      } else if (char.id === "kuki" && isSkillAction(combo)) {
+        scheduledCombatEvents.push({
+          time: actionStart + 0.1,
+          kind: "drain",
+          slotIndex: slotIdx,
+          targetSlot: slotIdx,
+          pctOfMax: 30,
+          minHpPct: 20,
+          label: "久岐忍自傷",
+        });
+      } else if (char.id === "xiao" && isBurstAction(combo)) {
+        for (let t = 0; t < 15; t++) {
+          scheduledCombatEvents.push({
+            time: actionStart + 1.0 + t * 1.0,
+            kind: "drain",
+            slotIndex: slotIdx,
+            targetSlot: slotIdx,
+            pctOfMax: 2,
+            minHpPct: 1,
+            label: "魈自傷",
           });
         }
       }
@@ -437,26 +819,6 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             element: "clear",
             count: 3,
             label: `${char.name} 西風粒子`,
-          });
-        }
-      }
-
-      // 白銀の夜明け (Silverdawn) 等: 15秒に1回エネルギー+10回復
-      if (
-        (weapon.id === "silverdawn" || weapon.id === "silverafternoon") &&
-        (combo.kind === "skill" || combo.kind === "burst" || combo.kind === "special")
-      ) {
-        const ready = silverdawnReadyAt.get(slotIdx) ?? 0;
-        if (actionStart >= ready) {
-          silverdawnReadyAt.set(slotIdx, actionStart + 15);
-          energyEvents.push({
-            time: actionStart + 1.5,
-            kind: "flat",
-            slotIndex: slotIdx,
-            activeSlot: slotIdx,
-            flatAmount: 10,
-            target: "self",
-            label: `${char.name} 白銀の夜明け`,
           });
         }
       }
@@ -583,8 +945,30 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           });
         }
       }
-      // 絵巻2セット: 夜魂バーストごとにエネルギー+6
-      if (artifacts[sIdx].id === "scrolloftheheroofcindercity" && natlanCount > 0) {
+      // 聖遺物ローテ単位エネルギー回復（絵巻2セット: 夜魂バーストごとにエネルギー+6等）
+      const artRotEnergy = artifacts[sIdx].onRotationEnergy?.({
+        char,
+        slotIndex: sIdx,
+        rotStart,
+        rotDur,
+        natlanCount,
+        nightsoulInterval,
+      });
+      if (artRotEnergy) {
+        energyEvents.push({
+          time: artRotEnergy.time,
+          kind: "flat",
+          slotIndex: sIdx,
+          activeSlot: sIdx,
+          flatAmount: artRotEnergy.amount,
+          target: "self",
+          label: artRotEnergy.label,
+        });
+      } else if (
+        !artifacts[sIdx].onRotationEnergy &&
+        artifacts[sIdx].id === "scrolloftheheroofcindercity" &&
+        natlanCount > 0
+      ) {
         const procs = Math.max(1, Math.floor(rotDur / nightsoulInterval));
         energyEvents.push({
           time: rotStart + Math.min(rotDur * 0.6, 5.0),
@@ -600,45 +984,92 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       const wid = weapons[sIdx].id;
       const ref = slots[sIdx].refinement;
       if (wid === "tomeoftheeternalflow") {
-        energyEvents.push({
-          time: rotStart + rotDur * 0.6,
-          kind: "flat",
-          slotIndex: sIdx,
-          activeSlot: sIdx,
-          flatAmount: (8 + (ref - 1)) * 2,
-          target: "self",
-          label: `${char.name} 久遠流転の大典`,
-        });
+        // 久遠流転の大典: HP増減あり時のみ12s毎エネルギー8〜12回復
+        if (slotPartyFlags[sIdx].hasHpChange) {
+          const procs = rotDur >= 15 ? 2 : 1;
+          energyEvents.push({
+            time: rotStart + rotDur * 0.6,
+            kind: "flat",
+            slotIndex: sIdx,
+            activeSlot: sIdx,
+            flatAmount: (8 + (ref - 1)) * procs,
+            target: "self",
+            label: `${char.name} 久遠流転の大典`,
+          });
+        }
       } else if (wid === "cranesechoingcall") {
-        energyEvents.push({
-          time: rotStart + rotDur * 0.55,
-          kind: "flat",
-          slotIndex: sIdx,
-          activeSlot: sIdx,
-          flatAmount: (2.5 + (ref - 1) * 0.25) * 6,
-          target: "self",
-          label: `${char.name} 鶴鳴の余韻`,
-        });
+        // 鶴鳴の余韻: チーム内落下攻撃命中時0.7s毎エネルギー2.5〜3.5回復
+        const plungeHits = scheduledHits.filter(
+          (sh) =>
+            sh.time >= rotStart &&
+            sh.time < rotStart + rotDur &&
+            sh.hit.category === "plunge",
+        );
+        if (plungeHits.length > 0) {
+          let lastE = -99;
+          let procs = 0;
+          for (const ph of plungeHits) {
+            if (ph.time >= lastE + 0.7) {
+              lastE = ph.time;
+              procs++;
+            }
+          }
+          energyEvents.push({
+            time: rotStart + rotDur * 0.55,
+            kind: "flat",
+            slotIndex: sIdx,
+            activeSlot: sIdx,
+            flatAmount: (2.5 + (ref - 1) * 0.25) * procs,
+            target: "self",
+            label: `${char.name} 鶴鳴の余韻`,
+          });
+        }
       } else if (wid === "nocturnescurtaincall") {
-        energyEvents.push({
-          time: rotStart + rotDur * 0.5,
-          kind: "flat",
-          slotIndex: sIdx,
-          activeSlot: sIdx,
-          flatAmount: 14 + (ref - 1) * 1.5,
-          target: "self",
-          label: `${char.name} 帷の間の夜曲`,
-        });
+        // 帷の間の夜曲: 月反応発動/月反応ダメ時のみ18s毎エネルギー14〜18回復 (nocturnes.go: 13+r)
+        const hasLunar =
+          scheduledHits.some(
+            (sh) =>
+              sh.slotIndex === sIdx &&
+              sh.time >= rotStart &&
+              sh.time < rotStart + rotDur &&
+              Boolean(sh.hit.lunarType),
+          ) ||
+          chars.some((c) => c.id === "columbina" || c.id === "flins" || c.id === "ineffa" || c.id === "lauma" || c.id === "nefer" || c.id === "zibai");
+        if (hasLunar) {
+          energyEvents.push({
+            time: rotStart + rotDur * 0.5,
+            kind: "flat",
+            slotIndex: sIdx,
+            activeSlot: sIdx,
+            flatAmount: 13 + ref,
+            target: "self",
+            label: `${char.name} 帷の間の夜曲`,
+          });
+        }
       } else if (wid === "bloodsoakedruins") {
-        energyEvents.push({
-          time: rotStart + rotDur * 0.55,
-          kind: "flat",
-          slotIndex: sIdx,
-          activeSlot: sIdx,
-          flatAmount: 12 + (ref - 1),
-          target: "self",
-          label: `${char.name} 血染めの荒れ地`,
-        });
+        // 血染めの荒れ地: 月感電反応または月感電ダメージ発動時のみ14s毎エネルギー12〜16回復
+        const canTriggerLunarCharged =
+          (chars.some((c) => c.id === "flins" || c.id === "ineffa" || c.id === "columbina") &&
+            partyElements.includes("hydro") &&
+            partyElements.includes("electro")) ||
+          scheduledHits.some(
+            (sh) =>
+              sh.slotIndex === sIdx &&
+              sh.time >= rotStart &&
+              sh.time < rotStart + rotDur &&
+              sh.hit.lunarType === "charged",
+          );
+        if (canTriggerLunarCharged) {
+          energyEvents.push({
+            time: rotStart + rotDur * 0.55,
+            kind: "flat",
+            slotIndex: sIdx,
+            activeSlot: sIdx,
+            flatAmount: 12 + (ref - 1),
+            target: "self",
+            label: `${char.name} 血染めの荒れ地`,
+          });
+        }
       } else if (wid === "songofthevigil") {
         energyEvents.push({
           time: rotStart + rotDur * 0.5,
@@ -677,16 +1108,18 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           });
         }
       } else if (wid === "angelosheptades") {
-        // 塵と光の七つの誓約 (angelosheptades.go L77): シールド獲得時14s毎エネルギー 13+r 回復
-        energyEvents.push({
-          time: rotStart + rotDur * 0.45,
-          kind: "flat",
-          slotIndex: sIdx,
-          activeSlot: sIdx,
-          flatAmount: 13 + ref,
-          target: "self",
-          label: `${char.name} 塵と光の七つの誓約`,
-        });
+        // 塵と光の七つの誓約 (angelosheptades.go L77): 装備者自身がシールド獲得時のみ14s毎エネルギー 13+r 回復
+        if (slotPartyFlags[sIdx].hasSelfShield) {
+          energyEvents.push({
+            time: rotStart + rotDur * 0.45,
+            kind: "flat",
+            slotIndex: sIdx,
+            activeSlot: sIdx,
+            flatAmount: 13 + ref,
+            target: "self",
+            label: `${char.name} 塵と光の七つの誓約`,
+          });
+        }
       } else if (wid === "exaiphanesblade") {
         // 星鋒の剣 (exaiphanesblade.go L48): 5s毎エネルギー3〜5回復
         const perProc = ref >= 3 ? 5 : 3;
@@ -784,6 +1217,46 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     return Math.max(0, rotBounds.length - 1);
   };
 
+  // ヒットトリガー型武器のエネルギー回復を Pass 2 必要ER計算へ事前反映（星鋒の剣・白銀の湖を舞う翼）
+  {
+    const exaiphanesNextAt = new Map<number, number>();
+    const whitelakeNextAt = new Map<number, number>();
+    for (const sh of validHits) {
+      const sIdx = sh.slotIndex;
+      const w = weapons[sIdx];
+      const ref = slots[sIdx].refinement;
+      if (w.id === "exaiphanesblade" && isTravelerId(chars[sIdx].id)) {
+        const nextAt = exaiphanesNextAt.get(sIdx) ?? -99;
+        if (sh.time >= nextAt) {
+          exaiphanesNextAt.set(sIdx, sh.time + 5);
+          validEnergyEvents.push({
+            time: sh.time + 0.05,
+            kind: "flat",
+            slotIndex: sIdx,
+            activeSlot: sIdx,
+            flatAmount: rPick(ref, [3, 3, 5, 5, 5]),
+            target: "self",
+            label: `${chars[sIdx].name} 星鋒の剣`,
+          });
+        }
+      } else if (w.id === "whitelakefrostfeather" && (sh.hit.stellarType || hasStellar)) {
+        const nextAt = whitelakeNextAt.get(sIdx) ?? -99;
+        if (sh.time >= nextAt && (sh.hit.stellarType || sh.hit.gauge > 0)) {
+          whitelakeNextAt.set(sIdx, sh.time + 3.5);
+          validEnergyEvents.push({
+            time: sh.time + 0.05,
+            kind: "flat",
+            slotIndex: sIdx,
+            activeSlot: sIdx,
+            flatAmount: rScale(ref, 4, 8),
+            target: "self",
+            label: `${chars[sIdx].name} 白銀の湖を舞う翼`,
+          });
+        }
+      }
+    }
+  }
+
   // =========================================================================
   // Pass 2: 必要エネルギー計算 & KQM/LBS 最適サブステ自動配分
   // =========================================================================
@@ -805,9 +1278,13 @@ export function runSimulation(input: SimulationInput): SimulationResult {
   ]);
   weapons.forEach((weapon, sIdx) => {
     if (weapon.teamBuff) {
+      const flags = slotPartyFlags[sIdx];
       const tbStats = weapon.teamBuff(slots[sIdx].refinement, {
         element: chars[sIdx].element,
-        hasStellar: hasStellarConduct || hasStellarSwirl,
+        hasStellar,
+        charId: chars[sIdx].id,
+        partyElements,
+        ...flags,
       });
       const excludesSelf = teamBuffExcludesSelfWeapons.has(weapon.id);
       scheduledBuffs.push({
@@ -872,6 +1349,29 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         mergeStatBlock(activeBuff, dynBlock);
       }
     }
+    // 動的聖遺物・キャラ固有の常時/高稼働CRバフを最適化評価に織り込み、オーバークリティカルを防止
+    const optArtId = artifacts[slotIdx].id;
+    const optFlags = slotPartyFlags[slotIdx];
+    if (optArtId === "nightoftheskysunveiling") {
+      activeBuff.cr += optFlags.moonsignCount >= 2 ? 30 : optFlags.moonsignCount >= 1 ? 15 : 0;
+    } else if (optArtId === "obsidiancodex" && isNatlanCharId(chars[slotIdx].id)) {
+      activeBuff.cr += 40;
+    } else if (optArtId === "marechausseehunter" && optFlags.hasHpChange) {
+      activeBuff.cr += 36;
+    } else if (optArtId === "blizzardstrayer") {
+      activeBuff.cr += hasHydro ? 40 : 20;
+    } else if (optArtId === "disenchantmentindeepshadow" && hasStellarConduct) {
+      activeBuff.cr += 16;
+    } else if (optArtId === "scarletproof" && hasStellarSwirl) {
+      activeBuff.cr += 16;
+    } else if (optArtId === "adaycarvedfromrisingwinds" && HEXEREI_CHAR_IDS.has(chars[slotIdx].id)) {
+      activeBuff.cr += 20;
+    } else if (optArtId === "relicofhistory" && chars[slotIdx].element === "cryo") {
+      activeBuff.cr += hasStellar ? 40 : 20;
+    }
+    if (chars[slotIdx].id === "columbina") {
+      activeBuff.cr += 15; // A1: 重力干渉3層でCR+15%
+    }
     return activeBuff;
   };
 
@@ -880,7 +1380,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       const myHits = validHits.filter((h) => h.slotIndex === slotIdx);
       const reqEr = energySummaries[slotIdx]?.requiredEr ?? 100;
 
-      // ナヒーダは反応トリガー型滅浄三業 (1.858*ATK + 3.715*EM × 8回) を最適化評価に織り込む
+      // 動的生成ヒット（ナヒーダ滅浄三業・ミティヤ勾配爆破・コロンビーナ重力干渉・ネフェル幻影重撃追撃）を最適化評価に織り込む
       const evalHits: { time: number; activeSlot: number; hit: HitSpec }[] =
         char.id === "nahida"
           ? [
@@ -901,7 +1401,45 @@ export function runSimulation(input: SimulationInput): SimulationResult {
                 },
               })),
             ]
-          : myHits;
+          : char.id === "mitya"
+            ? [
+                ...myHits,
+                ...Array.from({ length: 12 }, (_, k) => ({
+                  time: Math.min(totalDuration, (k + 1) * (totalDuration / 13)),
+                  activeSlot: slotIdx,
+                  hit: {
+                    offset: 0,
+                    label: "勾配爆破",
+                    category: "stellarConduct" as const,
+                    element: "electro" as const,
+                    scaleStat: "em" as const,
+                    multiplier: 4.032,
+                    gauge: 1,
+                    icdGroup: "none",
+                    stellarType: "conduct" as const,
+                  },
+                })),
+              ]
+            : char.id === "columbina"
+              ? [
+                  ...myHits,
+                  ...Array.from({ length: 4 }, (_, k) => ({
+                    time: Math.min(totalDuration, (k + 1) * (totalDuration / 5)),
+                    activeSlot: slotIdx,
+                    hit: {
+                      offset: 0,
+                      label: "重力干渉",
+                      category: "lunar" as const,
+                      element: "hydro" as const,
+                      scaleStat: "hp" as const,
+                      multiplier: 0.13,
+                      gauge: 0,
+                      icdGroup: "none",
+                      lunarType: "bloom" as const,
+                    },
+                  })),
+                ]
+              : myHits;
 
       // 各ヒット時刻の実戦チームバフを事前キャッシュ（Pass 1 時は空バフ、Pass 2 時は実バフ）
       const hitBuffs: StatBlock[] = partyStatsRef
@@ -1002,12 +1540,98 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     bossMode: settings.bossMode,
   });
 
+  // 2D位置座標・設置物・敵HP・被弾/シールド/キャラHPをリアルタイム管理
+  const combatEngine = new CombatFieldEngine(
+    settings,
+    optimizedStats.map((s) => s.hp),
+  );
+  scheduledCombatEvents.sort((a, b) => a.time - b.time);
+  let combatEventCursor = 0;
+  const advanceCombatStateTo = (targetTime: number) => {
+    while (
+      combatEventCursor < scheduledCombatEvents.length &&
+      scheduledCombatEvents[combatEventCursor].time <= targetTime + 0.0001
+    ) {
+      const ev = scheduledCombatEvents[combatEventCursor++];
+      combatEngine.advanceEnemyAttacksTo(ev.time, getActiveSlotAt);
+      if (ev.kind === "shield") {
+        const s = optimizedStats[ev.slotIndex];
+        const cId = chars[ev.slotIndex].id;
+        const shieldHp =
+          cId === "zhongli"
+            ? s.hp * 0.23 + 2711
+            : Math.max(s.hp * 0.16 + 1500, s.def * 1.2 + 1200);
+        combatEngine.addShield(ev.time, shieldHp, ev.duration, ev.label);
+      } else if (ev.kind === "heal") {
+        const baseHp =
+          ev.targetSlot >= 0 ? optimizedStats[ev.targetSlot].hp : optimizedStats[ev.slotIndex].hp;
+        combatEngine.applyHeal(ev.time, ev.targetSlot, (baseHp * ev.pctOfMax) / 100, ev.label);
+      } else if (ev.kind === "drain") {
+        combatEngine.applySelfDrain(ev.time, ev.targetSlot, ev.pctOfMax, ev.minHpPct, ev.label);
+      }
+    }
+    combatEngine.advanceEnemyAttacksTo(targetTime, getActiveSlotAt);
+  };
+
   // 翠緑の影デバフなどの動的生成バフ（拡散発生時に追加）
   const dynamicRuntimeBuffs: ActiveTimelineBuff[] = [];
+  const weaponHitStates: WeaponRuntimeState[] = slots.map((_, i) => ({
+    data: { ...weaponActionStates[i].data },
+  }));
+  const getOnFieldSecondsAt = (targetSlot: number, atTime: number): number => {
+    let total = 0;
+    for (const seg of activeSegments) {
+      if (seg.slotIndex !== targetSlot) continue;
+      if (seg.start >= atTime) break;
+      total += Math.max(0, Math.min(seg.end, atTime) - seg.start);
+    }
+    return total;
+  };
+  const getStayInfoAt = (
+    targetSlot: number,
+    atTime: number,
+  ): { currentStaySeconds: number; lastOffFieldSeconds: number } => {
+    let curStart = -1;
+    let curEnd = -1;
+    let prevEnd = -1;
+    for (const seg of activeSegments) {
+      if (seg.start > atTime + 0.001) break;
+      if (seg.slotIndex === targetSlot) {
+        if (curStart < 0) {
+          curStart = seg.start;
+          curEnd = seg.end;
+        } else if (seg.start <= curEnd + 0.25) {
+          curEnd = Math.max(curEnd, seg.end);
+        } else {
+          prevEnd = curEnd;
+          curStart = seg.start;
+          curEnd = seg.end;
+        }
+      }
+    }
+    if (curStart < 0) {
+      return { currentStaySeconds: 0, lastOffFieldSeconds: atTime + 10 };
+    }
+    if (atTime > curEnd + 0.25) {
+      return { currentStaySeconds: 0, lastOffFieldSeconds: atTime - curEnd };
+    }
+    const currentStaySeconds = Math.max(0, atTime - curStart);
+    const lastOffFieldSeconds =
+      prevEnd >= 0
+        ? Math.max(0, curStart - prevEnd)
+        : settings.rotationMode === "spiral"
+          ? curStart + 5
+          : curStart;
+    return { currentStaySeconds, lastOffFieldSeconds };
+  };
   const nahidaSlotIdx = chars.findIndex((c) => c.id === "nahida");
   let nahidaLastTrikarma = -99;
   // 申鶴 氷翎: 1回のE発動ごとにキャラ別最大5スタック消費（本家仕様）
   const shenheQuillUsed = new Map<string, number>();
+  const artifactHitStates: WeaponRuntimeState[] = slots.map(() => ({ data: {} }));
+  let lastSuperconductAt = -99;
+  let lastStellarConductAt = -99;
+  let lastFreezeAt = -99;
 
   const damageLogs: DamageEventLog[] = [];
   const charTotalDpr = [0, 0, 0, 0];
@@ -1017,23 +1641,1446 @@ export function runSimulation(input: SimulationInput): SimulationResult {
   );
   const elementalTotals: Partial<Record<ElementType, number>> = {};
 
-  for (const sh of validHits) {
+  // マーヴィカ 動的「戦意 (Fighting Spirit: 0〜200)」蓄積・Q消費＆A4リアルタイム減衰システム（本家 mavuika/burst.go & asc.go 準拠）
+  const mavuikaSlotIdx = chars.findIndex((c) => c.id === "mavuika");
+  interface MavuikaSpiritState {
+    slotIndex: number;
+    fightingSpirit: number; // 現在戦意 (0..200)
+    burstStacks: number; // 直近Qで消費した戦意 (0..200)
+    burstEndAt: number; // 死生の炉終了時刻 (Q後7.0s)
+    a4StartAt: number; // A4開始時刻 (Q発動)
+    a4EndAt: number; // A4終了時刻 (Q後20.0s)
+    lastNaGainAt: number; // 通常攻撃命中 0.1s ICD
+    lastNsSlotAt: number[]; // 各ナタキャラの夜魂消費イベント簡易ICD
+  }
+  const mavuikaState: MavuikaSpiritState | null =
+    mavuikaSlotIdx >= 0
+      ? {
+          slotIndex: mavuikaSlotIdx,
+          fightingSpirit: settings.rotationMode === "spiral" ? 200 : 0,
+          burstStacks: 0,
+          burstEndAt: -99,
+          a4StartAt: -99,
+          a4EndAt: -99,
+          lastNaGainAt: -99,
+          lastNsSlotAt: slots.map(() => -99),
+        }
+      : null;
+
+  const gainMavuikaSpirit = (amount: number) => {
+    if (!mavuikaState || amount <= 0) return;
+    const c1Eff = slots[mavuikaState.slotIndex].constellation >= 1 ? 1.25 : 1.0;
+    mavuikaState.fightingSpirit = Math.min(
+      200,
+      mavuikaState.fightingSpirit + amount * c1Eff,
+    );
+  };
+
+  // アルレッキーノ 動的「命の契約 (Bond of Life: 0〜200%)」＆赤死の宴システム（本家 arlecchino/attack.go, skill.go, burst.go, cons.go 準拠）
+  const arlecchinoSlotIdx = chars.findIndex((c) => c.id === "arlecchino");
+  interface ArlecchinoBolState {
+    slotIndex: number;
+    bolRatio: number; // 現在の命の契約比率 (0.00..2.00)
+    directiveAppliedAt: number; // 血償の勅令付与時刻 (-99なら未付与)
+    directiveExpiresAt: number; // 勅令終了時刻 (付与+30s)
+    c2ReadyAt: number; // 2凸 900%炎範囲追撃 10s CD
+    lastConsumeAt: number; // 通常攻撃消費 0.03s ICD
+    weaponCaBolReadyAt: number; // 赤月のシルエット重撃+25%契約 14s CD
+  }
+  const arlecchinoState: ArlecchinoBolState | null =
+    arlecchinoSlotIdx >= 0
+      ? {
+          slotIndex: arlecchinoSlotIdx,
+          bolRatio: 0,
+          directiveAppliedAt: -99,
+          directiveExpiresAt: -99,
+          c2ReadyAt: -99,
+          lastConsumeAt: -99,
+          weaponCaBolReadyAt: -99,
+        }
+      : null;
+
+  // フリーナ 動的「テンション (Fanfare: 0〜300 / C1: 初期150・上限400 / C2: 獲得×3.5・上限800超過分HP+140%)」システム（本家 furina/burst.go 準拠）
+  const furinaSlotIdx = chars.findIndex((c) => c.id === "furina");
+  interface FurinaFanfareState {
+    slotIndex: number;
+    fanfare: number; // 現在テンション (0..maxC2Fanfare)
+    burstStartAt: number; // Q開始時刻
+    burstEndAt: number; // Q終了時刻 (+18.2s)
+    maxQFanfare: number; // 与ダメバフ上限 (300 / C1:400)
+    maxC2Fanfare: number; // C2超過込み上限 (300 / C1:400 / C2:800)
+  }
+  const furinaState: FurinaFanfareState | null =
+    furinaSlotIdx >= 0
+      ? (() => {
+          const fc = slots[furinaSlotIdx].constellation;
+          const maxQ = fc >= 1 ? 400 : 300;
+          const maxC2 = fc >= 2 ? 800 : maxQ;
+          return {
+            slotIndex: furinaSlotIdx,
+            fanfare: 0,
+            burstStartAt: -99,
+            burstEndAt: -99,
+            maxQFanfare: maxQ,
+            maxC2Fanfare: maxC2,
+          };
+        })()
+      : null;
+  if (furinaState) {
+    combatEngine.setOnHpDelta((hpTime, deltaPct) => {
+      if (
+        hpTime >= furinaState.burstStartAt - 1e-6 &&
+        hpTime <= furinaState.burstEndAt + 1e-6 &&
+        deltaPct > 0
+      ) {
+        const fc = slots[furinaState.slotIndex].constellation;
+        const mult = fc >= 2 ? 3.5 : 1.0;
+        furinaState.fanfare = Math.min(
+          furinaState.maxC2Fanfare,
+          furinaState.fanfare + deltaPct * mult,
+        );
+      }
+    });
+  }
+
+  // ヌヴィレット 動的「源水の雫 (E+3 / Q+6 / 15s持続 / 重撃最大3個吸収×HP16%回復)」＆ A1水反応独立乗算(1/1.1/1.25/1.6x)＆ A4実HP%水ダメバフシステム
+  const neuvSlotIdx = chars.findIndex((c) => c.id === "neuvillette");
+  interface NeuvilletteState {
+    slotIndex: number;
+    droplets: number[]; // 各源水の雫の有効期限タイムスタンプ (生成+15s)
+    a1Ends: Record<string, number>; // 水関連反応ごとの30s有効期限
+    lastAbsorbAt: number; // 直近CAセットでの吸収時刻
+    currentAbsorbed: number; // 現在CAセットで吸収した雫数 (0..3)
+  }
+  const neuvState: NeuvilletteState | null =
+    neuvSlotIdx >= 0
+      ? {
+          slotIndex: neuvSlotIdx,
+          droplets: [],
+          a1Ends: {},
+          lastAbsorbAt: -99,
+          currentAbsorbed: 0,
+        }
+      : null;
+
+  // スカーク 動的「蛇の狡智 (0〜100)」＆「虚境の裂け目 (0〜3個)」＆「死河の渡り (0〜3層)」システム（本家 skirk/asc.go, burst.go, cons.go 準拠）
+  const skirkSlotIdx = chars.findIndex((c) => c.id === "skirk");
+  interface SkirkState {
+    slotIndex: number;
+    serpentsSubtlety: number; // 蛇の狡智 (0..100)
+    voidRifts: number[]; // 虚境の裂け目の有効期限タイムスタンプ (最大3個, 17.5s持続)
+    lastRiftGenAt: number; // 裂け目生成 2.5s ICD
+    a4CharEnds: number[]; // 各味方スロットの「死河の渡り」有効期限 (+20s)
+    sevenPhaseEndAt: number; // 七相一閃終了時刻 (+12.5s)
+    extBuffEndAt: number; // 極悪技・尽 通常バフ終了時刻 (+12.5s)
+    extBuffRemaining: number; // 極悪技・尽 残りヒット数 (最大10)
+    extBuffVoids: number; // 極悪技・尽で吸収した裂け目数 (0..3)
+    c2AtkEndAt: number; // C2 攻撃力+70%終了時刻 (+12.5s)
+    burstBonusSS: number; // 直近Q(極悪技・滅)で適用する超過蛇の狡智 (0..12 / C2:0..22)
+    lastBurstTriggerAt: number; // 同一Q内6ヒットの重複消費防止
+  }
+  const skirkState: SkirkState | null =
+    skirkSlotIdx >= 0
+      ? {
+          slotIndex: skirkSlotIdx,
+          serpentsSubtlety: 0,
+          voidRifts: [],
+          lastRiftGenAt: -99,
+          a4CharEnds: slots.map(() => -99),
+          sevenPhaseEndAt: -99,
+          extBuffEndAt: -99,
+          extBuffRemaining: 0,
+          extBuffVoids: 0,
+          c2AtkEndAt: -99,
+          burstBonusSS: 0,
+          lastBurstTriggerAt: -99,
+        }
+      : null;
+
+  // バッチ1: 雷電(願力)・クロリンデ(契約/A1/A4)・ムアラニ(A4/C1)・リネ(プロップ/A4/C2/C4)・夜蘭(A4漸増)・胡桃(実HP50%A4)・嘉明(実HP50%A4)
+  const raidenSlotIdx = chars.findIndex((c) => c.id === "raiden");
+  const raidenState =
+    raidenSlotIdx >= 0
+      ? {
+          slotIndex: raidenSlotIdx,
+          resolve: 0, // 0..60
+          burstResolve: 0,
+          burstEndAt: -99,
+          lastAllyBurstAt: slots.map(() => -99),
+        }
+      : null;
+
+  const clorindeSlotIdx = chars.findIndex((c) => c.id === "clorinde");
+  const clorindeState =
+    clorindeSlotIdx >= 0
+      ? {
+          slotIndex: clorindeSlotIdx,
+          bolRatio: 0,
+          a1Ends: [] as number[], // 最大3層 (15s)
+          a4Ends: [] as number[], // 最大2層 (15s, CR+10%×2)
+        }
+      : null;
+
+  const mualaniSlotIdx = chars.findIndex((c) => c.id === "mualani");
+  const mualaniState =
+    mualaniSlotIdx >= 0
+      ? {
+          slotIndex: mualaniSlotIdx,
+          a4Stacks: 0, // 0..3
+          nextNightsoulBurstAt: 0,
+          c1UsedInRot: -1,
+        }
+      : null;
+
+  const lyneySlotIdx = chars.findIndex((c) => c.id === "lyney");
+  const lyneyState =
+    lyneySlotIdx >= 0
+      ? {
+          slotIndex: lyneySlotIdx,
+          propStacks: 0, // 0..5
+          c4EndAt: -99,
+        }
+      : null;
+
+  const yelanSlotIdx = chars.findIndex((c) => c.id === "yelan");
+  const yelanState =
+    yelanSlotIdx >= 0
+      ? {
+          slotIndex: yelanSlotIdx,
+          burstStartAt: -99,
+          burstEndAt: -99,
+        }
+      : null;
+
+  const hutaoSlotIdx = chars.findIndex((c) => c.id === "hutao");
+  const gamingSlotIdx = chars.findIndex((c) => c.id === "gaming");
+
+  // バッチ2: ヴァレサ(A4/A1情熱)・宵宮(A1積層)・魈(A1時間漸増)・アルハイゼン(琢光鏡)・エウルア(光臨の剣)・綾人(浪閃)・煙緋(丹火の印)
+  const varesaSlotIdx = chars.findIndex((c) => c.id === "varesa");
+  const varesaState =
+    varesaSlotIdx >= 0
+      ? {
+          slotIndex: varesaSlotIdx,
+          a4Ends: [] as number[], // 夜魂バースト12s毎 攻撃+35%×最大2層
+          nextNbAt: 0,
+          passionMode: false,
+        }
+      : null;
+
+  const yoimiyaSlotIdx = chars.findIndex((c) => c.id === "yoimiya");
+  const yoimiyaState =
+    yoimiyaSlotIdx >= 0
+      ? { slotIndex: yoimiyaSlotIdx, stacks: 0, endAt: -99 }
+      : null;
+
+  const xiaoSlotIdx = chars.findIndex((c) => c.id === "xiao");
+  const xiaoState =
+    xiaoSlotIdx >= 0
+      ? { slotIndex: xiaoSlotIdx, burstStartAt: -99, burstEndAt: -99 }
+      : null;
+
+  const alhaithamSlotIdx = chars.findIndex((c) => c.id === "alhaitham");
+  const alhaithamState =
+    alhaithamSlotIdx >= 0
+      ? { slotIndex: alhaithamSlotIdx, mirrors: 0, nextDecayAt: Infinity }
+      : null;
+
+  const eulaSlotIdx = chars.findIndex((c) => c.id === "eula");
+  const eulaState =
+    eulaSlotIdx >= 0
+      ? { slotIndex: eulaSlotIdx, activeUntil: -99, stacks: 0 }
+      : null;
+
+  const ayatoSlotIdx = chars.findIndex((c) => c.id === "kamisatoayato");
+  const ayatoState =
+    ayatoSlotIdx >= 0
+      ? { slotIndex: ayatoSlotIdx, namisen: 0, eEndAt: -99 }
+      : null;
+
+  const yanfeiSlotIdx = chars.findIndex((c) => c.id === "yanfei");
+  const yanfeiState =
+    yanfeiSlotIdx >= 0
+      ? { slotIndex: yanfeiSlotIdx, seals: 0, a1Bonus: 0, a1EndAt: -99 }
+      : null;
+
+  // コロンビーナ 動的「重力値 (0〜60)」蓄積＆60到達時の自動「重力干渉」発射システム（本家 columbina/skill.go & asc.go 準拠）
+  const columbinaSlotIdx = chars.findIndex((c) => c.id === "columbina");
+  type ColumbinaLunarType = "charged" | "bloom" | "crystallize";
+  interface ColumbinaGravityState {
+    slotIndex: number;
+    skillEndAt: number; // E展開終了時刻 (+25s)
+    gravityExpiryAt: number; // 月反応トリガー蓄積終了時刻 (+2.0s)
+    lastAdvanceAt: number;
+    lastReaction: ColumbinaLunarType | null;
+    gravity: Record<ColumbinaLunarType, number>;
+    a1Stacks: number; // 重力干渉発動毎にCR+5% (10s, 最大3層=+15%)
+    a1EndAt: number;
+    c2HpEndAt: number; // C2: 重力干渉発動で8s間HP+40%
+  }
+  const columbinaState: ColumbinaGravityState | null =
+    columbinaSlotIdx >= 0
+      ? {
+          slotIndex: columbinaSlotIdx,
+          skillEndAt: -99,
+          gravityExpiryAt: -99,
+          lastAdvanceAt: 0,
+          lastReaction: null,
+          gravity: { charged: 0, bloom: 0, crystallize: 0 },
+          a1Stacks: 0,
+          a1EndAt: -99,
+          c2HpEndAt: -99,
+        }
+      : null;
+
+  const fireColumbinaGravityInterference = (
+    atTime: number,
+    clearGravity: boolean,
+  ) => {
+    if (!columbinaState) return;
+    // 最も重力値が高い月反応タイプを決定（同値時はチーム元素数で判定: 本家 skill.go L156）
+    const electroCnt = partyElements.filter((e) => e === "electro").length;
+    const dendroCnt = partyElements.filter((e) => e === "dendro").length;
+    const geoCnt = partyElements.filter((e) => e === "geo").length;
+    let bestType: ColumbinaLunarType =
+      geoCnt > electroCnt && geoCnt >= dendroCnt
+        ? "crystallize"
+        : dendroCnt > electroCnt
+          ? "bloom"
+          : "charged";
+    let bestVal = -1;
+    for (const k of ["charged", "bloom", "crystallize"] as const) {
+      if (columbinaState.gravity[k] > bestVal && columbinaState.gravity[k] > 0) {
+        bestVal = columbinaState.gravity[k];
+        bestType = k;
+      }
+    }
+    if (clearGravity) {
+      columbinaState.gravity.charged = 0;
+      columbinaState.gravity.bloom = 0;
+      columbinaState.gravity.crystallize = 0;
+    }
+
+    // A1: 重力干渉発動毎にCR+5% (10s, 最大3層=+15%)
+    if (atTime <= columbinaState.a1EndAt + 1e-6) {
+      columbinaState.a1Stacks = Math.min(3, columbinaState.a1Stacks + 1);
+    } else {
+      columbinaState.a1Stacks = 1;
+    }
+    columbinaState.a1EndAt = atTime + 10.0;
+    if (slots[columbinaState.slotIndex].constellation >= 2) {
+      columbinaState.c2HpEndAt = atTime + 8.0;
+    }
+
+    const rotIndex = getRotIdxByTime(atTime);
+    if (bestType === "bloom") {
+      // 月開花: 2.534% HP × 5連ヒット (skill.go L20)
+      const delays = [0.85, 0.93, 1.03, 1.18, 1.37];
+      delays.forEach((d, idx) => {
+        enqueueInjectedHit({
+          time: atTime + d,
+          rotationIndex: rotIndex,
+          slotIndex: columbinaState.slotIndex,
+          activeSlot: getActiveSlotAt(atTime + d),
+          actionLabel: "重力干渉",
+          hit: {
+            offset: 0,
+            label: `重力干渉・月開花 #${idx + 1}`,
+            category: "lunar",
+            element: "dendro",
+            scaleStat: "hp",
+            multiplier: 0.02534,
+            gauge: 0,
+            icdGroup: "none",
+            lunarType: "bloom",
+          },
+        });
+      });
+    } else if (bestType === "crystallize") {
+      // 月結晶: 15.883% HP × 1ヒット (skill.go L18)
+      const fireT = atTime + 0.72;
+      enqueueInjectedHit({
+        time: fireT,
+        rotationIndex: rotIndex,
+        slotIndex: columbinaState.slotIndex,
+        activeSlot: getActiveSlotAt(fireT),
+        actionLabel: "重力干渉",
+        hit: {
+          offset: 0,
+          label: "重力干渉・月結晶",
+          category: "lunar",
+          element: "geo",
+          scaleStat: "hp",
+          multiplier: 0.15883,
+          gauge: 0,
+          icdGroup: "none",
+          lunarType: "crystallize",
+        },
+      });
+    } else {
+      // 月感電: 8.467% HP × 1ヒット (skill.go L19)
+      const fireT = atTime + 0.72;
+      enqueueInjectedHit({
+        time: fireT,
+        rotationIndex: rotIndex,
+        slotIndex: columbinaState.slotIndex,
+        activeSlot: getActiveSlotAt(fireT),
+        actionLabel: "重力干渉",
+        hit: {
+          offset: 0,
+          label: "重力干渉・月感電",
+          category: "lunar",
+          element: "electro",
+          scaleStat: "hp",
+          multiplier: 0.08467,
+          gauge: 0,
+          icdGroup: "none",
+          lunarType: "charged",
+        },
+      });
+    }
+  };
+
+  const advanceColumbinaGravity = (toTime: number) => {
+    if (!columbinaState) return;
+    let cur = columbinaState.lastAdvanceAt;
+    columbinaState.lastAdvanceAt = toTime;
+    if (toTime <= cur || !columbinaState.lastReaction) return;
+    const activeEnd = Math.min(
+      toTime,
+      columbinaState.skillEndAt,
+      columbinaState.gravityExpiryAt,
+    );
+    if (activeEnd <= cur) return;
+
+    const rate =
+      slots[columbinaState.slotIndex].constellation >= 2 ? 13.4 : 10.0; // 毎秒10 (C2: +34%)
+    const rx = columbinaState.lastReaction;
+    while (cur < activeEnd - 1e-6) {
+      const total =
+        columbinaState.gravity.charged +
+        columbinaState.gravity.bloom +
+        columbinaState.gravity.crystallize;
+      const neededSec = Math.max(0.01, (60 - total) / rate);
+      if (cur + neededSec <= activeEnd + 1e-6) {
+        cur += neededSec;
+        columbinaState.gravity[rx] += neededSec * rate;
+        fireColumbinaGravityInterference(cur, true);
+      } else {
+        columbinaState.gravity[rx] += (activeEnd - cur) * rate;
+        cur = activeEnd;
+      }
+    }
+  };
+
+  // 草露 (Verdant Dew: 初期3個・上限3) & コロンビーナ月嶺露 (Moonridge Dew: 上限3) & ネフェル影舞/偽りの帷システム
+  const neferSlotIdx = chars.findIndex((c) => c.id === "nefer");
+  const hasColumbinaInParty = chars.some((c) => c.id === "columbina");
+  const hasLunarBloomParty = chars.some(
+    (c) => c.id === "nefer" || c.id === "lauma" || c.id === "columbina",
+  );
+  interface VerdantDewState {
+    dew: number; // 草露 (初期3・上限3)
+    moonridgeDew: number; // コロンビーナA4 月嶺露 (上限3)
+    genExpiryAt: number; // 月開花反応後の生成ウィンドウ終了時刻 (+2.48s)
+    partialSec: number; // 蓄積済み生成時間 (2.43sで+1)
+    lastAdvanceAt: number;
+    lastMoonridgeAt: number;
+    // ネフェル固有
+    neferSlotIndex: number;
+    shadowDanceEndAt: number; // 影舞状態終了時刻 (E後9秒)
+    shadowDanceCharges: number; // 1回のEで最大3回の幻の戯
+    veilStacks: number; // 偽りの帷 (最大3層、C2で5層)
+    a1EmEndAt: number; // A1: 偽りの帷3層到達時 EM+100 (8秒)
+  }
+  const dewState: VerdantDewState | null = hasLunarBloomParty
+    ? {
+        dew: 3, // デフォルト初期3個所持
+        moonridgeDew: 0,
+        genExpiryAt: -99,
+        partialSec: 0,
+        lastAdvanceAt: 0,
+        lastMoonridgeAt: -99,
+        neferSlotIndex: neferSlotIdx,
+        shadowDanceEndAt: -99,
+        shadowDanceCharges: 0,
+        veilStacks: 0,
+        a1EmEndAt: -99,
+      }
+    : null;
+
+  const advanceVerdantDew = (toTime: number) => {
+    if (!dewState) return;
+    const prev = dewState.lastAdvanceAt;
+    dewState.lastAdvanceAt = toTime;
+    if (toTime <= prev) return;
+    if (dewState.dew >= 3) {
+      dewState.partialSec = 0;
+      return;
+    }
+    const activeEnd = Math.min(toTime, dewState.genExpiryAt);
+    if (activeEnd > prev) {
+      // ネフェルA4(砂塵の娘): EM500超過分100毎に草露生成速度+10%(最大+50%)、C4: 影の舞中さらに+25%
+      let speedMult = 1.0;
+      if (dewState.neferSlotIndex >= 0) {
+        const nefEm = optimizedStats[dewState.neferSlotIndex]?.em ?? 0;
+        const extra = Math.min(0.5, Math.max(0, (nefEm - 500) / 1000));
+        const c4Bonus =
+          slots[dewState.neferSlotIndex].constellation >= 4 &&
+          toTime <= dewState.shadowDanceEndAt + 1e-6
+            ? 0.25
+            : 0;
+        speedMult = 1 + extra + c4Bonus;
+      }
+      dewState.partialSec += (activeEnd - prev) * speedMult;
+      while (dewState.partialSec >= 2.43 && dewState.dew < 3) {
+        dewState.partialSec -= 2.43;
+        dewState.dew += 1;
+      }
+      if (dewState.dew >= 3) dewState.partialSec = 0;
+    }
+  };
+
+  const consumeOneDew = (): boolean => {
+    if (!dewState) return false;
+    if (dewState.dew > 0) {
+      dewState.dew -= 1;
+      return true;
+    }
+    if (dewState.moonridgeDew > 0) {
+      dewState.moonridgeDew -= 1;
+      return true;
+    }
+    return false;
+  };
+
+  // ナヴィア 動的「裂晶の欠片（0〜6層）」蓄積・E消費＆A1岩元素付与システム（本家 navia/skill.go & burst.go 準拠）
+  const naviaSlotIdx = chars.findIndex((c) => c.id === "navia");
+  interface NaviaShrapnelState {
+    slotIndex: number;
+    shrapnel: number; // 0..6
+    lastBurstGainAt: number; // Q砲撃2.4s ICD
+    lastLunarCrystGainAt: number; // 月結晶1.0s ICD
+    a1InfusionEndAt: number; // E発動後4.0s間 岩元素付与＆通常/重撃/落下+40%
+  }
+  const naviaState: NaviaShrapnelState | null =
+    naviaSlotIdx >= 0
+      ? {
+          slotIndex: naviaSlotIdx,
+          shrapnel: 0,
+          lastBurstGainAt: -99,
+          lastLunarCrystGainAt: -99,
+          a1InfusionEndAt: -99,
+        }
+      : null;
+  const NAVIA_SHOT_MULT: Record<number, number> = {
+    5: 1.2,
+    7: 1.4,
+    9: 1.666,
+    11: 2.0,
+  };
+
+  // ミティヤ 動的プリズム蓄積・消費＆スキルモード（短押しE=サブアタ / sE=切替 / 長押しhE=即アタッカー）
+  const mityaSlotIdx = chars.findIndex((c) => c.id === "mitya");
+  interface MityaPrismState {
+    slotIndex: number;
+    maxPrisms: number; // 無凸4, 1凸以上5
+    prisms: number;
+    skillState: "none" | "press" | "hold";
+    skillEndAt: number;
+    prismGainUntil: number; // 星電導トリガー獲得継続終了時刻 (3s + A1長押し3s = 6s)
+    nextPrismGainAt: number; // 次回1.5s自動獲得時刻
+    prismExpireAt: number; // 最終獲得+10s (基礎6s + A4 4s) で全消滅
+    caSeq: number;
+  }
+  const mityaState: MityaPrismState | null =
+    mityaSlotIdx >= 0
+      ? {
+          slotIndex: mityaSlotIdx,
+          maxPrisms: 4 + (slots[mityaSlotIdx].constellation >= 1 ? 1 : 0),
+          prisms: 0,
+          skillState: "none",
+          skillEndAt: -99,
+          prismGainUntil: -99,
+          nextPrismGainAt: Infinity,
+          prismExpireAt: -99,
+          caSeq: 0,
+        }
+      : null;
+
+  const getMityaSkillState = (atTime: number): "none" | "press" | "hold" => {
+    if (!mityaState || atTime > mityaState.skillEndAt + 1e-6) return "none";
+    return mityaState.skillState;
+  };
+
+  // 動的挿入ヒット用の時刻昇順キュー（validHits とマージ走査）
+  const injectedHits: ScheduledHit[] = [];
+  const enqueueInjectedHit = (item: ScheduledHit) => {
+    let idx = injectedHits.length;
+    while (idx > 0 && injectedHits[idx - 1].time > item.time) {
+      idx--;
+    }
+    injectedHits.splice(idx, 0, item);
+  };
+
+  const grantOneMityaPrism = (atTime: number) => {
+    if (!mityaState) return;
+    if (mityaState.prisms > 0 && atTime > mityaState.prismExpireAt + 1e-6) {
+      mityaState.prisms = 0;
+    }
+    mityaState.prisms += 1;
+    // 本家 prism.go L52: 短押し(サブアタ)モード中に上限超過すると1個消費してプリズムサージ(136%EM 星電導)自動発射
+    if (
+      getMityaSkillState(atTime) === "press" &&
+      mityaState.prisms > mityaState.maxPrisms
+    ) {
+      mityaState.prisms = mityaState.maxPrisms;
+      enqueueInjectedHit({
+        time: atTime + 0.01,
+        rotationIndex: getRotIdxByTime(atTime),
+        slotIndex: mityaState.slotIndex,
+        activeSlot: getActiveSlotAt(atTime),
+        actionLabel: "プリズムサージ",
+        hit: {
+          offset: 0,
+          label: "プリズムサージ (星電導)",
+          category: "stellarConduct",
+          element: "electro",
+          scaleStat: "em",
+          multiplier: 1.36,
+          gauge: 0,
+          icdGroup: "none",
+          stellarType: "conduct",
+        },
+      });
+    } else {
+      mityaState.prisms = Math.min(mityaState.maxPrisms, mityaState.prisms);
+    }
+    mityaState.prismExpireAt = atTime + 10.0;
+  };
+
+  const advanceMityaPrisms = (toTime: number) => {
+    if (!mityaState) return;
+    while (
+      mityaState.nextPrismGainAt <= toTime + 1e-6 &&
+      mityaState.nextPrismGainAt <= mityaState.prismGainUntil + 1e-6
+    ) {
+      const gainT = mityaState.nextPrismGainAt;
+      grantOneMityaPrism(gainT);
+      mityaState.nextPrismGainAt = gainT + 1.5;
+    }
+    if (toTime > mityaState.prismGainUntil + 1e-6) {
+      mityaState.nextPrismGainAt = Infinity;
+    }
+    if (mityaState.prisms > 0 && toTime > mityaState.prismExpireAt + 1e-6) {
+      mityaState.prisms = 0;
+    }
+  };
+
+  const addMityaPrismsDirect = (atTime: number, count: number) => {
+    if (!mityaState || count <= 0) return;
+    advanceMityaPrisms(atTime);
+    for (let k = 0; k < count; k++) {
+      grantOneMityaPrism(atTime);
+    }
+  };
+
+  const scheduleNextMityaShard = (
+    baseHit: ScheduledHit,
+    caId: number,
+    nextShotIndex: number,
+  ) => {
+    if (!mityaState || mityaState.prisms <= 0) return;
+    const now = baseHit.time;
+    // 残1個でも、ラストティック(0.35s)到達前に1.5s獲得が起きるなら2個に増えて通常ティック継続
+    const willGainBeforeLastTick =
+      mityaState.prisms === 1 &&
+      mityaState.nextPrismGainAt <= now + 0.35 + 1e-6 &&
+      mityaState.nextPrismGainAt <= mityaState.prismGainUntil + 1e-6;
+    const isLast = mityaState.prisms === 1 && !willGainBeforeLastTick;
+    // 本家 charge.go: 通常ティック 18F(0.30s), ラストティック 21F(0.35s)+フィニッシャー30F(0.50s)=0.85s
+    const delay = isLast ? 0.85 : 0.3;
+    const fireTime = now + delay;
+    enqueueInjectedHit({
+      time: fireTime,
+      rotationIndex: baseHit.rotationIndex,
+      slotIndex: mityaState.slotIndex,
+      activeSlot: getActiveSlotAt(fireTime),
+      actionLabel: baseHit.actionLabel,
+      hit: {
+        offset: 0,
+        label: `勾配爆破 #${nextShotIndex} (星電導)`,
+        category: "stellarConduct",
+        element: "electro",
+        scaleStat: "em",
+        multiplier: 4.032,
+        gauge: 1,
+        icdGroup: "none",
+        stellarType: "conduct",
+      },
+      mityaShardMeta: {
+        caId,
+        shotIndex: nextShotIndex,
+        isLast,
+      },
+    });
+  };
+
+  let validHitCursor = 0;
+  while (validHitCursor < validHits.length || injectedHits.length > 0) {
+    let sh: ScheduledHit;
+    if (
+      injectedHits.length > 0 &&
+      (validHitCursor >= validHits.length ||
+        injectedHits[0].time <= validHits[validHitCursor].time)
+    ) {
+      sh = injectedHits.shift()!;
+    } else {
+      sh = validHits[validHitCursor++];
+    }
     const slotIdx = sh.slotIndex;
     const char = chars[slotIdx];
     const stats = optimizedStats[slotIdx];
     const rotIdx = getRotIdxByTime(sh.time);
 
-    // 1. 元素付着 & 反応判定
+    // 0.5 ミティヤのプリズム・草露・コロンビーナ重力値を現在時刻まで進行
+    advanceMityaPrisms(sh.time);
+    advanceVerdantDew(sh.time);
+    advanceColumbinaGravity(sh.time);
+
+    // 0.6 ミティヤ sE（モード切替）＆短押しEパルスの状態チェック
+    if (mityaState && slotIdx === mityaState.slotIndex) {
+      if (sh.hit.label === "モード切替") {
+        const curMode = getMityaSkillState(sh.time);
+        if (curMode === "press") {
+          mityaState.skillState = "hold";
+        } else if (curMode === "hold") {
+          mityaState.skillState = "press";
+        } else {
+          // E未発動時にsEを押した場合もアタッカーモードへ移行
+          mityaState.skillState = "hold";
+          mityaState.skillEndAt = sh.time + 25.0;
+        }
+        continue;
+      }
+      if (
+        sh.hit.label === "プリズムパルス" &&
+        getMityaSkillState(sh.time) !== "press"
+      ) {
+        // sEでアタッカーモードへ切替済み、または25s終了後はパルス停止
+        continue;
+      }
+    }
+
+    // 1. 命中前の敵オーラ状態・戦闘フィールド状態（シールド/回復/自傷/敵攻撃）を更新してから元素付着 & 反応判定
+    advanceCombatStateTo(sh.time);
+    auraEngine.advanceTo(sh.time);
+    const preHitHasAura = {
+      pyro: auraEngine.hasElementalAura("pyro"),
+      hydro: auraEngine.hasElementalAura("hydro"),
+      electro: auraEngine.hasElementalAura("electro"),
+      cryo: auraEngine.hasElementalAura("cryo"),
+      dendro: auraEngine.hasElementalAura("dendro"),
+      anemo: auraEngine.hasElementalAura("anemo"),
+      geo: auraEngine.hasElementalAura("geo"),
+      physical: false,
+    } as Record<ElementType, boolean>;
+
+    const isNaviaA1GeoInfused = Boolean(
+      naviaState &&
+        slotIdx === naviaState.slotIndex &&
+        (sh.hit.category === "normal" ||
+          sh.hit.category === "charged" ||
+          sh.hit.category === "plunge") &&
+        sh.time <= naviaState.a1InfusionEndAt + 1e-6,
+    );
     const auraRes = auraEngine.applyElement({
       time: sh.time,
       slotIndex: slotIdx,
-      element: sh.hit.element,
-      gauge: sh.hit.gauge,
+      element: isNaviaA1GeoInfused ? "geo" : sh.hit.element,
+      gauge: isNaviaA1GeoInfused ? Math.max(1, sh.hit.gauge) : sh.hit.gauge,
       icdGroup: sh.hit.icdGroup,
     });
 
-    // 翠緑の影4セット: 拡散発動で対象元素耐性-40% (10秒, 感電共存時は水・雷の二重拡散対応)
+    const realActiveSlot = getActiveSlotAt(sh.time);
+    const isLunarChargedHit = Boolean(
+      sh.hit.lunarType === "charged" ||
+        auraRes.reaction === "lunarCharged" ||
+        auraRes.transformative === "lunarCharged",
+    );
+    const isLunarBloomHit = Boolean(
+      sh.hit.lunarType === "bloom" ||
+        auraRes.reaction === "lunarBloom" ||
+        auraRes.transformative === "lunarBloom",
+    );
+    const isLunarCrystallizeHit = Boolean(
+      sh.hit.lunarType === "crystallize" ||
+        auraRes.reaction === "lunarCrystallize",
+    );
+    const isStellarSwirlHit = Boolean(
+      sh.hit.stellarType === "swirl" || auraRes.stellarSwirlTriggered,
+    );
+    const isStellarConductHit = Boolean(
+      sh.hit.stellarType === "conduct" || auraRes.stellarConductTriggered,
+    );
     if (
+      auraRes.transformative === "superconduct" ||
+      auraRes.reaction === "superconduct"
+    ) {
+      lastSuperconductAt = sh.time;
+    }
+    if (isStellarConductHit) {
+      lastStellarConductAt = sh.time;
+    }
+    // ヌヴィレット A1「古海継嗣の権威」: 水関連反応発生で各反応種ごとに30s層を付与
+    if (neuvState) {
+      const r = auraRes.reaction;
+      const tr = auraRes.transformative;
+      if (r === "vaporize") neuvState.a1Ends.vaporize = sh.time + 30.0;
+      if (r === "freeze" || tr === "freeze") neuvState.a1Ends.freeze = sh.time + 30.0;
+      if (r === "electroCharged" || tr === "electroCharged") neuvState.a1Ends.electroCharged = sh.time + 30.0;
+      if (r === "bloom" || tr === "bloom") neuvState.a1Ends.bloom = sh.time + 30.0;
+      if (
+        (r === "swirl" || tr === "swirl") &&
+        (auraRes.swirlElement === "hydro" || auraRes.extraSwirlElement === "hydro")
+      ) {
+        neuvState.a1Ends.swirlHydro = sh.time + 30.0;
+      }
+      if (
+        (r === "crystallize" || tr === "crystallize") &&
+        (auraRes.consumedAura === "hydro" ||
+          auraRes.swirlElement === "hydro" ||
+          auraRes.extraSwirlElement === "hydro" ||
+          sh.hit.element === "hydro")
+      ) {
+        neuvState.a1Ends.crystallizeHydro = sh.time + 30.0;
+      }
+      if (isLunarChargedHit) neuvState.a1Ends.lunarCharged = sh.time + 30.0;
+      if (isLunarBloomHit) neuvState.a1Ends.lunarBloom = sh.time + 30.0;
+      if (isLunarCrystallizeHit) neuvState.a1Ends.lunarCrystallize = sh.time + 30.0;
+    }
+    // スカーク A1「虚境の裂け目」(凍結/超電導/氷拡散/氷結晶/星電導/星拡散で2.5s毎1個、最大3個) & A4「死河の渡り」(味方水/氷命中20s)
+    if (skirkState) {
+      const r = auraRes.reaction;
+      const tr = auraRes.transformative;
+      const isCryoReaction =
+        r === "freeze" ||
+        tr === "freeze" ||
+        r === "superconduct" ||
+        tr === "superconduct" ||
+        isStellarConductHit ||
+        isStellarSwirlHit ||
+        ((r === "swirl" || tr === "swirl") &&
+          (auraRes.swirlElement === "cryo" || auraRes.extraSwirlElement === "cryo")) ||
+        ((r === "crystallize" || tr === "crystallize") &&
+          (auraRes.consumedAura === "cryo" || auraRes.swirlElement === "cryo"));
+      if (isCryoReaction && sh.time - skirkState.lastRiftGenAt >= 2.5 - 1e-6) {
+        skirkState.lastRiftGenAt = sh.time;
+        skirkState.voidRifts = skirkState.voidRifts.filter((exp) => exp >= sh.time - 1e-6);
+        if (skirkState.voidRifts.length >= 3) {
+          skirkState.voidRifts.shift();
+        }
+        skirkState.voidRifts.push(sh.time + 17.5);
+      }
+      // A4: スカーク以外の水・氷キャラが自身の元素ダメを命中させると20s間1層
+      if (
+        slotIdx !== skirkState.slotIndex &&
+        (char.element === "hydro" || char.element === "cryo") &&
+        sh.hit.element === char.element
+      ) {
+        skirkState.a4CharEnds[slotIdx] = sh.time + 20.0;
+      }
+    }
+    // 雷電将軍 願力(0〜60層): 味方の元素爆発発動で energyCost × 0.2 (C1: 雷×1.8 / 他×1.2)
+    if (
+      raidenState &&
+      slotIdx !== raidenState.slotIndex &&
+      sh.hit.category === "burst" &&
+      sh.time - raidenState.lastAllyBurstAt[slotIdx] >= 4.0
+    ) {
+      raidenState.lastAllyBurstAt[slotIdx] = sh.time;
+      const rc = slots[raidenState.slotIndex].constellation;
+      const c1Mult = rc >= 1 ? (char.element === "electro" ? 1.8 : 1.2) : 1.0;
+      const gain = char.energyCost * 0.2 * c1Mult;
+      raidenState.resolve = Math.min(60, raidenState.resolve + gain);
+    }
+    // クロリンデ A1(雷関連反応3層・15s)
+    if (clorindeState) {
+      const r = auraRes.reaction;
+      const tr = auraRes.transformative;
+      const isElectroReact =
+        r === "electroCharged" ||
+        tr === "electroCharged" ||
+        r === "overload" ||
+        tr === "overload" ||
+        r === "superconduct" ||
+        tr === "superconduct" ||
+        r === "quicken" ||
+        r === "aggravate" ||
+        isLunarChargedHit ||
+        isStellarConductHit ||
+        ((r === "swirl" || tr === "swirl") &&
+          (auraRes.swirlElement === "electro" || auraRes.extraSwirlElement === "electro")) ||
+        ((r === "crystallize" || tr === "crystallize") &&
+          (auraRes.consumedAura === "electro" || auraRes.swirlElement === "electro"));
+      if (isElectroReact) {
+        clorindeState.a1Ends = clorindeState.a1Ends.filter((e) => e >= sh.time - 1e-6);
+        if (clorindeState.a1Ends.length >= 3) clorindeState.a1Ends.shift();
+        clorindeState.a1Ends.push(sh.time + 15.0);
+      }
+    }
+    // ムアラニ A4: 夜魂バースト間隔で層獲得(最大3層)
+    if (mualaniState && sh.time >= mualaniState.nextNightsoulBurstAt - 1e-6) {
+      const natlanCnt = chars.filter((c) => isNatlanCharId(c.id)).length;
+      const nbInterval = natlanCnt >= 3 ? 9 : natlanCnt === 2 ? 12 : 18;
+      mualaniState.a4Stacks = Math.min(3, mualaniState.a4Stacks + 1);
+      mualaniState.nextNightsoulBurstAt = sh.time + nbInterval;
+    }
+    // マーヴィカ 戦意 (Fighting Spirit) 動的蓄積（味方通常命中+1.5/0.1s ICD & ナタキャラ夜魂値消費）
+    if (mavuikaState) {
+      // 1) 味方(自身含む)の通常攻撃命中: +1.5 (0.1s ICD)
+      if (
+        sh.hit.category === "normal" &&
+        sh.time - mavuikaState.lastNaGainAt >= 0.1 - 1e-6
+      ) {
+        mavuikaState.lastNaGainAt = sh.time;
+        gainMavuikaSpirit(1.5);
+      }
+      // 2) ナタキャラの夜魂消費による戦意獲得
+      if (isNatlanCharId(char.id)) {
+        if (slotIdx === mavuikaState.slotIndex) {
+          // マーヴィカ自身の焚曜の輪追撃 (2s毎に約11.5夜魂消費, 合計80)
+          if (sh.hit.label === "焚曜の輪 追撃" && sh.time > mavuikaState.burstEndAt) {
+            gainMavuikaSpirit(11.5);
+          } else if (sh.hit.label === "焚曜の輪 初撃") {
+            gainMavuikaSpirit(10);
+          }
+        } else if (
+          sh.hit.category === "skill" ||
+          sh.hit.category === "burst" ||
+          sh.hit.category === "charged" ||
+          sh.hit.category === "plunge"
+        ) {
+          // 味方ナタキャラのスキル/爆発/主力攻撃による夜魂消費（キャラ別実値近似）
+          const lastT = mavuikaState.lastNsSlotAt[slotIdx] ?? -99;
+          if (sh.time - lastT >= 1.5 - 1e-6) {
+            mavuikaState.lastNsSlotAt[slotIdx] = sh.time;
+            const nsAmt =
+              char.id === "xilonen"
+                ? 45 // E+N2で90消費(2回分)
+                : char.id === "citlali"
+                  ? 24 // E/Qで継続消費
+                  : char.id === "mualani" ||
+                      char.id === "kinich" ||
+                      char.id === "chasca" ||
+                      char.id === "varesa"
+                    ? 25
+                    : 20;
+            gainMavuikaSpirit(nsAmt);
+          }
+        }
+      }
+    }
+    // コロンビーナ E展開＆月反応による重力値蓄積トリガー (columbina/skill.go L55-97)
+    if (columbinaState) {
+      if (
+        slotIdx === columbinaState.slotIndex &&
+        sh.hit.label === "引力初撃"
+      ) {
+        const wasActive = sh.time <= columbinaState.skillEndAt + 1e-6;
+        if (!wasActive) {
+          columbinaState.gravity.charged = 0;
+          columbinaState.gravity.bloom = 0;
+          columbinaState.gravity.crystallize = 0;
+        }
+        columbinaState.skillEndAt = sh.time + 25.0;
+        // C1: E発動時に重力干渉を即時1回追加発動（重力値消費なし）
+        if (slots[columbinaState.slotIndex].constellation >= 1) {
+          fireColumbinaGravityInterference(sh.time, false);
+        }
+      }
+      if (sh.time <= columbinaState.skillEndAt + 1e-6) {
+        let detectedLunar: ColumbinaLunarType | null = null;
+        if (isLunarCrystallizeHit) detectedLunar = "crystallize";
+        else if (isLunarBloomHit) detectedLunar = "bloom";
+        else if (isLunarChargedHit) detectedLunar = "charged";
+        else if (
+          auraRes.reaction === "electroCharged" ||
+          auraRes.transformative === "electroCharged"
+        ) {
+          detectedLunar = "charged";
+        } else if (
+          auraRes.reaction === "bloom" ||
+          auraRes.transformative === "bloom"
+        ) {
+          detectedLunar = "bloom";
+        } else if (
+          auraRes.reaction === "crystallize" ||
+          auraRes.transformative === "crystallize"
+        ) {
+          detectedLunar = "crystallize";
+        }
+        if (detectedLunar) {
+          columbinaState.lastReaction = detectedLunar;
+          columbinaState.gravityExpiryAt = Math.max(
+            columbinaState.gravityExpiryAt,
+            sh.time + 2.0,
+          );
+        }
+      }
+    }
+    // 草露 (Verdant Dew) の月開花蓄積＆ネフェル影舞モード・幻影重撃の動的展開
+    if (dewState) {
+      // 月開花（または開花）発生で草露生成タイマーを +2.48s (149F) 延長
+      const isBloomTrigger =
+        auraRes.reaction === "bloom" ||
+        auraRes.reaction === "lunarBloom" ||
+        auraRes.transformative === "bloom" ||
+        auraRes.transformative === "lunarBloom";
+      if (isBloomTrigger) {
+        dewState.genExpiryAt = Math.max(dewState.genExpiryAt, sh.time + 2.48);
+        // コロンビーナA4: 月開花で月嶺露(上限3)を補助蓄積 (2.5s CD)
+        if (
+          hasColumbinaInParty &&
+          dewState.moonridgeDew < 3 &&
+          sh.time - dewState.lastMoonridgeAt >= 2.5 - 1e-6
+        ) {
+          dewState.lastMoonridgeAt = sh.time;
+          dewState.moonridgeDew += 1;
+        }
+      }
+      // ネフェルE: 影の舞状態(9秒・幻の戯最大3回)を起動 & C2で即時偽りの帳+2層
+      if (
+        dewState.neferSlotIndex === slotIdx &&
+        sh.hit.label === "スキル展開"
+      ) {
+        dewState.shadowDanceEndAt = sh.time + 9.0;
+        dewState.shadowDanceCharges = 3;
+        if (slots[slotIdx].constellation >= 2) {
+          dewState.veilStacks = Math.min(5, dewState.veilStacks + 2);
+        }
+      }
+    }
+    // ナヴィア 裂晶の欠片（0〜6層）蓄積ロジック（結晶反応 / 月結晶1s ICD / Q砲撃2.4s ICD）
+    if (naviaState) {
+      if (
+        auraRes.reaction === "crystallize" ||
+        auraRes.transformative === "crystallize"
+      ) {
+        naviaState.shrapnel = Math.min(6, naviaState.shrapnel + 1);
+      } else if (
+        isLunarCrystallizeHit &&
+        sh.time - naviaState.lastLunarCrystGainAt >= 1.0 - 1e-6
+      ) {
+        naviaState.lastLunarCrystGainAt = sh.time;
+        naviaState.shrapnel = Math.min(6, naviaState.shrapnel + 1);
+      }
+      if (
+        slotIdx === naviaState.slotIndex &&
+        sh.hit.category === "burst" &&
+        sh.time - naviaState.lastBurstGainAt >= 2.4 - 1e-6
+      ) {
+        naviaState.lastBurstGainAt = sh.time;
+        naviaState.shrapnel = Math.min(6, naviaState.shrapnel + 1);
+      }
+    }
+    // ミティヤ プリズム獲得＆動的勾配爆破の連鎖発射（mitya/skill.go & prism.go & charge.go & burst.go & cons.go）
+    if (mityaState) {
+      // 0) ミティヤ 短押しE（サブアタモード） / 長押しhE（即アタッカーモード＋プリズム+1）
+      if (slotIdx === mityaState.slotIndex) {
+        if (sh.hit.label === "スキル短押し") {
+          mityaState.skillState = "press";
+          mityaState.skillEndAt = sh.time + 25.0;
+          if (slots[slotIdx].constellation >= 1) {
+            addMityaPrismsDirect(sh.time, 1);
+          }
+        } else if (sh.hit.label === "スキル長押し") {
+          mityaState.skillState = "hold";
+          mityaState.skillEndAt = sh.time + 25.0;
+          // skill.go L123: 長押しEでプリズム+1（C1はさらに+1）
+          addMityaPrismsDirect(
+            sh.time,
+            1 + (slots[slotIdx].constellation >= 1 ? 1 : 0),
+          );
+        }
+      }
+      // 1) チーム星電導発生: 未稼働なら即時+1＆1.5sタイマー開始、稼働中なら終了時刻を延長 (基礎3s / アタッカーモード+A1で6s)
+      if (auraRes.stellarConductTriggered) {
+        if (
+          mityaState.prismGainUntil < sh.time - 1e-6 ||
+          mityaState.nextPrismGainAt === Infinity
+        ) {
+          addMityaPrismsDirect(sh.time, 1);
+          mityaState.nextPrismGainAt = sh.time + 1.5;
+        }
+        const gainSpan = getMityaSkillState(sh.time) === "hold" ? 6.0 : 3.0;
+        mityaState.prismGainUntil = Math.max(mityaState.prismGainUntil, sh.time + gainSpan);
+      }
+      // 2) ミティヤ元素爆発命中: プリズム+3個獲得 (burst.go L49)
+      if (slotIdx === mityaState.slotIndex && sh.hit.category === "burst") {
+        addMityaPrismsDirect(sh.time, 3);
+      }
+      // 4) ミティヤ重撃初撃: アタッカーモード(hold)時のみ所持プリズムに応じて勾配爆破を連鎖予約
+      if (
+        slotIdx === mityaState.slotIndex &&
+        sh.hit.label === "特殊重撃初撃" &&
+        getMityaSkillState(sh.time) === "hold"
+      ) {
+        mityaState.caSeq += 1;
+        scheduleNextMityaShard(sh, mityaState.caSeq, 1);
+      }
+      // 5) 勾配爆破発射時: プリズム1個消費し、残っていれば（重撃中の1.5s獲得分含む）次弾を自動予約
+      if (sh.mityaShardMeta) {
+        mityaState.prisms = Math.max(0, mityaState.prisms - 1);
+        if (!sh.mityaShardMeta.isLast && mityaState.prisms > 0) {
+          scheduleNextMityaShard(
+            sh,
+            sh.mityaShardMeta.caId,
+            sh.mityaShardMeta.shotIndex + 1,
+          );
+        }
+      }
+    }
+    if (auraRes.reaction === "freeze") {
+      lastFreezeAt = sh.time;
+    }
+    const isFrozenNow =
+      auraRes.reaction === "freeze" ||
+      (sh.time - lastFreezeAt <= 3.5 &&
+        (preHitHasAura.cryo || auraEngine.hasElementalAura("cryo")));
+    const hasSuperconductOrStellarConductNow =
+      sh.time - lastSuperconductAt <= 12.0 ||
+      sh.time - lastStellarConductAt <= 12.0;
+
+    // 結晶反応シールド & 月結晶の月籠(Moondrift)設置物を実座標へ生成
+    if (auraRes.reaction === "crystallize") {
+      const em = stats.em;
+      const emMult = 1 + (4.44 * em) / (em + 1400);
+      combatEngine.addShield(sh.time, 1851 * emMult, 15, "結晶シールド");
+    }
+    if (isLunarCrystallizeHit) {
+      combatEngine.spawnConstruct("moondrift", combatEngine.enemyPos, sh.time, 15, "月籠");
+    }
+
+    // 1.4 パーティ全体ヒット・反応通知フック（山の王の長牙のチーム燃焼/烈開花、裁断のチーム結晶/月結晶、夜を紡ぐ天鏡のチーム月開花、旋流の讃美歌の凍結/星拡散等）
+    for (let wSlot = 0; wSlot < slots.length; wSlot++) {
+      const wDef = weapons[wSlot];
+      if (!wDef.onPartyHit) continue;
+      wDef.onPartyHit({
+        time: sh.time,
+        ownerSlot: wSlot,
+        actorSlot: slotIdx,
+        activeSlot: realActiveSlot,
+        refinement: slots[wSlot].refinement,
+        ownerChar: chars[wSlot],
+        actorChar: char,
+        hit: sh.hit,
+        reaction: auraRes.reaction,
+        transformative: auraRes.transformative,
+        isLunarCrystallize: isLunarCrystallizeHit,
+        isLunarBloom: isLunarBloomHit,
+        isLunarCharged: isLunarChargedHit,
+        isStellarSwirl: isStellarSwirlHit,
+        state: weaponHitStates[wSlot],
+        playerPos: combatEngine.playerPos,
+        enemyPos: combatEngine.enemyPos,
+        distanceToEnemy: combatEngine.distanceToEnemy,
+        enemyHpPct: combatEngine.getEnemyHpPct(),
+        hasConstructWithin: (kind, maxDist) =>
+          combatEngine.hasConstructWithin(kind, maxDist, sh.time),
+        spawnConstruct: (kind, pos, duration, label) =>
+          combatEngine.spawnConstruct(kind, pos, sh.time, duration, label),
+        addDynamicBuff: (b) => {
+          dynamicRuntimeBuffs.push({
+            id: `wpn-dyn:${wSlot}:${b.id}:${b.start.toFixed(2)}`,
+            sourceSlot: wSlot,
+            target: b.target,
+            start: b.start,
+            end: b.start + b.duration,
+            spec: {
+              id: `wpn-dyn:${b.id}`,
+              label: b.label,
+              target: b.target,
+              startOffset: 0,
+              duration: b.duration,
+              stats: b.stats,
+              dynamic: b.dynamic,
+            },
+          });
+        },
+      });
+    }
+
+    // 1.4b 聖遺物パーティ全体ヒット・反応通知フック（天穹の顕現せし夜の出場中月反応トリガー等）
+    for (let aSlot = 0; aSlot < slots.length; aSlot++) {
+      const aDef = artifacts[aSlot];
+      if (!aDef.onPartyHit) continue;
+      const aFlags = slotPartyFlags[aSlot];
+      aDef.onPartyHit({
+        time: sh.time,
+        ownerSlot: aSlot,
+        actorSlot: slotIdx,
+        activeSlot: realActiveSlot,
+        isOwnerOnField: realActiveSlot === aSlot,
+        ownerChar: chars[aSlot],
+        actorChar: char,
+        hit: sh.hit,
+        reaction: auraRes.reaction,
+        transformative: auraRes.transformative,
+        isLunarCrystallize: isLunarCrystallizeHit,
+        isLunarBloom: isLunarBloomHit,
+        isLunarCharged: isLunarChargedHit,
+        isStellarSwirl: isStellarSwirlHit,
+        moonsignCount: aFlags.moonsignCount,
+        hasHexerei: aFlags.hasHexerei,
+        isHexereiChar: HEXEREI_CHAR_IDS.has(chars[aSlot].id),
+        state: artifactHitStates[aSlot],
+        playerPos: combatEngine.playerPos,
+        enemyPos: combatEngine.enemyPos,
+        distanceToEnemy: combatEngine.distanceToEnemy,
+        enemyHpPct: combatEngine.getEnemyHpPct(),
+        hasConstructWithin: (kind, maxDist) =>
+          combatEngine.hasConstructWithin(kind, maxDist, sh.time),
+        spawnConstruct: (kind, pos, duration, label) =>
+          combatEngine.spawnConstruct(kind, pos, sh.time, duration, label),
+        addDynamicBuff: (b) => {
+          const specId = b.target === "party" ? `art4:${b.id}` : `art4-self:${b.id}`;
+          dynamicRuntimeBuffs.push({
+            id: `art4-dyn:${aSlot}:${b.id}:${b.start.toFixed(2)}`,
+            sourceSlot: aSlot,
+            target: b.target,
+            start: b.start,
+            end: b.start + b.duration,
+            spec: {
+              id: specId,
+              label: b.label,
+              target: b.target,
+              startOffset: 0,
+              duration: b.duration,
+              stats: b.stats,
+              dynamic: b.dynamic,
+            },
+          });
+        },
+      });
+    }
+
+    // 1.5 武器ヒット時条件判定フック（匣中龍吟・霧切・狼牙・岩峰・聖顕・原木刀・導炎・新たなる枝・白銀の湖・黒蝕・蒼耀・天空の刃・星鋒等）
+    let weaponHitBonus: Partial<StatBlock> | undefined;
+    let weaponProcHit: Omit<HitSpec, "offset"> | undefined;
+    const hitWeapon = weapons[slotIdx];
+    if (hitWeapon.onHit) {
+      const flags = slotPartyFlags[slotIdx];
+      const bTimes = burstTimesBySlot[slotIdx];
+      let sinceLastBurst = Infinity;
+      for (let bi = bTimes.length - 1; bi >= 0; bi--) {
+        if (bTimes[bi] <= sh.time + 0.001) {
+          sinceLastBurst = sh.time - bTimes[bi];
+          break;
+        }
+      }
+      const isEnergyZero = char.energyCost === 0 || sinceLastBurst <= 4.0;
+      const isEnergyBelowMax = char.energyCost > 0 && sinceLastBurst < 12.0;
+      const isStellarConductEvent = Boolean(
+        sh.hit.stellarType === "conduct" || auraRes.stellarConductTriggered,
+      );
+      const isStellarSwirlEvent = Boolean(
+        sh.hit.stellarType === "swirl" || auraRes.stellarSwirlTriggered,
+      );
+      const isStellarEvent = isStellarConductEvent || isStellarSwirlEvent;
+      const isLunarChargedEvent = isLunarChargedHit;
+      const isLunarBloomEvent = isLunarBloomHit;
+      const isLunarEvent = isLunarChargedHit || isLunarBloomHit || isLunarCrystallizeHit;
+      const isBurning = auraRes.reaction === "burning" || auraEngine.isBurningActive();
+      const stayInfo = getStayInfoAt(slotIdx, sh.time);
+      const wRes = hitWeapon.onHit({
+        time: sh.time,
+        slotIndex: slotIdx,
+        activeSlot: realActiveSlot,
+        isOnField: realActiveSlot === slotIdx,
+        refinement: slots[slotIdx].refinement,
+        char,
+        slot: slots[slotIdx],
+        hit: sh.hit,
+        stats,
+        hasAura: (el) => preHitHasAura[el] || auraEngine.hasElementalAura(el),
+        reaction: auraRes.reaction ?? auraRes.transformative,
+        isStellarEvent,
+        isStellarConductEvent,
+        isStellarSwirlEvent,
+        isLunarChargedEvent,
+        isLunarBloomEvent,
+        isLunarEvent,
+        isBurning,
+        isEnergyBelowMax,
+        isEnergyZero,
+        onFieldSeconds: getOnFieldSecondsAt(slotIdx, sh.time),
+        currentStaySeconds: stayInfo.currentStaySeconds,
+        lastOffFieldSeconds: stayInfo.lastOffFieldSeconds,
+        partyChars: chars,
+        partyElements,
+        hasStellar,
+        hasHexerei: flags.hasHexerei,
+        hasHealer: flags.hasHealer,
+        hasHpChange: flags.hasHpChange,
+        hasBondOfLife: flags.hasBondOfLife,
+        hasSelfShield: flags.hasSelfShield,
+        isLowHp: flags.isLowHp,
+        moonsignCount: flags.moonsignCount,
+        hasNightsoul: isNatlanCharId(char.id),
+        rotationMode: settings.rotationMode,
+        state: weaponHitStates[slotIdx],
+        playerPos: combatEngine.playerPos,
+        enemyPos: combatEngine.enemyPos,
+        distanceToEnemy: combatEngine.distanceToEnemy,
+        arrowFlightSec: calcArrowFlightSec(combatEngine.distanceToEnemy, sh.hit.category, char.id),
+        enemyHpPct: combatEngine.getEnemyHpPct(),
+        charHpPct: combatEngine.getCharHpPct(slotIdx),
+        hasActiveShield: combatEngine.hasActiveShield(sh.time),
+        damageTakenCount: combatEngine.getDamageTakenCount(slotIdx),
+        lastDamageTakenAt: combatEngine.getLastDamageTakenAt(slotIdx),
+        lastHpChangeAt: combatEngine.getLastPartyHpChangeAt(),
+        hasConstructWithin: (kind, maxDist) =>
+          combatEngine.hasConstructWithin(kind, maxDist, sh.time),
+        spawnConstruct: (kind, pos, duration, label) =>
+          combatEngine.spawnConstruct(kind, pos, sh.time, duration, label),
+        addDynamicBuff: (b) => {
+          dynamicRuntimeBuffs.push({
+            id: `wpn-dyn:${slotIdx}:${b.id}:${b.start.toFixed(2)}`,
+            sourceSlot: slotIdx,
+            target: b.target,
+            start: b.start,
+            end: b.start + b.duration,
+            spec: {
+              id: `wpn-dyn:${b.id}`,
+              label: b.label,
+              target: b.target,
+              startOffset: 0,
+              duration: b.duration,
+              stats: b.stats,
+              dynamic: b.dynamic,
+            },
+          });
+        },
+        addFlatEnergy: () => {
+          // Pass 2 事前エネルギー集計で反映済み
+        },
+      });
+      if (wRes?.bonusStats) weaponHitBonus = wRes.bonusStats;
+      if (wRes?.procHit) weaponProcHit = wRes.procHit;
+    }
+
+    // 1.6 聖遺物ヒット時条件判定フック（黄金の劇団・暁の星と月の歌・氷風・影に沈む幻・歴史の遺物・深廊の終曲・風立ちの日・紅血の証・炉炎溶錬・翠緑・深林・千岩・磐岩・絵巻・月を紡ぐ夜の歌等）
+    let artifactHitBonus: Partial<StatBlock> | undefined;
+    const hitArtifact = artifacts[slotIdx];
+    if (hitArtifact.onHit) {
+      const flags = slotPartyFlags[slotIdx];
+      const bTimes = burstTimesBySlot[slotIdx];
+      let sinceLastBurst = Infinity;
+      for (let bi = bTimes.length - 1; bi >= 0; bi--) {
+        if (bTimes[bi] <= sh.time + 0.001) {
+          sinceLastBurst = sh.time - bTimes[bi];
+          break;
+        }
+      }
+      const isEnergyZero = char.energyCost === 0 || sinceLastBurst <= 4.0;
+      const isEnergyBelowMax = char.energyCost > 0 && sinceLastBurst < 12.0;
+      const isStellarConductEvent = isStellarConductHit;
+      const isStellarSwirlEvent = isStellarSwirlHit;
+      const isStellarEvent = isStellarConductEvent || isStellarSwirlEvent;
+      const isLunarChargedEvent = isLunarChargedHit;
+      const isLunarBloomEvent = isLunarBloomHit;
+      const isLunarEvent = isLunarChargedHit || isLunarBloomHit || isLunarCrystallizeHit;
+      const isBurning = auraRes.reaction === "burning" || auraEngine.isBurningActive();
+      const stayInfo = getStayInfoAt(slotIdx, sh.time);
+      const aRes = hitArtifact.onHit({
+        time: sh.time,
+        slotIndex: slotIdx,
+        activeSlot: realActiveSlot,
+        isOnField: realActiveSlot === slotIdx,
+        char,
+        activeChar: chars[realActiveSlot] ?? char,
+        slot: slots[slotIdx],
+        weaponType: char.weaponType,
+        hit: sh.hit,
+        stats,
+        hasAura: (el) => preHitHasAura[el] || auraEngine.hasElementalAura(el),
+        hasPreAura: (el) => Boolean(preHitHasAura[el]),
+        reaction: auraRes.reaction ?? auraRes.transformative,
+        transformative: auraRes.transformative,
+        swirlElement: auraRes.swirlElement,
+        extraSwirlElement: auraRes.extraSwirlElement,
+        isFrozen: isFrozenNow,
+        hasSuperconductOrStellarConduct: hasSuperconductOrStellarConductNow,
+        isStellarEvent,
+        isStellarConductEvent,
+        isStellarSwirlEvent,
+        isLunarChargedEvent,
+        isLunarBloomEvent,
+        isLunarEvent,
+        isBurning,
+        isEnergyBelowMax,
+        isEnergyZero,
+        onFieldSeconds: getOnFieldSecondsAt(slotIdx, sh.time),
+        currentStaySeconds: stayInfo.currentStaySeconds,
+        lastOffFieldSeconds: stayInfo.lastOffFieldSeconds,
+        partyChars: chars,
+        partyElements,
+        hasStellar,
+        hasHexerei: flags.hasHexerei,
+        isHexereiChar: HEXEREI_CHAR_IDS.has(char.id),
+        hasHealer: flags.hasHealer,
+        hasHpChange: flags.hasHpChange,
+        hasBondOfLife: flags.hasBondOfLife,
+        hasSelfShield: flags.hasSelfShield,
+        isLowHp: flags.isLowHp,
+        moonsignCount: flags.moonsignCount,
+        hasNightsoul: isNatlanCharId(char.id),
+        rotationMode: settings.rotationMode,
+        state: artifactHitStates[slotIdx],
+        actionState: artifactActionStates[slotIdx],
+        playerPos: combatEngine.playerPos,
+        enemyPos: combatEngine.enemyPos,
+        distanceToEnemy: combatEngine.distanceToEnemy,
+        arrowFlightSec: calcArrowFlightSec(combatEngine.distanceToEnemy, sh.hit.category, char.id),
+        enemyHpPct: combatEngine.getEnemyHpPct(),
+        charHpPct: combatEngine.getCharHpPct(slotIdx),
+        hasActiveShield: combatEngine.hasActiveShield(sh.time),
+        damageTakenCount: combatEngine.getDamageTakenCount(slotIdx),
+        lastDamageTakenAt: combatEngine.getLastDamageTakenAt(slotIdx),
+        lastHpChangeAt: combatEngine.getLastPartyHpChangeAt(),
+        hasConstructWithin: (kind, maxDist) =>
+          combatEngine.hasConstructWithin(kind, maxDist, sh.time),
+        spawnConstruct: (kind, pos, duration, label) =>
+          combatEngine.spawnConstruct(kind, pos, sh.time, duration, label),
+        addDynamicBuff: (b) => {
+          const specId = b.target === "party" ? `art4:${b.id}` : `art4-self:${b.id}`;
+          dynamicRuntimeBuffs.push({
+            id: `art4-dyn:${slotIdx}:${b.id}:${b.start.toFixed(2)}`,
+            sourceSlot: slotIdx,
+            target: b.target,
+            start: b.start,
+            end: b.start + b.duration,
+            spec: {
+              id: specId,
+              label: b.label,
+              target: b.target,
+              startOffset: 0,
+              duration: b.duration,
+              stats: b.stats,
+              dynamic: b.dynamic,
+            },
+          });
+        },
+        addFlatEnergy: () => {
+          // Pass 1/2 事前エネルギー集計で反映済み
+        },
+      });
+      if (aRes?.bonusStats) artifactHitBonus = aRes.bonusStats;
+    }
+
+    // 翠緑の影4セット（後方互換フォールバック: onHit 未定義時のみ）
+    if (
+      !hitArtifact.onHit &&
       auraRes.swirlElement &&
       artifacts[slotIdx].id === "viridescentvenerer"
     ) {
@@ -1181,8 +3228,962 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     }
 
     // 3. ヒットダメージ計算
-    // 八重神子 レベレーション: 殺生櫻の強化ヒット (+0.8*ATK 実数加算, 2.5s毎)
+    if (weaponHitBonus) {
+      mergeStatBlock(activeBuff, weaponHitBonus);
+    }
+    if (artifactHitBonus) {
+      mergeStatBlock(activeBuff, artifactHitBonus);
+    }
+    // ミティヤA1 (asc.go L26): 短押し(サブアタ)モード中、所持プリズム×30の熟知をチーム全員へ付与
+    if (
+      mityaState &&
+      getMityaSkillState(sh.time) === "press" &&
+      mityaState.prisms > 0
+    ) {
+      activeBuff.em += mityaState.prisms * 30;
+    }
+    // ミティヤ重撃: アタッカーモード(hold)でない場合は通常重撃倍率(232.7% ATK)
     let effectiveHit = sh.hit;
+    if (
+      mityaState &&
+      slotIdx === mityaState.slotIndex &&
+      sh.hit.label === "特殊重撃初撃" &&
+      getMityaSkillState(sh.time) !== "hold"
+    ) {
+      effectiveHit = {
+        ...sh.hit,
+        label: "通常重撃",
+        multiplier: 2.32696,
+      };
+    }
+    // ナヴィア 動的「裂晶の欠片」消費（E倍率・弾数・超過ダメバフ・C2/C6）＆A1岩付与(4秒)
+    if (naviaState && slotIdx === naviaState.slotIndex) {
+      if (sh.hit.label === "セレモニアル・クリスタルショット") {
+        const consumed = naviaState.shrapnel;
+        const shots = 5 + Math.min(consumed, 3) * 2;
+        const shotMult = NAVIA_SHOT_MULT[shots] ?? 1.2;
+        const excess = Math.max(0, consumed - 3);
+        const cons = slots[slotIdx].constellation;
+        const dmgBonusPct = excess * 15;
+        const c2Cr = cons >= 2 ? Math.min(consumed, 3) * 12 : 0;
+        const c6Cd = cons >= 6 ? excess * 45 : 0;
+        if (dmgBonusPct > 0) {
+          activeBuff.dmgBonus.skill = (activeBuff.dmgBonus.skill ?? 0) + dmgBonusPct;
+        }
+        if (c2Cr > 0) {
+          activeBuff.cr += c2Cr;
+        }
+        if (c6Cd > 0) {
+          activeBuff.cd += c6Cd;
+        }
+        effectiveHit = {
+          ...sh.hit,
+          label: `クリスタルショット (${consumed}層/${shots}発)`,
+          multiplier: sh.hit.multiplier * shotMult,
+        };
+        // A1: スキル後4秒間 岩元素付与＆通常/重撃/落下ダメ+40%
+        naviaState.a1InfusionEndAt = sh.time + 4.0;
+        // 消費（6凸は3層超過分を返却、5凸以下は0）
+        naviaState.shrapnel = cons >= 6 ? Math.max(0, consumed - 3) : 0;
+      } else if (
+        (sh.hit.category === "normal" ||
+          sh.hit.category === "charged" ||
+          sh.hit.category === "plunge") &&
+        sh.time <= naviaState.a1InfusionEndAt + 1e-6
+      ) {
+        effectiveHit = {
+          ...sh.hit,
+          element: "geo",
+          gauge: sh.hit.gauge > 0 ? sh.hit.gauge : 1,
+        };
+        activeBuff.dmgBonus.normal = (activeBuff.dmgBonus.normal ?? 0) + 40;
+        activeBuff.dmgBonus.charged = (activeBuff.dmgBonus.charged ?? 0) + 40;
+        activeBuff.dmgBonus.plunge = (activeBuff.dmgBonus.plunge ?? 0) + 40;
+      }
+    }
+    // マーヴィカ A4(出場キャラへのリアルタイム減衰与ダメバフ) & 動的戦意によるQ/双駆輪CA/NA倍率加算
+    if (mavuikaState) {
+      // A4: 出場キャラに burstStacks * 0.2% (20sかけて線形減衰, C4は減衰なし＆+10%)
+      if (
+        realActiveSlot === slotIdx &&
+        !(slotIdx === mavuikaState.slotIndex && sh.hit.label.startsWith("墜陽斬")) &&
+        sh.time >= mavuikaState.a4StartAt - 1e-6 &&
+        sh.time <= mavuikaState.a4EndAt + 1e-6 &&
+        mavuikaState.burstStacks > 0
+      ) {
+        const isC4 = slots[mavuikaState.slotIndex].constellation >= 4;
+        const basePct = mavuikaState.burstStacks * 0.2 + (isC4 ? 10 : 0);
+        const elapsed = Math.max(0, sh.time - mavuikaState.a4StartAt);
+        const decayRatio = isC4 ? 1.0 : Math.max(0, (20 - Math.floor(elapsed)) / 20);
+        activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + basePct * decayRatio;
+      }
+
+      if (slotIdx === mavuikaState.slotIndex) {
+        if (sh.hit.label.startsWith("墜陽斬")) {
+          // 戦意を全消費して死生の炉(7s) & A4(20s)を起動
+          const consumed = Math.round(mavuikaState.fightingSpirit);
+          mavuikaState.burstStacks = consumed;
+          mavuikaState.fightingSpirit = 0;
+          mavuikaState.burstEndAt = sh.time + 7.0;
+          mavuikaState.a4StartAt = sh.time;
+          mavuikaState.a4EndAt = sh.time + 20.0;
+          // 本家 burst.go: 墜陽斬自身にもA4最大値が乗る
+          const isC4 = slots[slotIdx].constellation >= 4;
+          const a4Now = consumed * 0.2 + (isC4 ? 10 : 0);
+          activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + a4Now;
+          // 墜陽斬倍率: 基礎800.64% + 消費戦意 × 2.88%
+          effectiveHit = {
+            ...sh.hit,
+            label: `墜陽斬 (戦意${consumed})`,
+            multiplier: 8.0064 + consumed * 0.0288,
+          };
+        } else if (sh.time <= mavuikaState.burstEndAt + 1e-6) {
+          // 死生の炉(7s)中: 双駆輪・重撃/終撃に戦意×1.02%、通常/ダッシュに戦意×0.51%を加算
+          if (sh.hit.category === "charged") {
+            effectiveHit = {
+              ...sh.hit,
+              multiplier: sh.hit.multiplier + mavuikaState.burstStacks * 0.0102,
+            };
+          } else if (sh.hit.category === "normal") {
+            effectiveHit = {
+              ...sh.hit,
+              multiplier: sh.hit.multiplier + mavuikaState.burstStacks * 0.0051,
+            };
+          }
+        }
+      }
+    }
+    // アルレッキーノ 動的「命の契約 (0〜200%)」＆赤死の宴 (契約>=30%で炎付与＆通常倍率+契約%×238.04%(C1:+338.04%), 1ヒット毎7.5%消費)
+    if (arlecchinoState && slotIdx === arlecchinoState.slotIndex) {
+      const arleCons = slots[slotIdx].constellation;
+      const arleWeaponId = weapons[slotIdx].id;
+      const absorbDirective = (): { absorbed: boolean; isDue: boolean; gained: number } => {
+        if (
+          arlecchinoState.directiveAppliedAt >= 0 &&
+          sh.time >= arlecchinoState.directiveAppliedAt - 1e-6 &&
+          sh.time <= arlecchinoState.directiveExpiresAt + 1e-6
+        ) {
+          const isDue = arleCons >= 2 || sh.time - arlecchinoState.directiveAppliedAt >= 5.0 - 1e-6;
+          const gain = isDue ? 1.3 : 0.65;
+          arlecchinoState.bolRatio = Math.min(2.0, arlecchinoState.bolRatio + gain);
+          arlecchinoState.directiveAppliedAt = -99;
+          arlecchinoState.directiveExpiresAt = -99;
+          return { absorbed: true, isDue, gained: gain };
+        }
+        return { absorbed: false, isDue: false, gained: 0 };
+      };
+
+      if (sh.hit.category === "skill") {
+        // E命中: 血償の勅令を付与 (30s持続、5s経過またはC2で「結」に昇格)
+        arlecchinoState.directiveAppliedAt = sh.time;
+        arlecchinoState.directiveExpiresAt = sh.time + 30.0;
+      } else if (sh.hit.category === "charged") {
+        // 重撃: 血償の勅令を回収 (+65% / 結+130%) + 赤月のシルエット装備時は14s毎+25%
+        const abs = absorbDirective();
+        if (
+          arleWeaponId === "crimsonmoonssemblance" &&
+          sh.time >= arlecchinoState.weaponCaBolReadyAt - 1e-6
+        ) {
+          arlecchinoState.weaponCaBolReadyAt = sh.time + 14.0;
+          arlecchinoState.bolRatio = Math.min(2.0, arlecchinoState.bolRatio + 0.25);
+        }
+        let extraMult = 0;
+        let c2Tag = "";
+        if (abs.absorbed && abs.isDue && arleCons >= 2 && sh.time >= arlecchinoState.c2ReadyAt - 1e-6) {
+          arlecchinoState.c2ReadyAt = sh.time + 10.0;
+          extraMult = 9.0; // C2: 血償の勅令・結回収時に攻撃力900%炎範囲ダメージ
+          c2Tag = "+C2炎爆";
+        }
+        effectiveHit = {
+          ...sh.hit,
+          element: arlecchinoState.bolRatio >= 0.3 ? "pyro" : sh.hit.element,
+          multiplier: sh.hit.multiplier + extraMult,
+          label: `${sh.hit.label}${c2Tag} [契約${Math.round(arlecchinoState.bolRatio * 100)}%]`,
+        };
+      } else if (sh.hit.category === "normal") {
+        // 通常攻撃: 命の契約 >= 30% で赤死の宴 (炎元素付与 + 契約% × (238.04% + C1:100%))、ヒット後に現在契約の7.5%消費
+        if (arlecchinoState.bolRatio >= 0.3 - 1e-6) {
+          const bolNow = arlecchinoState.bolRatio;
+          const masquePerBol = 2.3804 + (arleCons >= 1 ? 1.0 : 0);
+          effectiveHit = {
+            ...sh.hit,
+            element: "pyro",
+            multiplier: sh.hit.multiplier + masquePerBol * bolNow,
+            label: `${sh.hit.label} [契約${Math.round(bolNow * 100)}%]`,
+          };
+          if (sh.time - arlecchinoState.lastConsumeAt >= 0.03 - 1e-6) {
+            arlecchinoState.lastConsumeAt = sh.time;
+            arlecchinoState.bolRatio = Math.max(0, arlecchinoState.bolRatio * (1 - 0.075));
+          }
+        } else {
+          // 契約30%未満: 炎付与解除 (物理通常)
+          effectiveHit = {
+            ...sh.hit,
+            element: "physical",
+            gauge: 0,
+            label: `${sh.hit.label} [契約${Math.round(arlecchinoState.bolRatio * 100)}%]`,
+          };
+        }
+      } else if (sh.hit.category === "burst") {
+        // Q: 勅令があれば回収 → C6時は契約%×700%加算 → 契約全消費(0%)
+        absorbDirective();
+        const bolBeforeQ = arlecchinoState.bolRatio;
+        const c6Mult = arleCons >= 6 ? 7.0 * bolBeforeQ : 0;
+        effectiveHit = {
+          ...sh.hit,
+          multiplier: sh.hit.multiplier + c6Mult,
+          label: `${sh.hit.label} [契約${Math.round(bolBeforeQ * 100)}%消費]`,
+        };
+        arlecchinoState.bolRatio = 0;
+      }
+    }
+    // フリーナ 動的「テンション」起動(Q)・チーム全員与ダメバフ・C2超過HP変換・サロンメンバーHP50%超人数倍率(1.0〜1.4x)
+    if (furinaState) {
+      const fc = slots[furinaState.slotIndex].constellation;
+      if (slotIdx === furinaState.slotIndex && sh.hit.category === "burst") {
+        // 本家 burst.go: Qヒット直前にテンション開始(C1は初期150pt、Q自身にも乗る)
+        furinaState.burstStartAt = sh.time;
+        furinaState.burstEndAt = sh.time + 18.2;
+        furinaState.fanfare = fc >= 1 ? 150 : 0;
+        effectiveHit = {
+          ...sh.hit,
+          label: `${sh.hit.label} [テンション${Math.round(furinaState.fanfare)}]`,
+        };
+      }
+      // 爆発継続中: チーム全員へテンション与ダメバフ (Lv10: 0.25%/pt, C3+: 0.31%/pt)
+      if (
+        sh.time >= furinaState.burstStartAt - 1e-6 &&
+        sh.time <= furinaState.burstEndAt + 1e-6
+      ) {
+        const effFanfare = Math.min(furinaState.fanfare, furinaState.maxQFanfare);
+        const dmgPerPt = fc >= 3 ? 0.31 : 0.25;
+        if (effFanfare > 0) {
+          activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + effFanfare * dmgPerPt;
+        }
+        // C2: 400超過分テンション×0.35% = フリーナHP上限最大+140%
+        if (slotIdx === furinaState.slotIndex && fc >= 2 && furinaState.fanfare > 400) {
+          const c2HpPct = Math.min(140, (furinaState.fanfare - 400) * 0.35);
+          activeBuff.hpPct += c2HpPct;
+        }
+      }
+      // サロンメンバー3体: HP50%超の味方人数に応じて 1.0 / 1.1 / 1.2 / 1.3 / 1.4倍
+      if (
+        slotIdx === furinaState.slotIndex &&
+        (sh.hit.label === "シュヴァルマラン" ||
+          sh.hit.label === "ウッシャー" ||
+          sh.hit.label === "クラバレッタ")
+      ) {
+        let above50 = 0;
+        for (let i = 0; i < slots.length; i++) {
+          if (combatEngine.getCharHpPct(i) > 50.01) above50++;
+        }
+        const salonMult = 1.0 + Math.min(4, above50) * 0.1;
+        effectiveHit = {
+          ...effectiveHit,
+          specialMult: salonMult,
+        };
+      }
+    }
+    // ヌヴィレット 動的「源水の雫」生成/吸収・A1(1〜3層独立乗算＆C2 CD)・A4(実HP%水ダメバフ)
+    if (neuvState && slotIdx === neuvState.slotIndex) {
+      const nc = slots[slotIdx].constellation;
+      // 期限切れの雫を除去
+      neuvState.droplets = neuvState.droplets.filter((exp) => exp >= sh.time - 1e-6);
+
+      // E: 源水の雫3個生成 / Q初撃: 源水の雫6個生成 (各15s持続)
+      if (sh.hit.category === "skill") {
+        for (let k = 0; k < 3; k++) neuvState.droplets.push(sh.time + 15.0);
+      } else if (
+        sh.hit.category === "burst" &&
+        (sh.hit.label === "元素爆発" || sh.hit.label === "海よ、私は帰ってきた")
+      ) {
+        for (let k = 0; k < 6; k++) neuvState.droplets.push(sh.time + 15.0);
+      } else if (sh.hit.category === "charged") {
+        // CAセット開始時に最大3個の源水の雫を自動吸収 → 吸収数×16%HP回復 (フリーナテンションにも即連動!)
+        if (sh.time - neuvState.lastAbsorbAt >= 2.8 - 1e-6) {
+          neuvState.lastAbsorbAt = sh.time;
+          const absorbed = Math.min(3, neuvState.droplets.length);
+          neuvState.droplets.splice(0, absorbed);
+          neuvState.currentAbsorbed = absorbed;
+          if (absorbed > 0) {
+            const healAmt = optimizedStats[slotIdx].hp * (0.16 * absorbed);
+            combatEngine.applyHeal(sh.time, slotIdx, healAmt, `源水の雫×${absorbed}吸収回復`);
+          }
+        }
+        // A1: 有効な水関連反応種数 + C1(+1層), 最大3層 → 1.0 / 1.1 / 1.25 / 1.6倍独立乗算
+        let activeReactions = 0;
+        for (const exp of Object.values(neuvState.a1Ends)) {
+          if (exp >= sh.time - 1e-6) activeReactions++;
+        }
+        const a1Stacks = Math.min(3, activeReactions + (nc >= 1 ? 1 : 0));
+        const a1Mult = [1.0, 1.1, 1.25, 1.6][a1Stacks] ?? 1.0;
+        activeBuff.independentMult ??= {};
+        activeBuff.independentMult.charged = (activeBuff.independentMult.charged ?? 1) * a1Mult;
+        if (nc >= 2 && a1Stacks > 0) {
+          activeBuff.categoryCd ??= {};
+          activeBuff.categoryCd.charged = (activeBuff.categoryCd.charged ?? 0) + 14 * a1Stacks;
+        }
+        effectiveHit = {
+          ...effectiveHit,
+          label: `${effectiveHit.label} [雫${neuvState.currentAbsorbed}/A1:${a1Stacks}層]`,
+        };
+      }
+
+      // A4: 現在HP%が30%を超える1%毎に水ダメ+0.6% (HP80%以上で最大+30%)
+      const curHpPct = combatEngine.getCharHpPct(slotIdx);
+      const a4Hydro = Math.max(0, Math.min(30, (curHpPct - 30) * 0.6));
+      if (a4Hydro > 0) {
+        activeBuff.dmgBonus.hydro = (activeBuff.dmgBonus.hydro ?? 0) + a4Hydro;
+      }
+    }
+    // スカーク 動的「蛇の狡智」「虚境の裂け目」「死河の渡り(A4)」＆ C1/C2/C4
+    if (skirkState && slotIdx === skirkState.slotIndex) {
+      const sc = slots[slotIdx].constellation;
+      skirkState.voidRifts = skirkState.voidRifts.filter((exp) => exp >= sh.time - 1e-6);
+      const absorbRifts = (): number => {
+        const cnt = skirkState.voidRifts.length;
+        if (cnt > 0) {
+          skirkState.voidRifts = [];
+          skirkState.serpentsSubtlety = Math.min(100, skirkState.serpentsSubtlety + cnt * 8);
+        }
+        return cnt;
+      };
+      // 現在の死河の渡り層数 (0..3)
+      let a4Stacks = 0;
+      for (let i = 0; i < skirkState.a4CharEnds.length; i++) {
+        if (i !== slotIdx && skirkState.a4CharEnds[i] >= sh.time - 1e-6) a4Stacks++;
+      }
+      a4Stacks = Math.min(3, a4Stacks);
+
+      // A4 独立乗算 (通常: 1.0/1.1/1.2/1.7x, 爆発: 1.0/1.05/1.15/1.6x) & C4 攻撃力+0/10/20/40%
+      activeBuff.independentMult ??= {};
+      activeBuff.independentMult.normal =
+        (activeBuff.independentMult.normal ?? 1) * ([1.0, 1.1, 1.2, 1.7][a4Stacks] ?? 1.0);
+      activeBuff.independentMult.burst =
+        (activeBuff.independentMult.burst ?? 1) * ([1.0, 1.05, 1.15, 1.6][a4Stacks] ?? 1.0);
+      if (sc >= 4 && a4Stacks > 0) {
+        activeBuff.atkPct += [0, 10, 20, 40][a4Stacks] ?? 0;
+      }
+      if (sc >= 2 && sh.time <= skirkState.c2AtkEndAt + 1e-6) {
+        activeBuff.atkPct += 70;
+      }
+
+      if (sh.hit.category === "skill") {
+        // 短押しE(七相一閃起動) / 長押しhE(裂け目吸収)
+        const ssGain = 45 + (sc >= 2 ? 10 : 0);
+        skirkState.serpentsSubtlety = Math.min(100, skirkState.serpentsSubtlety + ssGain);
+        if (sh.hit.label.includes("長押し")) {
+          const abs = absorbRifts();
+          const c1Extra = sc >= 1 && abs > 0 ? abs * 5.0 : 0;
+          effectiveHit = {
+            ...effectiveHit,
+            multiplier: effectiveHit.multiplier + c1Extra,
+            label: `${effectiveHit.label} [狡智${Math.round(skirkState.serpentsSubtlety)}/裂け目${abs}吸収${c1Extra > 0 ? "+C1" : ""}]`,
+          };
+        } else {
+          skirkState.sevenPhaseEndAt = sh.time + 12.5;
+          effectiveHit = {
+            ...effectiveHit,
+            label: `${effectiveHit.label} [狡智${Math.round(skirkState.serpentsSubtlety)}/死河${a4Stacks}層]`,
+          };
+        }
+      } else if (sh.hit.category === "charged") {
+        // 重撃: 虚境の裂け目を全吸収 (1個毎 蛇の狡智+8 & C1: 500%氷追撃)
+        const abs = absorbRifts();
+        const c1Extra = sc >= 1 && abs > 0 ? abs * 5.0 : 0;
+        effectiveHit = {
+          ...effectiveHit,
+          element: sh.time <= skirkState.sevenPhaseEndAt + 1e-6 ? "cryo" : effectiveHit.element,
+          multiplier: effectiveHit.multiplier + c1Extra,
+          label: `${effectiveHit.label} [裂け目${abs}吸収/狡智${Math.round(skirkState.serpentsSubtlety)}${c1Extra > 0 ? "+C1" : ""}]`,
+        };
+      } else if (sh.hit.category === "burst") {
+        if (sh.hit.label.includes("極悪技・尽")) {
+          // 七相一閃中の爆発(極悪技・尽): 裂け目吸収 → 通常10ヒット与ダメバフ(0/1/2/3個: 8/16/24/32%) & C2攻撃+70%
+          const abs = absorbRifts();
+          skirkState.extBuffVoids = abs;
+          skirkState.extBuffRemaining = 10;
+          skirkState.extBuffEndAt = sh.time + 12.5;
+          if (sc >= 2) skirkState.c2AtkEndAt = sh.time + 12.5;
+          const c1Extra = sc >= 1 && abs > 0 ? abs * 5.0 : 0;
+          effectiveHit = {
+            ...effectiveHit,
+            multiplier: effectiveHit.multiplier + c1Extra,
+            label: `${effectiveHit.label} [裂け目${abs}吸収${c1Extra > 0 ? "+C1" : ""}]`,
+          };
+        } else {
+          // 通常爆発(極悪技・滅): 同一Qの最初のヒットで蛇の狡智を全消費し、50超過分(上限12/C2:22)×34.782%を全6ヒットに加算
+          if (sh.time - skirkState.lastBurstTriggerAt >= 2.0) {
+            skirkState.lastBurstTriggerAt = sh.time;
+            const maxBonus = 12 + (sc >= 2 ? 10 : 0);
+            skirkState.burstBonusSS = Math.max(0, Math.min(maxBonus, skirkState.serpentsSubtlety - 50));
+            skirkState.serpentsSubtlety = 0;
+          }
+          const addMult = skirkState.burstBonusSS * 0.34782;
+          effectiveHit = {
+            ...effectiveHit,
+            multiplier: effectiveHit.multiplier + addMult,
+            label: `${effectiveHit.label} [超過狡智+${Math.round(skirkState.burstBonusSS)}/死河${a4Stacks}層]`,
+          };
+        }
+      } else if (sh.hit.category === "normal") {
+        // プリセット互換: E 3N5 開始時は七相一閃中扱い
+        if (sh.actionLabel === "E 3N5" && sh.time > skirkState.sevenPhaseEndAt) {
+          skirkState.sevenPhaseEndAt = sh.time + 12.5;
+          skirkState.serpentsSubtlety = Math.min(100, skirkState.serpentsSubtlety + 45 + (sc >= 2 ? 10 : 0));
+          absorbRifts();
+        }
+        // 七相一閃中: 氷付与
+        if (sh.time <= skirkState.sevenPhaseEndAt + 1e-6) {
+          effectiveHit = {
+            ...effectiveHit,
+            element: "cryo",
+            gauge: Math.max(1, effectiveHit.gauge),
+          };
+        }
+        // 極悪技・尽の通常与ダメバフ消費 (最大10ヒット)
+        if (skirkState.extBuffRemaining > 0 && sh.time <= skirkState.extBuffEndAt + 1e-6) {
+          skirkState.extBuffRemaining--;
+          const extDmg = [8, 16, 24, 32][skirkState.extBuffVoids] ?? 8;
+          activeBuff.dmgBonus.normal = (activeBuff.dmgBonus.normal ?? 0) + extDmg;
+        }
+      }
+    }
+    // 雷電将軍 動的「願力(0〜60層)」消費＆倍率加算
+    if (raidenState && slotIdx === raidenState.slotIndex) {
+      if (sh.hit.label.startsWith("夢想の一太刀")) {
+        const consumed = Math.round(raidenState.resolve);
+        raidenState.burstResolve = consumed;
+        raidenState.resolve = 0;
+        raidenState.burstEndAt = sh.time + 7.5;
+        effectiveHit = {
+          ...effectiveHit,
+          multiplier: effectiveHit.multiplier + consumed * 0.07,
+          label: `夢想の一太刀 [願力${consumed}]`,
+        };
+      } else if (sh.hit.label.startsWith("夢想の一心") && sh.time <= raidenState.burstEndAt + 1e-6) {
+        effectiveHit = {
+          ...effectiveHit,
+          multiplier: effectiveHit.multiplier + raidenState.burstResolve * 0.0131,
+        };
+      }
+    }
+    // クロリンデ 動的「命の契約(0〜200%)」＆A1(雷反応3層実数加算)＆A4(契約増減CR+10%×2)
+    if (clorindeState && slotIdx === clorindeState.slotIndex) {
+      const cc = slots[slotIdx].constellation;
+      clorindeState.a1Ends = clorindeState.a1Ends.filter((e) => e >= sh.time - 1e-6);
+      clorindeState.a4Ends = clorindeState.a4Ends.filter((e) => e >= sh.time - 1e-6);
+      const pushA4 = () => {
+        if (clorindeState.a4Ends.length >= 2) clorindeState.a4Ends.shift();
+        clorindeState.a4Ends.push(sh.time + 15.0);
+      };
+      if (sh.hit.label.includes("銃撃")) {
+        clorindeState.bolRatio = Math.min(2.0, clorindeState.bolRatio + 0.35);
+        pushA4();
+      } else if (sh.hit.label.includes("貫通")) {
+        if (clorindeState.bolRatio > 0) {
+          clorindeState.bolRatio = 0;
+          pushA4();
+        }
+      } else if (sh.hit.category === "burst") {
+        clorindeState.bolRatio = Math.min(2.0, clorindeState.bolRatio + 1.2);
+        pushA4();
+      }
+      // A4: 契約増減でCR+10%×最大2層
+      if (clorindeState.a4Ends.length > 0) {
+        activeBuff.cr += Math.min(2, clorindeState.a4Ends.length) * 10;
+      }
+      // A1: 雷反応層数×(ATK×20%/C2:30%, 上限600/900×層数)
+      const a1Stacks = Math.min(3, clorindeState.a1Ends.length);
+      if (a1Stacks > 0) {
+        const atkNow = optimizedStats[slotIdx].atk;
+        const perStack = Math.min(cc >= 2 ? 900 : 600, atkNow * (cc >= 2 ? 0.3 : 0.2));
+        const a1Flat = perStack * a1Stacks;
+        activeBuff.flatDmg ??= {};
+        activeBuff.flatDmg.normal = (activeBuff.flatDmg.normal ?? 0) + a1Flat;
+        activeBuff.flatDmg.burst = (activeBuff.flatDmg.burst ?? 0) + a1Flat;
+      }
+    }
+    // ムアラニ 動的A4(爆発+15%×層数HP) & C1(1噛み目のみ+66%HP)
+    if (mualaniState && slotIdx === mualaniState.slotIndex) {
+      const mc = slots[slotIdx].constellation;
+      if (sh.hit.category === "burst") {
+        const a4Bonus = mualaniState.a4Stacks * 0.15;
+        effectiveHit = {
+          ...effectiveHit,
+          multiplier: effectiveHit.multiplier + a4Bonus,
+          label: `${effectiveHit.label} [A4:${mualaniState.a4Stacks}層]`,
+        };
+        mualaniState.a4Stacks = 0;
+      } else if (sh.hit.category === "normal" && sh.hit.label.includes("噛みつき")) {
+        if (mc >= 6) {
+          effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier + 0.66 };
+        } else if (mc >= 1 && mualaniState.c1UsedInRot !== sh.rotationIndex) {
+          mualaniState.c1UsedInRot = sh.rotationIndex;
+          effectiveHit = {
+            ...effectiveHit,
+            multiplier: effectiveHit.multiplier + 0.66,
+            label: `${effectiveHit.label} [C1+66%HP]`,
+          };
+        }
+      }
+    }
+    // リネ 動的「プロップ残数(0〜5層)」＆A4(炎付着時+60%+他炎×20%)＆C2(出場2s毎CD+20%×3)＆C4(重撃後6s炎耐性-20%)
+    if (lyneyState && slotIdx === lyneyState.slotIndex) {
+      const lc = slots[slotIdx].constellation;
+      if (sh.hit.label.includes("プロップアロー")) {
+        if (combatEngine.getCharHpPct(slotIdx) > 60) {
+          combatEngine.applySelfDrain(sh.time, slotIdx, 20, 60, "リネ重撃自傷");
+          lyneyState.propStacks = Math.min(5, lyneyState.propStacks + 1);
+        }
+        if (lc >= 4) lyneyState.c4EndAt = sh.time + 6.0;
+      } else if (sh.hit.category === "burst") {
+        lyneyState.propStacks = Math.min(5, lyneyState.propStacks + 1);
+      } else if (sh.hit.category === "skill") {
+        const consumed = lyneyState.propStacks;
+        lyneyState.propStacks = 0;
+        if (consumed > 0) {
+          combatEngine.applyHeal(sh.time, slotIdx, optimizedStats[slotIdx].hp * (0.2 * consumed), "リネE回復");
+        }
+        effectiveHit = {
+          ...effectiveHit,
+          multiplier: effectiveHit.multiplier + consumed * 0.9568,
+          label: `${effectiveHit.label} [プロップ${consumed}層]`,
+        };
+      }
+      // A4: 敵に炎付着中のみ与ダメ+60%+他炎キャラ数×20%
+      if (auraEngine.hasAura("pyro") || sh.hit.element === "pyro") {
+        const otherPyro = Math.min(2, Math.max(0, partyElements.filter((e) => e === "pyro").length - 1));
+        activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + 60 + otherPyro * 20;
+      }
+      // C2: 出場継続2s毎CD+20%(最大3層=+60%)
+      if (lc >= 2) {
+        const stay = getStayInfoAt(slotIdx, sh.time).currentStaySeconds;
+        const c2Stacks = Math.min(3, Math.floor(stay / 2.0));
+        if (c2Stacks > 0) activeBuff.cd += c2Stacks * 20;
+      }
+      if (lc >= 4 && sh.time <= lyneyState.c4EndAt + 1e-6) {
+        activeBuff.resShred ??= {};
+        activeBuff.resShred.pyro = (activeBuff.resShred.pyro ?? 0) + 20;
+      }
+    }
+    // 夜蘭 A4: Q継続15s間、出場キャラへリアルタイム漸増与ダメバフ (+1% → 毎秒+3.5% → 最大+50%)
+    if (yelanState) {
+      if (slotIdx === yelanState.slotIndex && sh.hit.label === "爆発初撃") {
+        yelanState.burstStartAt = sh.time;
+        yelanState.burstEndAt = sh.time + 15.0;
+      }
+      if (
+        realActiveSlot === slotIdx &&
+        sh.time >= yelanState.burstStartAt - 1e-6 &&
+        sh.time <= yelanState.burstEndAt + 1e-6
+      ) {
+        const elapsed = Math.max(0, sh.time - yelanState.burstStartAt);
+        const yelanA4 = Math.min(50, 1 + Math.floor(elapsed) * 3.5);
+        activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + yelanA4;
+      }
+    }
+    // 胡桃 A4(実HP50%以下で炎ダメ+33%・Q低HP倍率) & C6(HP25%以下CR+100%)
+    if (hutaoSlotIdx >= 0 && slotIdx === hutaoSlotIdx) {
+      const hpPct = combatEngine.getCharHpPct(slotIdx);
+      if (hpPct <= 50.01) {
+        activeBuff.dmgBonus.pyro = (activeBuff.dmgBonus.pyro ?? 0) + 33;
+      } else if (sh.hit.category === "burst") {
+        // HP50%超では低HP倍率(617.44%)ではなく通常倍率(494.08%)
+        effectiveHit = { ...effectiveHit, multiplier: 4.9408 };
+      }
+      if (slots[slotIdx].constellation >= 6 && hpPct <= 25.01) {
+        activeBuff.cr += 100;
+      }
+    }
+    // 嘉明 A4(実HP50%以上で落下ダメ+20%)
+    if (gamingSlotIdx >= 0 && slotIdx === gamingSlotIdx) {
+      if (combatEngine.getCharHpPct(slotIdx) >= 49.99) {
+        activeBuff.dmgBonus.plunge = (activeBuff.dmgBonus.plunge ?? 0) + 20;
+      }
+    }
+    // ヴァレサ A4(夜魂バースト攻撃+35%×2層) & A1(情熱モード落下実数加算 50%/180%ATK)
+    if (varesaState && slotIdx === varesaState.slotIndex) {
+      if (sh.time >= varesaState.nextNbAt - 1e-6) {
+        const natlanCnt = chars.filter((c) => isNatlanCharId(c.id)).length;
+        const nbInt = natlanCnt >= 3 ? 9 : natlanCnt === 2 ? 12 : 18;
+        varesaState.a4Ends = varesaState.a4Ends.filter((e) => e >= sh.time - 1e-6);
+        if (varesaState.a4Ends.length >= 2) varesaState.a4Ends.shift();
+        varesaState.a4Ends.push(sh.time + 12.0);
+        varesaState.nextNbAt = sh.time + nbInt;
+      }
+      varesaState.a4Ends = varesaState.a4Ends.filter((e) => e >= sh.time - 1e-6);
+      if (varesaState.a4Ends.length > 0) {
+        activeBuff.atkPct += Math.min(2, varesaState.a4Ends.length) * 35;
+      }
+      if (sh.hit.category === "skill") {
+        varesaState.passionMode = !varesaState.passionMode;
+      } else if (sh.hit.category === "plunge") {
+        const rate = varesaState.passionMode || sh.hit.label.includes("情熱") || sh.hit.label.includes("強化") ? 1.8 : 0.5;
+        activeBuff.flatDmg ??= {};
+        activeBuff.flatDmg.plunge = (activeBuff.flatDmg.plunge ?? 0) + optimizedStats[slotIdx].atk * rate;
+        varesaState.passionMode = !varesaState.passionMode;
+      }
+    }
+    // 宵宮 A1(通常命中ごとに炎ダメ+2%×最大10層=+20%, 3s持続)
+    if (yoimiyaState && slotIdx === yoimiyaState.slotIndex) {
+      if (sh.time > yoimiyaState.endAt + 1e-6) yoimiyaState.stacks = 0;
+      if (sh.hit.category === "normal") {
+        yoimiyaState.stacks = Math.min(10, yoimiyaState.stacks + 1);
+        yoimiyaState.endAt = sh.time + 3.0;
+      }
+      if (yoimiyaState.stacks > 0) {
+        activeBuff.dmgBonus.pyro = (activeBuff.dmgBonus.pyro ?? 0) + yoimiyaState.stacks * 2;
+      }
+    }
+    // 魈 A1(Q継続15s間、初期+5%→3s毎に+5%→最大+25%のリアルタイム漸増)
+    if (xiaoState && slotIdx === xiaoState.slotIndex) {
+      if (sh.actionLabel === "Q 12落下" || sh.actionLabel === "Q") {
+        if (sh.time > xiaoState.burstEndAt) {
+          xiaoState.burstStartAt = sh.time - 1.0;
+          xiaoState.burstEndAt = sh.time + 14.5;
+        }
+      }
+      if (sh.time >= xiaoState.burstStartAt - 1e-6 && sh.time <= xiaoState.burstEndAt + 1e-6) {
+        const elapsed = Math.max(0, sh.time - xiaoState.burstStartAt);
+        const xiaoA1 = Math.min(25, 5 + Math.floor(elapsed / 3.0) * 5);
+        activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + xiaoA1;
+      }
+    }
+    // アルハイゼン 動的「琢光鏡(0〜3枚)」＆光幕攻撃の動的倍率(1〜3連)
+    if (alhaithamState && slotIdx === alhaithamState.slotIndex) {
+      while (alhaithamState.mirrors > 0 && sh.time >= alhaithamState.nextDecayAt - 1e-6) {
+        alhaithamState.mirrors--;
+        alhaithamState.nextDecayAt = alhaithamState.mirrors > 0 ? alhaithamState.nextDecayAt + 4.0 : Infinity;
+      }
+      if (sh.hit.label === "共相・イデア模写") {
+        const gain = alhaithamState.mirrors === 0 ? 2 : 1;
+        alhaithamState.mirrors = Math.min(3, alhaithamState.mirrors + gain);
+        alhaithamState.nextDecayAt = sh.time + 4.0;
+      } else if (sh.hit.label.startsWith("光幕攻撃")) {
+        const m = Math.max(1, alhaithamState.mirrors);
+        effectiveHit = {
+          ...effectiveHit,
+          multiplier: 1.2096 * m,
+          emMultiplier: 2.4192 * m,
+          label: `光幕攻撃 [鏡${m}枚]`,
+        };
+      } else if (sh.hit.category === "burst") {
+        // 爆発終了後に (3 - 消費鏡数) 枚を生成 (同一Q連撃の初回のみ判定)
+        if (alhaithamState.mirrors > 0 || alhaithamState.nextDecayAt === Infinity) {
+          const consumed = alhaithamState.mirrors;
+          alhaithamState.mirrors = Math.max(0, 3 - consumed);
+          alhaithamState.nextDecayAt = alhaithamState.mirrors > 0 ? sh.time + 6.0 : Infinity;
+        }
+      }
+    }
+    // エウルア 動的「光臨の剣(0〜30層)」蓄積＆7秒後爆発倍率計算
+    if (eulaState && slotIdx === eulaState.slotIndex) {
+      const ec = slots[slotIdx].constellation;
+      if (sh.hit.label === "氷浪の光剣 初撃") {
+        eulaState.activeUntil = sh.time + 7.5;
+        eulaState.stacks = ec >= 6 ? 5 : 0;
+      } else if (sh.hit.label.startsWith("光臨の剣")) {
+        const st = Math.min(30, Math.round(eulaState.stacks));
+        effectiveHit = {
+          ...effectiveHit,
+          multiplier: 7.2556 + st * 1.4824,
+          label: `光臨の剣 [${st}層]`,
+        };
+        eulaState.stacks = 0;
+        eulaState.activeUntil = -99;
+      } else if (sh.time <= eulaState.activeUntil + 1e-6) {
+        eulaState.stacks = Math.min(30, eulaState.stacks + (ec >= 6 ? 1.5 : 1));
+      }
+    }
+    // 神里綾人 動的「浪閃(0〜4層 / C2:5層)」＆C2(3層以上HP+50%)
+    if (ayatoState && slotIdx === ayatoState.slotIndex) {
+      const ac = slots[slotIdx].constellation;
+      const maxLayers = ac >= 2 ? 5 : 4;
+      if (sh.hit.category === "skill") {
+        ayatoState.eEndAt = sh.time + 6.5;
+        ayatoState.namisen = Math.min(maxLayers, 2); // A1: 発動時2層相当
+      } else if (sh.hit.category === "normal" && sh.time <= ayatoState.eEndAt + 1e-6) {
+        ayatoState.namisen = Math.min(maxLayers, ayatoState.namisen + 1);
+        if (ac >= 2 && ayatoState.namisen >= 3) {
+          activeBuff.hpPct += 50;
+        }
+        const curHp = optimizedStats[slotIdx].hp * (ac >= 2 && ayatoState.namisen >= 3 ? 1.35 : 1.0);
+        activeBuff.flatDmg ??= {};
+        activeBuff.flatDmg.normal = (activeBuff.flatDmg.normal ?? 0) + curHp * 0.0111 * ayatoState.namisen;
+      }
+    }
+    // 煙緋 動的「丹火の印(0〜3枚 / C6:4枚)」＆A1炎ダメ(+5%×消費枚数, 6s)
+    if (yanfeiState && slotIdx === yanfeiState.slotIndex) {
+      const yc = slots[slotIdx].constellation;
+      const maxSeals = yc >= 6 ? 4 : 3;
+      if (sh.hit.category === "normal") {
+        yanfeiState.seals = Math.min(maxSeals, yanfeiState.seals + 1);
+      } else if (sh.hit.category === "skill" || sh.hit.category === "burst") {
+        yanfeiState.seals = maxSeals;
+      } else if (sh.hit.category === "charged") {
+        const used = yanfeiState.seals;
+        yanfeiState.seals = 0;
+        if (used > 0) {
+          yanfeiState.a1Bonus = used * 5;
+          yanfeiState.a1EndAt = sh.time + 6.0;
+        }
+        effectiveHit = {
+          ...effectiveHit,
+          label: `${effectiveHit.label} [印${used}消費]`,
+        };
+      }
+      if (yanfeiState.a1Bonus > 0 && sh.time <= yanfeiState.a1EndAt + 1e-6) {
+        activeBuff.dmgBonus.pyro = (activeBuff.dmgBonus.pyro ?? 0) + yanfeiState.a1Bonus;
+      }
+    }
+    // コロンビーナ A1(重力干渉CR+5%/層・最大15%)・C2(HP+40%)・特殊重撃(草露1消費→月開花3ヒット)
+    if (columbinaState && slotIdx === columbinaState.slotIndex) {
+      if (
+        columbinaState.a1Stacks > 0 &&
+        sh.time <= columbinaState.a1EndAt + 1e-6
+      ) {
+        activeBuff.cr += columbinaState.a1Stacks * 5;
+      }
+      if (sh.time <= columbinaState.c2HpEndAt + 1e-6) {
+        activeBuff.hpPct += 40;
+      }
+      if (sh.hit.label === "コロンビーナ重撃") {
+        if (consumeOneDew()) {
+          const remDew = dewState ? dewState.dew + dewState.moonridgeDew : 0;
+          effectiveHit = {
+            ...sh.hit,
+            label: `月露浄化 #1 (月開花/残露${remDew})`,
+            category: "lunar",
+            element: "dendro",
+            scaleStat: "hp",
+            multiplier: 0.0272,
+            lunarType: "bloom",
+          };
+          for (const [idx, d] of [
+            [2, 0.15],
+            [3, 0.3],
+          ] as const) {
+            enqueueInjectedHit({
+              time: sh.time + d,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: slotIdx,
+              activeSlot: getActiveSlotAt(sh.time + d),
+              actionLabel: sh.actionLabel,
+              hit: {
+                offset: 0,
+                label: `月露浄化 #${idx} (月開花/残露${remDew})`,
+                category: "lunar",
+                element: "dendro",
+                scaleStat: "hp",
+                multiplier: 0.0272,
+                gauge: 0,
+                icdGroup: "none",
+                lunarType: "bloom",
+              },
+            });
+          }
+        }
+      }
+    }
+    // ネフェル 幻の戯 (草露1消費で本体2段＋残影月開花3段展開 & 偽りの帳 独立乗算+8%/層・3層EM+100/C2 5層EM+200) & 爆発 (偽りの帳消費+40%/層)
+    if (dewState && dewState.neferSlotIndex === slotIdx) {
+      const cons = slots[slotIdx].constellation;
+      const maxVeil = cons >= 2 ? 5 : 3;
+      const emBonusAmount = cons >= 2 ? 200 : 100;
+      const emThreshold = cons >= 2 ? 5 : 3;
+      // A1 / C2: 上限層到達後8秒間 EM+100 (C2: 5層でEM+200)
+      if (sh.time <= dewState.a1EmEndAt + 1e-6) {
+        activeBuff.em += emBonusAmount;
+      }
+      // C6: 満照時、ネフェルの月開花ダメージが15%向上 (独立乗算 ×1.15)
+      const c6Elevation =
+        cons >= 6 && slotPartyFlags[slotIdx].moonsignCount >= 2 ? 1.15 : 1.0;
+
+      if (sh.hit.label === "ネフェル重撃") {
+        const inShadowDance =
+          sh.time <= dewState.shadowDanceEndAt + 1e-6 &&
+          dewState.shadowDanceCharges > 0;
+        if (inShadowDance && consumeOneDew()) {
+          dewState.shadowDanceCharges -= 1;
+          dewState.veilStacks = Math.min(maxVeil, dewState.veilStacks + 1);
+          if (dewState.veilStacks >= emThreshold) {
+            const wasActive = sh.time <= dewState.a1EmEndAt + 1e-6;
+            dewState.a1EmEndAt = sh.time + 8.0;
+            if (!wasActive) {
+              activeBuff.em += emBonusAmount;
+            }
+          }
+          // nanoka.cc: 偽りの帳 1層につき元の8%アップ (3層=1.24x, C2 5層=1.40x)
+          const veilMult = 1 + dewState.veilStacks * 0.08;
+          // C1: 幻の戯による月開花反応ダメージの基礎ダメージがEMの60%分アップ (偽りの帳と合わせて計算)
+          const c1Add = cons >= 1 ? 0.6 : 0;
+          const remDew = dewState.dew + dewState.moonridgeDew;
+          // 1) 残影1段目(月開花 172.8% EM)を本撃ヒットとして適用し、本体2段(スキル)＋残影2・3段(月開花)を動的挿入
+          effectiveHit = {
+            ...sh.hit,
+            label: `幻影重撃・本撃 (残影1 / 残露${remDew})`,
+            category: "lunar",
+            element: "dendro",
+            scaleStat: "em",
+            multiplier: 1.728 + c1Add,
+            specialMult: veilMult * c6Elevation,
+            lunarType: "bloom",
+          };
+          // 本体1段目 (スキルダメ: 44.4%ATK+88.7%EM)
+          enqueueInjectedHit({
+            time: sh.time + 0.05,
+            rotationIndex: sh.rotationIndex,
+            slotIndex: slotIdx,
+            activeSlot: getActiveSlotAt(sh.time + 0.05),
+            actionLabel: sh.actionLabel,
+            hit: {
+              offset: 0,
+              label: "幻の戯・本体1段",
+              category: "skill",
+              element: "dendro",
+              scaleStat: "atk",
+              multiplier: 0.444,
+              emMultiplier: 0.887,
+              specialMult: veilMult,
+              gauge: 0,
+              icdGroup: "none",
+            },
+          });
+          // 本体2段目 (C6時は月開花 85% EM へ変化、通常時はスキル 57.7%ATK+115.3%EM)
+          enqueueInjectedHit({
+            time: sh.time + 0.12,
+            rotationIndex: sh.rotationIndex,
+            slotIndex: slotIdx,
+            activeSlot: getActiveSlotAt(sh.time + 0.12),
+            actionLabel: sh.actionLabel,
+            hit:
+              cons >= 6
+                ? {
+                    offset: 0,
+                    label: "幻の戯・本体2段 (C6月開花)",
+                    category: "lunar",
+                    element: "dendro",
+                    scaleStat: "em",
+                    multiplier: 0.85 + c1Add,
+                    specialMult: veilMult * c6Elevation,
+                    gauge: 0,
+                    icdGroup: "none",
+                    lunarType: "bloom",
+                  }
+                : {
+                    offset: 0,
+                    label: "幻の戯・本体2段",
+                    category: "skill",
+                    element: "dendro",
+                    scaleStat: "atk",
+                    multiplier: 0.577,
+                    emMultiplier: 1.153,
+                    specialMult: veilMult,
+                    gauge: 0,
+                    icdGroup: "none",
+                  },
+          });
+          // 残影2段目 (月開花 172.8% EM)
+          enqueueInjectedHit({
+            time: sh.time + 0.22,
+            rotationIndex: sh.rotationIndex,
+            slotIndex: slotIdx,
+            activeSlot: getActiveSlotAt(sh.time + 0.22),
+            actionLabel: sh.actionLabel,
+            hit: {
+              offset: 0,
+              label: `幻影重撃・追撃1 (残影2 / 残露${remDew})`,
+              category: "lunar",
+              element: "dendro",
+              scaleStat: "em",
+              multiplier: 1.728 + c1Add,
+              specialMult: veilMult * c6Elevation,
+              gauge: 0,
+              icdGroup: "none",
+              lunarType: "bloom",
+            },
+          });
+          // 残影3段目 (月開花 230.4% EM)
+          enqueueInjectedHit({
+            time: sh.time + 0.4,
+            rotationIndex: sh.rotationIndex,
+            slotIndex: slotIdx,
+            activeSlot: getActiveSlotAt(sh.time + 0.4),
+            actionLabel: sh.actionLabel,
+            hit: {
+              offset: 0,
+              label: `幻影重撃・追撃2 (残影3 / 残露${remDew})`,
+              category: "lunar",
+              element: "dendro",
+              scaleStat: "em",
+              multiplier: 2.304 + c1Add,
+              specialMult: veilMult * c6Elevation,
+              gauge: 0,
+              icdGroup: "none",
+              lunarType: "bloom",
+            },
+          });
+          // C6追加攻撃: 幻の戯終了時、月開花 120% EM
+          if (cons >= 6) {
+            enqueueInjectedHit({
+              time: sh.time + 0.52,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: slotIdx,
+              activeSlot: getActiveSlotAt(sh.time + 0.52),
+              actionLabel: sh.actionLabel,
+              hit: {
+                offset: 0,
+                label: "幻の戯・C6追撃 (月開花)",
+                category: "lunar",
+                element: "dendro",
+                scaleStat: "em",
+                multiplier: 1.2 + c1Add,
+                specialMult: veilMult * c6Elevation,
+                gauge: 0,
+                icdGroup: "none",
+                lunarType: "bloom",
+              },
+            });
+          }
+        } else {
+          // 影の舞外または草露0 → 通常重撃(Lv10: 235.6% ATK)
+          effectiveHit = {
+            ...sh.hit,
+            label: "通常重撃 (草露不足/影舞外)",
+            category: "charged",
+            scaleStat: "atk",
+            multiplier: 2.356,
+            lunarType: undefined,
+          };
+        }
+      } else if (sh.hit.category === "burst") {
+        // 爆発Q: 1段目発動時に偽りの帳を全消費し、1段目・2段目双方に +40%/層 のダメバフを適用
+        if (sh.hit.label === "爆発1段") {
+          const consumed = dewState.veilStacks;
+          dewState.veilStacks = 0;
+          (artifactHitStates[slotIdx].data as Record<string, unknown>).neferQVeil = consumed;
+          if (consumed > 0) {
+            activeBuff.dmgBonus.burst = (activeBuff.dmgBonus.burst ?? 0) + consumed * 40;
+            effectiveHit = {
+              ...sh.hit,
+              label: `爆発1段 (${consumed}層消費/+${consumed * 40}%)`,
+            };
+          }
+        } else if (sh.hit.label === "爆発2段") {
+          const consumed =
+            ((artifactHitStates[slotIdx].data as Record<string, unknown>).neferQVeil as number | undefined) ?? 0;
+          if (consumed > 0) {
+            activeBuff.dmgBonus.burst = (activeBuff.dmgBonus.burst ?? 0) + consumed * 40;
+            effectiveHit = {
+              ...sh.hit,
+              label: `爆発2段 (${consumed}層消費/+${consumed * 40}%)`,
+            };
+          }
+        }
+      }
+    }
+    // 八重神子 レベレーション: 殺生櫻の強化ヒット (+0.8*ATK 実数加算, 2.5s毎)
     if (
       hasStellarConduct &&
       char.id === "yaemiko" &&
@@ -1213,13 +4214,14 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     });
 
     charTotalDpr[slotIdx] += out.expectedDmg;
+    combatEngine.applyDamageToEnemy(sh.time, out.expectedDmg);
     if (rotIdx < charPerRotDpr[slotIdx].length) {
       charPerRotDpr[slotIdx][rotIdx] += out.expectedDmg;
     }
-    charByCategory[slotIdx][sh.hit.category] =
-      (charByCategory[slotIdx][sh.hit.category] ?? 0) + out.expectedDmg;
-    elementalTotals[sh.hit.element] =
-      (elementalTotals[sh.hit.element] ?? 0) + out.expectedDmg;
+    charByCategory[slotIdx][effectiveHit.category] =
+      (charByCategory[slotIdx][effectiveHit.category] ?? 0) + out.expectedDmg;
+    elementalTotals[effectiveHit.element] =
+      (elementalTotals[effectiveHit.element] ?? 0) + out.expectedDmg;
 
     damageLogs.push({
       time: Number(sh.time.toFixed(2)),
@@ -1228,9 +4230,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       charId: char.id,
       charName: char.name,
       actionLabel: sh.actionLabel,
-      hitLabel: sh.hit.label,
-      element: sh.hit.element,
-      category: sh.hit.category,
+      hitLabel: effectiveHit.label,
+      element: effectiveHit.element,
+      category: effectiveHit.category,
       reaction: out.reactionType,
       expectedDmg: Math.round(out.expectedDmg),
       minDmg: Math.round(out.minDmg),
@@ -1251,6 +4253,56 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         : undefined,
       formulaNote: out.formulaNote,
     });
+
+    // 武器追加ダメージヒット（例: 天空の刃の衝天の勢い 物理追加ダメージ）
+    if (weaponProcHit) {
+      const procOut = computeHitDamage({
+        hit: { ...weaponProcHit, offset: 0 },
+        stats,
+        activeBuff,
+        auraRes: { applied: false },
+        charLevel: slots[slotIdx].level,
+        enemyLevel: settings.enemyLevel,
+        enemyBaseRes: settings.enemyBaseRes,
+        superconductActive: auraEngine.isSuperconductActive(),
+        polestarActive: auraEngine.isPolestarActive(),
+        stellarConductStacks: auraEngine.stellarConductStacks,
+        stellarSwirlStacks: auraEngine.stellarSwirlStacks,
+      });
+      charTotalDpr[slotIdx] += procOut.expectedDmg;
+      combatEngine.applyDamageToEnemy(sh.time, procOut.expectedDmg);
+      if (rotIdx < charPerRotDpr[slotIdx].length) {
+        charPerRotDpr[slotIdx][rotIdx] += procOut.expectedDmg;
+      }
+      charByCategory[slotIdx][weaponProcHit.category] =
+        (charByCategory[slotIdx][weaponProcHit.category] ?? 0) + procOut.expectedDmg;
+      elementalTotals[weaponProcHit.element] =
+        (elementalTotals[weaponProcHit.element] ?? 0) + procOut.expectedDmg;
+      damageLogs.push({
+        time: Number(sh.time.toFixed(2)),
+        rotationIndex: rotIdx,
+        slotIndex: slotIdx,
+        charId: char.id,
+        charName: char.name,
+        actionLabel: hitWeapon.name,
+        hitLabel: weaponProcHit.label,
+        element: weaponProcHit.element,
+        category: weaponProcHit.category,
+        expectedDmg: Math.round(procOut.expectedDmg),
+        minDmg: Math.round(procOut.minDmg),
+        maxDmg: Math.round(procOut.maxDmg),
+        critRate: Number(procOut.critRate.toFixed(1)),
+        critDmg: Number(procOut.critDmg.toFixed(1)),
+        atk: Math.round(stats.atk + stats.baseAtk * (activeBuff.atkPct / 100) + activeBuff.atkFlat),
+        hp: Math.round(stats.hp + stats.baseHp * (activeBuff.hpPct / 100) + activeBuff.hpFlat),
+        def: Math.round(stats.def + stats.baseDef * (activeBuff.defPct / 100) + activeBuff.defFlat),
+        em: Math.round(stats.em + activeBuff.em),
+        dmgBonusPct: Number(procOut.dmgBonusPct.toFixed(1)),
+        resMult: Number(procOut.resMult.toFixed(3)),
+        defMult: Number(procOut.defMult.toFixed(3)),
+        formulaNote: procOut.formulaNote,
+      });
+    }
 
     // ナヒーダ 蘊種印・滅浄三業: 反応発生トリガー (本家 nahida/skill.go & burst.go 準拠: 2.5s ICD、雷1/2人で2.25s/2.13sに短縮)
     const nahidaElectroCount = partyElements.filter((e) => e === "electro").length;
@@ -1328,6 +4380,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           stellarSwirlStacks: auraEngine.stellarSwirlStacks,
         });
         charTotalDpr[nahidaSlotIdx] += triOut.expectedDmg;
+        combatEngine.applyDamageToEnemy(sh.time, triOut.expectedDmg);
         if (rotIdx < charPerRotDpr[nahidaSlotIdx].length) {
           charPerRotDpr[nahidaSlotIdx][rotIdx] += triOut.expectedDmg;
         }
@@ -1363,6 +4416,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     }
   }
 
+  advanceCombatStateTo(totalDuration);
   auraEngine.advanceTo(totalDuration);
 
   // =========================================================================
@@ -1425,5 +4479,6 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     rotationText: rotationTextParts.join(" / "),
     hasStellarConduct,
     hasStellarSwirl,
+    combatSummary: combatEngine.buildSummary(),
   };
 }

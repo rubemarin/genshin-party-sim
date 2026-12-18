@@ -97,6 +97,8 @@ export interface StatBlock {
   er: number; // % (e.g. 100 = 100%)
   cr: number; // % (e.g. 5 = 5%)
   cd: number; // % (e.g. 50 = 50%)
+  categoryCr?: Partial<Record<AttackCategory, number>>; // 攻撃種別限定の会心率+% (狼牙など)
+  categoryCd?: Partial<Record<AttackCategory, number>>; // 攻撃種別限定の会心ダメ+% (黒蝕など)
   dmgBonus: Partial<Record<ElementType | "all" | AttackCategory, number>>;
   flatDmg?: Partial<Record<ElementType | "all" | AttackCategory | ReactionType, number>>; // 実数ダメージ加算 (閑雲・ヴォジャニーツァ・申鶴・ラウマ・イルーガ等)
   independentMult?: Partial<Record<ElementType | "all" | AttackCategory, number>>; // 独立乗算 (スカーク1.7x・ヌヴィレット1.6x・ファルカ2.2x等)
@@ -190,6 +192,11 @@ export interface ComboActionDef {
   buffs?: BuffSpec[];
   offFields?: OffFieldSpec[];
   minCons?: number;
+  /** 可変回数通常攻撃 N(x) の各段定義（配列長 = 通常攻撃の最大段数） */
+  normalSequence?: {
+    stepDuration: number;
+    hits: HitSpec[];
+  }[];
 }
 
 export interface DynamicBuffContext {
@@ -240,6 +247,287 @@ export interface CharacterDef {
   notes?: string;
 }
 
+export interface WeaponPassiveContext {
+  element: ElementType;
+  hasStellar: boolean;
+  charId?: string;
+  partyCharIds?: string[];
+  partyElements?: ElementType[];
+  hasHexerei?: boolean;
+  hasHealer?: boolean;
+  hasHpChange?: boolean;
+  hasBondOfLife?: boolean;
+  hasSelfShield?: boolean;
+  isLowHp?: boolean;
+  moonsignCount?: number;
+  enemyCount?: number;
+}
+
+export interface WeaponConvertStatsInput {
+  baseAtk: number;
+  baseHp: number;
+  baseDef: number;
+  maxHp: number;
+  em: number;
+  er: number;
+  def: number;
+}
+
+export interface WeaponRuntimeState {
+  /** 武器固有の任意状態（層数・クールダウン・順番カウンタなど） */
+  data: Record<string, unknown>;
+}
+
+export interface WeaponActionContext {
+  time: number;
+  slotIndex: number;
+  refinement: number;
+  char: CharacterDef;
+  slot: PartySlotConfig;
+  combo: ComboActionDef;
+  partyChars: CharacterDef[];
+  partySlots: PartySlotConfig[];
+  partyElements: ElementType[];
+  hasStellar: boolean;
+  hasHexerei: boolean;
+  hasHealer: boolean;
+  hasHpChange: boolean;
+  hasBondOfLife: boolean;
+  hasSelfShield: boolean;
+  isLowHp: boolean;
+  moonsignCount: number;
+  hasNightsoul: boolean;
+  onFieldSeconds: number;
+  rotationMode: RotationMode;
+  state: WeaponRuntimeState;
+  addBuff: (buff: {
+    id: string;
+    label: string;
+    target: "self" | "party" | "active";
+    start: number;
+    duration: number;
+    stats?: Partial<StatBlock>;
+    dynamic?: (ctx: DynamicBuffContext) => Partial<StatBlock>;
+  }) => void;
+  addFlatEnergy: (amount: number, offsetSec?: number, label?: string) => void;
+}
+
+export interface WeaponSwapContext {
+  time: number;
+  slotIndex: number;
+  refinement: number;
+  char: CharacterDef;
+  state: WeaponRuntimeState;
+  expireBuffPrefix: (idPrefix: string, atTime: number) => void;
+}
+
+export interface WeaponSwapInContext {
+  time: number;
+  slotIndex: number;
+  refinement: number;
+  char: CharacterDef;
+  state: WeaponRuntimeState;
+  addBuff: (buff: {
+    id: string;
+    label: string;
+    target: "self" | "party" | "active";
+    start: number;
+    duration: number;
+    stats?: Partial<StatBlock>;
+    dynamic?: (ctx: DynamicBuffContext) => Partial<StatBlock>;
+  }) => void;
+}
+
+export interface Vec2 {
+  x: number;
+  y: number;
+}
+
+export type ConstructKind = "moondrift" | "geo" | "field";
+
+export interface FieldConstruct {
+  id: string;
+  kind: ConstructKind;
+  label: string;
+  pos: Vec2;
+  createdAt: number;
+  expiresAt: number;
+}
+
+export interface EnemyHpPoint {
+  time: number;
+  hp: number;
+  hpPct: number;
+  wave: number;
+}
+
+export interface CharHpPoint {
+  time: number;
+  slotIndex: number;
+  hpPct: number;
+  shieldHp: number;
+  event?: string;
+}
+
+export interface CombatFieldSummary {
+  playerPos: Vec2;
+  enemyPos: Vec2;
+  distanceToEnemy: number;
+  enemyMaxHp: number;
+  enemyFinalHp: number;
+  enemyFinalHpPct: number;
+  enemyWavesCleared: number;
+  timeToKillSec?: number;
+  enemyAttackEnabled: boolean;
+  totalEnemyAttacks: number;
+  dodgedCount: number;
+  shieldAbsorbedCount: number;
+  damageTakenCount: number;
+  perCharDamageTaken: number[];
+  perCharFinalHpPct: number[];
+  enemyHpTimeline: EnemyHpPoint[];
+  charHpTimeline: CharHpPoint[];
+}
+
+export interface WeaponHitContext {
+  time: number;
+  slotIndex: number;
+  activeSlot: number;
+  isOnField: boolean;
+  refinement: number;
+  char: CharacterDef;
+  slot: PartySlotConfig;
+  hit: HitSpec;
+  stats: ComputedCharStats;
+  /** 命中前の敵オーラ判定（例: 匣中龍吟の炎/雷付着チェック） */
+  hasAura: (el: ElementType) => boolean;
+  /** このヒットで発生した反応（存在する場合） */
+  reaction?: ReactionType;
+  /** このヒットが星反応を起こした、または星反応扱いダメージか */
+  isStellarEvent: boolean;
+  /** このヒットが星電導反応を起こした、または星電導扱いダメージか */
+  isStellarConductEvent: boolean;
+  /** このヒットが星拡散反応を起こした、または星拡散扱いダメージか */
+  isStellarSwirlEvent: boolean;
+  /** このヒットが月感電反応を起こした、または月感電扱いダメージか */
+  isLunarChargedEvent: boolean;
+  /** このヒットが月開花反応を起こした、または月開花扱いダメージか */
+  isLunarBloomEvent: boolean;
+  /** このヒットが何らかの月反応を起こした、または月反応扱いダメージか */
+  isLunarEvent: boolean;
+  /** 現在敵が燃焼状態にあるか（ルミドゥースの挽歌等） */
+  isBurning: boolean;
+  /** 装備者が直近で爆発を消費済み（エネルギー < 100% 状態）か */
+  isEnergyBelowMax: boolean;
+  /** 装備者のエネルギーが実質0（コスト0キャラまたは爆発直後）か */
+  isEnergyZero: boolean;
+  /** 装備者の現在時刻までの累計フィールド滞在秒数（螭龍の剣・千烈の日輪など） */
+  onFieldSeconds: number;
+  /** 装備者の今回の連続出場秒数（四風原典・古祠の瓏など、退場で0にリセット） */
+  currentStaySeconds: number;
+  /** 装備者が今回登場する直前の待機秒数（古祠の瓏の5s待機判定用） */
+  lastOffFieldSeconds: number;
+  partyChars: CharacterDef[];
+  partyElements: ElementType[];
+  hasStellar: boolean;
+  hasHexerei: boolean;
+  hasHealer: boolean;
+  hasHpChange: boolean;
+  hasBondOfLife: boolean;
+  hasSelfShield: boolean;
+  isLowHp: boolean;
+  moonsignCount: number;
+  hasNightsoul: boolean;
+  rotationMode: RotationMode;
+  state: WeaponRuntimeState;
+  /** 戦闘フィールド物理状態（位置座標・敵HP・被弾・シールド・実HP%） */
+  playerPos: Vec2;
+  enemyPos: Vec2;
+  distanceToEnemy: number;
+  arrowFlightSec: number;
+  enemyHpPct: number;
+  charHpPct: number;
+  hasActiveShield: boolean;
+  damageTakenCount: number;
+  lastDamageTakenAt: number;
+  lastHpChangeAt: number;
+  hasConstructWithin: (kind: ConstructKind, maxDist: number) => boolean;
+  spawnConstruct: (kind: ConstructKind, pos: Vec2, duration: number, label?: string) => void;
+  addDynamicBuff: (buff: {
+    id: string;
+    label: string;
+    target: "self" | "party" | "active";
+    start: number;
+    duration: number;
+    stats?: Partial<StatBlock>;
+    dynamic?: (ctx: DynamicBuffContext) => Partial<StatBlock>;
+  }) => void;
+  addFlatEnergy: (amount: number, offsetSec?: number, label?: string) => void;
+}
+
+export interface WeaponPartyActionContext {
+  time: number;
+  ownerSlot: number;
+  actorSlot: number;
+  refinement: number;
+  ownerChar: CharacterDef;
+  actorChar: CharacterDef;
+  combo: ComboActionDef;
+  partyChars: CharacterDef[];
+  partySlots: PartySlotConfig[];
+  hasHealer: boolean;
+  state: WeaponRuntimeState;
+  addBuff: (buff: {
+    id: string;
+    label: string;
+    target: "self" | "party" | "active";
+    start: number;
+    duration: number;
+    stats?: Partial<StatBlock>;
+    dynamic?: (ctx: DynamicBuffContext) => Partial<StatBlock>;
+  }) => void;
+}
+
+export interface WeaponPartyHitContext {
+  time: number;
+  ownerSlot: number;
+  actorSlot: number;
+  activeSlot: number;
+  refinement: number;
+  ownerChar: CharacterDef;
+  actorChar: CharacterDef;
+  hit: HitSpec;
+  reaction?: ReactionType;
+  transformative?: ReactionType;
+  isLunarCrystallize: boolean;
+  isLunarBloom: boolean;
+  isLunarCharged: boolean;
+  isStellarSwirl: boolean;
+  state: WeaponRuntimeState;
+  playerPos: Vec2;
+  enemyPos: Vec2;
+  distanceToEnemy: number;
+  enemyHpPct: number;
+  hasConstructWithin: (kind: ConstructKind, maxDist: number) => boolean;
+  spawnConstruct: (kind: ConstructKind, pos: Vec2, duration: number, label?: string) => void;
+  addDynamicBuff: (buff: {
+    id: string;
+    label: string;
+    target: "self" | "party" | "active";
+    start: number;
+    duration: number;
+    stats?: Partial<StatBlock>;
+    dynamic?: (ctx: DynamicBuffContext) => Partial<StatBlock>;
+  }) => void;
+}
+
+export interface WeaponHitResult {
+  /** このヒットのみに適用する追加ステータス（例: 匣中龍吟、霧切の巴紋、狼牙など） */
+  bonusStats?: Partial<StatBlock>;
+  /** 命中時に発生する追加攻撃ヒット（例: 天空の刃の攻撃力20〜40%物理追加ダメージ） */
+  procHit?: Omit<HitSpec, "offset">;
+}
+
 export interface WeaponDef {
   id: string;
   name: string;
@@ -252,12 +540,100 @@ export interface WeaponDef {
     type: SubStatKey | "physDmg";
     value: number; // % or flat EM
   };
-  /** 精錬 R1〜R5 のパッシブステータス（index 0 = R1, 4 = R5） */
-  passiveStats?: (refinement: number, ctx: { element: ElementType; hasStellar: boolean }) => Partial<StatBlock>;
-  /** 精錬 R1〜R5 のチームバフ（サポート餅武器・龍殺し・終焉・蒼古・祭星者・岩峰・鶴鳴・シンフォニスト等） */
-  teamBuff?: (refinement: number, ctx: { element: ElementType; hasStellar: boolean }) => Partial<StatBlock>;
+  /** 精錬 R1〜R5 の常時パッシブステータス */
+  passiveStats?: (refinement: number, ctx: WeaponPassiveContext) => Partial<StatBlock>;
+  /** 精錬 R1〜R5 のステータス変換パッシブ（護摩HP→ATK・草薙ER→ATK%・赤砂EM→ATK等、聖遺物・固有天賦合算後に評価） */
+  convertStats?: (
+    refinement: number,
+    stats: WeaponConvertStatsInput,
+    ctx: WeaponPassiveContext,
+  ) => Partial<StatBlock>;
+  /** 精錬 R1〜R5 の常時チームバフ（サポート餅武器・終焉・蒼古・祭星者・鶴鳴・シンフォニスト等） */
+  teamBuff?: (refinement: number, ctx: WeaponPassiveContext) => Partial<StatBlock>;
+  /** アクション発動時の条件付きフック（スキル/爆発/通常アクション実行時） */
+  onAction?: (ctx: WeaponActionContext) => void;
+  /** 装備者がフィールドから退場した時のフック（蝶の羽化の順番リセット・災憾解除等） */
+  onSwapOut?: (ctx: WeaponSwapContext) => void;
+  /** 装備者がフィールドへ登場した時のフック（流浪楽章の登場時10s/30s CD等） */
+  onSwapIn?: (ctx: WeaponSwapInContext) => void;
+  /** パーティ内の任意キャラ（自身含む）がアクションを実行した時のフック（タイダル・シャドー等） */
+  onPartyAction?: (ctx: WeaponPartyActionContext) => void;
+  /** パーティ内の任意キャラ（自身含む）がヒット・反応を起こした時のフック（山の王の長牙・裁断等） */
+  onPartyHit?: (ctx: WeaponPartyHitContext) => void;
+  /** ヒット命中時の条件判定フック（リアルタイムのオーラ/反応/層数/エネ状態を参照） */
+  onHit?: (ctx: WeaponHitContext) => WeaponHitResult | void;
   favonius?: boolean; // 西風シリーズ（無色粒子3個生成）
   description: string;
+}
+
+export interface ArtifactPassiveContext extends WeaponPassiveContext {
+  weaponType: WeaponCategory;
+  isHexereiChar: boolean;
+  hasNightsoul: boolean;
+}
+
+export interface ArtifactActionContext {
+  time: number;
+  slotIndex: number;
+  char: CharacterDef;
+  slot: PartySlotConfig;
+  combo: ComboActionDef;
+  partyChars: CharacterDef[];
+  partySlots: PartySlotConfig[];
+  partyElements: ElementType[];
+  hasStellar: boolean;
+  hasHexerei: boolean;
+  isHexereiChar: boolean;
+  hasHealer: boolean;
+  hasHpChange: boolean;
+  hasBondOfLife: boolean;
+  hasSelfShield: boolean;
+  isLowHp: boolean;
+  moonsignCount: number;
+  hasNightsoul: boolean;
+  onFieldSeconds: number;
+  rotationMode: RotationMode;
+  state: WeaponRuntimeState;
+  addBuff: (buff: {
+    id: string;
+    label: string;
+    target: "self" | "party" | "active";
+    start: number;
+    duration: number;
+    stats?: Partial<StatBlock>;
+    dynamic?: (ctx: DynamicBuffContext) => Partial<StatBlock>;
+  }) => void;
+  addFlatEnergy: (amount: number, offsetSec?: number, label?: string) => void;
+}
+
+export interface ArtifactHitContext extends Omit<WeaponHitContext, "refinement"> {
+  weaponType: WeaponCategory;
+  isHexereiChar: boolean;
+  activeChar: CharacterDef;
+  /** 命中前の敵オーラ判定（氷風4の1発目無付着判定・悠久の磐岩の結晶元素判定など） */
+  hasPreAura: (el: ElementType) => boolean;
+  transformative?: ReactionType;
+  swirlElement?: ElementType;
+  extraSwirlElement?: ElementType;
+  isFrozen: boolean;
+  hasSuperconductOrStellarConduct: boolean;
+  actionState: WeaponRuntimeState;
+}
+
+export interface ArtifactPartyHitContext extends Omit<WeaponPartyHitContext, "refinement"> {
+  isOwnerOnField: boolean;
+  moonsignCount: number;
+  hasHexerei: boolean;
+  isHexereiChar: boolean;
+}
+
+export interface ArtifactRotationEnergyContext {
+  char: CharacterDef;
+  slotIndex: number;
+  rotStart: number;
+  rotDur: number;
+  natlanCount: number;
+  nightsoulInterval: number;
 }
 
 export interface ArtifactSetDef {
@@ -273,6 +649,23 @@ export interface ArtifactSetDef {
     trigger: "burst" | "skill" | "swirl" | "stellar";
     stats: Partial<StatBlock>;
   };
+  /** 装備者・パーティ条件に応じた常時パッシブステータス（2セット/4セット条件付き効果） */
+  passiveStats?: (ctx: ArtifactPassiveContext) => Partial<StatBlock>;
+  /** ステータス変換パッシブ（絶縁の旗印4セット ER→爆発ダメ等） */
+  convertStats?: (
+    stats: WeaponConvertStatsInput,
+    ctx: ArtifactPassiveContext,
+  ) => Partial<StatBlock>;
+  /** アクション発動時の条件付きフック */
+  onAction?: (ctx: ArtifactActionContext) => void;
+  /** ヒット命中時の条件判定フック */
+  onHit?: (ctx: ArtifactHitContext) => WeaponHitResult | void;
+  /** パーティ内の任意キャラ（自身含む）がヒット・反応を起こした時のフック（天穹の顕現せし夜等） */
+  onPartyHit?: (ctx: ArtifactPartyHitContext) => void;
+  /** ローテーション単位のエネルギー回復（絵巻2セット等） */
+  onRotationEnergy?: (
+    ctx: ArtifactRotationEnergyContext,
+  ) => { time: number; amount: number; label: string } | null;
   description: string;
 }
 
@@ -298,6 +691,7 @@ export interface RotationStep {
   comboId: string;
   waitSec?: number; // comboId === "__wait__" 時の待機時間(秒)
   waitFrames?: number; // comboId === "__wait__" 時のフレーム指定(60fps)
+  normalCount?: number; // normalSequence 持ちコンボ N(x) の攻撃回数 x（1〜最大段数）
 }
 
 export interface SimSettings {
@@ -310,6 +704,23 @@ export interface SimSettings {
   enemyParticlesEnabled: boolean;
   bossMode: boolean; // 凍結無効
   compareSecondHalfOnly: boolean;
+  /** 2D位置座標（メートル） */
+  playerPos?: Vec2;
+  enemyPos?: Vec2;
+  /** 敵HP設定（0で無限HP、未指定時は3,000,000） */
+  enemyMaxHp?: number;
+  /** 敵HPが0になったら次ウェーブとしてリスポーンするか（デフォルトtrue） */
+  enemyRespawnOnDeath?: boolean;
+  /** 敵の攻撃・被弾シミュレーションを有効化するか（デフォルトfalse） */
+  enemyAttackEnabled?: boolean;
+  /** 敵の攻撃間隔(秒)（デフォルト5.0秒） */
+  enemyAttackInterval?: number;
+  /** 敵1撃あたりの基礎ダメージ（デフォルト3000） */
+  enemyAttackDamage?: number;
+  /** 回避率 0〜100 (%)（デフォルト50%） */
+  dodgeRate?: number;
+  /** 開幕キャラHP割合 1〜100 (%)（デフォルト100%） */
+  initialHpPct?: number;
 }
 
 export interface SavedTeam {
@@ -334,6 +745,8 @@ export interface ComputedCharStats {
   er: number;
   cr: number;
   cd: number;
+  categoryCr: Partial<Record<AttackCategory, number>>;
+  categoryCd: Partial<Record<AttackCategory, number>>;
   subRolls: Record<SubStatKey, number>;
   dmgBonus: Partial<Record<ElementType | "all" | AttackCategory, number>>;
   flatDmg: Partial<Record<ElementType | "all" | AttackCategory | ReactionType, number>>;
@@ -448,4 +861,5 @@ export interface SimulationResult {
   rotationText: string;
   hasStellarConduct: boolean;
   hasStellarSwirl: boolean;
+  combatSummary: CombatFieldSummary;
 }

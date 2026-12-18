@@ -5,6 +5,11 @@ import {
   MAIN_STAT_VALUES,
   SUB_ROLL_VALUE,
 } from "./constants";
+import {
+  analyzePartyWeaponFlags,
+  HEXEREI_CHAR_IDS,
+  isNatlanCharId,
+} from "../data/weapons/utils";
 import type {
   ArtifactSetDef,
   CalcStandard,
@@ -30,6 +35,8 @@ export function createEmptyStatBlock(): StatBlock {
     er: 0,
     cr: 0,
     cd: 0,
+    categoryCr: {},
+    categoryCd: {},
     dmgBonus: {},
     flatDmg: {},
     independentMult: {},
@@ -64,6 +71,24 @@ export function mergeStatBlock(target: StatBlock, src?: Partial<StatBlock>): Sta
   target.stellarCdBonus += src.stellarCdBonus ?? 0;
   target.defShred += src.defShred ?? 0;
 
+  if (src.categoryCr) {
+    target.categoryCr = target.categoryCr ?? {};
+    for (const [k, v] of Object.entries(src.categoryCr)) {
+      if (v != null) {
+        const key = k as keyof NonNullable<StatBlock["categoryCr"]>;
+        target.categoryCr[key] = (target.categoryCr[key] ?? 0) + v;
+      }
+    }
+  }
+  if (src.categoryCd) {
+    target.categoryCd = target.categoryCd ?? {};
+    for (const [k, v] of Object.entries(src.categoryCd)) {
+      if (v != null) {
+        const key = k as keyof NonNullable<StatBlock["categoryCd"]>;
+        target.categoryCd[key] = (target.categoryCd[key] ?? 0) + v;
+      }
+    }
+  }
   if (src.dmgBonus) {
     for (const [k, v] of Object.entries(src.dmgBonus)) {
       if (v != null) {
@@ -280,19 +305,38 @@ export function buildCharStats(params: {
     else if (type === "cr") block.cr += value;
     else if (type === "cd") block.cd += value;
   }
+  const partyFlags = analyzePartyWeaponFlags(partySlots, char.id);
   if (weapon.passiveStats) {
     mergeStatBlock(
       block,
       weapon.passiveStats(slot.refinement, {
         element: char.element,
         hasStellar,
+        charId: char.id,
+        partyElements,
+        ...partyFlags,
       }),
     );
   }
 
-  // 聖遺物2セット・4セット
+  // 聖遺物2セット・4セット（＋条件付きパッシブ）
   mergeStatBlock(block, artifact.twoPiece);
   mergeStatBlock(block, artifact.fourPiece);
+  if (artifact.passiveStats) {
+    mergeStatBlock(
+      block,
+      artifact.passiveStats({
+        element: char.element,
+        weaponType: char.weaponType,
+        hasStellar,
+        charId: char.id,
+        partyElements,
+        isHexereiChar: HEXEREI_CHAR_IDS.has(char.id),
+        hasNightsoul: isNatlanCharId(char.id),
+        ...partyFlags,
+      }),
+    );
+  }
 
   // メインステ
   applyMainStat(block, slot.mains.sands);
@@ -333,6 +377,8 @@ export function buildCharStats(params: {
     er: block.er,
     cr: block.cr,
     cd: block.cd,
+    categoryCr: { ...(block.categoryCr ?? {}) },
+    categoryCd: { ...(block.categoryCd ?? {}) },
     subRolls: { ...subRolls },
     dmgBonus: { ...block.dmgBonus },
     flatDmg: { ...(block.flatDmg ?? {}) },
@@ -348,20 +394,36 @@ export function buildCharStats(params: {
     resShred: { ...block.resShred },
   };
 
-  // 絶縁の旗印4セット: チャージ効率の25%を爆発ダメバフ（最大75%）
-  if (
+  // 聖遺物ステータス変換パッシブ（絶縁の旗印4セット: ER×25% 最大75% 爆発ダメ等）
+  if (artifact.convertStats) {
+    const artConv = artifact.convertStats(
+      {
+        baseAtk,
+        baseHp,
+        baseDef,
+        maxHp: provisional.hp,
+        em: provisional.em,
+        er: provisional.er,
+        def: provisional.def,
+      },
+      {
+        element: char.element,
+        weaponType: char.weaponType,
+        hasStellar,
+        charId: char.id,
+        partyElements,
+        isHexereiChar: HEXEREI_CHAR_IDS.has(char.id),
+        hasNightsoul: isNatlanCharId(char.id),
+        ...partyFlags,
+      },
+    );
+    mergeStatBlock(block, artConv);
+  } else if (
     artifact.id === "emblem_of_severed_fate" ||
     artifact.id === "emblemofseveredfate"
   ) {
     const bonus = Math.min(75, provisional.er * 0.25);
     block.dmgBonus.burst = (block.dmgBonus.burst ?? 0) + bonus;
-  }
-
-  // 赤砂の杖 (Staff of the Scarlet Sands): 熟知の (52% + 28%*3 = 136% R1 ~ 272% R5) を攻撃力に変換
-  if (weapon.id === "staffofthescarletsands") {
-    const refMult = 1 + (Math.max(1, Math.min(5, slot.refinement)) - 1) * 0.25;
-    const emForSoss = provisional.em + (char.id === "cyno" ? 300 : 0);
-    block.atkFlat += emForSoss * 1.36 * refMult;
   }
 
   // キャラ固有パッシブ（例: サンドローネ攻撃力→熟知・基礎ダメ、スカークA4、ヌヴィレットA1など）
@@ -376,6 +438,31 @@ export function buildCharStats(params: {
     mergeStatBlock(block, pBuff);
   }
 
+  // 武器ステータス変換パッシブ（護摩HP→ATK・草薙ER→ATK%・赤砂EM→ATK等、聖遺物＋固有天賦確定後に評価）
+  if (weapon.convertStats) {
+    const partyFlags = analyzePartyWeaponFlags(partySlots, char.id);
+    const convBuff = weapon.convertStats(
+      slot.refinement,
+      {
+        baseAtk,
+        baseHp,
+        baseDef,
+        maxHp: baseHp * (1 + block.hpPct / 100) + block.hpFlat,
+        em: block.em,
+        er: block.er,
+        def: baseDef * (1 + block.defPct / 100) + block.defFlat,
+      },
+      {
+        element: char.element,
+        hasStellar,
+        charId: char.id,
+        partyElements,
+        ...partyFlags,
+      },
+    );
+    mergeStatBlock(block, convBuff);
+  }
+
   return {
     baseAtk,
     baseHp,
@@ -387,6 +474,8 @@ export function buildCharStats(params: {
     er: block.er,
     cr: block.cr,
     cd: block.cd,
+    categoryCr: { ...(block.categoryCr ?? {}) },
+    categoryCd: { ...(block.categoryCd ?? {}) },
     subRolls: { ...subRolls },
     dmgBonus: { ...block.dmgBonus },
     flatDmg: { ...(block.flatDmg ?? {}) },

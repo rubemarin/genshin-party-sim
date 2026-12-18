@@ -83,9 +83,19 @@ export function computeHitDamage(params: {
     stats.def + stats.baseDef * (activeBuff.defPct / 100) + activeBuff.defFlat;
   const em = stats.em + activeBuff.em;
 
-  const crRaw = stats.cr + activeBuff.cr + (hit.customBonus?.cr ?? 0);
+  const crRaw =
+    stats.cr +
+    activeBuff.cr +
+    (stats.categoryCr?.[hit.category] ?? 0) +
+    (activeBuff.categoryCr?.[hit.category] ?? 0) +
+    (hit.customBonus?.cr ?? 0);
   const cr = Math.max(0, Math.min(100, crRaw));
-  const cdBase = stats.cd + activeBuff.cd + (hit.customBonus?.cd ?? 0);
+  const cdBase =
+    stats.cd +
+    activeBuff.cd +
+    (stats.categoryCd?.[hit.category] ?? 0) +
+    (activeBuff.categoryCd?.[hit.category] ?? 0) +
+    (hit.customBonus?.cd ?? 0);
 
   // 耐性計算（常時パッシブ/共鳴の耐性ダウン + タイムラインバフ）
   let resPct = enemyBaseRes;

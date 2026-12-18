@@ -6,7 +6,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] 氷主人公 / アナスターシャ / オデット / ダニカ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 252891,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-12-16",
     "mode": "spiral",
     "slots": [
       {
@@ -164,7 +164,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] アナスターシャ / オデット / 八重神子(1凸) / ダニカ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 370772,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-12-16",
     "mode": "spiral",
     "slots": [
       {
@@ -362,7 +362,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] ミティヤ / オデット / 八重神子(1凸) / ダニカ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 307180,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-12-16",
     "mode": "spiral",
     "slots": [
       {
@@ -448,7 +448,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "t30r1-0-5",
           "slotIndex": 0,
-          "comboId": "e"
+          "comboId": "he"
         },
         {
           "uid": "t30r1-0-6",
@@ -458,7 +458,17 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "t30r1-0-7",
           "slotIndex": 0,
-          "comboId": "3ca"
+          "comboId": "ca"
+        },
+        {
+          "uid": "t30r1-0-8",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "t30r1-0-9",
+          "slotIndex": 0,
+          "comboId": "ca"
         }
       ],
       [
@@ -490,7 +500,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "t30r2-0-5",
           "slotIndex": 0,
-          "comboId": "e"
+          "comboId": "he"
         },
         {
           "uid": "t30r2-0-6",
@@ -500,7 +510,17 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "t30r2-0-7",
           "slotIndex": 0,
-          "comboId": "3ca"
+          "comboId": "ca"
+        },
+        {
+          "uid": "t30r2-0-8",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "t30r2-0-9",
+          "slotIndex": 0,
+          "comboId": "ca"
         }
       ]
     ]
@@ -510,7 +530,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] ヴェスナ / アナスターシャ / オデット / ヴォジャニーツァ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 268752,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-12-16",
     "mode": "spiral",
     "slots": [
       {
@@ -653,7 +673,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] ヴェスナ / アナスターシャ / オデット / ヴォジャニーツァ #2",
     "category": "mutotsu-mochi",
     "sheetRefDps": 295392,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-12-16",
     "mode": "spiral",
     "slots": [
       {
@@ -795,8 +815,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "id": "mutotsu-mochi-18",
     "name": "[無凸餅] サンドローネ / オデット / 八重神子(1凸) / ダニカ",
     "category": "mutotsu-mochi",
-    "sheetRefDps": 272857,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "sheetRefDps": 267514,
+    "updatedAt": "2026-12-16",
     "mode": "spiral",
     "slots": [
       {
@@ -952,11 +972,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "t17r2-0-7",
-          "slotIndex": 0,
-          "comboId": "q"
-        },
-        {
           "uid": "t17r2-0-8",
           "slotIndex": 0,
           "comboId": "3ca"
@@ -984,7 +999,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] リオセスリ(1凸) / オデット / 八重神子(1凸) / ダニカ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 323634,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-12-16",
     "mode": "spiral",
     "slots": [
       {
@@ -1122,7 +1137,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] セノ(1凸) / オデット / 八重神子(1凸) / ダニカ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 252690,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-12-16",
     "mode": "spiral",
     "slots": [
       {
@@ -1247,157 +1262,9 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-mochi-29",
-    "name": "[無凸餅] ミティヤ / オデット / 八重神子(1凸) / バレリー",
+    "name": "[無凸餅] ミティヤ / オデット / 八重神子(1凸) / バレリー #1 (通常ローテ)",
     "category": "mutotsu-mochi",
     "sheetRefDps": 216152,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
-    "mode": "spiral",
-    "slots": [
-      {
-        "charId": "mitya",
-        "constellation": 0,
-        "level": 90,
-        "weaponId": "starsealededict",
-        "refinement": 1,
-        "artifactSetId": "disenchantmentindeepshadow",
-        "mains": {
-          "sands": "em",
-          "goblet": "em",
-          "circlet": "cr"
-        }
-      },
-      {
-        "charId": "odette",
-        "constellation": 0,
-        "level": 90,
-        "weaponId": "whitelakefrostfeather",
-        "refinement": 1,
-        "artifactSetId": "heartofthefurnace",
-        "mains": {
-          "sands": "atkPct",
-          "goblet": "atkPct",
-          "circlet": "cr"
-        }
-      },
-      {
-        "charId": "yaemiko",
-        "constellation": 1,
-        "level": 90,
-        "weaponId": "kagurasverity",
-        "refinement": 1,
-        "artifactSetId": "disenchantmentindeepshadow",
-        "mains": {
-          "sands": "atkPct",
-          "goblet": "atkPct",
-          "circlet": "cd"
-        }
-      },
-      {
-        "charId": "valeriy",
-        "constellation": 6,
-        "level": 90,
-        "weaponId": "finaleofthedeep",
-        "refinement": 5,
-        "artifactSetId": "noblesseoblige",
-        "mains": {
-          "sands": "atkPct",
-          "goblet": "atkPct",
-          "circlet": "cr"
-        }
-      }
-    ],
-    "rotations": [
-      [
-        {
-          "uid": "t28r1-2-0",
-          "slotIndex": 2,
-          "comboId": "3e"
-        },
-        {
-          "uid": "t28r1-1-1",
-          "slotIndex": 1,
-          "comboId": "e"
-        },
-        {
-          "uid": "t28r1-1-2",
-          "slotIndex": 1,
-          "comboId": "se"
-        },
-        {
-          "uid": "t28r1-3-3",
-          "slotIndex": 3,
-          "comboId": "e"
-        },
-        {
-          "uid": "t28r1-3-4",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
-          "uid": "t28r1-0-5",
-          "slotIndex": 0,
-          "comboId": "e"
-        },
-        {
-          "uid": "t28r1-0-6",
-          "slotIndex": 0,
-          "comboId": "q"
-        },
-        {
-          "uid": "t28r1-0-7",
-          "slotIndex": 0,
-          "comboId": "3ca"
-        }
-      ],
-      [
-        {
-          "uid": "t28r2-2-0",
-          "slotIndex": 2,
-          "comboId": "3e"
-        },
-        {
-          "uid": "t28r2-1-1",
-          "slotIndex": 1,
-          "comboId": "e"
-        },
-        {
-          "uid": "t28r2-1-2",
-          "slotIndex": 1,
-          "comboId": "se"
-        },
-        {
-          "uid": "t28r2-3-3",
-          "slotIndex": 3,
-          "comboId": "e"
-        },
-        {
-          "uid": "t28r2-3-4",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
-          "uid": "t28r2-0-5",
-          "slotIndex": 0,
-          "comboId": "e"
-        },
-        {
-          "uid": "t28r2-0-6",
-          "slotIndex": 0,
-          "comboId": "q"
-        },
-        {
-          "uid": "t28r2-0-7",
-          "slotIndex": 0,
-          "comboId": "3ca"
-        }
-      ]
-    ]
-  },
-  {
-    "id": "mutotsu-mochi-30",
-    "name": "[無凸餅] ミティヤ / オデット / 八重神子(1凸) / バレリー #2",
-    "category": "mutotsu-mochi",
-    "sheetRefDps": 260920,
     "updatedAt": "2026-11-04",
     "mode": "spiral",
     "slots": [
@@ -1407,7 +1274,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "level": 90,
         "weaponId": "starsealededict",
         "refinement": 1,
-        "artifactSetId": "em_2_2",
+        "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "em",
           "goblet": "em",
@@ -1457,86 +1324,546 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "rotations": [
       [
         {
-          "uid": "t29r1-2-0",
+          "uid": "mutotsu-mochi-29-r1-0",
           "slotIndex": 2,
           "comboId": "3e"
         },
         {
-          "uid": "t29r1-1-1",
+          "uid": "mutotsu-mochi-29-r1-1",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "t29r1-1-2",
+          "uid": "mutotsu-mochi-29-r1-2",
           "slotIndex": 1,
           "comboId": "se"
         },
         {
-          "uid": "t29r1-3-3",
+          "uid": "mutotsu-mochi-29-r1-3",
           "slotIndex": 3,
           "comboId": "e"
         },
         {
-          "uid": "t29r1-3-4",
+          "uid": "mutotsu-mochi-29-r1-4",
           "slotIndex": 3,
           "comboId": "q"
         },
         {
-          "uid": "t29r1-0-5",
-          "slotIndex": 0,
-          "comboId": "e"
+          "uid": "mutotsu-mochi-29-r1-5",
+          "slotIndex": 3,
+          "comboId": "ca"
         },
         {
-          "uid": "t29r1-0-6",
+          "uid": "mutotsu-mochi-29-r1-6",
+          "slotIndex": 0,
+          "comboId": "he"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r1-7",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r1-8",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 3
+        },
+        {
+          "uid": "mutotsu-mochi-29-r1-9",
           "slotIndex": 0,
           "comboId": "q"
         },
         {
-          "uid": "t29r1-0-7",
+          "uid": "mutotsu-mochi-29-r1-10",
           "slotIndex": 0,
-          "comboId": "3ca_14"
+          "comboId": "ca"
         }
       ],
       [
         {
-          "uid": "t29r2-2-0",
+          "uid": "mutotsu-mochi-29-r2-0",
           "slotIndex": 2,
           "comboId": "3e"
         },
         {
-          "uid": "t29r2-1-1",
+          "uid": "mutotsu-mochi-29-r2-1",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "t29r2-1-2",
+          "uid": "mutotsu-mochi-29-r2-2",
           "slotIndex": 1,
           "comboId": "se"
         },
         {
-          "uid": "t29r2-3-3",
+          "uid": "mutotsu-mochi-29-r2-3",
           "slotIndex": 3,
           "comboId": "e"
         },
         {
-          "uid": "t29r2-3-4",
+          "uid": "mutotsu-mochi-29-r2-4",
           "slotIndex": 3,
           "comboId": "q"
         },
         {
-          "uid": "t29r2-0-5",
-          "slotIndex": 0,
-          "comboId": "e"
+          "uid": "mutotsu-mochi-29-r2-5",
+          "slotIndex": 3,
+          "comboId": "ca"
         },
         {
-          "uid": "t29r2-0-6",
+          "uid": "mutotsu-mochi-29-r2-6",
+          "slotIndex": 0,
+          "comboId": "he"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r2-7",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r2-8",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 3
+        },
+        {
+          "uid": "mutotsu-mochi-29-r2-9",
           "slotIndex": 0,
           "comboId": "q"
         },
         {
-          "uid": "t29r2-0-7",
+          "uid": "mutotsu-mochi-29-r2-10",
           "slotIndex": 0,
-          "comboId": "3ca_14"
+          "comboId": "ca"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-29-r3-0",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-4",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-5",
+          "slotIndex": 3,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-6",
+          "slotIndex": 0,
+          "comboId": "he"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-7",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-8",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 3
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-9",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-10",
+          "slotIndex": 0,
+          "comboId": "ca"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-29-r4-0",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-4",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-5",
+          "slotIndex": 3,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-6",
+          "slotIndex": 0,
+          "comboId": "he"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-7",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-8",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 3
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-9",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-10",
+          "slotIndex": 0,
+          "comboId": "ca"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-mochi-30",
+    "name": "[無凸餅] ミティヤ / オデット / 八重神子(1凸) / バレリー #2 (重撃3回)",
+    "category": "mutotsu-mochi",
+    "sheetRefDps": 216152,
+    "updatedAt": "2026-11-04",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "mitya",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "starsealededict",
+        "refinement": 1,
+        "artifactSetId": "disenchantmentindeepshadow",
+        "mains": {
+          "sands": "em",
+          "goblet": "em",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "odette",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "whitelakefrostfeather",
+        "refinement": 1,
+        "artifactSetId": "heartofthefurnace",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "yaemiko",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "kagurasverity",
+        "refinement": 1,
+        "artifactSetId": "disenchantmentindeepshadow",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "valeriy",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "finaleofthedeep",
+        "refinement": 5,
+        "artifactSetId": "noblesseoblige",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cr"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-mochi-29-r1-0",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r1-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r1-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r1-3",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r1-4",
+          "slotIndex": 0,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r1-5",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r1-6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r1-7",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r1-8",
+          "slotIndex": 3,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r1-9",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r1-10",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r1-11",
+          "slotIndex": 0,
+          "comboId": "ca"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-29-r2-0",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r2-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r2-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r2-3",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r2-4",
+          "slotIndex": 0,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r2-5",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r2-6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r2-7",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r2-8",
+          "slotIndex": 3,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r2-9",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r2-10",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r2-11",
+          "slotIndex": 0,
+          "comboId": "ca"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-29-r3-0",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-3",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-4",
+          "slotIndex": 0,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-5",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-7",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-8",
+          "slotIndex": 3,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-9",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-10",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r3-11",
+          "slotIndex": 0,
+          "comboId": "ca"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-29-r4-0",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-3",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-4",
+          "slotIndex": 0,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-5",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-7",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-8",
+          "slotIndex": 3,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-9",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-10",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-29-r4-11",
+          "slotIndex": 0,
+          "comboId": "ca"
         }
       ]
     ]
@@ -1546,7 +1873,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] ヴェスナ / 氷主人公 / オデット / ヴォジャニーツァ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 264933,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-09-23",
     "mode": "spiral",
     "slots": [
       {
@@ -1694,7 +2021,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] スカーク / エスコフィエ / フリーナ / ヴォジャニーツァ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 231398,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-09-23",
     "mode": "spiral",
     "slots": [
       {
@@ -1832,7 +2159,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] サンドローネ / オデット / 八重神子(1凸) / アリョーシャ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 241024,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-08-12",
     "mode": "spiral",
     "slots": [
       {
@@ -2020,7 +2347,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] 氷主人公 / オデット / 八重神子(1凸) / エスコフィエ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 231468,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-08-12",
     "mode": "spiral",
     "slots": [
       {
@@ -2158,7 +2485,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] 夢見月瑞希(2凸) / ファルザン / オデット / 氷主人公",
     "category": "mutotsu-mochi",
     "sheetRefDps": 213166,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-08-12",
     "mode": "spiral",
     "slots": [
       {
@@ -2306,7 +2633,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] セノ(1凸) / オデット / 八重神子(1凸) / アリョーシャ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 215893,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-08-12",
     "mode": "spiral",
     "slots": [
       {
@@ -2434,7 +2761,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] リオセスリ(1凸) / オデット / 八重神子(1凸) / ニコ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 242810,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-08-12",
     "mode": "spiral",
     "slots": [
       {
@@ -2562,7 +2889,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] ローエン / ドゥリン / ニコ / シロネン",
     "category": "mutotsu-mochi",
     "sheetRefDps": 191486,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-06-09",
     "mode": "spiral",
     "slots": [
       {
@@ -2685,7 +3012,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] ファルカ / プルーネ / ドゥリン / ニコ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 206584,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -2813,7 +3140,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] ヴァレサ / イアンサ / ドゥリン / シュヴルーズ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 153956,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-12-03",
     "mode": "spiral",
     "slots": [
       {
@@ -3015,7 +3342,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] チャスカ / ドゥリン / ニコ / シトラリ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 171023,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -3153,7 +3480,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] ナヴィア(1凸) / シロネン / ドゥリン / ニコ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 160685,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -3242,9 +3569,27 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "q"
         },
         {
-          "uid": "mutotsu-mochi-40-r1-6",
+          "uid": "mutotsu-mochi-40-r1-6-e",
           "slotIndex": 0,
-          "comboId": "e_3n2"
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-40-r1-6-n1",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-40-r1-6-n2",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-40-r1-6-n3",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
         },
         {
           "uid": "mutotsu-mochi-40-r1-7",
@@ -3252,9 +3597,27 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e_n2"
         },
         {
-          "uid": "mutotsu-mochi-40-r1-8",
+          "uid": "mutotsu-mochi-40-r1-8-e",
           "slotIndex": 0,
-          "comboId": "e_3n2"
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-40-r1-8-n1",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-40-r1-8-n2",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-40-r1-8-n3",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
         }
       ],
       [
@@ -3289,9 +3652,27 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "q"
         },
         {
-          "uid": "mutotsu-mochi-40-r2-6",
+          "uid": "mutotsu-mochi-40-r2-6-e",
           "slotIndex": 0,
-          "comboId": "e_3n2"
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-40-r2-6-n1",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-40-r2-6-n2",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-40-r2-6-n3",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
         },
         {
           "uid": "mutotsu-mochi-40-r2-7",
@@ -3299,9 +3680,27 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e_n2"
         },
         {
-          "uid": "mutotsu-mochi-40-r2-8",
+          "uid": "mutotsu-mochi-40-r2-8-e",
           "slotIndex": 0,
-          "comboId": "e_3n2"
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-40-r2-8-n1",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-40-r2-8-n2",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-40-r2-8-n3",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
         }
       ]
     ]
@@ -3311,7 +3710,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] キィニチ / エミリエ(1凸) / ドゥリン / ニコ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 187864,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -3439,7 +3838,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] リオセスリ(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
     "category": "mutotsu-mochi",
     "sheetRefDps": 159712,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -3567,7 +3966,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] 甘雨(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
     "category": "mutotsu-mochi",
     "sheetRefDps": 150911,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -3720,7 +4119,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] 雷電将軍 / ドゥリン / ニコ / シュヴルーズ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 133886,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -3868,7 +4267,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] 放浪者(1凸) / ファルザン / ドゥリン / ニコ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 141854,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -4001,7 +4400,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] 魈(1凸) / ファルザン / ドゥリン / ニコ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 129271,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -4139,7 +4538,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] 嘉明 / ニコ / 閑雲(1凸) / シトラリ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 158183,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -4272,7 +4671,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] 茲白 / イルーガ / コロンビーナ / リンネア",
     "category": "mutotsu-mochi",
     "sheetRefDps": 249011,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-04-08",
     "mode": "spiral",
     "slots": [
       {
@@ -4410,7 +4809,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] ネフェル / ラウマ / コロンビーナ / ナヒーダ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 227642,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-01-14",
     "mode": "spiral",
     "slots": [
       {
@@ -4504,9 +4903,39 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "mutotsu-mochi-45-r1-7",
+          "uid": "mutotsu-mochi-45-r1-7-c1",
           "slotIndex": 0,
-          "comboId": "mabo"
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-45-r1-7-c2",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-45-r1-7-c3",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-45-r1-7-e2",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-45-r1-7-c4",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-45-r1-7-c5",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-45-r1-7-c6",
+          "slotIndex": 0,
+          "comboId": "ca"
         }
       ],
       [
@@ -4546,9 +4975,39 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "mutotsu-mochi-45-r2-7",
+          "uid": "mutotsu-mochi-45-r2-7-c1",
           "slotIndex": 0,
-          "comboId": "mabo"
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-45-r2-7-c2",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-45-r2-7-c3",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-45-r2-7-e2",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-45-r2-7-c4",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-45-r2-7-c5",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-mochi-45-r2-7-c6",
+          "slotIndex": 0,
+          "comboId": "ca"
         }
       ]
     ]
@@ -4558,7 +5017,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] フリンズ / イネファ / コロンビーナ / スクロース",
     "category": "mutotsu-mochi",
     "sheetRefDps": 194216,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-01-14",
     "mode": "spiral",
     "slots": [
       {
@@ -4681,7 +5140,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] セノ(1凸) / イネファ / コロンビーナ / シロネン",
     "category": "mutotsu-mochi",
     "sheetRefDps": 122304,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-01-14",
     "mode": "spiral",
     "slots": [
       {
@@ -4814,7 +5273,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] クロリンデ(1凸) / フィッシュル / ドゥリン / シュヴルーズ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 139299,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-12-03",
     "mode": "spiral",
     "slots": [
       {
@@ -4952,7 +5411,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] リネ(1凸) / ドゥリン / シュヴルーズ / フィッシュル",
     "category": "mutotsu-mochi",
     "sheetRefDps": 143912,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-12-03",
     "mode": "spiral",
     "slots": [
       {
@@ -5090,7 +5549,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] クレー(1凸) / ドゥリン / シュヴルーズ / フィッシュル",
     "category": "mutotsu-mochi",
     "sheetRefDps": 119995,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-12-03",
     "mode": "spiral",
     "slots": [
       {
@@ -5248,7 +5707,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] 宵宮(1凸) / 夜蘭 / ドゥリン / フィッシュル",
     "category": "mutotsu-mochi",
     "sheetRefDps": 120781,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-12-03",
     "mode": "spiral",
     "slots": [
       {
@@ -5391,7 +5850,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] 珊瑚宮心海(1凸) / ニィロウ(1凸) / ナヒーダ / ラウマ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 103047,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-09-10",
     "mode": "spiral",
     "slots": [
       {
@@ -5564,7 +6023,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] 神里綾華(1凸) / エスコフィエ / 申鶴(1凸) / フリーナ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 109416,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-05-07",
     "mode": "spiral",
     "slots": [
       {
@@ -5752,7 +6211,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] マーヴィカ / ベネット / シロネン / シトラリ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 205841,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-01-01",
     "mode": "spiral",
     "slots": [
       {
@@ -5778,7 +6237,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "mains": {
           "sands": "er",
           "goblet": "hpPct",
-          "circlet": "cr"
+          "circlet": "heal"
         }
       },
       {
@@ -5816,6 +6275,11 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
+          "uid": "mutotsu-mochi-7-r1-0d",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
           "uid": "mutotsu-mochi-7-r1-1",
           "slotIndex": 1,
           "comboId": "e"
@@ -5841,9 +6305,89 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "q"
         },
         {
+          "uid": "mutotsu-mochi-7-r1-5n",
+          "slotIndex": 3,
+          "comboId": "n1"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r1-5c",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
           "uid": "mutotsu-mochi-7-r1-6",
           "slotIndex": 0,
-          "comboId": "q_c8"
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r1-7",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r1-8",
+          "slotIndex": 0,
+          "comboId": "f"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r1-9",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r1-10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r1-11",
+          "slotIndex": 0,
+          "comboId": "f"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r1-12",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r1-13",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r1-14",
+          "slotIndex": 0,
+          "comboId": "f"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r1-15",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r1-16",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r1-17",
+          "slotIndex": 0,
+          "comboId": "f"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r1-18",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r1-19",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r1-20",
+          "slotIndex": 0,
+          "comboId": "f"
         }
       ],
       [
@@ -5851,6 +6395,11 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "mutotsu-mochi-7-r2-0",
           "slotIndex": 0,
           "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r2-0d",
+          "slotIndex": 0,
+          "comboId": "d"
         },
         {
           "uid": "mutotsu-mochi-7-r2-1",
@@ -5878,9 +6427,89 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "q"
         },
         {
+          "uid": "mutotsu-mochi-7-r2-5n",
+          "slotIndex": 3,
+          "comboId": "n1"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r2-5c",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
           "uid": "mutotsu-mochi-7-r2-6",
           "slotIndex": 0,
-          "comboId": "q_c8"
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r2-7",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r2-8",
+          "slotIndex": 0,
+          "comboId": "f"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r2-9",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r2-10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r2-11",
+          "slotIndex": 0,
+          "comboId": "f"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r2-12",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r2-13",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r2-14",
+          "slotIndex": 0,
+          "comboId": "f"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r2-15",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r2-16",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r2-17",
+          "slotIndex": 0,
+          "comboId": "f"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r2-18",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r2-19",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-7-r2-20",
+          "slotIndex": 0,
+          "comboId": "f"
         }
       ]
     ]
@@ -5890,7 +6519,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] ヌヴィレット / フリーナ / シロネン / シトラリ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 123544,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-01-01",
     "mode": "spiral",
     "slots": [
       {
@@ -6048,7 +6677,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] ムアラニ / モナ(2凸) / マーヴィカ / スクロース",
     "category": "mutotsu-mochi",
     "sheetRefDps": 143045,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-01-01",
     "mode": "spiral",
     "slots": [
       {
@@ -6211,7 +6840,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] アルレッキーノ / ベネット / スクロース / シトラリ",
     "category": "mutotsu-mochi",
     "sheetRefDps": 145744,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-01-01",
     "mode": "spiral",
     "slots": [
       {
@@ -6369,7 +6998,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] ティナリ(2凸) / ナヒーダ / フィッシュル / 八重神子(1凸)",
     "category": "mutotsu-mochi",
     "sheetRefDps": 78912,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2022-11-02",
     "mode": "spiral",
     "slots": [
       {
@@ -6527,7 +7156,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅] 胡桃(1凸) / 夜蘭 / モナ(4凸) / フィッシュル",
     "category": "mutotsu-mochi",
     "sheetRefDps": 151238,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2022-06-01",
     "mode": "spiral",
     "slots": [
       {
@@ -6661,10 +7290,1260 @@ export const PRESET_TEAMS: SavedTeam[] = [
     ]
   },
   {
-    "id": "mutotsu-nonmochi-67",
-    "name": "[無凸餅なし] ミティヤ / オデット / 八重神子(1凸) / バレリー",
+    "id": "mutotsu-nonmochi-80",
+    "name": "[無凸餅なし] 氷主人公 / アナスターシャ / オデット / ダニカ",
     "category": "mutotsu-nonmochi",
-    "sheetRefDps": 199157,
+    "updatedAt": "2026-12-16",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "aethercryo",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "exaiphanesblade",
+        "refinement": 5,
+        "artifactSetId": "disenchantmentindeepshadow",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "anastasia",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "breezebornerefrain",
+        "refinement": 5,
+        "artifactSetId": "heartofthefurnace",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "odette",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "newbough",
+        "refinement": 5,
+        "artifactSetId": "disenchantmentindeepshadow",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "danika",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "tidalshadow",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-80-r1-0",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r1-1",
+          "slotIndex": 2,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r1-2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r1-3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r1-4",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r1-5",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r1-6",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r1-7",
+          "slotIndex": 0,
+          "comboId": "n2c_conduct"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r1-8",
+          "slotIndex": 0,
+          "comboId": "q"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-80-r2-0",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r2-1",
+          "slotIndex": 2,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r2-2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r2-3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r2-4",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r2-5",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r2-6",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r2-7",
+          "slotIndex": 0,
+          "comboId": "n2c_conduct"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r2-8",
+          "slotIndex": 0,
+          "comboId": "q"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-81",
+    "name": "[無凸餅なし] アナスターシャ / オデット / 八重神子(1凸) / ダニカ",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2026-12-16",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "anastasia",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "breezebornerefrain",
+        "refinement": 5,
+        "artifactSetId": "relicofhistory",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "odette",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "newbough",
+        "refinement": 5,
+        "artifactSetId": "heartofthefurnace",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "yaemiko",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "flowingpurity",
+        "refinement": 5,
+        "artifactSetId": "disenchantmentindeepshadow",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "danika",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "tidalshadow",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-81-r1-0",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r1-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r1-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r1-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r1-4",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r1-5",
+          "slotIndex": 0,
+          "comboId": "he"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r1-6",
+          "slotIndex": 0,
+          "comboId": "n3"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r1-7",
+          "slotIndex": 0,
+          "comboId": "q_honor"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r1-8",
+          "slotIndex": 0,
+          "comboId": "n5"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r1-9",
+          "slotIndex": 0,
+          "comboId": "n5"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r1-10",
+          "slotIndex": 0,
+          "comboId": "n5"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r1-11",
+          "slotIndex": 0,
+          "comboId": "se1"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r1-12",
+          "slotIndex": 0,
+          "comboId": "se2"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-81-r2-0",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r2-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r2-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r2-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r2-4",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r2-5",
+          "slotIndex": 0,
+          "comboId": "he"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r2-6",
+          "slotIndex": 0,
+          "comboId": "n3"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r2-7",
+          "slotIndex": 0,
+          "comboId": "q_honor"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r2-8",
+          "slotIndex": 0,
+          "comboId": "n5"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r2-9",
+          "slotIndex": 0,
+          "comboId": "n5"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r2-10",
+          "slotIndex": 0,
+          "comboId": "n5"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r2-11",
+          "slotIndex": 0,
+          "comboId": "se1"
+        },
+        {
+          "uid": "mutotsu-nonmochi-81-r2-12",
+          "slotIndex": 0,
+          "comboId": "se2"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-82",
+    "name": "[無凸餅なし] ミティヤ / オデット / 八重神子(1凸) / ダニカ",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2026-12-16",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "mitya",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "wintersheavyheart",
+        "refinement": 5,
+        "artifactSetId": "em_2_2",
+        "mains": {
+          "sands": "em",
+          "goblet": "em",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "odette",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "newbough",
+        "refinement": 5,
+        "artifactSetId": "heartofthefurnace",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "yaemiko",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "flowingpurity",
+        "refinement": 5,
+        "artifactSetId": "disenchantmentindeepshadow",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "danika",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "tidalshadow",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-82-r1-0",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r1-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r1-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r1-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r1-4",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r1-5",
+          "slotIndex": 0,
+          "comboId": "he"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r1-6",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r1-7",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r1-8",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r1-9",
+          "slotIndex": 0,
+          "comboId": "ca"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-82-r2-0",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r2-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r2-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r2-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r2-4",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r2-5",
+          "slotIndex": 0,
+          "comboId": "he"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r2-6",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r2-7",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r2-8",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-82-r2-9",
+          "slotIndex": 0,
+          "comboId": "ca"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-83",
+    "name": "[無凸餅なし] ヴェスナ / アナスターシャ / オデット / ヴォジャニーツァ",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2026-12-16",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "vesna",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "emberwell",
+        "refinement": 5,
+        "artifactSetId": "scarletproof",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "anastasia",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "breezebornerefrain",
+        "refinement": 5,
+        "artifactSetId": "relicofhistory",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "odette",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "newbough",
+        "refinement": 5,
+        "artifactSetId": "heartofthefurnace",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "vodyanitsa",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "thrillingtalesofdragonslayers",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "hpPct",
+          "goblet": "hpPct",
+          "circlet": "hpPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-83-r1-0",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-83-r1-1",
+          "slotIndex": 2,
+          "comboId": "se_swirl"
+        },
+        {
+          "uid": "mutotsu-nonmochi-83-r1-2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-83-r1-3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-83-r1-4",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-83-r1-5",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-83-r1-6",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-83-r1-7",
+          "slotIndex": 0,
+          "comboId": "n3c"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-83-r2-0",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-83-r2-1",
+          "slotIndex": 2,
+          "comboId": "se_swirl"
+        },
+        {
+          "uid": "mutotsu-nonmochi-83-r2-2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-83-r2-3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-83-r2-4",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-83-r2-5",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-83-r2-6",
+          "slotIndex": 0,
+          "comboId": "n3c"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-84",
+    "name": "[無凸餅なし] ヴェスナ / アナスターシャ / オデット / ヴォジャニーツァ #2",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2026-12-16",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "vesna",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "emberwell",
+        "refinement": 5,
+        "artifactSetId": "scarletproof",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "anastasia",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "breezebornerefrain",
+        "refinement": 5,
+        "artifactSetId": "heartofthefurnace",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "odette",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "newbough",
+        "refinement": 5,
+        "artifactSetId": "relicofhistory",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "vodyanitsa",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "thrillingtalesofdragonslayers",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "hpPct",
+          "goblet": "hpPct",
+          "circlet": "hpPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-84-r1-0",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-84-r1-1",
+          "slotIndex": 2,
+          "comboId": "se_swirl"
+        },
+        {
+          "uid": "mutotsu-nonmochi-84-r1-2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-84-r1-3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-84-r1-4",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-84-r1-5",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-84-r1-6",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-84-r1-7",
+          "slotIndex": 0,
+          "comboId": "n3c"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-84-r2-0",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-84-r2-1",
+          "slotIndex": 2,
+          "comboId": "se_swirl"
+        },
+        {
+          "uid": "mutotsu-nonmochi-84-r2-2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-84-r2-3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-84-r2-4",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-84-r2-5",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-84-r2-6",
+          "slotIndex": 0,
+          "comboId": "n3c"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-85",
+    "name": "[無凸餅なし] サンドローネ / オデット / 八重神子(1凸) / ダニカ",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2026-12-16",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "sandrone",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "tidalshadow",
+        "refinement": 5,
+        "artifactSetId": "disenchantmentindeepshadow",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "odette",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "newbough",
+        "refinement": 5,
+        "artifactSetId": "heartofthefurnace",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "yaemiko",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "flowingpurity",
+        "refinement": 5,
+        "artifactSetId": "disenchantmentindeepshadow",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "danika",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "tidalshadow",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-85-r1-0",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r1-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r1-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r1-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r1-4",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r1-5",
+          "slotIndex": 0,
+          "comboId": "3ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r1-6",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r1-7",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r1-8",
+          "slotIndex": 0,
+          "comboId": "3ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r1-9",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r1-10",
+          "slotIndex": 0,
+          "comboId": "3ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r1-11",
+          "slotIndex": 0,
+          "comboId": "e"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-85-r2-0",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r2-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r2-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r2-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r2-4",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r2-5",
+          "slotIndex": 0,
+          "comboId": "3ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r2-6",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r2-7",
+          "slotIndex": 0,
+          "comboId": "3ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r2-8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r2-9",
+          "slotIndex": 0,
+          "comboId": "3ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-85-r2-10",
+          "slotIndex": 0,
+          "comboId": "e"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-86",
+    "name": "[無凸餅なし] リオセスリ(1凸) / オデット / 八重神子(1凸) / ダニカ",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2026-12-16",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "wriothesley",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "clashofkings",
+        "refinement": 5,
+        "artifactSetId": "disenchantmentindeepshadow",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "odette",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "newbough",
+        "refinement": 5,
+        "artifactSetId": "heartofthefurnace",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "yaemiko",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "flowingpurity",
+        "refinement": 5,
+        "artifactSetId": "disenchantmentindeepshadow",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "danika",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "tidalshadow",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-86-r1-0",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-86-r1-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-86-r1-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-86-r1-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-86-r1-4",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-86-r1-5",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-86-r1-6",
+          "slotIndex": 0,
+          "comboId": "n5c_stellar"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-86-r2-0",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-86-r2-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-86-r2-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-86-r2-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-86-r2-4",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-86-r2-5",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-86-r2-6",
+          "slotIndex": 0,
+          "comboId": "n5c_stellar"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-87",
+    "name": "[無凸餅なし] セノ(1凸) / オデット / 八重神子(1凸) / ダニカ",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2026-12-16",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "cyno",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "deathmatch",
+        "refinement": 5,
+        "artifactSetId": "disenchantmentindeepshadow",
+        "mains": {
+          "sands": "em",
+          "goblet": "em",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "odette",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "newbough",
+        "refinement": 5,
+        "artifactSetId": "heartofthefurnace",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "yaemiko",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "flowingpurity",
+        "refinement": 5,
+        "artifactSetId": "disenchantmentindeepshadow",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "danika",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "tidalshadow",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-87-r1-0",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-87-r1-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-87-r1-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-87-r1-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-87-r1-4",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-87-r1-5",
+          "slotIndex": 0,
+          "comboId": "q_combo_stellar"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-87-r2-0",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-87-r2-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-87-r2-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-87-r2-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-87-r2-4",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-87-r2-5",
+          "slotIndex": 0,
+          "comboId": "q_combo_stellar"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-67",
+    "name": "[無凸餅なし] ミティヤ / オデット / 八重神子(1凸) / バレリー #1 (通常ローテ)",
+    "category": "mutotsu-nonmochi",
     "updatedAt": "2026-11-04",
     "mode": "spiral",
     "slots": [
@@ -6724,86 +8603,545 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "rotations": [
       [
         {
-          "uid": "t66r1-2-0",
+          "uid": "mutotsu-nonmochi-67-r1-0",
           "slotIndex": 2,
           "comboId": "3e"
         },
         {
-          "uid": "t66r1-1-1",
+          "uid": "mutotsu-nonmochi-67-r1-1",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "t66r1-1-2",
+          "uid": "mutotsu-nonmochi-67-r1-2",
           "slotIndex": 1,
           "comboId": "se"
         },
         {
-          "uid": "t66r1-3-3",
+          "uid": "mutotsu-nonmochi-67-r1-3",
           "slotIndex": 3,
           "comboId": "e"
         },
         {
-          "uid": "t66r1-3-4",
+          "uid": "mutotsu-nonmochi-67-r1-4",
           "slotIndex": 3,
           "comboId": "q"
         },
         {
-          "uid": "t66r1-0-5",
-          "slotIndex": 0,
-          "comboId": "e"
+          "uid": "mutotsu-nonmochi-67-r1-5",
+          "slotIndex": 3,
+          "comboId": "ca"
         },
         {
-          "uid": "t66r1-0-6",
+          "uid": "mutotsu-nonmochi-67-r1-6",
+          "slotIndex": 0,
+          "comboId": "he"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r1-7",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r1-8",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 3
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r1-9",
           "slotIndex": 0,
           "comboId": "q"
         },
         {
-          "uid": "t66r1-0-7",
+          "uid": "mutotsu-nonmochi-67-r1-10",
           "slotIndex": 0,
-          "comboId": "3ca"
+          "comboId": "ca"
         }
       ],
       [
         {
-          "uid": "t66r2-2-0",
+          "uid": "mutotsu-nonmochi-67-r2-0",
           "slotIndex": 2,
           "comboId": "3e"
         },
         {
-          "uid": "t66r2-1-1",
+          "uid": "mutotsu-nonmochi-67-r2-1",
           "slotIndex": 1,
           "comboId": "e"
         },
         {
-          "uid": "t66r2-1-2",
+          "uid": "mutotsu-nonmochi-67-r2-2",
           "slotIndex": 1,
           "comboId": "se"
         },
         {
-          "uid": "t66r2-3-3",
+          "uid": "mutotsu-nonmochi-67-r2-3",
           "slotIndex": 3,
           "comboId": "e"
         },
         {
-          "uid": "t66r2-3-4",
+          "uid": "mutotsu-nonmochi-67-r2-4",
           "slotIndex": 3,
           "comboId": "q"
         },
         {
-          "uid": "t66r2-0-5",
-          "slotIndex": 0,
-          "comboId": "e"
+          "uid": "mutotsu-nonmochi-67-r2-5",
+          "slotIndex": 3,
+          "comboId": "ca"
         },
         {
-          "uid": "t66r2-0-6",
+          "uid": "mutotsu-nonmochi-67-r2-6",
+          "slotIndex": 0,
+          "comboId": "he"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r2-7",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r2-8",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 3
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r2-9",
           "slotIndex": 0,
           "comboId": "q"
         },
         {
-          "uid": "t66r2-0-7",
+          "uid": "mutotsu-nonmochi-67-r2-10",
           "slotIndex": 0,
-          "comboId": "3ca"
+          "comboId": "ca"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-67-r3-0",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r3-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r3-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r3-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r3-4",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r3-5",
+          "slotIndex": 3,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r3-6",
+          "slotIndex": 0,
+          "comboId": "he"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r3-7",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r3-8",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 3
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r3-9",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r3-10",
+          "slotIndex": 0,
+          "comboId": "ca"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-67-r4-0",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r4-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r4-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r4-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r4-4",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r4-5",
+          "slotIndex": 3,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r4-6",
+          "slotIndex": 0,
+          "comboId": "he"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r4-7",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r4-8",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 3
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r4-9",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-67-r4-10",
+          "slotIndex": 0,
+          "comboId": "ca"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-90",
+    "name": "[無凸餅なし] ミティヤ / オデット / 八重神子(1凸) / バレリー #2 (重撃3回)",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2026-11-04",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "mitya",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "wintersheavyheart",
+        "refinement": 5,
+        "artifactSetId": "disenchantmentindeepshadow",
+        "mains": {
+          "sands": "em",
+          "goblet": "em",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "odette",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "newbough",
+        "refinement": 5,
+        "artifactSetId": "heartofthefurnace",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "yaemiko",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "flowingpurity",
+        "refinement": 5,
+        "artifactSetId": "disenchantmentindeepshadow",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "valeriy",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "finaleofthedeep",
+        "refinement": 5,
+        "artifactSetId": "noblesseoblige",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cr"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-90-r1-0",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r1-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r1-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r1-3",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r1-4",
+          "slotIndex": 0,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r1-5",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r1-6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r1-7",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r1-8",
+          "slotIndex": 3,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r1-9",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r1-10",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r1-11",
+          "slotIndex": 0,
+          "comboId": "ca"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-90-r2-0",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r2-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r2-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r2-3",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r2-4",
+          "slotIndex": 0,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r2-5",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r2-6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r2-7",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r2-8",
+          "slotIndex": 3,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r2-9",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r2-10",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r2-11",
+          "slotIndex": 0,
+          "comboId": "ca"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-90-r3-0",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r3-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r3-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r3-3",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r3-4",
+          "slotIndex": 0,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r3-5",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r3-6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r3-7",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r3-8",
+          "slotIndex": 3,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r3-9",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r3-10",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r3-11",
+          "slotIndex": 0,
+          "comboId": "ca"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-90-r4-0",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r4-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r4-2",
+          "slotIndex": 1,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r4-3",
+          "slotIndex": 2,
+          "comboId": "3e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r4-4",
+          "slotIndex": 0,
+          "comboId": "se"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r4-5",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r4-6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r4-7",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r4-8",
+          "slotIndex": 3,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r4-9",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r4-10",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-90-r4-11",
+          "slotIndex": 0,
+          "comboId": "ca"
         }
       ]
     ]
@@ -6813,7 +9151,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] ヴェスナ / 氷主人公 / オデット / ヴォジャニーツァ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 216458,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-09-23",
     "mode": "spiral",
     "slots": [
       {
@@ -6961,7 +9299,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] スカーク / エスコフィエ / フリーナ / ヴォジャニーツァ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 169986,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-09-23",
     "mode": "spiral",
     "slots": [
       {
@@ -7099,7 +9437,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] サンドローネ / オデット / 八重神子(1凸) / アリョーシャ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 192266,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-08-12",
     "mode": "spiral",
     "slots": [
       {
@@ -7287,7 +9625,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] 氷主人公 / オデット / 八重神子(1凸) / エスコフィエ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 205377,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-08-12",
     "mode": "spiral",
     "slots": [
       {
@@ -7425,7 +9763,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] 夢見月瑞希(2凸) / ファルザン / オデット / 氷主人公",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 172014,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-08-12",
     "mode": "spiral",
     "slots": [
       {
@@ -7573,7 +9911,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] セノ(1凸) / オデット / 八重神子(1凸) / アリョーシャ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 151567,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-08-12",
     "mode": "spiral",
     "slots": [
       {
@@ -7701,7 +10039,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] リオセスリ(1凸) / オデット / 八重神子(1凸) / ニコ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 200607,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-08-12",
     "mode": "spiral",
     "slots": [
       {
@@ -7829,7 +10167,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] ローエン / ドゥリン / ニコ / シロネン",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 126520,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-06-09",
     "mode": "spiral",
     "slots": [
       {
@@ -7952,7 +10290,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] ファルカ / プルーネ / ドゥリン / ニコ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 148596,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -8080,7 +10418,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] ヴァレサ / イアンサ / ドゥリン / シュヴルーズ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 127304,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-12-03",
     "mode": "spiral",
     "slots": [
       {
@@ -8282,7 +10620,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] チャスカ / ドゥリン / ニコ / シトラリ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 91124,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -8420,7 +10758,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] ナヴィア(1凸) / シロネン / ドゥリン / ニコ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 114738,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -8509,9 +10847,27 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "q"
         },
         {
-          "uid": "mutotsu-nonmochi-74-r1-6",
+          "uid": "mutotsu-nonmochi-74-r1-6-e",
           "slotIndex": 0,
-          "comboId": "e_3n2"
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-74-r1-6-n1",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-74-r1-6-n2",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-74-r1-6-n3",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
         },
         {
           "uid": "mutotsu-nonmochi-74-r1-7",
@@ -8519,9 +10875,27 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e_n2"
         },
         {
-          "uid": "mutotsu-nonmochi-74-r1-8",
+          "uid": "mutotsu-nonmochi-74-r1-8-e",
           "slotIndex": 0,
-          "comboId": "e_3n2"
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-74-r1-8-n1",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-74-r1-8-n2",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-74-r1-8-n3",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
         }
       ],
       [
@@ -8556,9 +10930,27 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "q"
         },
         {
-          "uid": "mutotsu-nonmochi-74-r2-6",
+          "uid": "mutotsu-nonmochi-74-r2-6-e",
           "slotIndex": 0,
-          "comboId": "e_3n2"
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-74-r2-6-n1",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-74-r2-6-n2",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-74-r2-6-n3",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
         },
         {
           "uid": "mutotsu-nonmochi-74-r2-7",
@@ -8566,9 +10958,27 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e_n2"
         },
         {
-          "uid": "mutotsu-nonmochi-74-r2-8",
+          "uid": "mutotsu-nonmochi-74-r2-8-e",
           "slotIndex": 0,
-          "comboId": "e_3n2"
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-74-r2-8-n1",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-74-r2-8-n2",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-74-r2-8-n3",
+          "slotIndex": 0,
+          "comboId": "nx",
+          "normalCount": 2
         }
       ]
     ]
@@ -8578,7 +10988,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] キィニチ / エミリエ(1凸) / ドゥリン / ニコ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 131130,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -8702,11 +11112,138 @@ export const PRESET_TEAMS: SavedTeam[] = [
     ]
   },
   {
+    "id": "mutotsu-nonmochi-88",
+    "name": "[無凸餅なし] リオセスリ(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2026-05-20",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "wriothesley",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "clashofkings",
+        "refinement": 5,
+        "artifactSetId": "marechausseehunter",
+        "mains": {
+          "sands": "em",
+          "goblet": "cryoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "durin",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "wolffang",
+        "refinement": 5,
+        "artifactSetId": "adaycarvedfromrisingwinds",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "pyroDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "nicole",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "flowingpurity",
+        "refinement": 5,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "emilie",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "deathmatch",
+        "refinement": 5,
+        "artifactSetId": "unfinishedreverie",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "dendroDmg",
+          "circlet": "cd"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-88-r1-0",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-88-r1-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-88-r1-2",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-88-r1-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-88-r1-4",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-88-r1-5",
+          "slotIndex": 0,
+          "comboId": "n3c_7"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-88-r2-0",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-88-r2-1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-88-r2-2",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-88-r2-3",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-88-r2-4",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-88-r2-5",
+          "slotIndex": 0,
+          "comboId": "n3c_7"
+        }
+      ]
+    ]
+  },
+  {
     "id": "mutotsu-nonmochi-55",
     "name": "[無凸餅なし] 甘雨(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 111431,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -8859,7 +11396,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] 雷電将軍 / ドゥリン / ニコ / シュヴルーズ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 101441,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -9007,7 +11544,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] 放浪者(1凸) / ファルザン / ドゥリン / ニコ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 107422,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -9140,7 +11677,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] 魈(1凸) / ファルザン / ドゥリン / ニコ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 107407,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-05-20",
     "mode": "spiral",
     "slots": [
       {
@@ -9274,144 +11811,11 @@ export const PRESET_TEAMS: SavedTeam[] = [
     ]
   },
   {
-    "id": "mutotsu-nonmochi-46",
-    "name": "[無凸餅なし] 嘉明 / ニコ / 閑雲 / シトラリ",
-    "category": "mutotsu-nonmochi",
-    "sheetRefDps": 112107,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
-    "mode": "spiral",
-    "slots": [
-      {
-        "charId": "gaming",
-        "constellation": 6,
-        "level": 90,
-        "weaponId": "serpentspine",
-        "refinement": 1,
-        "artifactSetId": "crimsonwitchofflames",
-        "mains": {
-          "sands": "em",
-          "goblet": "pyroDmg",
-          "circlet": "cd"
-        }
-      },
-      {
-        "charId": "nicole",
-        "constellation": 0,
-        "level": 90,
-        "weaponId": "flowingpurity",
-        "refinement": 5,
-        "artifactSetId": "celestialgift",
-        "mains": {
-          "sands": "atkPct",
-          "goblet": "atkPct",
-          "circlet": "atkPct"
-        }
-      },
-      {
-        "charId": "xianyun",
-        "constellation": 0,
-        "level": 90,
-        "weaponId": "oathsworneye",
-        "refinement": 5,
-        "artifactSetId": "viridescentvenerer",
-        "mains": {
-          "sands": "er",
-          "goblet": "atkPct",
-          "circlet": "atkPct"
-        }
-      },
-      {
-        "charId": "citlali",
-        "constellation": 0,
-        "level": 90,
-        "weaponId": "thrillingtalesofdragonslayers",
-        "refinement": 5,
-        "artifactSetId": "scrolloftheheroofcindercity",
-        "mains": {
-          "sands": "er",
-          "goblet": "em",
-          "circlet": "em"
-        }
-      }
-    ],
-    "rotations": [
-      [
-        {
-          "uid": "mutotsu-nonmochi-46-r1-0",
-          "slotIndex": 0,
-          "comboId": "e"
-        },
-        {
-          "uid": "mutotsu-nonmochi-46-r1-1",
-          "slotIndex": 2,
-          "comboId": "ep"
-        },
-        {
-          "uid": "mutotsu-nonmochi-46-r1-2",
-          "slotIndex": 2,
-          "comboId": "q"
-        },
-        {
-          "uid": "mutotsu-nonmochi-46-r1-3",
-          "slotIndex": 1,
-          "comboId": "e"
-        },
-        {
-          "uid": "mutotsu-nonmochi-46-r1-4",
-          "slotIndex": 3,
-          "comboId": "e"
-        },
-        {
-          "uid": "mutotsu-nonmochi-46-r1-5",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
-          "uid": "mutotsu-nonmochi-46-r1-6",
-          "slotIndex": 0,
-          "comboId": "q_6e"
-        }
-      ],
-      [
-        {
-          "uid": "mutotsu-nonmochi-46-r2-0",
-          "slotIndex": 2,
-          "comboId": "ep"
-        },
-        {
-          "uid": "mutotsu-nonmochi-46-r2-1",
-          "slotIndex": 2,
-          "comboId": "q"
-        },
-        {
-          "uid": "mutotsu-nonmochi-46-r2-2",
-          "slotIndex": 1,
-          "comboId": "e"
-        },
-        {
-          "uid": "mutotsu-nonmochi-46-r2-3",
-          "slotIndex": 3,
-          "comboId": "e"
-        },
-        {
-          "uid": "mutotsu-nonmochi-46-r2-4",
-          "slotIndex": 3,
-          "comboId": "q"
-        },
-        {
-          "uid": "mutotsu-nonmochi-46-r2-5",
-          "slotIndex": 0,
-          "comboId": "q_6e"
-        }
-      ]
-    ]
-  },
-  {
     "id": "mutotsu-nonmochi-75",
     "name": "[無凸餅なし] 茲白 / イルーガ / コロンビーナ / リンネア",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 197378,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-04-08",
     "mode": "spiral",
     "slots": [
       {
@@ -9549,7 +11953,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] ネフェル / ラウマ / コロンビーナ / ナヒーダ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 160109,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-01-14",
     "mode": "spiral",
     "slots": [
       {
@@ -9643,9 +12047,39 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "mutotsu-nonmochi-79-r1-7",
+          "uid": "mutotsu-nonmochi-79-r1-7-c1",
           "slotIndex": 0,
-          "comboId": "mabo"
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-79-r1-7-c2",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-79-r1-7-c3",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-79-r1-7-e2",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-79-r1-7-c4",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-79-r1-7-c5",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-79-r1-7-c6",
+          "slotIndex": 0,
+          "comboId": "ca"
         }
       ],
       [
@@ -9685,9 +12119,39 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "mutotsu-nonmochi-79-r2-7",
+          "uid": "mutotsu-nonmochi-79-r2-7-c1",
           "slotIndex": 0,
-          "comboId": "mabo"
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-79-r2-7-c2",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-79-r2-7-c3",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-79-r2-7-e2",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-79-r2-7-c4",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-79-r2-7-c5",
+          "slotIndex": 0,
+          "comboId": "ca"
+        },
+        {
+          "uid": "mutotsu-nonmochi-79-r2-7-c6",
+          "slotIndex": 0,
+          "comboId": "ca"
         }
       ]
     ]
@@ -9697,7 +12161,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] フリンズ / イネファ / コロンビーナ / スクロース",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 150334,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2026-01-14",
     "mode": "spiral",
     "slots": [
       {
@@ -9816,11 +12280,143 @@ export const PRESET_TEAMS: SavedTeam[] = [
     ]
   },
   {
+    "id": "mutotsu-nonmochi-89",
+    "name": "[無凸餅なし] セノ(1凸) / イネファ / コロンビーナ / シロネン",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2026-01-14",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "cyno",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "deathmatch",
+        "refinement": 5,
+        "artifactSetId": "thunderingfury",
+        "mains": {
+          "sands": "em",
+          "goblet": "electroDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "ineffa",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "prospectorsshovel",
+        "refinement": 5,
+        "artifactSetId": "aubadeofmorningstarandmoon",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "columbina",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "prototypeamber",
+        "refinement": 5,
+        "artifactSetId": "silkenmoonsserenade",
+        "mains": {
+          "sands": "er",
+          "goblet": "hpPct",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "xilonen",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniussword",
+        "refinement": 5,
+        "artifactSetId": "scrolloftheheroofcindercity",
+        "mains": {
+          "sands": "defPct",
+          "goblet": "defPct",
+          "circlet": "cr"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-89-r1-0",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-89-r1-1",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-89-r1-2",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-89-r1-3",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-89-r1-4",
+          "slotIndex": 3,
+          "comboId": "e_n2"
+        },
+        {
+          "uid": "mutotsu-nonmochi-89-r1-5",
+          "slotIndex": 0,
+          "comboId": "q_combo"
+        },
+        {
+          "uid": "mutotsu-nonmochi-89-r1-6",
+          "slotIndex": 3,
+          "comboId": "e_n2"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-89-r2-0",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-89-r2-1",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-89-r2-2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-89-r2-3",
+          "slotIndex": 3,
+          "comboId": "e_n2"
+        },
+        {
+          "uid": "mutotsu-nonmochi-89-r2-4",
+          "slotIndex": 0,
+          "comboId": "q_combo"
+        },
+        {
+          "uid": "mutotsu-nonmochi-89-r2-5",
+          "slotIndex": 3,
+          "comboId": "e_n2"
+        }
+      ]
+    ]
+  },
+  {
     "id": "mutotsu-nonmochi-64",
     "name": "[無凸餅なし] クロリンデ(1凸) / フィッシュル / ドゥリン / シュヴルーズ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 104842,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-12-03",
     "mode": "spiral",
     "slots": [
       {
@@ -9958,7 +12554,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] リネ(1凸) / ドゥリン / シュヴルーズ / フィッシュル",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 111805,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-12-03",
     "mode": "spiral",
     "slots": [
       {
@@ -10096,7 +12692,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] クレー(1凸) / ドゥリン / シュヴルーズ / フィッシュル",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 110805,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-12-03",
     "mode": "spiral",
     "slots": [
       {
@@ -10254,7 +12850,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] 宵宮(1凸) / 夜蘭 / ドゥリン / フィッシュル",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 106707,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-12-03",
     "mode": "spiral",
     "slots": [
       {
@@ -10397,7 +12993,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] 珊瑚宮心海(1凸) / ニィロウ(1凸) / ナヒーダ / ラウマ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 86951,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-09-10",
     "mode": "spiral",
     "slots": [
       {
@@ -10570,7 +13166,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] 神里綾華(1凸) / エスコフィエ / 申鶴(1凸) / フリーナ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 97101,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-05-07",
     "mode": "spiral",
     "slots": [
       {
@@ -10758,7 +13354,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] マーヴィカ / ベネット / シロネン / シトラリ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 145821,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-01-01",
     "mode": "spiral",
     "slots": [
       {
@@ -10822,6 +13418,11 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
+          "uid": "mutotsu-nonmochi-52-r1-0d",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
           "uid": "mutotsu-nonmochi-52-r1-1",
           "slotIndex": 1,
           "comboId": "e"
@@ -10847,9 +13448,89 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "q"
         },
         {
+          "uid": "mutotsu-nonmochi-52-r1-5n",
+          "slotIndex": 3,
+          "comboId": "n1"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r1-5c",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
           "uid": "mutotsu-nonmochi-52-r1-6",
           "slotIndex": 0,
-          "comboId": "q_c8"
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r1-7",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r1-8",
+          "slotIndex": 0,
+          "comboId": "f"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r1-9",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r1-10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r1-11",
+          "slotIndex": 0,
+          "comboId": "f"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r1-12",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r1-13",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r1-14",
+          "slotIndex": 0,
+          "comboId": "f"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r1-15",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r1-16",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r1-17",
+          "slotIndex": 0,
+          "comboId": "f"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r1-18",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r1-19",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r1-20",
+          "slotIndex": 0,
+          "comboId": "f"
         }
       ],
       [
@@ -10857,6 +13538,11 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "mutotsu-nonmochi-52-r2-0",
           "slotIndex": 0,
           "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r2-0d",
+          "slotIndex": 0,
+          "comboId": "d"
         },
         {
           "uid": "mutotsu-nonmochi-52-r2-1",
@@ -10884,9 +13570,89 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "q"
         },
         {
+          "uid": "mutotsu-nonmochi-52-r2-5n",
+          "slotIndex": 3,
+          "comboId": "n1"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r2-5c",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
           "uid": "mutotsu-nonmochi-52-r2-6",
           "slotIndex": 0,
-          "comboId": "q_c8"
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r2-7",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r2-8",
+          "slotIndex": 0,
+          "comboId": "f"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r2-9",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r2-10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r2-11",
+          "slotIndex": 0,
+          "comboId": "f"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r2-12",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r2-13",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r2-14",
+          "slotIndex": 0,
+          "comboId": "f"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r2-15",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r2-16",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r2-17",
+          "slotIndex": 0,
+          "comboId": "f"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r2-18",
+          "slotIndex": 0,
+          "comboId": "d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r2-19",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-52-r2-20",
+          "slotIndex": 0,
+          "comboId": "f"
         }
       ]
     ]
@@ -10896,7 +13662,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] ヌヴィレット / フリーナ / シロネン / シトラリ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 90235,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-01-01",
     "mode": "spiral",
     "slots": [
       {
@@ -11054,7 +13820,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] ムアラニ / モナ(2凸) / マーヴィカ / スクロース",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 126688,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-01-01",
     "mode": "spiral",
     "slots": [
       {
@@ -11217,7 +13983,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] アルレッキーノ / ベネット / スクロース / シトラリ",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 108641,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2025-01-01",
     "mode": "spiral",
     "slots": [
       {
@@ -11375,7 +14141,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "name": "[無凸餅なし] ティナリ(2凸) / ナヒーダ / フィッシュル / 八重神子(1凸)",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 72614,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2022-11-02",
     "mode": "spiral",
     "slots": [
       {
@@ -11529,11 +14295,144 @@ export const PRESET_TEAMS: SavedTeam[] = [
     ]
   },
   {
+    "id": "mutotsu-nonmochi-46",
+    "name": "[無凸餅なし] 嘉明 / ニコ / 閑雲 / シトラリ",
+    "category": "mutotsu-nonmochi",
+    "sheetRefDps": 112107,
+    "updatedAt": "2026-05-20",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "gaming",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "serpentspine",
+        "refinement": 1,
+        "artifactSetId": "crimsonwitchofflames",
+        "mains": {
+          "sands": "em",
+          "goblet": "pyroDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "nicole",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "flowingpurity",
+        "refinement": 5,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "xianyun",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "oathsworneye",
+        "refinement": 5,
+        "artifactSetId": "viridescentvenerer",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "citlali",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "thrillingtalesofdragonslayers",
+        "refinement": 5,
+        "artifactSetId": "scrolloftheheroofcindercity",
+        "mains": {
+          "sands": "er",
+          "goblet": "em",
+          "circlet": "em"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-46-r1-0",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-r1-1",
+          "slotIndex": 2,
+          "comboId": "ep"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-r1-2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-r1-3",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-r1-4",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-r1-5",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-r1-6",
+          "slotIndex": 0,
+          "comboId": "q_6e"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-46-r2-0",
+          "slotIndex": 2,
+          "comboId": "ep"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-r2-1",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-r2-2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-r2-3",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-r2-4",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-r2-5",
+          "slotIndex": 0,
+          "comboId": "q_6e"
+        }
+      ]
+    ]
+  },
+  {
     "id": "mutotsu-nonmochi-48",
     "name": "[無凸餅なし] 胡桃(1凸) / 夜蘭 / モナ(2凸) / フィッシュル",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 119142,
-    "updatedAt": "2026-12-01T12:07:52.607Z",
+    "updatedAt": "2022-06-01",
     "mode": "spiral",
     "slots": [
       {
