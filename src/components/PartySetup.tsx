@@ -363,43 +363,67 @@ export function PartySetup({ slots, onChangeSlot }: Props) {
 
             <div className="grid grid-cols-2 gap-2 overflow-y-auto p-3 sm:grid-cols-3">
               {modal.kind === "char" &&
-                (filteredItems as typeof CHARACTERS).map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => handleSelectChar(modal.slotIndex, c.id)}
-                    className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-950/70 p-2 text-left transition hover:border-sky-500 hover:bg-slate-800/70"
-                  >
-                    <img
-                      src={assetUrl(c.icon)}
-                      alt={c.name}
-                      className="h-11 w-11 shrink-0 rounded-lg object-cover"
-                    />
-                    <div className="min-w-0">
-                      <div className="truncate text-xs font-semibold text-slate-100">
-                        {c.name}
-                      </div>
-                      <div className="mt-0.5 flex items-center gap-1 text-[10px]">
-                        <span
-                          className="rounded px-1.5 py-0.2 font-semibold text-slate-950"
-                          style={{ backgroundColor: ELEMENT_COLORS[c.element] }}
-                        >
-                          {ELEMENT_LABELS[c.element]}
+                ([5, 4] as const).map((rarity) => {
+                  const group = (filteredItems as typeof CHARACTERS).filter(
+                    (c) => c.rarity === rarity,
+                  );
+                  if (group.length === 0) return null;
+                  const rarityStyle =
+                    rarity === 5
+                      ? "border-amber-500/40 bg-amber-500/10 text-amber-300"
+                      : "border-purple-500/40 bg-purple-500/10 text-purple-300";
+                  return (
+                    <div key={rarity} className="col-span-full space-y-2">
+                      <div
+                        className={`flex items-center justify-between rounded-lg border px-2.5 py-1 text-xs font-semibold ${rarityStyle}`}
+                      >
+                        <span>★{rarity} キャラ（新しい順）</span>
+                        <span className="text-[10px] opacity-80">
+                          {group.length}人
                         </span>
-                        {c.enablesStellarConduct && (
-                          <span className="rounded bg-indigo-500/20 px-1 text-indigo-300">
-                            星電導
-                          </span>
-                        )}
-                        {c.enablesStellarSwirl && (
-                          <span className="rounded bg-teal-500/20 px-1 text-teal-300">
-                            星拡散
-                          </span>
-                        )}
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                        {group.map((c) => (
+                          <button
+                            key={c.id}
+                            type="button"
+                            onClick={() => handleSelectChar(modal.slotIndex, c.id)}
+                            className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-950/70 p-2 text-left transition hover:border-sky-500 hover:bg-slate-800/70"
+                          >
+                            <img
+                              src={assetUrl(c.icon)}
+                              alt={c.name}
+                              className="h-11 w-11 shrink-0 rounded-lg object-cover"
+                            />
+                            <div className="min-w-0">
+                              <div className="truncate text-xs font-semibold text-slate-100">
+                                {c.name}
+                              </div>
+                              <div className="mt-0.5 flex items-center gap-1 text-[10px]">
+                                <span
+                                  className="rounded px-1.5 py-0.2 font-semibold text-slate-950"
+                                  style={{ backgroundColor: ELEMENT_COLORS[c.element] }}
+                                >
+                                  {ELEMENT_LABELS[c.element]}
+                                </span>
+                                {c.enablesStellarConduct && (
+                                  <span className="rounded bg-indigo-500/20 px-1 text-indigo-300">
+                                    星電導
+                                  </span>
+                                )}
+                                {c.enablesStellarSwirl && (
+                                  <span className="rounded bg-teal-500/20 px-1 text-teal-300">
+                                    星拡散
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </button>
+                        ))}
                       </div>
                     </div>
-                  </button>
-                ))}
+                  );
+                })}
 
               {modal.kind === "weapon" &&
                 ([5, 4, 3] as const).map((rarity) => {
