@@ -7,7 +7,7 @@ export const flowingpurity: WeaponDef = {
   enName: "Flowing Purity",
   category: "catalyst",
   rarity: 4,
-  icon: "assets/weapons/flowingpurity.png",
+  icon: "assets/weapons/flowingpurity.webp",
   baseAtk: 565,
   subStat: { type: "atkPct", value: 27.56 },
   onAction: ({ time, refinement, combo, hasHealer, state, addBuff }) => {

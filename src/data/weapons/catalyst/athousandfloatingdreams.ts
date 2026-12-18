@@ -7,7 +7,7 @@ export const athousandfloatingdreams: WeaponDef = {
   enName: "A Thousand Floating Dreams",
   category: "catalyst",
   rarity: 5,
-  icon: "assets/weapons/athousandfloatingdreams.png",
+  icon: "assets/weapons/athousandfloatingdreams.webp",
   baseAtk: 542,
   subStat: { type: "em", value: 264.61 },
   passiveStats: (r, ctx) => {

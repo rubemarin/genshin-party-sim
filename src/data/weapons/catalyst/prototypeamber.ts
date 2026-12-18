@@ -6,7 +6,7 @@ export const prototypeamber: WeaponDef = {
   enName: "Prototype Amber",
   category: "catalyst",
   rarity: 4,
-  icon: "assets/weapons/prototypeamber.webp",
+  icon: "assets/weapons/prototypeamber.png",
   baseAtk: 510,
   subStat: { type: "hpPct", value: 41.35 },
   // 炊金: 元素爆発発動後6秒間、2秒毎に元素エネルギー4〜6回復(計12〜18)＆チーム全員HP4〜6%回復

@@ -7,7 +7,7 @@ export const oathsworneye: WeaponDef = {
   enName: "Oathsworn Eye",
   category: "catalyst",
   rarity: 4,
-  icon: "assets/weapons/oathsworneye.webp",
+  icon: "assets/weapons/oathsworneye.png",
   baseAtk: 565,
   subStat: { type: "atkPct", value: 27.56 },
   passiveStats: (r) => ({

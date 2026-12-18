@@ -7,7 +7,7 @@ export const blackmarrowlantern: WeaponDef = {
   enName: "Blackmarrow Lantern",
   category: "catalyst",
   rarity: 4,
-  icon: "assets/weapons/blackmarrowlantern.webp",
+  icon: "assets/weapons/blackmarrowlantern.png",
   baseAtk: 454,
   subStat: { type: "em", value: 220.51 },
   passiveStats: (r, ctx) => {

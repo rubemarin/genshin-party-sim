@@ -7,7 +7,7 @@ export const lostprayertothesacredwinds: WeaponDef = {
   enName: "Lost Prayer to the Sacred Winds",
   category: "catalyst",
   rarity: 5,
-  icon: "assets/weapons/lostprayertothesacredwinds.png",
+  icon: "assets/weapons/lostprayertothesacredwinds.webp",
   baseAtk: 608,
   subStat: { type: "cr", value: 33.08 },
   onHit: ({ refinement, isOnField, currentStaySeconds }) => {

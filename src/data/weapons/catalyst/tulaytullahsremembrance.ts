@@ -7,7 +7,7 @@ export const tulaytullahsremembrance: WeaponDef = {
   enName: "Tulaytullah's Remembrance",
   category: "catalyst",
   rarity: 5,
-  icon: "assets/weapons/tulaytullahsremembrance.webp",
+  icon: "assets/weapons/tulaytullahsremembrance.png",
   baseAtk: 674,
   subStat: { type: "cd", value: 44.1 },
   onAction: ({ time, combo, state }) => {

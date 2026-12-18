@@ -7,7 +7,7 @@ export const angelosheptades: WeaponDef = {
   enName: "Angelos' Heptades",
   category: "catalyst",
   rarity: 5,
-  icon: "assets/weapons/angelosheptades.webp",
+  icon: "assets/weapons/angelosheptades.png",
   baseAtk: 741,
   subStat: { type: "atkPct", value: 16.54 },
   passiveStats: (r) => ({

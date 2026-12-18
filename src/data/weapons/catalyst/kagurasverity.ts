@@ -7,7 +7,7 @@ export const kagurasverity: WeaponDef = {
   enName: "Kagura's Verity",
   category: "catalyst",
   rarity: 5,
-  icon: "assets/weapons/kagurasverity.png",
+  icon: "assets/weapons/kagurasverity.webp",
   baseAtk: 608,
   subStat: { type: "cd", value: 66.15 },
   onAction: ({ time, refinement, combo, state, addBuff }) => {

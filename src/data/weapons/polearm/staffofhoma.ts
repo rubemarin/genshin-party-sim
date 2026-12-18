@@ -7,7 +7,7 @@ export const staffofhoma: WeaponDef = {
   enName: "Staff of Homa",
   category: "polearm",
   rarity: 5,
-  icon: "assets/weapons/staffofhoma.webp",
+  icon: "assets/weapons/staffofhoma.png",
   baseAtk: 608,
   subStat: { type: "cd", value: 66.15 },
   passiveStats: (r) => ({
