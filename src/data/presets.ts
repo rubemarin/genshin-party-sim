@@ -550,7 +550,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "anastasia",
         "constellation": 0,
         "level": 90,
-        "weaponId": "silverafternoon",
+        "weaponId": "silverdawn",
         "refinement": 1,
         "artifactSetId": "relicofhistory",
         "mains": {

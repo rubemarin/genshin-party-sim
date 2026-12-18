@@ -11,7 +11,6 @@ import { jadevista } from "./jadevista";
 import { rainbowserpentsrainbow } from "./rainbowserpentsrainbow";
 import { sacrificialbow } from "./sacrificialbow";
 import { scionoftheblazingsun } from "./scionoftheblazingsun";
-import { silverafternoon } from "./silverafternoon";
 import { silverdawn } from "./silverdawn";
 import { slingshot } from "./slingshot";
 import { thefirstgreatmagic } from "./thefirstgreatmagic";
@@ -26,7 +25,6 @@ export const BOWS: WeaponDef[] = [
   astralvulturescrimsonplumage,
   scionoftheblazingsun,
   hunterspath,
-  silverafternoon,
   silverdawn,
   sacrificialbow,
   flowerwreathedfeathers,

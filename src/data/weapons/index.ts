@@ -104,7 +104,6 @@ const WEAPON_RELEASE_ORDER: Record<string, number> = {
 
   // === 弓 ★5 ===
   silverdawn: 730,
-  silverafternoon: 700,
   goldenfrostboundoath: 650,
   astralvulturescrimsonplumage: 520,
   thefirstgreatmagic: 400,
@@ -151,9 +150,10 @@ const WEAPON_FLAT_MAP = new Map<string, WeaponDef>(
 );
 
 export function getWeaponById(id: string): WeaponDef {
+  const normalizedId = id === "silverafternoon" ? "silverdawn" : id;
   return (
-    WEAPON_MAP.get(id) ??
-    WEAPON_FLAT_MAP.get(id.replace(/_/g, "")) ??
+    WEAPON_MAP.get(normalizedId) ??
+    WEAPON_FLAT_MAP.get(normalizedId.replace(/_/g, "")) ??
     WEAPONS[0]
   );
 }
