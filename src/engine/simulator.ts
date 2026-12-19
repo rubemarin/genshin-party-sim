@@ -1256,6 +1256,55 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       }
     }
+    // コロンビーナ C1(満照・月感電: 重力干渉毎に出場キャラ+6) / C4(重力干渉毎に本人+4)
+    const colEIdx = chars.findIndex((c) => c.id === "columbina");
+    if (colEIdx >= 0) {
+      const colCons = slots[colEIdx].constellation;
+      const colMoonsign = slotPartyFlags[colEIdx].moonsignCount >= 2;
+      const isElectroParty =
+        partyElements.includes("electro") &&
+        !partyElements.includes("dendro") &&
+        !partyElements.includes("geo");
+      const interval = colCons >= 2 ? 4.5 : 6.0;
+      let c1ReadyAt = -99;
+      for (const sh of validHits) {
+        if (sh.slotIndex === colEIdx && sh.hit.label === "引力初撃") {
+          const procTimes: number[] = [];
+          if (colCons >= 1 && sh.time >= c1ReadyAt - 1e-6) {
+            c1ReadyAt = sh.time + 15.0;
+            procTimes.push(sh.time + 0.72);
+          }
+          for (let dt = interval; dt <= 18.0; dt += interval) {
+            if (sh.time + dt < totalDuration) procTimes.push(sh.time + dt);
+          }
+          for (const pt of procTimes) {
+            if (colCons >= 4) {
+              validEnergyEvents.push({
+                time: pt,
+                kind: "flat",
+                slotIndex: colEIdx,
+                activeSlot: getActiveSlotAt(pt),
+                flatAmount: 4,
+                target: "self",
+                label: "コロンビーナ C4",
+              });
+            }
+            if (colCons >= 1 && colMoonsign && isElectroParty) {
+              const act = getActiveSlotAt(pt);
+              validEnergyEvents.push({
+                time: pt,
+                kind: "flat",
+                slotIndex: act,
+                activeSlot: act,
+                flatAmount: 6,
+                target: "self",
+                label: "コロンビーナ C1",
+              });
+            }
+          }
+        }
+      }
+    }
   }
 
   // =========================================================================
@@ -1372,6 +1421,17 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     }
     if (chars[slotIdx].id === "columbina") {
       activeBuff.cr += 15; // A1: 重力干渉3層でCR+15%
+      if (slots[slotIdx].constellation >= 2) {
+        activeBuff.hpPct += 40; // C2: 明照中 HP+40%
+      }
+    }
+    const optColIdx = chars.findIndex((c) => c.id === "columbina");
+    if (optColIdx >= 0 && partyStatsRef[optColIdx]) {
+      const cStats = partyStatsRef[optColIdx];
+      const cHp =
+        cStats.hp +
+        (slots[optColIdx].constellation >= 2 ? cStats.baseHp * 0.4 : 0);
+      activeBuff.stellarBaseDmgBonus += Math.min(7, (cHp / 1000) * 0.2);
     }
     return activeBuff;
   };
@@ -2399,33 +2459,61 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       : null;
 
-  // コロンビーナ 動的「重力値 (0〜60)」蓄積＆60到達時の自動「重力干渉」発射システム（本家 columbina/skill.go & asc.go 準拠）
+  // コロンビーナ 動的「引力値 (0〜60)」蓄積＆60到達時の自動「引力の干渉」発射システム（LUNABASE準拠）
   const columbinaSlotIdx = chars.findIndex((c) => c.id === "columbina");
   type ColumbinaLunarType = "charged" | "bloom" | "crystallize";
   interface ColumbinaGravityState {
     slotIndex: number;
+    cons: number;
+    isAscendant: boolean;
+    elevationBonus: number; // C1(+1.5%)+C2(+7%)+C3(+1.5%)+C4(+1.5%)+C5(+1.5%)+C6(+7%) = 最大+20%
     skillEndAt: number; // E展開終了時刻 (+25s)
+    burstEndAt: number; // Q「月の領域」終了時刻 (+20s)
     gravityExpiryAt: number; // 月反応トリガー蓄積終了時刻 (+2.0s)
     lastAdvanceAt: number;
     lastReaction: ColumbinaLunarType | null;
     gravity: Record<ColumbinaLunarType, number>;
-    a1Stacks: number; // 重力干渉発動毎にCR+5% (10s, 最大3層=+15%)
+    a1Stacks: number; // A1: 引力の干渉発動毎にCR+5% (10s, 最大3層=+15%)
     a1EndAt: number;
-    c2HpEndAt: number; // C2: 重力干渉発動で8s間HP+40%
+    c1NextAt: number; // C1: E発動時即時引力の干渉 15s CD
+    c1ShieldEndAt: number; // C1満照・月結晶: 雨海の盾 8s
+    c2HpEndAt: number; // C2: 明照効果 8s (HP+40% & 満照時出場バフ)
+    c2ActiveType: ColumbinaLunarType | null;
+    c4NextAt: number; // C4: 引力の干渉ダメージアップ 15s CD
+    c6ElemCdEndAt: Partial<Record<ElementType, number>>; // C6: 月の領域中 月反応関与元素CD+80% (8s)
   }
   const columbinaState: ColumbinaGravityState | null =
     columbinaSlotIdx >= 0
-      ? {
-          slotIndex: columbinaSlotIdx,
-          skillEndAt: -99,
-          gravityExpiryAt: -99,
-          lastAdvanceAt: 0,
-          lastReaction: null,
-          gravity: { charged: 0, bloom: 0, crystallize: 0 },
-          a1Stacks: 0,
-          a1EndAt: -99,
-          c2HpEndAt: -99,
-        }
+      ? (() => {
+          const cons = slots[columbinaSlotIdx].constellation;
+          const elevationBonus =
+            (cons >= 1 ? 0.015 : 0) +
+            (cons >= 2 ? 0.07 : 0) +
+            (cons >= 3 ? 0.015 : 0) +
+            (cons >= 4 ? 0.015 : 0) +
+            (cons >= 5 ? 0.015 : 0) +
+            (cons >= 6 ? 0.07 : 0);
+          return {
+            slotIndex: columbinaSlotIdx,
+            cons,
+            isAscendant: slotPartyFlags[columbinaSlotIdx].moonsignCount >= 2,
+            elevationBonus,
+            skillEndAt: -99,
+            burstEndAt: -99,
+            gravityExpiryAt: -99,
+            lastAdvanceAt: 0,
+            lastReaction: null,
+            gravity: { charged: 0, bloom: 0, crystallize: 0 },
+            a1Stacks: 0,
+            a1EndAt: -99,
+            c1NextAt: -99,
+            c1ShieldEndAt: -99,
+            c2HpEndAt: -99,
+            c2ActiveType: null,
+            c4NextAt: -99,
+            c6ElemCdEndAt: {},
+          };
+        })()
       : null;
 
   const fireColumbinaGravityInterference = (
@@ -2433,7 +2521,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     clearGravity: boolean,
   ) => {
     if (!columbinaState) return;
-    // 最も重力値が高い月反応タイプを決定（同値時はチーム元素数で判定: 本家 skill.go L156）
+    // 最も引力値が高い月反応タイプを決定（同値時はチーム元素数で判定）
     const electroCnt = partyElements.filter((e) => e === "electro").length;
     const dendroCnt = partyElements.filter((e) => e === "dendro").length;
     const geoCnt = partyElements.filter((e) => e === "geo").length;
@@ -2456,20 +2544,42 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       columbinaState.gravity.crystallize = 0;
     }
 
-    // A1: 重力干渉発動毎にCR+5% (10s, 最大3層=+15%)
+    // A1: 引力の干渉発動毎にCR+5% (10s, 最大3層=+15%)
     if (atTime <= columbinaState.a1EndAt + 1e-6) {
       columbinaState.a1Stacks = Math.min(3, columbinaState.a1Stacks + 1);
     } else {
       columbinaState.a1Stacks = 1;
     }
     columbinaState.a1EndAt = atTime + 10.0;
-    if (slots[columbinaState.slotIndex].constellation >= 2) {
-      columbinaState.c2HpEndAt = atTime + 8.0;
+
+    // C1満照・月結晶: 雨海の盾 8s
+    if (columbinaState.cons >= 1 && columbinaState.isAscendant && bestType === "crystallize") {
+      columbinaState.c1ShieldEndAt = atTime + 8.0;
     }
+
+    // C2: 明照効果 8s (HP+40% & 満照時出場バフ)
+    if (columbinaState.cons >= 2) {
+      columbinaState.c2HpEndAt = atTime + 8.0;
+      columbinaState.c2ActiveType = bestType;
+    }
+
+    // C3: 元素スキルLv+3 (×1.18)
+    const skillLvMult = columbinaState.cons >= 3 ? 1.18 : 1.0;
+
+    // C4: 引力の干渉ダメージアップ (15s CD: 月感電+12.5%HP / 月開花+2.5%HP×5 / 月結晶+12.5%HP)
+    let applyC4 = false;
+    if (columbinaState.cons >= 4 && atTime >= columbinaState.c4NextAt - 1e-6) {
+      applyC4 = true;
+      columbinaState.c4NextAt = atTime + 15.0;
+    }
+    const colBaseStats = optimizedStats[columbinaState.slotIndex];
+    const colEstHp =
+      colBaseStats.hp +
+      (columbinaState.cons >= 2 ? colBaseStats.baseHp * 0.4 : 0);
 
     const rotIndex = getRotIdxByTime(atTime);
     if (bestType === "bloom") {
-      // 月開花: 2.534% HP × 5連ヒット (skill.go L20)
+      // 月開花: 2.534% HP × 5連ヒット
       const delays = [0.85, 0.93, 1.03, 1.18, 1.37];
       delays.forEach((d, idx) => {
         enqueueInjectedHit({
@@ -2480,19 +2590,20 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           actionLabel: "重力干渉",
           hit: {
             offset: 0,
-            label: `重力干渉・月開花 #${idx + 1}`,
+            label: `重力干渉・月開花 #${idx + 1}${applyC4 ? "(C4)" : ""}`,
             category: "lunar",
             element: "dendro",
             scaleStat: "hp",
-            multiplier: 0.02534,
+            multiplier: 0.02534 * skillLvMult,
             gauge: 0,
             icdGroup: "none",
             lunarType: "bloom",
+            customBonus: applyC4 ? { flatDmg: colEstHp * 0.025 } : undefined,
           },
         });
       });
     } else if (bestType === "crystallize") {
-      // 月結晶: 15.883% HP × 1ヒット (skill.go L18)
+      // 月結晶: 15.883% HP × 1ヒット
       const fireT = atTime + 0.72;
       enqueueInjectedHit({
         time: fireT,
@@ -2502,18 +2613,19 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         actionLabel: "重力干渉",
         hit: {
           offset: 0,
-          label: "重力干渉・月結晶",
+          label: `重力干渉・月結晶${applyC4 ? "(C4)" : ""}`,
           category: "lunar",
           element: "geo",
           scaleStat: "hp",
-          multiplier: 0.15883,
+          multiplier: 0.15883 * skillLvMult,
           gauge: 0,
           icdGroup: "none",
           lunarType: "crystallize",
+          customBonus: applyC4 ? { flatDmg: colEstHp * 0.125 } : undefined,
         },
       });
     } else {
-      // 月感電: 8.467% HP × 1ヒット (skill.go L19)
+      // 月感電: 8.467% HP × 1ヒット
       const fireT = atTime + 0.72;
       enqueueInjectedHit({
         time: fireT,
@@ -2523,14 +2635,15 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         actionLabel: "重力干渉",
         hit: {
           offset: 0,
-          label: "重力干渉・月感電",
+          label: `重力干渉・月感電${applyC4 ? "(C4)" : ""}`,
           category: "lunar",
           element: "electro",
           scaleStat: "hp",
-          multiplier: 0.08467,
+          multiplier: 0.08467 * skillLvMult,
           gauge: 0,
           icdGroup: "none",
           lunarType: "charged",
+          customBonus: applyC4 ? { flatDmg: colEstHp * 0.125 } : undefined,
         },
       });
     }
@@ -2581,6 +2694,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     partialSec: number; // 蓄積済み生成時間 (2.43sで+1)
     lastAdvanceAt: number;
     lastMoonridgeAt: number;
+    moonridgeWindowStartAt: number; // コロンビーナA4: 18s毎に最大3滴
+    moonridgeWindowCount: number;
     // ネフェル固有
     neferSlotIndex: number;
     shadowDanceEndAt: number; // 影舞状態終了時刻 (E後9秒)
@@ -2596,6 +2711,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         partialSec: 0,
         lastAdvanceAt: 0,
         lastMoonridgeAt: -99,
+        moonridgeWindowStartAt: -99,
+        moonridgeWindowCount: 0,
         neferSlotIndex: neferSlotIdx,
         shadowDanceEndAt: -99,
         shadowDanceCharges: 0,
@@ -3115,7 +3232,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       }
     }
-    // コロンビーナ E展開＆月反応による重力値蓄積トリガー (columbina/skill.go L55-97)
+    // コロンビーナ E/Q展開＆月反応による引力値蓄積・C6トリガー (LUNABASE準拠)
     if (columbinaState) {
       if (
         slotIdx === columbinaState.slotIndex &&
@@ -3128,37 +3245,69 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           columbinaState.gravity.crystallize = 0;
         }
         columbinaState.skillEndAt = sh.time + 25.0;
-        // C1: E発動時に重力干渉を即時1回追加発動（重力値消費なし）
-        if (slots[columbinaState.slotIndex].constellation >= 1) {
+        // C1: E発動時に引力の干渉を即時1回追加発動（15s CD、引力値消費なし）
+        if (
+          columbinaState.cons >= 1 &&
+          sh.time >= columbinaState.c1NextAt - 1e-6
+        ) {
+          columbinaState.c1NextAt = sh.time + 15.0;
           fireColumbinaGravityInterference(sh.time, false);
         }
+      } else if (
+        slotIdx === columbinaState.slotIndex &&
+        sh.hit.label === "月の領域"
+      ) {
+        columbinaState.burstEndAt = sh.time + 20.0;
       }
-      if (sh.time <= columbinaState.skillEndAt + 1e-6) {
-        let detectedLunar: ColumbinaLunarType | null = null;
-        if (isLunarCrystallizeHit) detectedLunar = "crystallize";
-        else if (isLunarBloomHit) detectedLunar = "bloom";
-        else if (isLunarChargedHit) detectedLunar = "charged";
-        else if (
-          auraRes.reaction === "electroCharged" ||
-          auraRes.transformative === "electroCharged"
-        ) {
-          detectedLunar = "charged";
-        } else if (
-          auraRes.reaction === "bloom" ||
-          auraRes.transformative === "bloom"
-        ) {
-          detectedLunar = "bloom";
-        } else if (
-          auraRes.reaction === "crystallize" ||
-          auraRes.transformative === "crystallize"
-        ) {
-          detectedLunar = "crystallize";
-        }
-        if (detectedLunar) {
+
+      let detectedLunar: ColumbinaLunarType | null = null;
+      if (isLunarCrystallizeHit) detectedLunar = "crystallize";
+      else if (isLunarBloomHit) detectedLunar = "bloom";
+      else if (isLunarChargedHit) detectedLunar = "charged";
+      else if (
+        auraRes.reaction === "electroCharged" ||
+        auraRes.transformative === "electroCharged"
+      ) {
+        detectedLunar = "charged";
+      } else if (
+        auraRes.reaction === "bloom" ||
+        auraRes.transformative === "bloom"
+      ) {
+        detectedLunar = "bloom";
+      } else if (
+        auraRes.reaction === "crystallize" ||
+        auraRes.transformative === "crystallize"
+      ) {
+        detectedLunar = "crystallize";
+      }
+
+      if (detectedLunar) {
+        if (sh.time <= columbinaState.skillEndAt + 1e-6) {
           columbinaState.lastReaction = detectedLunar;
           columbinaState.gravityExpiryAt = Math.max(
             columbinaState.gravityExpiryAt,
             sh.time + 2.0,
+          );
+        }
+        // C6: 月の領域中に月反応を起こした後の8s間、関与元素のチーム会心ダメージ+80%
+        if (
+          columbinaState.cons >= 6 &&
+          sh.time <= columbinaState.burstEndAt + 1e-6
+        ) {
+          const endAt = sh.time + 8.0;
+          columbinaState.c6ElemCdEndAt.hydro = Math.max(
+            columbinaState.c6ElemCdEndAt.hydro ?? -99,
+            endAt,
+          );
+          const partner: ElementType =
+            detectedLunar === "charged"
+              ? "electro"
+              : detectedLunar === "bloom"
+                ? "dendro"
+                : "geo";
+          columbinaState.c6ElemCdEndAt[partner] = Math.max(
+            columbinaState.c6ElemCdEndAt[partner] ?? -99,
+            endAt,
           );
         }
       }
@@ -3173,14 +3322,22 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         auraRes.transformative === "lunarBloom";
       if (isBloomTrigger) {
         dewState.genExpiryAt = Math.max(dewState.genExpiryAt, sh.time + 2.48);
-        // コロンビーナA4: 月開花で月嶺露(上限3)を補助蓄積 (2.5s CD)
+        // コロンビーナA4(新月の法則): 月の領域中で月開花を起こした時、山月の草露(上限3)を1滴付与（18s毎に最大3滴）
         if (
-          hasColumbinaInParty &&
+          columbinaState &&
+          sh.time <= columbinaState.burstEndAt + 1e-6 &&
           dewState.moonridgeDew < 3 &&
-          sh.time - dewState.lastMoonridgeAt >= 2.5 - 1e-6
+          sh.time - dewState.lastMoonridgeAt >= 0.5 - 1e-6
         ) {
-          dewState.lastMoonridgeAt = sh.time;
-          dewState.moonridgeDew += 1;
+          if (sh.time - dewState.moonridgeWindowStartAt >= 18.0 - 1e-6) {
+            dewState.moonridgeWindowStartAt = sh.time;
+            dewState.moonridgeWindowCount = 0;
+          }
+          if (dewState.moonridgeWindowCount < 3) {
+            dewState.lastMoonridgeAt = sh.time;
+            dewState.moonridgeWindowCount += 1;
+            dewState.moonridgeDew += 1;
+          }
         }
       }
       // ネフェルE: 影の舞状態(9秒・幻の戯最大3回)を起動 & C2で即時偽りの帳+2層
@@ -5694,51 +5851,129 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
       }
     }
-    // コロンビーナ A1(重力干渉CR+5%/層・最大15%)・C2(HP+40%)・特殊重撃(草露1消費→月開花3ヒット)
-    if (columbinaState && slotIdx === columbinaState.slotIndex) {
+    // コロンビーナ 月兆の祝福(常時チーム月反応基礎ダメ+7%)・A1・A4・C1〜C6・月露浄化重撃
+    if (columbinaState) {
+      const colStats = optimizedStats[columbinaState.slotIndex];
+      const inC2Bright = sh.time <= columbinaState.c2HpEndAt + 1e-6;
+      const colRealHp =
+        colStats.hp + (inC2Bright ? colStats.baseHp * 0.4 : 0);
+
+      // 月兆の祝福: HP上限1000毎にチーム月反応基礎ダメ+0.2% (最大+7%)
+      activeBuff.stellarBaseDmgBonus += Math.min(7, (colRealHp / 1000) * 0.2);
+
+      // C2満照: 明照継続中(8s)、重力干渉の月反応タイプに応じて出場キャラへバフ
       if (
-        columbinaState.a1Stacks > 0 &&
-        sh.time <= columbinaState.a1EndAt + 1e-6
+        columbinaState.cons >= 2 &&
+        columbinaState.isAscendant &&
+        inC2Bright &&
+        slotIdx === sh.activeSlot &&
+        columbinaState.c2ActiveType
       ) {
-        activeBuff.cr += columbinaState.a1Stacks * 5;
+        if (columbinaState.c2ActiveType === "charged") {
+          activeBuff.atkFlat += colRealHp * 0.01;
+        } else if (columbinaState.c2ActiveType === "bloom") {
+          activeBuff.em += colRealHp * 0.0035;
+        } else if (columbinaState.c2ActiveType === "crystallize") {
+          activeBuff.defFlat += colRealHp * 0.01;
+        }
       }
-      if (sh.time <= columbinaState.c2HpEndAt + 1e-6) {
-        activeBuff.hpPct += 40;
+
+      // C6: 月の領域中の月反応後8s間、関与元素のチーム全員会心ダメージ+80%
+      if (
+        columbinaState.cons >= 6 &&
+        (columbinaState.c6ElemCdEndAt[effectiveHit.element] ?? -99) >=
+          sh.time - 1e-6
+      ) {
+        activeBuff.cd += 80;
       }
-      if (sh.hit.label === "コロンビーナ重撃") {
-        if (consumeOneDew()) {
-          const remDew = dewState ? dewState.dew + dewState.moonridgeDew : 0;
+
+      // C1〜C6: チーム全員の月反応ダメージ向上（独立乗算: 最大+20%）
+      if (effectiveHit.lunarType && columbinaState.elevationBonus > 0) {
+        effectiveHit = {
+          ...effectiveHit,
+          specialMult:
+            (effectiveHit.specialMult ?? 1) *
+            (1 + columbinaState.elevationBonus),
+        };
+      }
+
+      // A4(新月の法則): 月の領域中の月籠共鳴に33%確率追加攻撃（期待値×1.33）
+      if (
+        sh.time <= columbinaState.burstEndAt + 1e-6 &&
+        effectiveHit.lunarType === "crystallize" &&
+        effectiveHit.label.includes("月籠")
+      ) {
+        effectiveHit = {
+          ...effectiveHit,
+          specialMult: (effectiveHit.specialMult ?? 1) * 1.33,
+        };
+      }
+
+      // コロンビーナ本人固有
+      if (slotIdx === columbinaState.slotIndex) {
+        if (
+          columbinaState.a1Stacks > 0 &&
+          sh.time <= columbinaState.a1EndAt + 1e-6
+        ) {
+          activeBuff.cr += columbinaState.a1Stacks * 5;
+        }
+        if (inC2Bright) {
+          activeBuff.hpPct += 40;
+        }
+        // C3(スキルLv+3: ×1.18) / C5(爆発Lv+3: ×1.18) ※重力干渉は生成時に×1.18済み
+        if (
+          columbinaState.cons >= 3 &&
+          (sh.hit.label === "引力初撃" || sh.hit.label === "潮汐水波")
+        ) {
           effectiveHit = {
-            ...sh.hit,
-            label: `月露浄化 #1 (月開花/残露${remDew})`,
-            category: "lunar",
-            element: "dendro",
-            scaleStat: "hp",
-            multiplier: 0.0272,
-            lunarType: "bloom",
+            ...effectiveHit,
+            multiplier: effectiveHit.multiplier * 1.18,
           };
-          for (const [idx, d] of [
-            [2, 0.15],
-            [3, 0.3],
-          ] as const) {
-            enqueueInjectedHit({
-              time: sh.time + d,
-              rotationIndex: sh.rotationIndex,
-              slotIndex: slotIdx,
-              activeSlot: getActiveSlotAt(sh.time + d),
-              actionLabel: sh.actionLabel,
-              hit: {
-                offset: 0,
-                label: `月露浄化 #${idx} (月開花/残露${remDew})`,
-                category: "lunar",
-                element: "dendro",
-                scaleStat: "hp",
-                multiplier: 0.0272,
-                gauge: 0,
-                icdGroup: "none",
-                lunarType: "bloom",
-              },
-            });
+        }
+        if (columbinaState.cons >= 5 && sh.hit.label === "月の領域") {
+          effectiveHit = {
+            ...effectiveHit,
+            multiplier: effectiveHit.multiplier * 1.18,
+          };
+        }
+        if (sh.hit.label === "コロンビーナ重撃") {
+          if (consumeOneDew()) {
+            const remDew = dewState ? dewState.dew + dewState.moonridgeDew : 0;
+            effectiveHit = {
+              ...sh.hit,
+              label: `月露浄化 #1 (月開花/残露${remDew})`,
+              category: "lunar",
+              element: "dendro",
+              scaleStat: "hp",
+              multiplier: 0.0272,
+              lunarType: "bloom",
+              specialMult:
+                (sh.hit.specialMult ?? 1) *
+                (1 + columbinaState.elevationBonus),
+            };
+            for (const [idx, d] of [
+              [2, 0.15],
+              [3, 0.3],
+            ] as const) {
+              enqueueInjectedHit({
+                time: sh.time + d,
+                rotationIndex: sh.rotationIndex,
+                slotIndex: slotIdx,
+                activeSlot: getActiveSlotAt(sh.time + d),
+                actionLabel: sh.actionLabel,
+                hit: {
+                  offset: 0,
+                  label: `月露浄化 #${idx} (月開花/残露${remDew})`,
+                  category: "lunar",
+                  element: "dendro",
+                  scaleStat: "hp",
+                  multiplier: 0.0272,
+                  gauge: 0,
+                  icdGroup: "none",
+                  lunarType: "bloom",
+                },
+              });
+            }
           }
         }
       }
@@ -5970,6 +6205,10 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         auraEngine.stellarConductStacks +
         (anastasiaState && auraEngine.isPolestarActive() ? 1 : 0),
       stellarSwirlStacks: auraEngine.stellarSwirlStacks,
+      lunarChargedCloudMult:
+        (columbinaState && sh.time <= columbinaState.burstEndAt + 1e-6
+          ? 1.33
+          : 1.0) * (columbinaState ? 1 + columbinaState.elevationBonus : 1.0),
     });
 
     charTotalDpr[slotIdx] += out.expectedDmg;

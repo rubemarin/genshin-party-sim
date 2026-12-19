@@ -57,6 +57,7 @@ export function computeHitDamage(params: {
   polestarActive: boolean;
   stellarConductStacks: number;
   stellarSwirlStacks: number;
+  lunarChargedCloudMult?: number;
 }): HitDamageOutput {
   const {
     hit,
@@ -70,6 +71,7 @@ export function computeHitDamage(params: {
     polestarActive,
     stellarConductStacks,
     stellarSwirlStacks,
+    lunarChargedCloudMult = 1.0,
   } = params;
 
   // 実効ステータス（基礎ステータス + タイムライン動的バフ）
@@ -381,6 +383,7 @@ export function computeHitDamage(params: {
       const transDmg =
         LEVEL_MULTIPLIER_90 *
         1.8 *
+        lunarChargedCloudMult *
         (1 + baseDmgB) *
         (1 + emBonus + rBonus) *
         lcCrit *

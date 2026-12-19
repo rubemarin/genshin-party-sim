@@ -23,37 +23,26 @@ export const columbina: CharacterDef = {
   defaultMains: { sands: "hpPct", goblet: "hpPct", circlet: "cr" },
   subStatPriority: ["cr", "cd", "hpPct", "er"],
   passive: () => ({
-      // A1(重力干渉毎にCR+5%・最大3層=+15%)・C2(重力干渉後HP+40%)はエンジン側で動的適用
+      // 月兆の祝福(HP上限1000毎にチーム月反応基礎ダメ+0.2%・最大+7%)・A1(重力干渉毎にCR+5%・最大3層=+15%)・A4(月の領域中: 雷雲33%追加/山月の草露18s毎最大3/月籠33%追加)・C1〜C6はエンジン側で動的適用
     }),
   combos: [
     {
         id: "e",
         shortLabel: "E",
-        name: "潮汐の引力 (25秒継続水追撃 + チーム月反応で重力値蓄積→60到達で自動「重力干渉」発動 + 水粒子5)",
+        name: "万古の潮汐 (25秒継続水追撃 + チーム月反応で引力値蓄積→60到達で自動「引力の干渉」発動 + 水粒子5)",
         kind: "skill",
         duration: 0.65,
         cooldown: 17,
         cdGroup: "skill",
         particles: [{ offset: 0.4, element: "hydro", count: 5 }],
-        buffs: [
-          {
-            id: "columbina-moonsign",
-            label: "コロンビーナ: チーム月反応基礎ダメ+7%",
-            target: "party",
-            startOffset: 0.2,
-            duration: 25,
-            dynamic: ({ sourceStats }) => ({
-              stellarBaseDmgBonus: Math.min(7, (sourceStats.hp / 1000) * 0.2),
-            }),
-          },
-        ],
+        buffs: [],
         hits: [
           { offset: 0.35, label: "引力初撃", category: "skill", element: "hydro", scaleStat: "hp", multiplier: 0.301, gauge: 1, icdGroup: "none" },
         ],
         offFields: [
           {
             id: "columbina-dot",
-            label: "潮汐DoT",
+            label: "引力のさざ波",
             startOffset: 1.95,
             interval: 1.95,
             count: 12,
@@ -64,7 +53,7 @@ export const columbina: CharacterDef = {
     {
         id: "q",
         shortLabel: "Q",
-        name: "月の領域 (チーム月反応ダメ+40% + 58%HP)",
+        name: "月明かりの郷愁 (20秒「月の領域」チーム月反応ダメ+40% + 58.03%HP)",
         kind: "burst",
         duration: 2.03,
         cooldown: 15,
