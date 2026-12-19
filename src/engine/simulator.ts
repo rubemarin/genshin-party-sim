@@ -2283,6 +2283,26 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       : null;
 
+  // ローエン 動的「C1闘争心上限300%」「C2破邪の刃500%(CT4s)」「C3/C5」「C6会心ダメ+175%＆追加魂を穿つ痛み」
+  const lohenSlotIdx = chars.findIndex((c) => c.id === "lohen");
+  interface LohenState {
+    slotIndex: number;
+    cons: number;
+    c2ReadyEndAt: number;
+    c2NextAt: number;
+    c6ExtraNextAt: number;
+  }
+  const lohenState: LohenState | null =
+    lohenSlotIdx >= 0
+      ? {
+          slotIndex: lohenSlotIdx,
+          cons: slots[lohenSlotIdx].constellation,
+          c2ReadyEndAt: -99,
+          c2NextAt: -99,
+          c6ExtraNextAt: -99,
+        }
+      : null;
+
   // コロンビーナ 動的「重力値 (0〜60)」蓄積＆60到達時の自動「重力干渉」発射システム（本家 columbina/skill.go & asc.go 準拠）
   const columbinaSlotIdx = chars.findIndex((c) => c.id === "columbina");
   type ColumbinaLunarType = "charged" | "bloom" | "crystallize";
@@ -5180,6 +5200,91 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           ...effectiveHit,
           specialMult: (effectiveHit.specialMult ?? 1) * elev,
         };
+      }
+    }
+    // ローエン: C1(闘争心上限300%→1.4xから2.2xへ強化)・C2(破邪の刃500%氷, CT4s)・C3/C5・C6(CD+175%＆追加魂を穿つ痛み)
+    if (lohenState && slotIdx === lohenState.slotIndex) {
+      const lCons = lohenState.cons;
+      const lbl = effectiveHit.label;
+      const isSoulPain = lbl.startsWith("魂を穿つ痛み");
+      const isBurst = lbl === "制裁の刻";
+
+      // C1: 闘争心上限300% (100×0.4%=+40% -> 300×0.4%=+120% -> 2.2/1.4倍)
+      if (lCons >= 1 && (isSoulPain || isBurst)) {
+        effectiveHit = {
+          ...effectiveHit,
+          specialMult: (effectiveHit.specialMult ?? 1) * (2.2 / 1.4),
+        };
+      }
+      // C2: 魂を穿つ痛み or Q後に4s間「破邪の刃」準備 → 次の通常/重撃で500%氷範囲ダメ(CT4s)
+      if (lCons >= 2) {
+        if ((isSoulPain || isBurst) && sh.time >= lohenState.c2NextAt - 1e-6) {
+          lohenState.c2ReadyEndAt = sh.time + 4.0;
+        } else if (
+          (effectiveHit.category === "normal" || effectiveHit.category === "charged") &&
+          sh.time <= lohenState.c2ReadyEndAt + 1e-6 &&
+          sh.time >= lohenState.c2NextAt - 1e-6
+        ) {
+          lohenState.c2ReadyEndAt = -99;
+          lohenState.c2NextAt = sh.time + 4.0;
+          enqueueInjectedHit({
+            time: sh.time + 0.05,
+            rotationIndex: getRotIdxByTime(sh.time),
+            slotIndex: lohenState.slotIndex,
+            activeSlot: lohenState.slotIndex,
+            actionLabel: "C2破邪の刃",
+            hit: {
+              offset: 0,
+              label: "破邪の刃 C2",
+              category: "skill",
+              element: "cryo",
+              scaleStat: "atk",
+              multiplier: 5.0,
+              gauge: 1,
+              icdGroup: "none",
+            },
+          });
+        }
+      }
+      // C6: 魂を穿つ痛み・Qの会心ダメ+175% ＆ 7s毎に追撃の魂を穿つ痛み(+4hit)
+      if (lCons >= 6 && (isSoulPain || isBurst)) {
+        activeBuff.cd += 175;
+        if (isSoulPain && !lbl.includes("C6") && sh.time >= lohenState.c6ExtraNextAt - 1e-6) {
+          lohenState.c6ExtraNextAt = sh.time + 7.0;
+          const rotIndex = getRotIdxByTime(sh.time);
+          for (let k = 0; k < 4; k++) {
+            enqueueInjectedHit({
+              time: sh.time + 0.65 + k * 0.12,
+              rotationIndex: rotIndex,
+              slotIndex: lohenState.slotIndex,
+              activeSlot: lohenState.slotIndex,
+              actionLabel: "C6追加sE",
+              hit: {
+                offset: 0,
+                label: "魂を穿つ痛み C6",
+                category: "skill",
+                element: "cryo",
+                scaleStat: "atk",
+                multiplier: 1.596,
+                gauge: 1,
+                icdGroup: "lohen-e",
+              },
+            });
+          }
+        }
+      }
+      // C3(スキルLv+3: ×1.18) / C5(爆発Lv+3: ×1.18)
+      if (
+        lCons >= 3 &&
+        (lbl === "掟破りの奇兵" ||
+          lbl.startsWith("氷刃") ||
+          lbl.startsWith("奇策") ||
+          isSoulPain)
+      ) {
+        effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+      }
+      if (lCons >= 5 && isBurst) {
+        effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
       }
     }
     // コロンビーナ A1(重力干渉CR+5%/層・最大15%)・C2(HP+40%)・特殊重撃(草露1消費→月開花3ヒット)
