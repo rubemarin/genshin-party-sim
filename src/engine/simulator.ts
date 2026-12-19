@@ -1559,6 +1559,23 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         activeBuff.cd += Math.min(80, over * 0.16);
       }
     }
+    const optCitIdx = chars.findIndex((c) => c.id === "citlali");
+    if (optCitIdx >= 0) {
+      const cCons = slots[optCitIdx].constellation;
+      const shred = cCons >= 2 ? 40 : 20;
+      activeBuff.resShred.pyro = (activeBuff.resShred.pyro ?? 0) + shred;
+      activeBuff.resShred.hydro = (activeBuff.resShred.hydro ?? 0) + shred;
+      if (cCons >= 2 && slotIdx !== optCitIdx && slotIdx === activeSlot) {
+        activeBuff.em += 250;
+      }
+      if (cCons >= 6) {
+        activeBuff.dmgBonus.pyro = (activeBuff.dmgBonus.pyro ?? 0) + 60;
+        activeBuff.dmgBonus.hydro = (activeBuff.dmgBonus.hydro ?? 0) + 60;
+        if (slotIdx === optCitIdx) {
+          activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + 100;
+        }
+      }
+    }
     return activeBuff;
   };
 
@@ -2596,6 +2613,32 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           lastSteedAt: -99,
           c4MoonFlowerReady: false,
           c6ElevEndAt: -99,
+        }
+      : null;
+
+  // シトラリ 動的「イツパパ」・白曜シールド・A1炎水耐性ダウン・C1星の刃10層・C2・C3/C5・C4黒星スカル1800%EM・C6秘律カウント システム（LUNABASE準拠）
+  const citlaliSlotIdx = chars.findIndex((c) => c.id === "citlali");
+  interface CitlaliState {
+    slotIndex: number;
+    cons: number;
+    itzpapaEndAt: number; // イツパパ存在期間 (E後20s)
+    shredEndAt: number; // A1/C2 凍結/溶解後12s 炎・水耐性-20%(-40%)
+    c1Stacks: number; // C1 星の刃 (Eで10層, 凍結/溶解8s毎+3層)
+    c1RefillNextAt: number;
+    c4NextAt: number; // C4 憑霊のスカル・黒星 8s CD (1800%EM氷)
+    c6Count: number; // C6 秘律カウント (上限40: チーム炎水+1.5%/層, 本人全ダメ+2.5%/層)
+  }
+  const citlaliState: CitlaliState | null =
+    citlaliSlotIdx >= 0
+      ? {
+          slotIndex: citlaliSlotIdx,
+          cons: slots[citlaliSlotIdx].constellation,
+          itzpapaEndAt: -99,
+          shredEndAt: -99,
+          c1Stacks: 0,
+          c1RefillNextAt: -99,
+          c4NextAt: -99,
+          c6Count: 0,
         }
       : null;
 
@@ -6734,6 +6777,170 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
       if (zCons >= 5 && lbl.startsWith("三垣の威儀法")) {
         effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+      }
+    }
+    // シトラリ イツパパ・白曜シールド・A1炎水耐性ダウン・C1星の刃・C2・C3/C5・C4黒星スカル・C6秘律カウント 動的適用
+    if (citlaliState) {
+      const cStats = optimizedStats[citlaliState.slotIndex];
+      const citRealEm =
+        slotIdx === citlaliState.slotIndex
+          ? cStats.em + activeBuff.em
+          : cStats.em;
+      const inItzpapa = sh.time <= citlaliState.itzpapaEndAt + 1e-6;
+
+      // イツパパ存在中の凍結/溶解検出 → A1/C2耐性ダウン(12s)・C1星の刃+3層(8s CD)・C6秘律カウント+16
+      if (inItzpapa) {
+        const isFreezeOrMelt =
+          auraRes.reaction === "melt" ||
+          auraRes.reaction === "freeze" ||
+          (effectiveHit.element === "pyro" && preHitHasAura.cryo) ||
+          (effectiveHit.element === "hydro" && preHitHasAura.cryo) ||
+          (effectiveHit.element === "cryo" &&
+            (preHitHasAura.pyro || preHitHasAura.hydro));
+        if (isFreezeOrMelt) {
+          citlaliState.shredEndAt = sh.time + 12.0;
+          if (
+            citlaliState.cons >= 1 &&
+            sh.time >= citlaliState.c1RefillNextAt - 1e-6
+          ) {
+            citlaliState.c1RefillNextAt = sh.time + 8.0;
+            citlaliState.c1Stacks += 3;
+          }
+          if (citlaliState.cons >= 6) {
+            citlaliState.c6Count = Math.min(40, citlaliState.c6Count + 16);
+          }
+        }
+      }
+
+      // シトラリ本人固有
+      if (slotIdx === citlaliState.slotIndex) {
+        const lbl = effectiveHit.label;
+        const c3SkillMult = citlaliState.cons >= 3 ? 1.18 : 1.0;
+        const c5BurstMult = citlaliState.cons >= 5 ? 1.18 : 1.0;
+
+        if (lbl === "黒曜のツィツィミトル") {
+          citlaliState.itzpapaEndAt = sh.time + 20.0;
+          combatEngine.addShield(
+            sh.time,
+            citRealEm * 10.368 + 3050.92,
+            20,
+            "白曜シールド",
+          );
+          if (citlaliState.cons >= 1) {
+            citlaliState.c1Stacks = 10;
+          }
+          if (citlaliState.cons >= 6) {
+            citlaliState.c6Count = 24;
+          }
+          if (c3SkillMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c3SkillMult,
+            };
+          }
+        } else if (lbl === "イツパパ霜落") {
+          if (c3SkillMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c3SkillMult,
+            };
+          }
+          // C4: 霜落の嵐命中時 8s CDで憑霊のスカル・黒星 (1800% EM 氷, 爆発ダメ扱いではない)
+          if (
+            citlaliState.cons >= 4 &&
+            sh.time >= citlaliState.c4NextAt - 1e-6
+          ) {
+            citlaliState.c4NextAt = sh.time + 8.0;
+            if (citlaliState.cons >= 6) {
+              citlaliState.c6Count = Math.min(40, citlaliState.c6Count + 16);
+            }
+            enqueueInjectedHit({
+              time: sh.time + 0.5,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: slotIdx,
+              activeSlot: getActiveSlotAt(sh.time + 0.5),
+              actionLabel: "シトラリC4",
+              hit: {
+                offset: 0,
+                label: "C4 憑霊のスカル・黒星 (1800%EM)",
+                category: "skill",
+                element: "cryo",
+                scaleStat: "em",
+                multiplier: 18.0,
+                gauge: 1,
+                icdGroup: "none",
+              },
+            });
+          }
+        } else if (lbl === "氷嵐 (A4+1200%EM)" || lbl === "霊骸の頭蓋") {
+          if (citlaliState.cons >= 6 && lbl === "氷嵐 (A4+1200%EM)") {
+            citlaliState.c6Count = Math.min(40, citlaliState.c6Count + 24);
+          }
+          if (c5BurstMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c5BurstMult,
+            };
+          }
+        }
+      }
+
+      // チーム全体適用
+      // A1 / C2: 炎・水耐性ダウン (-20% / C2: -40%)
+      if (sh.time <= citlaliState.shredEndAt + 1e-6) {
+        const shred = citlaliState.cons >= 2 ? 40 : 20;
+        activeBuff.resShred.pyro = (activeBuff.resShred.pyro ?? 0) + shred;
+        activeBuff.resShred.hydro = (activeBuff.resShred.hydro ?? 0) + shred;
+      }
+
+      // C2: 白曜シールド/イツパパ付随の他出場キャラに EM+250
+      if (
+        citlaliState.cons >= 2 &&
+        sh.time <= citlaliState.itzpapaEndAt + 1e-6 &&
+        slotIdx !== citlaliState.slotIndex &&
+        slotIdx === sh.activeSlot
+      ) {
+        activeBuff.em += 250;
+      }
+
+      // C1(星の刃): 10層(+凍結/溶解8s毎3層)、他出場キャラ攻撃に +200%EM 実数加算
+      if (
+        citlaliState.cons >= 1 &&
+        sh.time <= citlaliState.itzpapaEndAt + 1e-6 &&
+        slotIdx !== citlaliState.slotIndex &&
+        slotIdx === sh.activeSlot &&
+        citlaliState.c1Stacks > 0 &&
+        (effectiveHit.category === "normal" ||
+          effectiveHit.category === "charged" ||
+          effectiveHit.category === "plunge" ||
+          effectiveHit.category === "skill" ||
+          effectiveHit.category === "burst")
+      ) {
+        citlaliState.c1Stacks -= 1;
+        effectiveHit = {
+          ...effectiveHit,
+          customBonus: {
+            ...(effectiveHit.customBonus ?? {}),
+            flatDmg:
+              (effectiveHit.customBonus?.flatDmg ?? 0) + citRealEm * 2.0,
+          },
+        };
+      }
+
+      // C6(秘律カウント): チーム炎・水ダメ +1.5%/層(最大+60%) & シトラリ本人全ダメ +2.5%/層(最大+100%)
+      if (
+        citlaliState.cons >= 6 &&
+        sh.time <= citlaliState.itzpapaEndAt + 1e-6 &&
+        citlaliState.c6Count > 0
+      ) {
+        activeBuff.dmgBonus.pyro =
+          (activeBuff.dmgBonus.pyro ?? 0) + citlaliState.c6Count * 1.5;
+        activeBuff.dmgBonus.hydro =
+          (activeBuff.dmgBonus.hydro ?? 0) + citlaliState.c6Count * 1.5;
+        if (slotIdx === citlaliState.slotIndex) {
+          activeBuff.dmgBonus.all =
+            (activeBuff.dmgBonus.all ?? 0) + citlaliState.c6Count * 2.5;
+        }
       }
     }
     // 夢見月瑞希 夢浮かみ・A4昼想夜夢・廓然夢生(2.5s CD 1000%EM)・C1〜C6 動的適用
