@@ -18,8 +18,10 @@ export const mitya: CharacterDef = {
   subStatPriority: ["cr", "cd", "em", "atkPct"],
   passive: () => ({
       // 星電導基礎ダメ+14%は E のチームバフ (mitya-stellar-base) 側で適用し本人二重加算を防止
-      cr: 15,
+      // A4「臨界爆発性試薬」: 変形ビーコン生成毎に会心率+5% (15s, 最大4層=+20%)
+      cr: 20,
     }),
+  constellationEnergy: (cons) => (cons >= 1 ? 20 : 0),
   combos: [
     {
         id: "e",
@@ -43,7 +45,7 @@ export const mitya: CharacterDef = {
           },
         ],
         hits: [
-          { offset: 0.38, label: "スキル短押し", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.54224, gauge: 1, icdGroup: "none" },
+          { offset: 0.38, label: "スキル短押し", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.633, gauge: 1, icdGroup: "none" },
         ],
         offFields: [
           {
@@ -52,7 +54,7 @@ export const mitya: CharacterDef = {
             startOffset: 1.47,
             interval: 1.47,
             count: 16,
-            hit: { label: "プリズムパルス", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.224, gauge: 1, icdGroup: "mitya-e" },
+            hit: { label: "プリズムパルス", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.296, gauge: 1, icdGroup: "mitya-e" },
           },
         ],
       },
@@ -99,7 +101,7 @@ export const mitya: CharacterDef = {
           },
         ],
         hits: [
-          { offset: 0.6, label: "スキル長押し", category: "skill", element: "electro", scaleStat: "atk", multiplier: 2.2032, gauge: 1, icdGroup: "none" },
+          { offset: 0.6, label: "スキル長押し", category: "skill", element: "electro", scaleStat: "atk", multiplier: 2.3328, gauge: 1, icdGroup: "none" },
         ],
       },
     {
@@ -147,7 +149,7 @@ export const mitya: CharacterDef = {
             category: "normal",
             element: "electro",
             scaleStat: "atk",
-            multiplier: 0.99957,
+            multiplier: 1.0584,
             gauge: 1,
             icdGroup: "normal",
           },
@@ -162,7 +164,7 @@ export const mitya: CharacterDef = {
                 category: "normal",
                 element: "electro",
                 scaleStat: "atk",
-                multiplier: 0.99957,
+                multiplier: 1.0584,
                 gauge: 1,
                 icdGroup: "normal",
               },
@@ -177,7 +179,7 @@ export const mitya: CharacterDef = {
                 category: "normal",
                 element: "electro",
                 scaleStat: "atk",
-                multiplier: 0.82111,
+                multiplier: 0.8694,
                 gauge: 1,
                 icdGroup: "normal",
               },
@@ -192,7 +194,7 @@ export const mitya: CharacterDef = {
                 category: "normal",
                 element: "electro",
                 scaleStat: "atk",
-                multiplier: 1.17338,
+                multiplier: 1.2424,
                 gauge: 1,
                 icdGroup: "normal",
               },

@@ -2474,6 +2474,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
   const mityaSlotIdx = chars.findIndex((c) => c.id === "mitya");
   interface MityaPrismState {
     slotIndex: number;
+    cons: number;
     maxPrisms: number; // 無凸4, 1凸以上5
     prisms: number;
     skillState: "none" | "press" | "hold";
@@ -2482,11 +2483,14 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     nextPrismGainAt: number; // 次回1.5s自動獲得時刻
     prismExpireAt: number; // 最終獲得+10s (基礎6s + A4 4s) で全消滅
     caSeq: number;
+    consumedTotal: number; // C4: 5消費毎にEM300%星電導
+    c6RefundAccum: number; // C6: オーバーロード消費時34%でビーコン生成
   }
   const mityaState: MityaPrismState | null =
     mityaSlotIdx >= 0
       ? {
           slotIndex: mityaSlotIdx,
+          cons: slots[mityaSlotIdx].constellation,
           maxPrisms: 4 + (slots[mityaSlotIdx].constellation >= 1 ? 1 : 0),
           prisms: 0,
           skillState: "none",
@@ -2495,6 +2499,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           nextPrismGainAt: Infinity,
           prismExpireAt: -99,
           caSeq: 0,
+          consumedTotal: 0,
+          c6RefundAccum: 0,
         }
       : null;
 
@@ -2513,18 +2519,49 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     injectedHits.splice(idx, 0, item);
   };
 
+  const onMityaBeaconConsumed = (atTime: number) => {
+    if (!mityaState) return;
+    mityaState.consumedTotal += 1;
+    // C4: 検知コア存在中、変形ビーコンを5つ消費するたびに熟知300%の星電導ダメージ
+    if (
+      mityaState.cons >= 4 &&
+      getMityaSkillState(atTime) !== "none" &&
+      mityaState.consumedTotal % 5 === 0
+    ) {
+      enqueueInjectedHit({
+        time: atTime + 0.03,
+        rotationIndex: getRotIdxByTime(atTime),
+        slotIndex: mityaState.slotIndex,
+        activeSlot: getActiveSlotAt(atTime),
+        actionLabel: "C4同位体",
+        hit: {
+          offset: 0,
+          label: "崩壊より生まれし同位体 C4 (星電導)",
+          category: "stellarConduct",
+          element: "electro",
+          scaleStat: "em",
+          multiplier: 3.0,
+          gauge: 0,
+          icdGroup: "none",
+          stellarType: "conduct",
+        },
+      });
+    }
+  };
+
   const grantOneMityaPrism = (atTime: number) => {
     if (!mityaState) return;
     if (mityaState.prisms > 0 && atTime > mityaState.prismExpireAt + 1e-6) {
       mityaState.prisms = 0;
     }
     mityaState.prisms += 1;
-    // 本家 prism.go L52: 短押し(サブアタ)モード中に上限超過すると1個消費してプリズムサージ(136%EM 星電導)自動発射
+    // 短押し(安定状態)モード中に上限超過すると1個消費して変形ビーコン消費時ダメ(144%EM 星電導)自動発射
     if (
       getMityaSkillState(atTime) === "press" &&
       mityaState.prisms > mityaState.maxPrisms
     ) {
       mityaState.prisms = mityaState.maxPrisms;
+      onMityaBeaconConsumed(atTime);
       enqueueInjectedHit({
         time: atTime + 0.01,
         rotationIndex: getRotIdxByTime(atTime),
@@ -2537,7 +2574,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           category: "stellarConduct",
           element: "electro",
           scaleStat: "em",
-          multiplier: 1.36,
+          multiplier: 1.44,
           gauge: 0,
           icdGroup: "none",
           stellarType: "conduct",
@@ -3021,9 +3058,17 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         mityaState.caSeq += 1;
         scheduleNextMityaShard(sh, mityaState.caSeq, 1);
       }
-      // 5) 勾配爆破発射時: プリズム1個消費し、残っていれば（重撃中の1.5s獲得分含む）次弾を自動予約
+      // 5) 勾配爆破発射時: プリズム1個消費し、残っていれば（重撃中の1.5s獲得分・C6 34%返還含む）次弾を自動予約
       if (sh.mityaShardMeta) {
         mityaState.prisms = Math.max(0, mityaState.prisms - 1);
+        onMityaBeaconConsumed(sh.time);
+        if (mityaState.cons >= 6 && getMityaSkillState(sh.time) === "hold") {
+          mityaState.c6RefundAccum += 0.34;
+          if (mityaState.c6RefundAccum >= 1.0 - 1e-6) {
+            mityaState.c6RefundAccum -= 1.0;
+            mityaState.prisms = Math.min(mityaState.maxPrisms, mityaState.prisms + 1);
+          }
+        }
         if (!sh.mityaShardMeta.isLast && mityaState.prisms > 0) {
           scheduleNextMityaShard(
             sh,
@@ -3527,27 +3572,80 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     if (artifactHitBonus) {
       mergeStatBlock(activeBuff, artifactHitBonus);
     }
-    // ミティヤA1 (asc.go L26): 短押し(サブアタ)モード中、所持プリズム×30の熟知をチーム全員へ付与
-    if (
-      mityaState &&
-      getMityaSkillState(sh.time) === "press" &&
-      mityaState.prisms > 0
-    ) {
-      activeBuff.em += mityaState.prisms * 30;
-    }
-    // ミティヤ重撃: アタッカーモード(hold)でない場合は通常重撃倍率(232.7% ATK)
+    // ミティヤA1 / C1 / C2 / C3 / C5 / C6
     let effectiveHit = sh.hit;
-    if (
-      mityaState &&
-      slotIdx === mityaState.slotIndex &&
-      sh.hit.label === "特殊重撃初撃" &&
-      getMityaSkillState(sh.time) !== "hold"
-    ) {
-      effectiveHit = {
-        ...sh.hit,
-        label: "通常重撃",
-        multiplier: 2.32696,
-      };
+    if (mityaState) {
+      const mMode = getMityaSkillState(sh.time);
+      if (mMode === "press" && mityaState.prisms > 0) {
+        activeBuff.em += mityaState.prisms * 30;
+      }
+      if (mMode !== "none") {
+        // C1: 検知コア存在中、フィールド上キャラの会心ダメ+40%
+        if (mityaState.cons >= 1 && slotIdx === realActiveSlot) {
+          activeBuff.cd += 40;
+        }
+        // C2: 検知コア存在中、氷・雷耐性-20% ＆ 安定状態全員EM+123 / オーバーロード出場キャラEM+234
+        if (mityaState.cons >= 2) {
+          activeBuff.resShred.cryo = (activeBuff.resShred.cryo ?? 0) + 20;
+          activeBuff.resShred.electro = (activeBuff.resShred.electro ?? 0) + 20;
+          if (mMode === "press") {
+            activeBuff.em += 123;
+          } else if (mMode === "hold" && slotIdx === realActiveSlot) {
+            activeBuff.em += 234;
+          }
+        }
+      }
+      // C6: チーム全員の星電導反応ダメージ20%向上（独立乗算）
+      if (mityaState.cons >= 6 && effectiveHit.stellarType === "conduct") {
+        effectiveHit = {
+          ...effectiveHit,
+          specialMult: (effectiveHit.specialMult ?? 1) * 1.2,
+        };
+      }
+      if (slotIdx === mityaState.slotIndex) {
+        if (sh.hit.label === "特殊重撃初撃" && mMode !== "hold") {
+          effectiveHit = {
+            ...effectiveHit,
+            label: "通常重撃",
+            multiplier: 2.4638,
+          };
+        }
+        // C6: 安定状態コアは本来の115%ダメージ
+        if (
+          mityaState.cons >= 6 &&
+          mMode === "press" &&
+          (effectiveHit.label === "プリズムパルス" || effectiveHit.label.startsWith("プリズムサージ"))
+        ) {
+          effectiveHit = {
+            ...effectiveHit,
+            specialMult: (effectiveHit.specialMult ?? 1) * 1.15,
+          };
+        }
+        // C3: スキルLv+3 (×1.18) / C5: 通常攻撃Lv+3 (×1.18)
+        if (
+          mityaState.cons >= 3 &&
+          (effectiveHit.label === "スキル短押し" ||
+            effectiveHit.label === "スキル長押し" ||
+            effectiveHit.label === "プリズムパルス" ||
+            effectiveHit.label.startsWith("プリズムサージ"))
+        ) {
+          effectiveHit = {
+            ...effectiveHit,
+            multiplier: effectiveHit.multiplier * 1.18,
+          };
+        }
+        if (
+          mityaState.cons >= 5 &&
+          (effectiveHit.category === "normal" ||
+            effectiveHit.category === "charged" ||
+            effectiveHit.label.startsWith("勾配爆破"))
+        ) {
+          effectiveHit = {
+            ...effectiveHit,
+            multiplier: effectiveHit.multiplier * 1.18,
+          };
+        }
+      }
     }
     // ナヴィア 動的「裂晶の欠片」消費（E倍率・弾数・超過ダメバフ・C2/C6）＆A1岩付与(4秒)
     if (naviaState && slotIdx === naviaState.slotIndex) {
