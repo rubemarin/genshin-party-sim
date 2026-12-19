@@ -2245,6 +2245,26 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       : null;
 
+  // サンドローネ 動的「C2冷却ビーム会心ダメ漸増(+40%→+100%)」「C3/C5」「C4共振砲連携(CT4s)」「C6集束型冷却ビーム×4＆星反応20%向上」
+  const sandroneSlotIdx = chars.findIndex((c) => c.id === "sandrone");
+  interface SandroneState {
+    slotIndex: number;
+    cons: number;
+    beamShotInCast: number;
+    lastBeamAt: number;
+    c4NextAt: number;
+  }
+  const sandroneState: SandroneState | null =
+    sandroneSlotIdx >= 0
+      ? {
+          slotIndex: sandroneSlotIdx,
+          cons: slots[sandroneSlotIdx].constellation,
+          beamShotInCast: 0,
+          lastBeamAt: -99,
+          c4NextAt: -99,
+        }
+      : null;
+
   // コロンビーナ 動的「重力値 (0〜60)」蓄積＆60到達時の自動「重力干渉」発射システム（本家 columbina/skill.go & asc.go 準拠）
   const columbinaSlotIdx = chars.findIndex((c) => c.id === "columbina");
   type ColumbinaLunarType = "charged" | "bloom" | "crystallize";
@@ -4960,6 +4980,93 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           ...effectiveHit,
           specialMult: (effectiveHit.specialMult ?? 1) * 1.25,
         };
+      }
+    }
+    // サンドローネ: C2(冷却ビームCD+40%+20%×層)・C3/C5・C4(星反応命中で共振砲連携CT4s)・C6(3回目ビームで集束×4＆星反応20%向上)
+    if (sandroneState && slotIdx === sandroneState.slotIndex) {
+      const sCons = sandroneState.cons;
+      const lbl = effectiveHit.label;
+      const isSwirlMode = !hasStellarConduct && hasStellarSwirl;
+      if (lbl.startsWith("冷却ビーム")) {
+        if (sh.time - sandroneState.lastBeamAt > 1.8) {
+          sandroneState.beamShotInCast = 0;
+        }
+        sandroneState.beamShotInCast += 1;
+        sandroneState.lastBeamAt = sh.time;
+        if (sCons >= 2) {
+          const extraLayers = Math.min(3, sandroneState.beamShotInCast - 1);
+          activeBuff.stellarCdBonus += 40 + extraLayers * 20;
+        }
+        // C6: 3回目の冷却ビーム発射時、集束型冷却ビーム4段追加（星電導80% / 星拡散120%）
+        if (sCons >= 6 && sandroneState.beamShotInCast === 3) {
+          const rotIndex = getRotIdxByTime(sh.time);
+          for (let k = 0; k < 4; k++) {
+            enqueueInjectedHit({
+              time: sh.time + 0.12 + k * 0.12,
+              rotationIndex: rotIndex,
+              slotIndex: sandroneState.slotIndex,
+              activeSlot: sandroneState.slotIndex,
+              actionLabel: "C6集束ビーム",
+              hit: {
+                offset: 0,
+                label: `集束型冷却ビーム C6 (${isSwirlMode ? "星拡散" : "星電導"})`,
+                category: isSwirlMode ? "stellarSwirl" : "stellarConduct",
+                element: "cryo",
+                scaleStat: "atk",
+                multiplier: isSwirlMode ? 1.2 : 0.8,
+                gauge: 0,
+                icdGroup: "none",
+                stellarType: isSwirlMode ? "swirl" : "conduct",
+              },
+            });
+          }
+        }
+      }
+      // C4: サンドローネの星反応ダメ命中時、プリズム共振砲連携(星電導125% / 星拡散187.5%、CT4s)
+      if (
+        sCons >= 4 &&
+        (effectiveHit.stellarType === "conduct" || effectiveHit.stellarType === "swirl") &&
+        !lbl.includes("C4") &&
+        sh.time >= sandroneState.c4NextAt - 1e-6
+      ) {
+        sandroneState.c4NextAt = sh.time + 4.0;
+        enqueueInjectedHit({
+          time: sh.time + 0.08,
+          rotationIndex: getRotIdxByTime(sh.time),
+          slotIndex: sandroneState.slotIndex,
+          activeSlot: getActiveSlotAt(sh.time + 0.08),
+          actionLabel: "C4共振砲",
+          hit: {
+            offset: 0,
+            label: `プリズム共振砲 C4 (${isSwirlMode ? "星拡散" : "星電導"})`,
+            category: isSwirlMode ? "stellarSwirl" : "stellarConduct",
+            element: "cryo",
+            scaleStat: "atk",
+            multiplier: isSwirlMode ? 1.875 : 1.25,
+            gauge: 0,
+            icdGroup: "none",
+            stellarType: isSwirlMode ? "swirl" : "conduct",
+          },
+        });
+      }
+      // C6: サンドローネの全星反応ダメージ20%向上（独立乗算）
+      if (sCons >= 6 && (effectiveHit.stellarType === "conduct" || effectiveHit.stellarType === "swirl")) {
+        effectiveHit = {
+          ...effectiveHit,
+          specialMult: (effectiveHit.specialMult ?? 1) * 1.2,
+        };
+      }
+      // C3(通常・重撃Lv+3: ×1.18) / C5(爆発Lv+3: ×1.18)
+      if (
+        sCons >= 3 &&
+        (effectiveHit.category === "normal" ||
+          effectiveHit.category === "charged" ||
+          lbl.startsWith("冷却ビーム"))
+      ) {
+        effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+      }
+      if (sCons >= 5 && (lbl === "爆発砲撃" || lbl.startsWith("爆発光線"))) {
+        effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
       }
     }
     // コロンビーナ A1(重力干渉CR+5%/層・最大15%)・C2(HP+40%)・特殊重撃(草露1消費→月開花3ヒット)

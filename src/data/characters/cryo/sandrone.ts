@@ -17,25 +17,35 @@ export const sandrone: CharacterDef = {
   defaultArtifactId: "disenchantment_in_deep_shadow",
   defaultMains: { sands: "atkPct", goblet: "atkPct", circlet: "cd" },
   subStatPriority: ["cr", "cd", "atkPct", "em"],
-  passive: ({ stats, slot }) => {
+  passive: ({ stats }) => {
+      // A4「淑女の礼儀作法」: 攻撃力100ごとに熟知+8 (最大+160)
+      // 星反応基礎ダメ+14%は E/3CA/Q のチームバフ側で適用し本人二重加算を防止
       const ladyEm = Math.min(160, Math.floor(((stats.atk / 100) * 8) * 100) / 100);
-      const baseDmg = Math.min(14, Math.floor(((stats.atk / 100) * 0.7) * 100) / 100);
-      const c2Cd = slot.constellation >= 2 ? 25 : 0;
-      const c6Bonus = slot.constellation >= 6 ? 35 : 0;
       return {
         em: ladyEm,
-        stellarBaseDmgBonus: baseDmg + (slot.constellation >= 4 ? 10 : 0),
-        stellarCdBonus: c2Cd,
-        stellarDmgBonus: c6Bonus,
       };
     },
   combos: [
     {
         id: "3ca",
         shortLabel: "3CA",
-        name: "重撃掃射×11 + 冷却ビーム×3 (星電導)",
+        name: "重撃掃射×11 + 冷却ビーム×3 (星電導/星拡散1.5倍 + 氷粒子1 + 星基礎ダメ+14%)",
         kind: "charged",
         duration: 3.65,
+        particles: [{ offset: 0.9, element: "cryo", count: 1 }],
+        buffs: [
+          {
+            id: "sandrone-stellar-base",
+            label: "サンドローネ: チーム星反応基礎ダメ+14% (C1: チーム星反応ダメ+30%)",
+            target: "party",
+            startOffset: 0.1,
+            duration: 18,
+            dynamic: ({ sourceStats, sourceSlot }) => ({
+              stellarBaseDmgBonus: Math.min(14, Math.floor(((sourceStats.atk / 100) * 0.7) * 100) / 100),
+              stellarDmgBonus: sourceSlot.constellation >= 1 ? 30 : 0,
+            }),
+          },
+        ],
         hits: [
           {
             offset: 0.25,
@@ -56,7 +66,7 @@ export const sandrone: CharacterDef = {
             element: "cryo",
             scaleStat: "atk",
             multiplier: 1.615,
-            gauge: 1,
+            gauge: 0,
             icdGroup: "none",
             hits: 3,
             hitInterval: 0.95,
@@ -67,12 +77,24 @@ export const sandrone: CharacterDef = {
     {
         id: "e",
         shortLabel: "E",
-        name: "プリズム弾 (2発目: 星電導 400%)",
+        name: "事象式：自在な解析 (プリズム弾×2: 2発目星電導/星拡散×4 + 氷粒子1)",
         kind: "skill",
         duration: 0.47,
         cooldown: 4,
         cdGroup: "skill",
         particles: [{ offset: 0.35, element: "cryo", count: 1 }],
+        buffs: [
+          {
+            id: "sandrone-stellar-base",
+            label: "サンドローネ: チーム星反応基礎ダメ+14%",
+            target: "party",
+            startOffset: 0.1,
+            duration: 18,
+            dynamic: ({ sourceStats }) => ({
+              stellarBaseDmgBonus: Math.min(14, Math.floor(((sourceStats.atk / 100) * 0.7) * 100) / 100),
+            }),
+          },
+        ],
         hits: [
           {
             offset: 0.3,
@@ -80,9 +102,9 @@ export const sandrone: CharacterDef = {
             category: "skill",
             element: "cryo",
             scaleStat: "atk",
-            multiplier: 0.583,
+            multiplier: 0.5832,
             gauge: 1,
-            icdGroup: "none",
+            icdGroup: "sandrone-e",
           },
           {
             offset: 0.5,
@@ -90,9 +112,9 @@ export const sandrone: CharacterDef = {
             category: "stellarConduct",
             element: "cryo",
             scaleStat: "atk",
-            multiplier: 0.389,
+            multiplier: 0.3888,
             specialMult: 4.0,
-            gauge: 1,
+            gauge: 0,
             icdGroup: "none",
             stellarType: "conduct",
           },
@@ -101,7 +123,7 @@ export const sandrone: CharacterDef = {
     {
         id: "q",
         shortLabel: "Q",
-        name: "元素爆発: 砲撃×3 + 光線 (星電導 200%)",
+        name: "事象式：Q.E.D (砲撃×3 + 負温度エネルギー光線 星電導/星拡散×2)",
         kind: "burst",
         duration: 1.7,
         cooldown: 15,
@@ -114,9 +136,9 @@ export const sandrone: CharacterDef = {
             category: "burst",
             element: "cryo",
             scaleStat: "atk",
-            multiplier: 1.588,
+            multiplier: 1.5879,
             gauge: 1,
-            icdGroup: "none",
+            icdGroup: "sandrone-q",
             hits: 3,
             hitInterval: 0.2,
           },
@@ -126,9 +148,9 @@ export const sandrone: CharacterDef = {
             category: "stellarConduct",
             element: "cryo",
             scaleStat: "atk",
-            multiplier: 3.97,
+            multiplier: 3.9696,
             specialMult: 2.0,
-            gauge: 2,
+            gauge: 0,
             icdGroup: "none",
             stellarType: "conduct",
           },
@@ -136,14 +158,17 @@ export const sandrone: CharacterDef = {
       },
     {
         id: "n3",
-        shortLabel: "N3",
-        name: "通常攻撃 3段",
+        shortLabel: "N(x)",
+        name: "事象式：自明の演繹 N(x) (通常1〜3段)",
         kind: "normal",
-        duration: 1.6,
+        duration: 0.45,
         hits: [
-          { offset: 0.3, label: "通常1段", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.05, gauge: 1 },
-          { offset: 0.8, label: "通常2段", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.12, gauge: 1 },
-          { offset: 1.35, label: "通常3段", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.48, gauge: 1 },
+          { offset: 0.28, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.508, gauge: 0 },
+        ],
+        normalSequence: [
+          { stepDuration: 0.45, hits: [{ offset: 0.28, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.508, gauge: 0 }] },
+          { stepDuration: 0.5, hits: [{ offset: 0.3, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.3283, gauge: 0 }] },
+          { stepDuration: 0.65, hits: [{ offset: 0.4, label: "通常3段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 2.0322, gauge: 0 }] },
         ],
       },
   ],
