@@ -21,6 +21,21 @@ interface CharFeatureBadge {
   className: string;
 }
 
+const STELLAR_ALL_EXTRA_IDS = new Set(["qiqi", "diona"]);
+const STELLAR_CONDUCT_EXTRA_IDS = new Set(["cyno", "yaemiko", "beidou", "wriothesley"]);
+
+const MOONSIGN_CHAR_IDS = new Set([
+  "jahoda",
+  "aino",
+  "illuga",
+  "columbina",
+  "flins",
+  "ineffa",
+  "nefer",
+  "lauma",
+  "zibai",
+  "linnea",
+]);
 const LUNAR_ALL_IDS = new Set(["columbina"]);
 const LUNAR_CHARGED_IDS = new Set(["flins", "ineffa"]);
 const LUNAR_BLOOM_IDS = new Set(["nefer", "lauma"]);
@@ -29,9 +44,12 @@ const LUNAR_CRYSTALLIZE_IDS = new Set(["zibai", "linnea"]);
 function getCharFeatureBadges(c: CharacterDef): CharFeatureBadge[] {
   const badges: CharFeatureBadge[] = [];
   // 星反応系
-  if (c.enablesStellarConduct && c.enablesStellarSwirl) {
+  if (
+    STELLAR_ALL_EXTRA_IDS.has(c.id) ||
+    (c.enablesStellarConduct && c.enablesStellarSwirl)
+  ) {
     badges.push({ label: "星反応", className: "bg-cyan-500/20 text-cyan-200" });
-  } else if (c.enablesStellarConduct) {
+  } else if (c.enablesStellarConduct || STELLAR_CONDUCT_EXTRA_IDS.has(c.id)) {
     badges.push({ label: "星電導", className: "bg-indigo-500/20 text-indigo-300" });
   } else if (c.enablesStellarSwirl) {
     badges.push({ label: "星拡散", className: "bg-teal-500/20 text-teal-300" });
@@ -45,7 +63,9 @@ function getCharFeatureBadges(c: CharacterDef): CharFeatureBadge[] {
     badges.push({ label: "夜魂", className: "bg-orange-500/20 text-orange-300" });
   }
   // 月反応系
+  let hasAnyLunar = false;
   if (LUNAR_ALL_IDS.has(c.id)) {
+    hasAnyLunar = true;
     badges.push({ label: "月反応", className: "bg-violet-500/25 text-violet-200" });
   } else {
     const hasCharged =
@@ -58,18 +78,26 @@ function getCharFeatureBadges(c: CharacterDef): CharFeatureBadge[] {
       LUNAR_CRYSTALLIZE_IDS.has(c.id) ||
       c.combos.some((cb) => cb.hits.some((h) => h.lunarType === "crystallize"));
     if (hasCharged && hasBloom && hasCrystallize) {
+      hasAnyLunar = true;
       badges.push({ label: "月反応", className: "bg-violet-500/25 text-violet-200" });
     } else {
       if (hasCharged) {
+        hasAnyLunar = true;
         badges.push({ label: "月感電", className: "bg-purple-500/20 text-purple-300" });
       }
       if (hasBloom) {
+        hasAnyLunar = true;
         badges.push({ label: "月開花", className: "bg-emerald-500/20 text-emerald-300" });
       }
       if (hasCrystallize) {
+        hasAnyLunar = true;
         badges.push({ label: "月結晶", className: "bg-amber-500/20 text-amber-300" });
       }
     }
+  }
+  // 月兆（ヤフォダ・アイノ・イルーガ + 月反応系統の全キャラ）
+  if (MOONSIGN_CHAR_IDS.has(c.id) || hasAnyLunar) {
+    badges.push({ label: "月兆", className: "bg-sky-500/20 text-sky-200" });
   }
   return badges;
 }
