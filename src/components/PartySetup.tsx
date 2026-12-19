@@ -172,7 +172,12 @@ export function PartySetup({ slots, onChangeSlot }: Props) {
       constellation: nextChar.rarity === 4 ? 6 : 0,
       level: 90,
       weaponId: nextChar.defaultWeaponId,
-      refinement: getWeaponById(nextChar.defaultWeaponId).rarity === 5 ? 1 : 5,
+      refinement:
+        nextChar.defaultWeaponId === "exaiphanesblade"
+          ? 5
+          : getWeaponById(nextChar.defaultWeaponId).rarity === 5
+            ? 1
+            : 5,
       artifactSetId: nextChar.defaultArtifactId,
       mains: { ...nextChar.defaultMains },
     });
@@ -185,7 +190,7 @@ export function PartySetup({ slots, onChangeSlot }: Props) {
     onChangeSlot(slotIndex, {
       ...slots[slotIndex],
       weaponId: w.id,
-      refinement: w.rarity === 5 ? 1 : 5,
+      refinement: w.id === "exaiphanesblade" ? 5 : w.rarity === 5 ? 1 : 5,
     });
     setModal(null);
     setQuery("");

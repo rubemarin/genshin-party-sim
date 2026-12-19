@@ -52,7 +52,7 @@ export function WeaponComparePanel({
 
   const results = useMemo(() => {
     const rows = candidateWeapons.map((w) => {
-      const ref = w.rarity === 5 ? 1 : 5;
+      const ref = w.id === "exaiphanesblade" ? 5 : w.rarity === 5 ? 1 : 5;
       const modSlots = slots.map((s, idx) =>
         idx === targetSlotIdx ? { ...s, weaponId: w.id, refinement: ref } : s,
       );
