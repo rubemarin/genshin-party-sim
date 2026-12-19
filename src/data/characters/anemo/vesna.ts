@@ -9,30 +9,32 @@ export const vesna: CharacterDef = {
   rarity: 5,
   icon: "assets/characters/vesna.webp",
   energyCost: 60,
-  base: { hp: 12180, atk: 338, def: 740, em: 0 },
+  base: { hp: 13262, atk: 354, def: 730, em: 0 },
   ascension: { cr: 19.2 },
   enablesStellarSwirl: true,
   defaultWeaponId: "beyond_the_chrysalis",
   defaultArtifactId: "heart_of_the_furnace",
   defaultMains: { sands: "atkPct", goblet: "atkPct", circlet: "cd" },
   subStatPriority: ["cr", "cd", "atkPct", "em"],
-  passive: ({ partyElements }) => {
+  passive: ({ partyElements, slot }) => {
       // 星拡散基礎ダメ+14%は E のチームバフ (vesna-ssw-base) 側で適用し本人二重加算を防止
+      // A4「法典『冬の凱旋』」(C4で3倍): 氷/風1人につきATK+6%(C4:+18%)、その他1人につきEM+25(C4:+75)
+      const mult = slot.constellation >= 4 ? 3 : 1;
       const cryoAnemo = (partyElements ?? []).filter((e) => e === "cryo" || e === "anemo").length;
       const other = Math.max(0, (partyElements ?? []).length - cryoAnemo);
       return {
-        atkPct: cryoAnemo * 6,
-        em: other * 25,
+        atkPct: cryoAnemo * 6 * mult,
+        em: other * 25 * mult,
       };
     },
   combos: [
     {
         id: "e",
         shortLabel: "E",
-        name: "勝利の術 (星拡散モード起動 + 風粒子2)",
+        name: "操典「勝利への道筋」 (風巡りの臨戦15s + 剣気2層 + 風粒子2)",
         kind: "skill",
         duration: 0.55,
-        cooldown: 15,
+        cooldown: 18,
         cdGroup: "skill",
         particles: [{ offset: 0.35, element: "anemo", count: 2 }],
         buffs: [
@@ -145,6 +147,34 @@ export const vesna: CharacterDef = {
           { offset: 10.75, label: "風翔剣Lv3終撃 (星拡散)", category: "stellarSwirl", element: "anemo", scaleStat: "atk", multiplier: 2.8224, specialMult: 1.5, gauge: 0, icdGroup: "none", stellarType: "swirl" },
           // ピニオン追撃 (本家R2実測: 10〜12ヒット)
           { offset: 1.0, label: "羽根追撃", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 0.5616, gauge: 1, icdGroup: "vesna-pinion", hits: 10, hitInterval: 1.0 },
+        ],
+      },
+    {
+        id: "n",
+        shortLabel: "N(x)",
+        name: "風巡りの剣舞 N(x) (1〜6段・臨戦中は風元素付与)",
+        kind: "normal",
+        duration: 0.35,
+        hits: [
+          { offset: 0.2, label: "通常1段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.799, gauge: 1, icdGroup: "vesna-na" },
+        ],
+        normalSequence: [
+          { stepDuration: 0.35, hits: [{ offset: 0.2, label: "通常1段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.799, gauge: 1, icdGroup: "vesna-na" }] },
+          { stepDuration: 0.38, hits: [{ offset: 0.2, label: "通常2段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.9622, gauge: 1, icdGroup: "vesna-na" }] },
+          { stepDuration: 0.48, hits: [{ offset: 0.18, label: "通常3段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.5551, gauge: 1, icdGroup: "vesna-na", hits: 2, hitInterval: 0.12 }] },
+          { stepDuration: 0.45, hits: [{ offset: 0.24, label: "通常4段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.1696, gauge: 1, icdGroup: "vesna-na" }] },
+          { stepDuration: 0.48, hits: [{ offset: 0.26, label: "通常5段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.2342, gauge: 1, icdGroup: "vesna-na" }] },
+          { stepDuration: 0.55, hits: [{ offset: 0.32, label: "通常6段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.428, gauge: 1, icdGroup: "vesna-na" }] },
+        ],
+      },
+    {
+        id: "ca",
+        shortLabel: "C",
+        name: "重撃 (263.0%・臨戦中は風元素付与)",
+        kind: "charged",
+        duration: 0.65,
+        hits: [
+          { offset: 0.35, label: "重撃", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 2.6299, gauge: 1, icdGroup: "vesna-ca" },
         ],
       },
   ],

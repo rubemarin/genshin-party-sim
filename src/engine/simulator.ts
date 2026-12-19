@@ -2194,6 +2194,28 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     stepTime(toTime);
   };
 
+  // ヴェスナ 動的「風巡りの臨戦(15s)」「A1粛正(0〜6層)」「C1(星拡散+20%/Lv3 4回目)」「C2(開始時即6層＆攻撃+40%)」「C3/C5」「C6(飛翔の剣・変＆星拡散20%向上)」
+  const vesnaSlotIdx = chars.findIndex((c) => c.id === "vesna");
+  interface VesnaState {
+    slotIndex: number;
+    cons: number;
+    modeEndAt: number;
+    purgationStacks: number; // A1粛正 (0..6)
+    lv3CountInMode: number;
+    c1BonusQueuedInMode: boolean;
+  }
+  const vesnaState: VesnaState | null =
+    vesnaSlotIdx >= 0
+      ? {
+          slotIndex: vesnaSlotIdx,
+          cons: slots[vesnaSlotIdx].constellation,
+          modeEndAt: -99,
+          purgationStacks: 0,
+          lv3CountInMode: 0,
+          c1BonusQueuedInMode: false,
+        }
+      : null;
+
   // コロンビーナ 動的「重力値 (0〜60)」蓄積＆60到達時の自動「重力干渉」発射システム（本家 columbina/skill.go & asc.go 準拠）
   const columbinaSlotIdx = chars.findIndex((c) => c.id === "columbina");
   type ColumbinaLunarType = "charged" | "bloom" | "crystallize";
@@ -4675,6 +4697,149 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             multiplier: effectiveHit.multiplier * 1.18,
           };
         }
+      }
+    }
+    // ヴェスナ: 風巡りの臨戦・A1粛正(最大6層)・C1(星拡散+20%＆Lv3 4回目)・C2(即6層＆攻撃+40%)・C3/C5・C6(飛翔の剣・変＆星拡散20%向上)
+    if (vesnaState && slotIdx === vesnaState.slotIndex) {
+      const lbl = effectiveHit.label;
+      if (lbl === "勝利の術") {
+        vesnaState.modeEndAt = sh.time + 15.0;
+        vesnaState.lv3CountInMode = 0;
+        vesnaState.c1BonusQueuedInMode = false;
+        vesnaState.purgationStacks = vesnaState.cons >= 2 ? 6 : 0;
+      }
+      const inMode = sh.time <= vesnaState.modeEndAt + 1e-6;
+      if (inMode) {
+        if (vesnaState.cons >= 1) {
+          activeBuff.stellarSwirlDmgBonus += 20;
+        }
+        if (vesnaState.cons >= 2 && vesnaState.purgationStacks >= 6) {
+          activeBuff.atkPct += 40;
+        }
+      }
+      // A1粛正(C2は常時6層=1.6x, C0/C1はコンボ固定倍率を維持しつつC2上振れを正確に反映)
+      if (
+        vesnaState.cons >= 2 &&
+        inMode &&
+        effectiveHit.stellarType === "swirl" &&
+        (effectiveHit.specialMult ?? 1) < 1.6
+      ) {
+        effectiveHit = {
+          ...effectiveHit,
+          specialMult: 1.6,
+        };
+      }
+      // C1(4回目Lv3追撃) & C6(飛翔の剣・変: 風150% + 霊剣星拡散200%)
+      if (lbl === "風翔剣Lv3終撃 (星拡散)") {
+        vesnaState.lv3CountInMode += 1;
+        if (vesnaState.cons >= 6) {
+          const rotIndex = getRotIdxByTime(sh.time);
+          const multA1 = vesnaState.cons >= 2 ? 1.6 : 1.5;
+          enqueueInjectedHit({
+            time: sh.time + 0.18,
+            rotationIndex: rotIndex,
+            slotIndex: vesnaState.slotIndex,
+            activeSlot: vesnaState.slotIndex,
+            actionLabel: "飛翔の剣・変(C6)",
+            hit: {
+              offset: 0,
+              label: "飛翔の剣・変 C6 (風)",
+              category: "skill",
+              element: "anemo",
+              scaleStat: "atk",
+              multiplier: 1.5,
+              gauge: 1,
+              icdGroup: "none",
+            },
+          });
+          enqueueInjectedHit({
+            time: sh.time + 0.25,
+            rotationIndex: rotIndex,
+            slotIndex: vesnaState.slotIndex,
+            activeSlot: vesnaState.slotIndex,
+            actionLabel: "飛翔の剣・変(C6)",
+            hit: {
+              offset: 0,
+              label: "飛翔の剣・変 C6 霊剣 (星拡散)",
+              category: "stellarSwirl",
+              element: "anemo",
+              scaleStat: "atk",
+              multiplier: 2.0,
+              specialMult: multA1,
+              gauge: 0,
+              icdGroup: "none",
+              stellarType: "swirl",
+            },
+          });
+        }
+        if (vesnaState.cons >= 1 && vesnaState.lv3CountInMode === 3 && !vesnaState.c1BonusQueuedInMode) {
+          vesnaState.c1BonusQueuedInMode = true;
+          const rotIndex = getRotIdxByTime(sh.time);
+          const multA1 = vesnaState.cons >= 2 ? 1.6 : 1.55;
+          for (let k = 0; k < 4; k++) {
+            enqueueInjectedHit({
+              time: sh.time + 0.35 + k * 0.14,
+              rotationIndex: rotIndex,
+              slotIndex: vesnaState.slotIndex,
+              activeSlot: vesnaState.slotIndex,
+              actionLabel: "C1追加Lv3",
+              hit: {
+                offset: 0,
+                label: "風翔剣Lv3連撃 C1 (星拡散)",
+                category: "stellarSwirl",
+                element: "anemo",
+                scaleStat: "atk",
+                multiplier: 0.8064,
+                specialMult: multA1,
+                gauge: 0,
+                icdGroup: "vesna-e",
+                stellarType: "swirl",
+              },
+            });
+          }
+          enqueueInjectedHit({
+            time: sh.time + 0.95,
+            rotationIndex: rotIndex,
+            slotIndex: vesnaState.slotIndex,
+            activeSlot: vesnaState.slotIndex,
+            actionLabel: "C1追加Lv3",
+            hit: {
+              offset: 0,
+              label: "風翔剣Lv3終撃 (星拡散)",
+              category: "stellarSwirl",
+              element: "anemo",
+              scaleStat: "atk",
+              multiplier: 2.8224,
+              specialMult: multA1,
+              gauge: 0,
+              icdGroup: "none",
+              stellarType: "swirl",
+            },
+          });
+        }
+      }
+      // C6: ヴェスナの星拡散反応ダメージ20%向上（独立乗算）
+      if (vesnaState.cons >= 6 && effectiveHit.stellarType === "swirl") {
+        effectiveHit = {
+          ...effectiveHit,
+          specialMult: (effectiveHit.specialMult ?? 1) * 1.2,
+        };
+      }
+      // C3(スキルLv+3: ×1.18) / C5(爆発Lv+3: ×1.18)
+      if (
+        vesnaState.cons >= 3 &&
+        (lbl === "勝利の術" || lbl.startsWith("風翔剣") || lbl === "羽根追撃")
+      ) {
+        effectiveHit = {
+          ...effectiveHit,
+          multiplier: effectiveHit.multiplier * 1.18,
+        };
+      }
+      if (vesnaState.cons >= 5 && lbl === "爆発 (星拡散)") {
+        effectiveHit = {
+          ...effectiveHit,
+          multiplier: effectiveHit.multiplier * 1.18,
+        };
       }
     }
     // コロンビーナ A1(重力干渉CR+5%/層・最大15%)・C2(HP+40%)・特殊重撃(草露1消費→月開花3ヒット)
