@@ -27,8 +27,52 @@ export const danika: CharacterDef = {
   combos: [
     {
         id: "e",
+        shortLabel: "E",
+        name: "塵を払う錨 (初回E: シールド + A1氷雷耐性-30% + 雷の錨追撃 + 雷粒子4 / 以後sE解放)",
+        kind: "skill",
+        duration: 0.65,
+        cooldown: 16,
+        cdGroup: "skill",
+        particles: [{ offset: 0.4, element: "electro", count: 4 }],
+        buffs: [
+          {
+            id: "danika-a1-shred",
+            label: "ダニカA1: 氷・雷耐性-30% & 星電導基礎ダメ+14%",
+            target: "party",
+            startOffset: 0.2,
+            duration: 25,
+            dynamic: ({ sourceStats }) => ({
+              resShred: { cryo: 30, electro: 30 },
+              stellarBaseDmgBonus: Math.min(14, Math.floor((sourceStats.atk / 100) * 0.7 * 100) / 100),
+            }),
+          },
+          {
+            id: "danika-a4-self",
+            label: "ダニカA4(侍女の護衛): 自身攻撃力+20%",
+            target: "self",
+            startOffset: 0.2,
+            duration: 25,
+            stats: { atkPct: 20 },
+          },
+        ],
+        hits: [
+          { offset: 0.35, label: "塵を払う錨", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.7695, gauge: 1, icdGroup: "none" },
+        ],
+        offFields: [
+          {
+            id: "danika-coord",
+            label: "雷の錨 追撃",
+            startOffset: 1.5,
+            interval: 1.5,
+            count: 12,
+            hit: { label: "雷の錨 追加攻撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.6854, gauge: 1, icdGroup: "danika-e" },
+          },
+        ],
+      },
+    {
+        id: "se",
         shortLabel: "sE",
-        name: "塵を払う錨 / 護衛の意思 (シールド + A1氷雷耐性-30% + 雷の錨追撃 + 雷粒子4)",
+        name: "護衛の意思 (E発動後のみ使用可: シールド + 星電導追撃 + A1/A4 + 雷の錨追撃 + 雷粒子4)",
         kind: "skill",
         duration: 0.65,
         cooldown: 16,

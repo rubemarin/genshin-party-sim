@@ -134,7 +134,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-mochi-20-r2-4",
           "slotIndex": 3,
-          "comboId": "e"
+          "comboId": "se"
         },
         {
           "uid": "mutotsu-mochi-20-r2-5",
@@ -307,7 +307,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "t20r2-3-3",
           "slotIndex": 3,
-          "comboId": "e"
+          "comboId": "se"
         },
         {
           "uid": "t20r2-3-4",
@@ -490,7 +490,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "t30r2-3-3",
           "slotIndex": 3,
-          "comboId": "e"
+          "comboId": "se"
         },
         {
           "uid": "t30r2-3-4",
@@ -954,7 +954,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "t17r2-3-3",
           "slotIndex": 3,
-          "comboId": "e"
+          "comboId": "se"
         },
         {
           "uid": "t17r2-3-4",
@@ -1112,7 +1112,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-mochi-14-r2-3",
           "slotIndex": 3,
-          "comboId": "e"
+          "comboId": "se"
         },
         {
           "uid": "mutotsu-mochi-14-r2-4",
@@ -1245,7 +1245,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-mochi-25-r2-3",
           "slotIndex": 3,
-          "comboId": "e"
+          "comboId": "se"
         },
         {
           "uid": "mutotsu-mochi-25-r2-4",
@@ -7421,7 +7421,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-nonmochi-80-r2-4",
           "slotIndex": 3,
-          "comboId": "e"
+          "comboId": "se"
         },
         {
           "uid": "mutotsu-nonmochi-80-r2-5",
@@ -7593,7 +7593,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-nonmochi-81-r2-3",
           "slotIndex": 3,
-          "comboId": "e"
+          "comboId": "se"
         },
         {
           "uid": "mutotsu-nonmochi-81-r2-4",
@@ -7775,7 +7775,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-nonmochi-82-r2-3",
           "slotIndex": 3,
-          "comboId": "e"
+          "comboId": "se"
         },
         {
           "uid": "mutotsu-nonmochi-82-r2-4",
@@ -8236,7 +8236,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-nonmochi-85-r2-3",
           "slotIndex": 3,
-          "comboId": "e"
+          "comboId": "se"
         },
         {
           "uid": "mutotsu-nonmochi-85-r2-4",
@@ -8393,7 +8393,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-nonmochi-86-r2-3",
           "slotIndex": 3,
-          "comboId": "e"
+          "comboId": "se"
         },
         {
           "uid": "mutotsu-nonmochi-86-r2-4",
@@ -8525,7 +8525,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-nonmochi-87-r2-3",
           "slotIndex": 3,
-          "comboId": "e"
+          "comboId": "se"
         },
         {
           "uid": "mutotsu-nonmochi-87-r2-4",

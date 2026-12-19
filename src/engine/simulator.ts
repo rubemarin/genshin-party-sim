@@ -1903,6 +1903,11 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       ? { slotIndex: yanfeiSlotIdx, seals: 0, a1Bonus: 0, a1EndAt: -99 }
       : null;
 
+  // ダニカ: 初回通常E発動後のみsE(護衛の意思・星電導)が使用可能
+  const danikaSlotIdx = chars.findIndex((c) => c.id === "danika");
+  let danikaUnlockedSE = false;
+  let danikaUnlockTime = Infinity;
+
   // コロンビーナ 動的「重力値 (0〜60)」蓄積＆60到達時の自動「重力干渉」発射システム（本家 columbina/skill.go & asc.go 準拠）
   const columbinaSlotIdx = chars.findIndex((c) => c.id === "columbina");
   type ColumbinaLunarType = "charged" | "bloom" | "crystallize";
@@ -3935,6 +3940,30 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
       if (yanfeiState.a1Bonus > 0 && sh.time <= yanfeiState.a1EndAt + 1e-6) {
         activeBuff.dmgBonus.pyro = (activeBuff.dmgBonus.pyro ?? 0) + yanfeiState.a1Bonus;
+      }
+    }
+    // ダニカ: 初回通常E発動前にはsE(護衛の意思)が発動不可 → 初回のみ通常E扱いとして以後のsEを解放
+    if (danikaSlotIdx >= 0 && slotIdx === danikaSlotIdx) {
+      if (sh.hit.label === "塵を払う錨") {
+        if (!danikaUnlockedSE) {
+          danikaUnlockedSE = true;
+          danikaUnlockTime = sh.time;
+          if (sh.actionLabel === "sE") {
+            warnings.push({
+              time: Number(sh.time.toFixed(2)),
+              slotIndex: slotIdx,
+              message: "ダニカのsEは初回通常E発動後のみ使用可能なため、初回は通常Eとして処理しました",
+            });
+          }
+        }
+      } else if (sh.hit.label.startsWith("護衛の意思") && sh.time <= danikaUnlockTime + 0.5) {
+        // 初回Eと同時に実行されたsEの護衛の意思は無効化
+        effectiveHit = {
+          ...effectiveHit,
+          multiplier: 0,
+          gauge: 0,
+          label: "護衛の意思 (初回E未解放のため不発)",
+        };
       }
     }
     // サンドローネ: 星電導・星拡散の両方対応 (getRadiance準拠: 星電導なし＆星拡散あり時は星拡散モード・倍率1.5倍へ自動切替)
