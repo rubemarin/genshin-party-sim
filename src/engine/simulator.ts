@@ -1936,14 +1936,15 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       : null;
 
-  // スカーク 動的「蛇の狡智 (0〜100)」＆「虚境の裂け目 (0〜3個)」＆「死河の渡り (0〜3層)」システム（本家 skirk/asc.go, burst.go, cons.go 準拠）
+  // スカーク 動的「蛇の狡智 (0〜100)」＆「虚境の裂け目 (0〜3個)」＆「死川渡り (0〜3層)」＆「武芸伝授」＆ C1〜C6 システム（LUNABASE準拠）
   const skirkSlotIdx = chars.findIndex((c) => c.id === "skirk");
   interface SkirkState {
     slotIndex: number;
+    martialPassive: boolean; // 武芸伝授: 水/氷のみ＆双方1名以上でチーム全員スキルLv+1 (×1.06)
     serpentsSubtlety: number; // 蛇の狡智 (0..100)
     voidRifts: number[]; // 虚境の裂け目の有効期限タイムスタンプ (最大3個, 17.5s持続)
     lastRiftGenAt: number; // 裂け目生成 2.5s ICD
-    a4CharEnds: number[]; // 各味方スロットの「死河の渡り」有効期限 (+20s)
+    a4CharEnds: number[]; // 各味方スロットの「死川渡り」有効期限 (+20s)
     sevenPhaseEndAt: number; // 七相一閃終了時刻 (+12.5s)
     extBuffEndAt: number; // 極悪技・尽 通常バフ終了時刻 (+12.5s)
     extBuffRemaining: number; // 極悪技・尽 残りヒット数 (最大10)
@@ -1951,11 +1952,17 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     c2AtkEndAt: number; // C2 攻撃力+70%終了時刻 (+12.5s)
     burstBonusSS: number; // 直近Q(極悪技・滅)で適用する超過蛇の狡智 (0..12 / C2:0..22)
     lastBurstTriggerAt: number; // 同一Q内6ヒットの重複消費防止
+    c6SeverExpiries: number[]; // C6 極悪技・斬 (最大3層, 15s)
+    lastC6NaAt: number; // C6 通常3/5段消費の同段重複防止
   }
   const skirkState: SkirkState | null =
     skirkSlotIdx >= 0
       ? {
           slotIndex: skirkSlotIdx,
+          martialPassive:
+            partyElements.every((e) => e === "hydro" || e === "cryo") &&
+            partyElements.includes("hydro") &&
+            partyElements.includes("cryo"),
           serpentsSubtlety: 0,
           voidRifts: [],
           lastRiftGenAt: -99,
@@ -1967,6 +1974,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           c2AtkEndAt: -99,
           burstBonusSS: 0,
           lastBurstTriggerAt: -99,
+          c6SeverExpiries: [],
+          lastC6NaAt: -99,
         }
       : null;
 
@@ -3259,6 +3268,84 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         (sh.hit.label === "北国の嵐槍 (C1)" ||
           sh.hit.label === "雷霆のシンフォニー (C1)")
       ) {
+        continue;
+      }
+    }
+    // スカーク 0倍率アクション (E起動 / hE長押し / 極悪技・尽) の状態遷移とC1晶刃/C6斬獲得
+    if (skirkState && slotIdx === skirkState.slotIndex) {
+      const sc = slots[slotIdx].constellation;
+      const lbl0 = sh.hit.label;
+      if (
+        lbl0 === "極悪技・閃 起動" ||
+        lbl0 === "極悪技・閃 長押し" ||
+        lbl0 === "極悪技・尽"
+      ) {
+        skirkState.voidRifts = skirkState.voidRifts.filter(
+          (exp) => exp >= sh.time - 1e-6,
+        );
+        const absorbForSkirk = (): number => {
+          const cnt = skirkState.voidRifts.length;
+          if (cnt > 0) {
+            skirkState.voidRifts = [];
+            skirkState.serpentsSubtlety = Math.min(
+              100,
+              skirkState.serpentsSubtlety + cnt * 8,
+            );
+            if (sc >= 1) {
+              for (let k = 0; k < cnt; k++) {
+                enqueueInjectedHit({
+                  time: sh.time + 0.1 + k * 0.08,
+                  rotationIndex: sh.rotationIndex,
+                  slotIndex: slotIdx,
+                  activeSlot: getActiveSlotAt(sh.time + 0.1 + k * 0.08),
+                  actionLabel: "スカークC1",
+                  hit: {
+                    offset: 0,
+                    label: `C1 晶刃 #${k + 1}`,
+                    category: "charged",
+                    element: "cryo",
+                    scaleStat: "atk",
+                    multiplier: 5.0,
+                    gauge: 0,
+                    icdGroup: "none",
+                  },
+                });
+              }
+            }
+            if (sc >= 6) {
+              skirkState.c6SeverExpiries = skirkState.c6SeverExpiries.filter(
+                (exp) => exp >= sh.time - 1e-6,
+              );
+              for (let k = 0; k < cnt; k++) {
+                if (skirkState.c6SeverExpiries.length >= 3) {
+                  skirkState.c6SeverExpiries.shift();
+                }
+                skirkState.c6SeverExpiries.push(sh.time + 15.0);
+              }
+            }
+          }
+          return cnt;
+        };
+
+        if (lbl0 === "極悪技・閃 起動") {
+          skirkState.serpentsSubtlety = Math.min(
+            100,
+            skirkState.serpentsSubtlety + 45 + (sc >= 2 ? 10 : 0),
+          );
+          skirkState.sevenPhaseEndAt = sh.time + 12.5;
+        } else if (lbl0 === "極悪技・閃 長押し") {
+          skirkState.serpentsSubtlety = Math.min(
+            100,
+            skirkState.serpentsSubtlety + 45 + (sc >= 2 ? 10 : 0),
+          );
+          absorbForSkirk();
+        } else if (lbl0 === "極悪技・尽") {
+          const abs = absorbForSkirk();
+          skirkState.extBuffVoids = abs;
+          skirkState.extBuffRemaining = 10;
+          skirkState.extBuffEndAt = sh.time + 12.5;
+          if (sc >= 2) skirkState.c2AtkEndAt = sh.time + 12.5;
+        }
         continue;
       }
     }
@@ -4687,31 +4774,91 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         activeBuff.dmgBonus.hydro = (activeBuff.dmgBonus.hydro ?? 0) + a4Hydro;
       }
     }
-    // スカーク 動的「蛇の狡智」「虚境の裂け目」「死河の渡り(A4)」＆ C1/C2/C4
+    // スカーク 固有天賦「武芸伝授」(水/氷のみ＆双方1名以上でチーム全員スキルLv+1 → ×1.06)
+    if (
+      skirkState &&
+      skirkState.martialPassive &&
+      slotIdx !== skirkState.slotIndex &&
+      effectiveHit.category === "skill"
+    ) {
+      effectiveHit = {
+        ...effectiveHit,
+        multiplier: effectiveHit.multiplier * 1.06,
+        emMultiplier: effectiveHit.emMultiplier
+          ? effectiveHit.emMultiplier * 1.06
+          : undefined,
+      };
+    }
+    // スカーク 動的「蛇の狡智」「虚境の裂け目」「死川渡り(A4)」「武芸伝授」＆ C1〜C6 (LUNABASE準拠)
     if (skirkState && slotIdx === skirkState.slotIndex) {
       const sc = slots[slotIdx].constellation;
-      skirkState.voidRifts = skirkState.voidRifts.filter((exp) => exp >= sh.time - 1e-6);
+      const c3BurstMult = sc >= 3 ? 1.18 : 1.0;
+      const c5SkillMult =
+        (sc >= 5 ? 1.18 : 1.0) * (skirkState.martialPassive ? 1.06 : 1.0);
+      skirkState.voidRifts = skirkState.voidRifts.filter(
+        (exp) => exp >= sh.time - 1e-6,
+      );
+      skirkState.c6SeverExpiries = skirkState.c6SeverExpiries.filter(
+        (exp) => exp >= sh.time - 1e-6,
+      );
       const absorbRifts = (): number => {
         const cnt = skirkState.voidRifts.length;
         if (cnt > 0) {
           skirkState.voidRifts = [];
-          skirkState.serpentsSubtlety = Math.min(100, skirkState.serpentsSubtlety + cnt * 8);
+          skirkState.serpentsSubtlety = Math.min(
+            100,
+            skirkState.serpentsSubtlety + cnt * 8,
+          );
+          if (sc >= 1) {
+            for (let k = 0; k < cnt; k++) {
+              enqueueInjectedHit({
+                time: sh.time + 0.1 + k * 0.08,
+                rotationIndex: sh.rotationIndex,
+                slotIndex: slotIdx,
+                activeSlot: getActiveSlotAt(sh.time + 0.1 + k * 0.08),
+                actionLabel: "スカークC1",
+                hit: {
+                  offset: 0,
+                  label: `C1 晶刃 #${k + 1}`,
+                  category: "charged",
+                  element: "cryo",
+                  scaleStat: "atk",
+                  multiplier: 5.0,
+                  gauge: 0,
+                  icdGroup: "none",
+                },
+              });
+            }
+          }
+          if (sc >= 6) {
+            for (let k = 0; k < cnt; k++) {
+              if (skirkState.c6SeverExpiries.length >= 3) {
+                skirkState.c6SeverExpiries.shift();
+              }
+              skirkState.c6SeverExpiries.push(sh.time + 15.0);
+            }
+          }
         }
         return cnt;
       };
-      // 現在の死河の渡り層数 (0..3)
+      // 現在の死川渡り層数 (0..3)
       let a4Stacks = 0;
       for (let i = 0; i < skirkState.a4CharEnds.length; i++) {
-        if (i !== slotIdx && skirkState.a4CharEnds[i] >= sh.time - 1e-6) a4Stacks++;
+        if (i !== slotIdx && skirkState.a4CharEnds[i] >= sh.time - 1e-6)
+          a4Stacks++;
       }
       a4Stacks = Math.min(3, a4Stacks);
 
-      // A4 独立乗算 (通常: 1.0/1.1/1.2/1.7x, 爆発: 1.0/1.05/1.15/1.6x) & C4 攻撃力+0/10/20/40%
+      // A4 独立乗算 (七相通常: 1.0/1.1/1.2/1.7x, 爆発: 1.0/1.05/1.15/1.6x) & C4 攻撃力+0/10/20/40%
       activeBuff.independentMult ??= {};
-      activeBuff.independentMult.normal =
-        (activeBuff.independentMult.normal ?? 1) * ([1.0, 1.1, 1.2, 1.7][a4Stacks] ?? 1.0);
+      if (sh.time <= skirkState.sevenPhaseEndAt + 1e-6 || sh.actionLabel === "E 3N5") {
+        activeBuff.independentMult.normal =
+          (activeBuff.independentMult.normal ?? 1) *
+          ([1.0, 1.1, 1.2, 1.7][a4Stacks] ?? 1.0);
+      }
       activeBuff.independentMult.burst =
-        (activeBuff.independentMult.burst ?? 1) * ([1.0, 1.05, 1.15, 1.6][a4Stacks] ?? 1.0);
+        (activeBuff.independentMult.burst ?? 1) *
+        ([1.0, 1.05, 1.15, 1.6][a4Stacks] ?? 1.0);
       if (sc >= 4 && a4Stacks > 0) {
         activeBuff.atkPct += [0, 10, 20, 40][a4Stacks] ?? 0;
       }
@@ -4719,84 +4866,184 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         activeBuff.atkPct += 70;
       }
 
-      if (sh.hit.category === "skill") {
-        // 短押しE(七相一閃起動) / 長押しhE(裂け目吸収)
-        const ssGain = 45 + (sc >= 2 ? 10 : 0);
-        skirkState.serpentsSubtlety = Math.min(100, skirkState.serpentsSubtlety + ssGain);
-        if (sh.hit.label.includes("長押し")) {
-          const abs = absorbRifts();
-          const c1Extra = sc >= 1 && abs > 0 ? abs * 5.0 : 0;
+      if (sh.hit.category === "charged" && !sh.hit.label.startsWith("C1 晶刃")) {
+        const inSeven = sh.time <= skirkState.sevenPhaseEndAt + 1e-6;
+        if (inSeven) {
+          // 七相一閃中重撃: 88.06%×3 氷 + 裂け目全吸収
+          const abs = sh.hit.label === "スカーク重撃-1" ? absorbRifts() : 0;
           effectiveHit = {
             ...effectiveHit,
-            multiplier: effectiveHit.multiplier + c1Extra,
-            label: `${effectiveHit.label} [狡智${Math.round(skirkState.serpentsSubtlety)}/裂け目${abs}吸収${c1Extra > 0 ? "+C1" : ""}]`,
+            element: "cryo",
+            multiplier: 0.8806 * c5SkillMult,
+            gauge: 1,
+            label:
+              sh.hit.label === "スカーク重撃-1"
+                ? `七相重撃-1 [裂け目${abs}吸収]`
+                : "七相重撃-2",
           };
-        } else {
-          skirkState.sevenPhaseEndAt = sh.time + 12.5;
-          effectiveHit = {
-            ...effectiveHit,
-            label: `${effectiveHit.label} [狡智${Math.round(skirkState.serpentsSubtlety)}/死河${a4Stacks}層]`,
-          };
+          if (sh.hit.label === "スカーク重撃-2") {
+            enqueueInjectedHit({
+              time: sh.time + 0.12,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: slotIdx,
+              activeSlot: getActiveSlotAt(sh.time + 0.12),
+              actionLabel: sh.actionLabel,
+              hit: {
+                offset: 0,
+                label: "七相重撃-3",
+                category: "charged",
+                element: "cryo",
+                scaleStat: "atk",
+                multiplier: 0.8806 * c5SkillMult,
+                gauge: 1,
+                icdGroup: "skirk-ca",
+              },
+            });
+          }
         }
-      } else if (sh.hit.category === "charged") {
-        // 重撃: 虚境の裂け目を全吸収 (1個毎 蛇の狡智+8 & C1: 500%氷追撃)
-        const abs = absorbRifts();
-        const c1Extra = sc >= 1 && abs > 0 ? abs * 5.0 : 0;
+      } else if (
+        sh.hit.category === "burst" &&
+        !sh.hit.label.startsWith("C6 極悪技・斬")
+      ) {
+        // 通常爆発(極悪技・滅): 同一Qの最初のヒットで蛇の狡智を全消費し、50超過分(上限12/C2:22)×34.78%×C3を全6ヒットに加算
+        if (sh.time - skirkState.lastBurstTriggerAt >= 2.0) {
+          skirkState.lastBurstTriggerAt = sh.time;
+          const maxBonus = 12 + (sc >= 2 ? 10 : 0);
+          skirkState.burstBonusSS = Math.max(
+            0,
+            Math.min(maxBonus, skirkState.serpentsSubtlety - 50),
+          );
+          skirkState.serpentsSubtlety = 0;
+          // C6: 極悪技・滅発動時、すべての極悪技・斬を消費し 1層につき750%ATK氷爆発連携攻撃
+          if (sc >= 6 && skirkState.c6SeverExpiries.length > 0) {
+            const severCnt = skirkState.c6SeverExpiries.length;
+            skirkState.c6SeverExpiries = [];
+            for (let k = 0; k < severCnt; k++) {
+              enqueueInjectedHit({
+                time: sh.time + 0.25 + k * 0.1,
+                rotationIndex: sh.rotationIndex,
+                slotIndex: slotIdx,
+                activeSlot: getActiveSlotAt(sh.time + 0.25 + k * 0.1),
+                actionLabel: "スカークC6",
+                hit: {
+                  offset: 0,
+                  label: `C6 極悪技・斬(滅) #${k + 1}`,
+                  category: "burst",
+                  element: "cryo",
+                  scaleStat: "atk",
+                  multiplier: 7.5,
+                  gauge: 0,
+                  icdGroup: "none",
+                },
+              });
+            }
+          }
+        }
+        const addMult = skirkState.burstBonusSS * 0.3478 * c3BurstMult;
         effectiveHit = {
           ...effectiveHit,
-          element: sh.time <= skirkState.sevenPhaseEndAt + 1e-6 ? "cryo" : effectiveHit.element,
-          multiplier: effectiveHit.multiplier + c1Extra,
-          label: `${effectiveHit.label} [裂け目${abs}吸収/狡智${Math.round(skirkState.serpentsSubtlety)}${c1Extra > 0 ? "+C1" : ""}]`,
+          multiplier: effectiveHit.multiplier * c3BurstMult + addMult,
+          label: `${effectiveHit.label} [超過狡智+${Math.round(skirkState.burstBonusSS)}/死川${a4Stacks}層]`,
         };
-      } else if (sh.hit.category === "burst") {
-        if (sh.hit.label.includes("極悪技・尽")) {
-          // 七相一閃中の爆発(極悪技・尽): 裂け目吸収 → 通常10ヒット与ダメバフ(0/1/2/3個: 8/16/24/32%) & C2攻撃+70%
-          const abs = absorbRifts();
-          skirkState.extBuffVoids = abs;
-          skirkState.extBuffRemaining = 10;
-          skirkState.extBuffEndAt = sh.time + 12.5;
-          if (sc >= 2) skirkState.c2AtkEndAt = sh.time + 12.5;
-          const c1Extra = sc >= 1 && abs > 0 ? abs * 5.0 : 0;
-          effectiveHit = {
-            ...effectiveHit,
-            multiplier: effectiveHit.multiplier + c1Extra,
-            label: `${effectiveHit.label} [裂け目${abs}吸収${c1Extra > 0 ? "+C1" : ""}]`,
-          };
-        } else {
-          // 通常爆発(極悪技・滅): 同一Qの最初のヒットで蛇の狡智を全消費し、50超過分(上限12/C2:22)×34.782%を全6ヒットに加算
-          if (sh.time - skirkState.lastBurstTriggerAt >= 2.0) {
-            skirkState.lastBurstTriggerAt = sh.time;
-            const maxBonus = 12 + (sc >= 2 ? 10 : 0);
-            skirkState.burstBonusSS = Math.max(0, Math.min(maxBonus, skirkState.serpentsSubtlety - 50));
-            skirkState.serpentsSubtlety = 0;
-          }
-          const addMult = skirkState.burstBonusSS * 0.34782;
-          effectiveHit = {
-            ...effectiveHit,
-            multiplier: effectiveHit.multiplier + addMult,
-            label: `${effectiveHit.label} [超過狡智+${Math.round(skirkState.burstBonusSS)}/死河${a4Stacks}層]`,
-          };
-        }
       } else if (sh.hit.category === "normal") {
         // プリセット互換: E 3N5 開始時は七相一閃中扱い
         if (sh.actionLabel === "E 3N5" && sh.time > skirkState.sevenPhaseEndAt) {
           skirkState.sevenPhaseEndAt = sh.time + 12.5;
-          skirkState.serpentsSubtlety = Math.min(100, skirkState.serpentsSubtlety + 45 + (sc >= 2 ? 10 : 0));
+          skirkState.serpentsSubtlety = Math.min(
+            100,
+            skirkState.serpentsSubtlety + 45 + (sc >= 2 ? 10 : 0),
+          );
           absorbRifts();
         }
-        // 七相一閃中: 氷付与
-        if (sh.time <= skirkState.sevenPhaseEndAt + 1e-6) {
-          effectiveHit = {
-            ...effectiveHit,
-            element: "cryo",
-            gauge: Math.max(1, effectiveHit.gauge),
+        const inSeven = sh.time <= skirkState.sevenPhaseEndAt + 1e-6;
+        // 七相一閃中: 通常 N(x) を氷強化倍率へ自動変換 + C5/武芸伝授(スキルLv依存)適用
+        if (inSeven && !sh.hit.label.startsWith("C6 極悪技・斬")) {
+          const lbl = effectiveHit.label;
+          const sevenMap: Record<string, number> = {
+            "通常1段": 2.6256,
+            "通常2段": 2.3681,
+            "通常3段-1": 1.4969,
+            "通常3段-2": 1.4969,
+            "通常4段": 1.592,
+            "通常5段": 3.8868,
           };
+          if (sevenMap[lbl] !== undefined) {
+            effectiveHit = {
+              ...effectiveHit,
+              label: lbl === "通常4段" ? "七相N4-1" : lbl.replace("通常", "七相N").replace("段", ""),
+              element: "cryo",
+              multiplier: sevenMap[lbl] * c5SkillMult,
+              gauge: 1,
+            };
+            if (lbl === "通常4段") {
+              enqueueInjectedHit({
+                time: sh.time + 0.16,
+                rotationIndex: sh.rotationIndex,
+                slotIndex: slotIdx,
+                activeSlot: getActiveSlotAt(sh.time + 0.16),
+                actionLabel: sh.actionLabel,
+                hit: {
+                  offset: 0,
+                  label: "七相N4-2",
+                  category: "normal",
+                  element: "cryo",
+                  scaleStat: "atk",
+                  multiplier: 1.592,
+                  gauge: 1,
+                  icdGroup: "skirk-na",
+                },
+              });
+            }
+          } else {
+            effectiveHit = {
+              ...effectiveHit,
+              element: "cryo",
+              multiplier: effectiveHit.multiplier * c5SkillMult,
+              gauge: Math.max(1, effectiveHit.gauge),
+            };
+          }
+
+          // C6: 七相一閃の通常3段目または5段目命中時、極悪技・斬1層消費して 180%ATK×3 氷通常連携攻撃
+          const effLbl = effectiveHit.label;
+          if (
+            sc >= 6 &&
+            skirkState.c6SeverExpiries.length > 0 &&
+            (effLbl === "七相N3-1" || effLbl === "七相N5") &&
+            sh.time - skirkState.lastC6NaAt >= 0.35
+          ) {
+            skirkState.lastC6NaAt = sh.time;
+            skirkState.c6SeverExpiries.shift();
+            for (let k = 0; k < 3; k++) {
+              enqueueInjectedHit({
+                time: sh.time + 0.08 + k * 0.07,
+                rotationIndex: sh.rotationIndex,
+                slotIndex: slotIdx,
+                activeSlot: getActiveSlotAt(sh.time + 0.08 + k * 0.07),
+                actionLabel: "スカークC6",
+                hit: {
+                  offset: 0,
+                  label: `C6 極悪技・斬(通常) #${k + 1}`,
+                  category: "normal",
+                  element: "cryo",
+                  scaleStat: "atk",
+                  multiplier: 1.8,
+                  gauge: 0,
+                  icdGroup: "none",
+                },
+              });
+            }
+          }
         }
-        // 極悪技・尽の通常与ダメバフ消費 (最大10ヒット)
-        if (skirkState.extBuffRemaining > 0 && sh.time <= skirkState.extBuffEndAt + 1e-6) {
+        // 極悪技・尽の凋落通常与ダメバフ消費 (最大10ヒット: 0/1/2/3枚 = 8/12/16/20% × C3)
+        if (
+          skirkState.extBuffRemaining > 0 &&
+          sh.time <= skirkState.extBuffEndAt + 1e-6
+        ) {
           skirkState.extBuffRemaining--;
-          const extDmg = [8, 16, 24, 32][skirkState.extBuffVoids] ?? 8;
-          activeBuff.dmgBonus.normal = (activeBuff.dmgBonus.normal ?? 0) + extDmg;
+          const extDmg =
+            ([8, 12, 16, 20][skirkState.extBuffVoids] ?? 8) * c3BurstMult;
+          activeBuff.dmgBonus.normal =
+            (activeBuff.dmgBonus.normal ?? 0) + extDmg;
         }
       }
     }
