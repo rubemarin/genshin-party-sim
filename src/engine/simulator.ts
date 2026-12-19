@@ -1656,6 +1656,17 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       }
     }
+    const optKinIdx = chars.findIndex((c) => c.id === "kinich");
+    if (optKinIdx >= 0) {
+      const kCons = slots[optKinIdx].constellation;
+      if (kCons >= 2) {
+        activeBuff.resShred.dendro = (activeBuff.resShred.dendro ?? 0) + 30;
+      }
+      if (kCons >= 1 && slotIdx === optKinIdx) {
+        activeBuff.categoryCd ??= {};
+        activeBuff.categoryCd.skill = (activeBuff.categoryCd.skill ?? 0) + 80;
+      }
+    }
     return activeBuff;
   };
 
@@ -2699,6 +2710,26 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           lastSteedAt: -99,
           c4MoonFlowerReady: false,
           c6ElevEndAt: -99,
+        }
+      : null;
+
+  // キィニチ 動的「狩人の心得(A4: +320%ATK×最大2層)」・C1砲撃CD+100%・C2草耐性-30%＆初回砲撃+100%・C3/C5・C6バウンド700% システム（LUNABASE準拠）
+  const kinichSlotIdx = chars.findIndex((c) => c.id === "kinich");
+  interface KinichState {
+    slotIndex: number;
+    cons: number;
+    a4Ends: number[]; // 狩人の心得 (15s, 最大2層)
+    nextNbAt: number;
+    c2ShredEndAt: number; // C2 スキル命中後6s 草耐性-30% (チーム全員)
+  }
+  const kinichState: KinichState | null =
+    kinichSlotIdx >= 0
+      ? {
+          slotIndex: kinichSlotIdx,
+          cons: slots[kinichSlotIdx].constellation,
+          a4Ends: [],
+          nextNbAt: 0,
+          c2ShredEndAt: -99,
         }
       : null;
 
@@ -7165,6 +7196,108 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
       if (zCons >= 5 && lbl.startsWith("三垣の威儀法")) {
         effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+      }
+    }
+    // キィニチ A4狩人の心得・C1砲撃CD+100%・C2チーム草耐性-30%＆初回砲撃+100%・C3/C5・C6バウンド 動的適用
+    if (kinichState) {
+      // 夜魂バーストで狩人の心得蓄積 (15s, 最大2層)
+      if (sh.time >= kinichState.nextNbAt - 1e-6) {
+        const natlanCnt = chars.filter((c) => isNatlanCharId(c.id)).length;
+        const nbInt = natlanCnt >= 3 ? 9 : natlanCnt === 2 ? 12 : 18;
+        kinichState.a4Ends = kinichState.a4Ends.filter(
+          (e) => e >= sh.time - 1e-6,
+        );
+        if (kinichState.a4Ends.length >= 2) kinichState.a4Ends.shift();
+        kinichState.a4Ends.push(sh.time + 15.0);
+        kinichState.nextNbAt = sh.time + nbInt;
+      }
+
+      // キィニチ本人固有
+      if (slotIdx === kinichState.slotIndex) {
+        const lbl = effectiveHit.label;
+        const c3SkillMult = kinichState.cons >= 3 ? 1.18 : 1.0;
+        const c5BurstMult = kinichState.cons >= 5 ? 1.18 : 1.0;
+
+        if (effectiveHit.category === "skill" && kinichState.cons >= 2) {
+          kinichState.c2ShredEndAt = sh.time + 6.0;
+        }
+
+        if (lbl === "円軌道射撃") {
+          if (c3SkillMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c3SkillMult,
+            };
+          }
+        } else if (lbl.startsWith("廻狩貫鱗砲")) {
+          kinichState.a4Ends = kinichState.a4Ends.filter(
+            (e) => e >= sh.time - 1e-6,
+          );
+          const consumedA4 = kinichState.a4Ends.length;
+          kinichState.a4Ends = [];
+          const kStats = optimizedStats[slotIdx];
+          const kRealAtk =
+            kStats.atk +
+            kStats.baseAtk * (activeBuff.atkPct / 100) +
+            activeBuff.atkFlat;
+          const a4Flat = consumedA4 > 0 ? kRealAtk * 3.2 * consumedA4 : 0;
+          const isFirstCannon = lbl === "廻狩貫鱗砲(1)";
+          const c2DmgPct = kinichState.cons >= 2 && isFirstCannon ? 100 : 0;
+          const c1Cd = kinichState.cons >= 1 ? 100 : 0;
+
+          effectiveHit = {
+            ...effectiveHit,
+            label: `${lbl}${consumedA4 > 0 ? ` [A4×${consumedA4}]` : ""}`,
+            multiplier: effectiveHit.multiplier * c3SkillMult,
+            customBonus: {
+              ...(effectiveHit.customBonus ?? {}),
+              flatDmg: (effectiveHit.customBonus?.flatDmg ?? 0) + a4Flat,
+              dmgPct: (effectiveHit.customBonus?.dmgPct ?? 0) + c2DmgPct,
+              cd: (effectiveHit.customBonus?.cd ?? 0) + c1Cd,
+            },
+          };
+
+          // C6(瑞獣の姿): 廻狩貫鱗砲命中後に1回バウンドし700%ATK草スキルダメージ (A4/C2/C1強化を引き継ぎ)
+          if (kinichState.cons >= 6) {
+            enqueueInjectedHit({
+              time: sh.time + 0.15,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: slotIdx,
+              activeSlot: getActiveSlotAt(sh.time + 0.15),
+              actionLabel: "キィニチC6",
+              hit: {
+                offset: 0,
+                label: `C6 瑞獣バウンド (700%)${consumedA4 > 0 ? ` [A4×${consumedA4}]` : ""}`,
+                category: "skill",
+                element: "dendro",
+                scaleStat: "atk",
+                multiplier: 7.0,
+                gauge: 1,
+                icdGroup: "none",
+                customBonus: {
+                  flatDmg: a4Flat,
+                  dmgPct: c2DmgPct,
+                  cd: c1Cd,
+                },
+              },
+            });
+          }
+        } else if (lbl === "アハウ召喚" || lbl === "龍の息") {
+          if (c5BurstMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c5BurstMult,
+            };
+          }
+        }
+      }
+
+      // C2(星虎の掌): スキル命中後6s、敵の草耐性-30% (チーム全員)
+      if (
+        kinichState.cons >= 2 &&
+        sh.time <= kinichState.c2ShredEndAt + 1e-6
+      ) {
+        activeBuff.resShred.dendro = (activeBuff.resShred.dendro ?? 0) + 30;
       }
     }
     // シロネン サンプル音源・ブレードハント・A1/A4・Q追加ビート・C2/C3/C4/C5/C6 動的適用
