@@ -1927,10 +1927,10 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       ? { slotIndex: yanfeiSlotIdx, seals: 0, a1Bonus: 0, a1EndAt: -99 }
       : null;
 
-  // ダニカ 動的「塵払いの心得 (0〜100)」・「護衛の意思 (待機中100→キャラチェン自動発動)」・「掃討の意思 (出場中100発動・5回で錨破壊)」＆「護衛の侍女 / 掃討の侍女」状態
+  // ダニカ 動的「塵払いの心得 (0〜100)」・「護衛の意思 (待機中100→キャラチェン自動発動)」・「掃討の意思 (出場中100発動・5回で錨破壊)」＆「A4掃討層・Q掃討強化・C2〜C6」
   const danikaSlotIdx = chars.findIndex((c) => c.id === "danika");
   const DANIKA_ANCHOR_DURATION = 25.0;
-  const DANIKA_NA_MULTS = [1.32, 1.24, 1.56, 1.98];
+  const DANIKA_NA_MULTS = [1.3261, 1.2131, 0.7911, 1.9386];
   interface DanikaSwapEntry {
     time: number;
     hasExplicitSE: boolean;
@@ -1961,35 +1961,54 @@ export function runSimulation(input: SimulationInput): SimulationResult {
   }
   interface DanikaState {
     slotIndex: number;
+    cons: number;
     anchorEndAt: number; // 雷の錨の有効期限
     dustInsight: number; // 塵払いの心得 (0..100)
     lastOffFieldGainAt: number; // 待機中・味方雷/氷命中+50 の 0.1s ICD
+    lastNormalGainAt: number; // 出場中・通常各段1回制限 (N3の2hit重複防止)
     maidMode: "none" | "guard" | "sweep"; // 護衛の侍女 / 掃討の侍女
     sweepCount: number; // 掃討の意思発動回数 (0..5, 5回で錨破壊)
+    a4SweepLayers: number; // A4掃討層 (0..3, 通常命中時に追加+25/層)
+    qBuffEndAt: number; // Q強化継続時刻 (+20s)
+    c2InstantGuardReady: boolean; // C2: 戦闘開始時に即護衛の意思発動可
+    c2OdeStacks: number[]; // C2: 各キャラの祝歌層数 (最大10)
     swapCursor: number; // danikaSwapEntries の処理済みインデックス
   }
   const danikaState: DanikaState | null =
     danikaSlotIdx >= 0
       ? {
           slotIndex: danikaSlotIdx,
+          cons: slots[danikaSlotIdx].constellation,
           anchorEndAt: -99,
           dustInsight: 0,
           lastOffFieldGainAt: -99,
+          lastNormalGainAt: -99,
           maidMode: "none",
           sweepCount: 0,
+          a4SweepLayers: 0,
+          qBuffEndAt: -99,
+          c2InstantGuardReady: slots[danikaSlotIdx].constellation >= 2,
+          c2OdeStacks: slots.map(() => 0),
           swapCursor: 0,
         }
       : null;
 
+  const resetDanikaC2Ode = () => {
+    if (!danikaState || danikaState.cons < 2) return;
+    for (let i = 0; i < danikaState.c2OdeStacks.length; i++) {
+      danikaState.c2OdeStacks[i] = 10;
+    }
+  };
+
   const grantDanikaGuardShield = (atTime: number) => {
     if (!danikaState) return;
     const baseAtk = optimizedStats[danikaState.slotIndex]?.atk ?? 2000;
-    const shieldHp = Math.round(baseAtk * 2.4 + 2800);
+    const shieldHp = Math.round(baseAtk * 4.2025 + 3220.41);
     combatEngine.addShield(
       atTime,
       shieldHp,
       DANIKA_ANCHOR_DURATION,
-      "護衛シールド (攻撃力参照・雷250%)",
+      "護衛シールド (攻撃力420.25%+3220・雷250%)",
     );
   };
 
@@ -2001,6 +2020,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       danikaState.dustInsight = 0;
       danikaState.maidMode = "none";
       danikaState.sweepCount = 0;
+      danikaState.a4SweepLayers = 0;
     }
     // 待機中に心得100到達した状態でダニカへキャラチェンジした場合の「護衛の意思」自動発動
     while (
@@ -2012,15 +2032,18 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         // 明示的なsEアクションが直後にあるため、そちらで消費・発動させる
         continue;
       }
-      if (
-        entry.time <= danikaState.anchorEndAt + 1e-6 &&
-        danikaState.dustInsight >= 100 &&
-        danikaState.maidMode !== "sweep"
-      ) {
+      const canFireGuard =
+        (entry.time <= danikaState.anchorEndAt + 1e-6 &&
+          danikaState.dustInsight >= 100 &&
+          danikaState.maidMode !== "sweep") ||
+        danikaState.c2InstantGuardReady;
+      if (canFireGuard) {
+        danikaState.c2InstantGuardReady = false;
         danikaState.dustInsight = 0;
         danikaState.maidMode = "guard";
         danikaState.anchorEndAt = entry.time + DANIKA_ANCHOR_DURATION;
         grantDanikaGuardShield(entry.time);
+        resetDanikaC2Ode();
         const fireT = entry.time + 0.1;
         enqueueInjectedHit({
           time: fireT,
@@ -2035,7 +2058,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             element: "electro",
             scaleStat: "atk",
             multiplier: 1.2211,
-            gauge: 1,
+            gauge: 0,
             icdGroup: "none",
             stellarType: "conduct",
           },
@@ -4207,31 +4230,76 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         activeBuff.dmgBonus.pyro = (activeBuff.dmgBonus.pyro ?? 0) + yanfeiState.a1Bonus;
       }
     }
-    // ダニカ: 塵払いの心得(0〜100)・護衛の意思(待機中100→キャラチェン発動)・掃討の意思(出場中100・5回で錨破壊)・侍女状態ロック
+    // ダニカ: 塵払いの心得(0〜100)・護衛の意思(待機中100→キャラチェン発動)・掃討の意思(出場中100・5回で錨破壊)・A4掃討層・Q掃討強化・C2〜C6
     if (danikaState) {
       const anchorActive = sh.time <= danikaState.anchorEndAt + 1e-6;
+      const danikaAtk = optimizedStats[danikaState.slotIndex]?.atk ?? 2000;
+
+      // チーム全体への C2祝歌(星電導実数加算) & C6(錨存在中・星電導15%向上 / 護衛の侍女中・出場キャラ星電導ダメ最大+40%)
+      if (anchorActive && effectiveHit.stellarType === "conduct") {
+        if (danikaState.cons >= 2 && danikaState.c2OdeStacks[slotIdx] > 0) {
+          const isSweepSelf =
+            slotIdx === danikaState.slotIndex && danikaState.maidMode === "sweep";
+          if (isSweepSelf) {
+            const use = Math.min(2, danikaState.c2OdeStacks[slotIdx]);
+            danikaState.c2OdeStacks[slotIdx] -= use;
+            activeBuff.flatDmg ??= {};
+            activeBuff.flatDmg.stellarConduct =
+              (activeBuff.flatDmg.stellarConduct ?? 0) + danikaAtk * (use >= 2 ? 5.0 : 2.5);
+          } else {
+            danikaState.c2OdeStacks[slotIdx] -= 1;
+            activeBuff.flatDmg ??= {};
+            activeBuff.flatDmg.stellarConduct =
+              (activeBuff.flatDmg.stellarConduct ?? 0) + danikaAtk * 0.8;
+          }
+        }
+        if (danikaState.cons >= 6) {
+          effectiveHit = {
+            ...effectiveHit,
+            specialMult: (effectiveHit.specialMult ?? 1) * 1.15,
+          };
+          if (danikaState.maidMode === "guard" && slotIdx === realActiveSlot) {
+            activeBuff.stellarConductDmgBonus += Math.min(40, (danikaAtk / 1000) * 10);
+          }
+        }
+      }
+
       if (slotIdx === danikaState.slotIndex) {
         if (sh.hit.label === "塵を払う錨") {
-          // 通常E: 雷の錨を起動（侍女状態・心得・掃討回数を初期化）
-          danikaState.anchorEndAt = sh.time + DANIKA_ANCHOR_DURATION;
-          danikaState.dustInsight = 0;
-          danikaState.maidMode = "none";
-          danikaState.sweepCount = 0;
+          // 通常E: 雷の錨を起動（既に存在する場合は継続時間リセットされない: LUNABASE準拠）
+          if (!anchorActive) {
+            danikaState.anchorEndAt = sh.time + DANIKA_ANCHOR_DURATION;
+            danikaState.dustInsight = 0;
+            danikaState.maidMode = "none";
+            danikaState.sweepCount = 0;
+            danikaState.a4SweepLayers = 0;
+            resetDanikaC2Ode();
+          }
+        } else if (sh.hit.label === "世祓いの儀 1段") {
+          danikaState.qBuffEndAt = sh.time + 20.0;
+          if (danikaState.maidMode === "sweep") {
+            // 掃討の侍女中: Q発動で塵払いの心得を上限(100)まで獲得
+            danikaState.dustInsight = 100;
+          }
         } else if (sh.hit.label.startsWith("護衛の意思")) {
           if (sh.actionLabel === "護衛の意思(自動)") {
             // キャラチェンジ自動発動で既に心得消費・護衛の侍女移行済み
           } else if (
-            anchorActive &&
-            danikaState.dustInsight >= 100 &&
-            danikaState.maidMode !== "sweep"
+            (anchorActive &&
+              danikaState.dustInsight >= 100 &&
+              danikaState.maidMode !== "sweep") ||
+            danikaState.c2InstantGuardReady
           ) {
+            const viaC2 = danikaState.c2InstantGuardReady && !(anchorActive && danikaState.dustInsight >= 100);
+            danikaState.c2InstantGuardReady = false;
             danikaState.dustInsight = 0;
             danikaState.maidMode = "guard";
             danikaState.anchorEndAt = sh.time + DANIKA_ANCHOR_DURATION;
             grantDanikaGuardShield(sh.time);
+            resetDanikaC2Ode();
             effectiveHit = {
               ...effectiveHit,
-              label: "護衛の意思 (星電導/心得100消費)",
+              label: viaC2 ? "護衛の意思 (星電導/C2即時発動)" : "護衛の意思 (星電導/心得100消費)",
             };
           } else {
             const reason = !anchorActive
@@ -4263,11 +4331,26 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             danikaState.dustInsight = 0;
             danikaState.maidMode = "sweep";
             danikaState.sweepCount += 1;
+            danikaState.a4SweepLayers = Math.min(3, danikaState.a4SweepLayers + 1);
+            if (danikaState.cons >= 4) {
+              grantDanikaGuardShield(sh.time);
+            }
+            // Q強化効果（掃討の侍女中20s: 掃討の意思ダメ+70.27% / C1で+120%分アップ=+154.59%）
+            if (sh.time <= danikaState.qBuffEndAt + 1e-6) {
+              const qSweepBonus = danikaState.cons >= 1 ? 70.27 * 2.2 : 70.27;
+              activeBuff.stellarConductDmgBonus += qSweepBonus;
+            }
+            // C6(掃討の侍女中): 攻撃力500毎にCR+2.5%(最大10%)・CD+25%(最大100%)
+            if (danikaState.cons >= 6) {
+              activeBuff.cr += Math.min(10, (danikaAtk / 500) * 2.5);
+              activeBuff.cd += Math.min(100, (danikaAtk / 500) * 25);
+            }
             if (danikaState.sweepCount >= 5) {
               // 5回発動で雷の錨は破壊され「掃討の侍女」状態終了
               danikaState.anchorEndAt = sh.time;
               danikaState.maidMode = "none";
               danikaState.sweepCount = 0;
+              danikaState.a4SweepLayers = 0;
               effectiveHit = {
                 ...effectiveHit,
                 label: "掃討の意思 (星電導/5回目・雷の錨破壊)",
@@ -4327,9 +4410,14 @@ export function runSimulation(input: SimulationInput): SimulationResult {
                 }
               }
             }
-            // 出場中・雷の錨による通常攻撃命中: 護衛の侍女状態以外で塵払いの心得+25
-            if (danikaState.maidMode !== "guard") {
-              danikaState.dustInsight = Math.min(100, danikaState.dustInsight + 25);
+            // 出場中・雷の錨による通常攻撃命中: 各段1回のみ心得+25 (+A4掃討層×25、護衛の侍女中は不可)
+            if (
+              danikaState.maidMode !== "guard" &&
+              sh.time >= danikaState.lastNormalGainAt + 0.18 - 1e-6
+            ) {
+              const gain = 25 + danikaState.a4SweepLayers * 25;
+              danikaState.dustInsight = Math.min(100, danikaState.dustInsight + gain);
+              danikaState.lastNormalGainAt = sh.time;
             }
           } else if (!anchorActive) {
             // 雷の錨未展開時は物理通常攻撃扱い
@@ -4339,6 +4427,26 @@ export function runSimulation(input: SimulationInput): SimulationResult {
               gauge: 0,
             };
           }
+        }
+
+        // C3(爆発Lv+3: ×1.18) / C5(スキルLv+3: ×1.18)
+        if (danikaState.cons >= 3 && effectiveHit.label.startsWith("世祓いの儀")) {
+          effectiveHit = {
+            ...effectiveHit,
+            multiplier: effectiveHit.multiplier * 1.18,
+          };
+        }
+        if (
+          danikaState.cons >= 5 &&
+          (effectiveHit.label === "塵を払う錨" ||
+            effectiveHit.label.startsWith("護衛の意思") ||
+            effectiveHit.label.startsWith("掃討の意思") ||
+            effectiveHit.label.startsWith("雷の錨"))
+        ) {
+          effectiveHit = {
+            ...effectiveHit,
+            multiplier: effectiveHit.multiplier * 1.18,
+          };
         }
       } else if (
         anchorActive &&

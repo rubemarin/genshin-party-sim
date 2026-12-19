@@ -28,12 +28,12 @@ export const danika: CharacterDef = {
     {
         id: "e",
         shortLabel: "E",
-        name: "塵を払う錨 (スキルボタン発動: 雷の錨18s展開 + A1氷雷耐性-30% + 雷粒子4 / 塵払いの心得蓄積開始)",
+        name: "塵を払う錨 (スキルボタン発動: 雷の錨25s展開 + A1氷雷耐性-30% + 雷粒子5 / 塵払いの心得蓄積開始)",
         kind: "skill",
         duration: 0.65,
-        cooldown: 16,
+        cooldown: 18,
         cdGroup: "skill",
-        particles: [{ offset: 0.4, element: "electro", count: 4 }],
+        particles: [{ offset: 0.4, element: "electro", count: 5 }],
         buffs: [
           {
             id: "danika-a1-shred",
@@ -45,14 +45,6 @@ export const danika: CharacterDef = {
               resShred: { cryo: 30, electro: 30 },
               stellarBaseDmgBonus: Math.min(14, Math.floor((sourceStats.atk / 100) * 0.7 * 100) / 100),
             }),
-          },
-          {
-            id: "danika-a4-self",
-            label: "ダニカA4(侍女の護衛): 自身攻撃力+20%",
-            target: "self",
-            startOffset: 0.2,
-            duration: 25,
-            stats: { atkPct: 20 },
           },
         ],
         hits: [
@@ -64,19 +56,19 @@ export const danika: CharacterDef = {
             label: "雷の錨 追撃",
             startOffset: 1.5,
             interval: 1.5,
-            count: 12,
-            hit: { label: "雷の錨 追加攻撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.6854, gauge: 1, icdGroup: "danika-e" },
+            count: 16,
+            hit: { label: "雷の錨 追加攻撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.6854, gauge: 1, icdGroup: "none" },
           },
         ],
       },
     {
         id: "se",
         shortLabel: "sE",
-        name: "護衛の意思 (待機中「塵払いの心得」100→キャラチェンジ自動発動: 星電導 + 錨時間リセット + 護衛シールド + 護衛の侍女)",
+        name: "護衛の意思 (待機中「塵払いの心得」100→キャラチェンジ自動発動: 星電導122.1% + 錨25sリセット + 護衛シールド + A4攻撃+20% + 雷粒子5)",
         kind: "skill",
         duration: 0.3,
-        cooldown: 1,
-        particles: [{ offset: 0.2, element: "electro", count: 4 }],
+        cooldown: 16,
+        particles: [{ offset: 0.2, element: "electro", count: 5 }],
         buffs: [
           {
             id: "danika-a1-shred",
@@ -91,7 +83,7 @@ export const danika: CharacterDef = {
           },
           {
             id: "danika-a4-self",
-            label: "ダニカA4(侍女の護衛): 自身攻撃力+20%",
+            label: "ダニカA4(護衛の意思): 自身攻撃力+20%",
             target: "self",
             startOffset: 0.1,
             duration: 25,
@@ -99,63 +91,65 @@ export const danika: CharacterDef = {
           },
         ],
         hits: [
-          { offset: 0.15, label: "護衛の意思 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.2211, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+          { offset: 0.15, label: "護衛の意思 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.2211, gauge: 0, icdGroup: "none", stellarType: "conduct" },
         ],
         offFields: [
-          // 護衛の意思発動で雷の錨の継続時間をリセット（18s・1.5s毎追撃）
+          // 護衛の意思発動で雷の錨の継続時間をリセット（25s・1.5s毎追撃・ICDなし）
           {
             id: "danika-coord",
             label: "雷の錨 追撃",
             startOffset: 1.5,
             interval: 1.5,
-            count: 12,
-            hit: { label: "雷の錨 追加攻撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.6854, gauge: 1, icdGroup: "danika-e" },
+            count: 16,
+            hit: { label: "雷の錨 追加攻撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.6854, gauge: 1, icdGroup: "none" },
           },
         ],
       },
     {
         id: "sweep_e",
         shortLabel: "掃討E",
-        name: "掃討の意思 (出場中「塵払いの心得」100で発動: 星電導 + 掃討の侍女 / 通常段スキップ最大3段・5回で錨破壊)",
+        name: "掃討の意思 (出場中「塵払いの心得」100で発動: 星電導143.7% + 掃討の侍女 / A4攻速+20%＆心得+25×最大3層・5回で錨破壊)",
         kind: "skill",
         duration: 0.45,
         cooldown: 0.5,
         hits: [
-          { offset: 0.25, label: "掃討の意思 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.2211, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+          { offset: 0.25, label: "掃討の意思 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.4365, gauge: 0, icdGroup: "none", stellarType: "conduct" },
         ],
       },
     {
         id: "n",
         shortLabel: "N(x)",
-        name: "通常攻撃 N(x) (1〜4段・雷の錨存在中は各段命中で塵払いの心得+25 / 護衛の侍女中は獲得不可)",
+        name: "通常攻撃 N(x) (1〜4段・雷の錨存在中は各段命中で塵払いの心得+25 / A4掃討層で追加獲得)",
         kind: "normal",
         duration: 0.45,
         hits: [
-          { offset: 0.25, label: "雷の錨 N1", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.32, gauge: 1, icdGroup: "danika-na" },
+          { offset: 0.25, label: "雷の錨 N1", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.3261, gauge: 1, icdGroup: "danika-na" },
         ],
         normalSequence: [
           {
             stepDuration: 0.45,
-            hits: [{ offset: 0.25, label: "雷の錨 N1", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.32, gauge: 1, icdGroup: "danika-na" }],
+            hits: [{ offset: 0.25, label: "雷の錨 N1", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.3261, gauge: 1, icdGroup: "danika-na" }],
           },
           {
             stepDuration: 0.48,
-            hits: [{ offset: 0.26, label: "雷の錨 N2", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.24, gauge: 1, icdGroup: "danika-na" }],
+            hits: [{ offset: 0.26, label: "雷の錨 N2", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.2131, gauge: 1, icdGroup: "danika-na" }],
           },
           {
-            stepDuration: 0.55,
-            hits: [{ offset: 0.30, label: "雷の錨 N3", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.56, gauge: 1, icdGroup: "danika-na" }],
+            stepDuration: 0.58,
+            hits: [
+              { offset: 0.24, label: "雷の錨 N3", category: "normal", element: "electro", scaleStat: "atk", multiplier: 0.7911, gauge: 1, icdGroup: "danika-na", hits: 2, hitInterval: 0.14 },
+            ],
           },
           {
             stepDuration: 0.65,
-            hits: [{ offset: 0.38, label: "雷の錨 N4", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.98, gauge: 1, icdGroup: "danika-na" }],
+            hits: [{ offset: 0.38, label: "雷の錨 N4", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.9386, gauge: 1, icdGroup: "danika-na" }],
           },
         ],
       },
     {
         id: "q",
         shortLabel: "Q",
-        name: "世祓いの儀 (侍女の護衛: チーム攻撃+10%最大400/20s + 1/5段星電導)",
+        name: "世祓いの威儀 (護衛: チーム攻撃+10%最大400/C1最大800・掃討: 心得100＆掃討ダメ+70.3%/C1+154.6% + 1/5段星電導)",
         kind: "burst",
         duration: 1.55,
         cooldown: 18,
@@ -164,7 +158,7 @@ export const danika: CharacterDef = {
         buffs: [
           {
             id: "danika-q-atk",
-            label: "ダニカQ(侍女の護衛): チーム攻撃力加算 (C0最大+400 / C1最大+800)",
+            label: "ダニカQ(護衛の侍女): チーム攻撃力加算 (C0最大+400 / C1最大+800)",
             target: "party",
             startOffset: 0.5,
             duration: 20,
@@ -175,11 +169,11 @@ export const danika: CharacterDef = {
           },
         ],
         hits: [
-          { offset: 0.65, label: "世祓いの儀 1段", category: "burst", element: "electro", scaleStat: "atk", multiplier: 1.3461, gauge: 1, icdGroup: "danika-q" },
-          { offset: 0.70, label: "世祓いの儀 1段 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 0.7959, gauge: 1, icdGroup: "none", stellarType: "conduct" },
-          { offset: 0.88, label: "世祓いの儀 2-4段", category: "burst", element: "electro", scaleStat: "atk", multiplier: 0.2125, gauge: 1, icdGroup: "danika-q", hits: 3, hitInterval: 0.12 },
-          { offset: 1.30, label: "世祓いの儀 5段", category: "burst", element: "electro", scaleStat: "atk", multiplier: 1.5587, gauge: 1, icdGroup: "danika-q" },
-          { offset: 1.35, label: "世祓いの儀 5段 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.1933, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+          { offset: 0.65, label: "世祓いの儀 1段", category: "burst", element: "electro", scaleStat: "atk", multiplier: 1.3461, gauge: 1, icdGroup: "none" },
+          { offset: 0.70, label: "世祓いの儀 1段 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 0.7959, gauge: 0, icdGroup: "none", stellarType: "conduct" },
+          { offset: 0.88, label: "世祓いの儀 2-4段", category: "burst", element: "electro", scaleStat: "atk", multiplier: 0.2125, gauge: 1, icdGroup: "none", hits: 3, hitInterval: 0.12 },
+          { offset: 1.30, label: "世祓いの儀 5段", category: "burst", element: "electro", scaleStat: "atk", multiplier: 1.5587, gauge: 1, icdGroup: "none" },
+          { offset: 1.35, label: "世祓いの儀 5段 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.1933, gauge: 0, icdGroup: "none", stellarType: "conduct" },
         ],
       },
   ],
