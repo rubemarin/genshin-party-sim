@@ -1576,6 +1576,13 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       }
     }
+    const optPmcIdx = chars.findIndex((c) => c.id === "aetherpyro");
+    if (optPmcIdx >= 0 && slots[optPmcIdx].constellation >= 1 && slotIdx === activeSlot) {
+      activeBuff.dmgBonus.all =
+        (activeBuff.dmgBonus.all ?? 0) +
+        6 +
+        (isNatlanCharId(chars[slotIdx].id) ? 9 : 0);
+    }
     return activeBuff;
   };
 
@@ -2619,6 +2626,28 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           lastSteedAt: -99,
           c4MoonFlowerReady: false,
           c6ElevEndAt: -99,
+        }
+      : null;
+
+  // 炎主人公 動的「流火の剣(夜魂の加護12s)」・異邦の星炎(聖火の刃→咬炎)・C1〜C6 システム（LUNABASE準拠）
+  const pyroTravelerSlotIdx = chars.findIndex((c) => c.id === "aetherpyro");
+  interface PyroTravelerState {
+    slotIndex: number;
+    cons: number;
+    skillEndAt: number; // ブレイジング/バーニング・ロック & 夜魂の加護 (12s)
+    bladeStacks: number; // 異邦の星炎「聖火の刃」(最大2層)
+    nextNbAt: number; // 夜魂バースト間隔
+    biteNextAt: number; // 重撃・咬炎 15s CD
+  }
+  const pyroTravelerState: PyroTravelerState | null =
+    pyroTravelerSlotIdx >= 0
+      ? {
+          slotIndex: pyroTravelerSlotIdx,
+          cons: slots[pyroTravelerSlotIdx].constellation,
+          skillEndAt: -99,
+          bladeStacks: 0,
+          nextNbAt: 0,
+          biteNextAt: -99,
         }
       : null;
 
@@ -6863,6 +6892,113 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
       if (zCons >= 5 && lbl.startsWith("三垣の威儀法")) {
         effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+      }
+    }
+    // 炎主人公 流火の剣(夜魂の加護12s)・異邦の星炎(重撃・咬炎)・C1〜C6 動的適用
+    if (pyroTravelerState) {
+      // 夜魂バーストで聖火の刃蓄積 (最大2層)
+      if (sh.time >= pyroTravelerState.nextNbAt - 1e-6) {
+        const natlanCnt = chars.filter((c) => isNatlanCharId(c.id)).length;
+        const nbInt = natlanCnt >= 3 ? 9 : natlanCnt === 2 ? 12 : 18;
+        pyroTravelerState.bladeStacks = Math.min(
+          2,
+          pyroTravelerState.bladeStacks + 1,
+        );
+        pyroTravelerState.nextNbAt = sh.time + nbInt;
+      }
+
+      // 炎主人公本人固有
+      if (slotIdx === pyroTravelerState.slotIndex) {
+        const lbl = effectiveHit.label;
+        const c3SkillMult = pyroTravelerState.cons >= 3 ? 1.18 : 1.0;
+        const c5BurstMult = pyroTravelerState.cons >= 5 ? 1.18 : 1.0;
+
+        if (
+          lbl === "ブレイジング・ロック 初撃" ||
+          lbl === "流火の剣 長押し"
+        ) {
+          pyroTravelerState.skillEndAt = sh.time + 12.0;
+          if (c3SkillMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c3SkillMult,
+            };
+          }
+        } else if (
+          lbl === "ブレイジング・ロック" ||
+          lbl === "バーニング・ロック"
+        ) {
+          if (c3SkillMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c3SkillMult,
+            };
+          }
+        } else if (lbl === "燎原の灼炎") {
+          if (c5BurstMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c5BurstMult,
+            };
+          }
+        }
+
+        // C6(永燃の聖火): 夜魂の加護中、通常/重撃/落下が炎元素付与 & 会心ダメージ+40%
+        if (
+          pyroTravelerState.cons >= 6 &&
+          sh.time <= pyroTravelerState.skillEndAt + 1e-6 &&
+          (effectiveHit.category === "normal" ||
+            effectiveHit.category === "charged" ||
+            effectiveHit.category === "plunge")
+        ) {
+          effectiveHit = {
+            ...effectiveHit,
+            element: "pyro",
+            gauge: Math.max(1, effectiveHit.gauge),
+            customBonus: {
+              ...(effectiveHit.customBonus ?? {}),
+              cd: (effectiveHit.customBonus?.cd ?? 0) + 40,
+            },
+          };
+        }
+
+        // 異邦の星炎: 聖火の刃2層消費で重撃・咬炎 (+200%ATK炎重撃, 15s CD)
+        if (
+          lbl === "重撃1段" &&
+          pyroTravelerState.bladeStacks >= 2 &&
+          sh.time >= pyroTravelerState.biteNextAt - 1e-6
+        ) {
+          pyroTravelerState.bladeStacks = 0;
+          pyroTravelerState.biteNextAt = sh.time + 15.0;
+          const pStats = optimizedStats[slotIdx];
+          const pRealAtk =
+            pStats.atk +
+            pStats.baseAtk * (activeBuff.atkPct / 100) +
+            activeBuff.atkFlat;
+          effectiveHit = {
+            ...effectiveHit,
+            label: "重撃・咬炎 (+200%ATK)",
+            element: "pyro",
+            gauge: 1,
+            customBonus: {
+              ...(effectiveHit.customBonus ?? {}),
+              flatDmg:
+                (effectiveHit.customBonus?.flatDmg ?? 0) + pRealAtk * 2.0,
+            },
+          };
+        }
+      }
+
+      // C1(流光の星火): ロック存在中、出場キャラ与ダメ+6% (夜魂の加護/ナタキャラはさらに+9%=+15%)
+      if (
+        pyroTravelerState.cons >= 1 &&
+        sh.time <= pyroTravelerState.skillEndAt + 1e-6 &&
+        slotIdx === sh.activeSlot
+      ) {
+        activeBuff.dmgBonus.all =
+          (activeBuff.dmgBonus.all ?? 0) +
+          6 +
+          (isNatlanCharId(chars[slotIdx].id) ? 9 : 0);
       }
     }
     // シトラリ イツパパ・白曜シールド・A1炎水耐性ダウン・C1星の刃・C2・C3/C5・C4黒星スカル・C6秘律カウント 動的適用
