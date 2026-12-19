@@ -1903,10 +1903,122 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       ? { slotIndex: yanfeiSlotIdx, seals: 0, a1Bonus: 0, a1EndAt: -99 }
       : null;
 
-  // ダニカ: 初回通常E発動後のみsE(護衛の意思・星電導)が使用可能
+  // ダニカ 動的「塵払いの心得 (0〜100)」・「護衛の意思 (待機中100→キャラチェン自動発動)」・「掃討の意思 (出場中100発動・5回で錨破壊)」＆「護衛の侍女 / 掃討の侍女」状態
   const danikaSlotIdx = chars.findIndex((c) => c.id === "danika");
-  let danikaUnlockedSE = false;
-  let danikaUnlockTime = Infinity;
+  const DANIKA_ANCHOR_DURATION = 25.0;
+  const DANIKA_NA_MULTS = [1.32, 1.24, 1.56, 1.98];
+  interface DanikaSwapEntry {
+    time: number;
+    hasExplicitSE: boolean;
+  }
+  const danikaSwapEntries: DanikaSwapEntry[] = [];
+  if (danikaSlotIdx >= 0) {
+    for (let si = 1; si < activeSegments.length; si++) {
+      const prevSeg = activeSegments[si - 1];
+      const curSeg = activeSegments[si];
+      if (curSeg.slotIndex === danikaSlotIdx && prevSeg.slotIndex !== danikaSlotIdx) {
+        const swapT = curSeg.start;
+        if (
+          danikaSwapEntries.length > 0 &&
+          swapT - danikaSwapEntries[danikaSwapEntries.length - 1].time < 0.2
+        ) {
+          continue;
+        }
+        const hasExplicitSE = validHits.some(
+          (vh) =>
+            vh.slotIndex === danikaSlotIdx &&
+            vh.actionLabel === "sE" &&
+            vh.time >= swapT - 0.05 &&
+            vh.time <= swapT + 0.75,
+        );
+        danikaSwapEntries.push({ time: swapT, hasExplicitSE });
+      }
+    }
+  }
+  interface DanikaState {
+    slotIndex: number;
+    anchorEndAt: number; // 雷の錨の有効期限
+    dustInsight: number; // 塵払いの心得 (0..100)
+    lastOffFieldGainAt: number; // 待機中・味方雷/氷命中+50 の 0.1s ICD
+    maidMode: "none" | "guard" | "sweep"; // 護衛の侍女 / 掃討の侍女
+    sweepCount: number; // 掃討の意思発動回数 (0..5, 5回で錨破壊)
+    swapCursor: number; // danikaSwapEntries の処理済みインデックス
+  }
+  const danikaState: DanikaState | null =
+    danikaSlotIdx >= 0
+      ? {
+          slotIndex: danikaSlotIdx,
+          anchorEndAt: -99,
+          dustInsight: 0,
+          lastOffFieldGainAt: -99,
+          maidMode: "none",
+          sweepCount: 0,
+          swapCursor: 0,
+        }
+      : null;
+
+  const grantDanikaGuardShield = (atTime: number) => {
+    if (!danikaState) return;
+    const baseAtk = optimizedStats[danikaState.slotIndex]?.atk ?? 2000;
+    const shieldHp = Math.round(baseAtk * 2.4 + 2800);
+    combatEngine.addShield(
+      atTime,
+      shieldHp,
+      DANIKA_ANCHOR_DURATION,
+      "護衛シールド (攻撃力参照・雷250%)",
+    );
+  };
+
+  const advanceDanikaTo = (toTime: number) => {
+    if (!danikaState) return;
+    // 雷の錨が自然終了していたら侍女状態と心得をリセット
+    if (danikaState.anchorEndAt > -50 && toTime > danikaState.anchorEndAt + 1e-6) {
+      danikaState.anchorEndAt = -99;
+      danikaState.dustInsight = 0;
+      danikaState.maidMode = "none";
+      danikaState.sweepCount = 0;
+    }
+    // 待機中に心得100到達した状態でダニカへキャラチェンジした場合の「護衛の意思」自動発動
+    while (
+      danikaState.swapCursor < danikaSwapEntries.length &&
+      danikaSwapEntries[danikaState.swapCursor].time <= toTime + 1e-6
+    ) {
+      const entry = danikaSwapEntries[danikaState.swapCursor++];
+      if (entry.hasExplicitSE) {
+        // 明示的なsEアクションが直後にあるため、そちらで消費・発動させる
+        continue;
+      }
+      if (
+        entry.time <= danikaState.anchorEndAt + 1e-6 &&
+        danikaState.dustInsight >= 100 &&
+        danikaState.maidMode !== "sweep"
+      ) {
+        danikaState.dustInsight = 0;
+        danikaState.maidMode = "guard";
+        danikaState.anchorEndAt = entry.time + DANIKA_ANCHOR_DURATION;
+        grantDanikaGuardShield(entry.time);
+        const fireT = entry.time + 0.1;
+        enqueueInjectedHit({
+          time: fireT,
+          rotationIndex: getRotIdxByTime(fireT),
+          slotIndex: danikaState.slotIndex,
+          activeSlot: danikaState.slotIndex,
+          actionLabel: "護衛の意思(自動)",
+          hit: {
+            offset: 0,
+            label: "護衛の意思 (星電導/キャラチェン自動発動)",
+            category: "stellarConduct",
+            element: "electro",
+            scaleStat: "atk",
+            multiplier: 1.2211,
+            gauge: 1,
+            icdGroup: "none",
+            stellarType: "conduct",
+          },
+        });
+      }
+    }
+  };
 
   // コロンビーナ 動的「重力値 (0〜60)」蓄積＆60到達時の自動「重力干渉」発射システム（本家 columbina/skill.go & asc.go 準拠）
   const columbinaSlotIdx = chars.findIndex((c) => c.id === "columbina");
@@ -2378,6 +2490,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
 
     // 1. 命中前の敵オーラ状態・戦闘フィールド状態（シールド/回復/自傷/敵攻撃）を更新してから元素付着 & 反応判定
     advanceCombatStateTo(sh.time);
+    advanceDanikaTo(sh.time);
     auraEngine.advanceTo(sh.time);
     const preHitHasAura = {
       pyro: auraEngine.hasElementalAura("pyro"),
@@ -3942,28 +4055,151 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         activeBuff.dmgBonus.pyro = (activeBuff.dmgBonus.pyro ?? 0) + yanfeiState.a1Bonus;
       }
     }
-    // ダニカ: 初回通常E発動前にはsE(護衛の意思)が発動不可 → 初回のみ通常E扱いとして以後のsEを解放
-    if (danikaSlotIdx >= 0 && slotIdx === danikaSlotIdx) {
-      if (sh.hit.label === "塵を払う錨") {
-        if (!danikaUnlockedSE) {
-          danikaUnlockedSE = true;
-          danikaUnlockTime = sh.time;
-          if (sh.actionLabel === "sE") {
+    // ダニカ: 塵払いの心得(0〜100)・護衛の意思(待機中100→キャラチェン発動)・掃討の意思(出場中100・5回で錨破壊)・侍女状態ロック
+    if (danikaState) {
+      const anchorActive = sh.time <= danikaState.anchorEndAt + 1e-6;
+      if (slotIdx === danikaState.slotIndex) {
+        if (sh.hit.label === "塵を払う錨") {
+          // 通常E: 雷の錨を起動（侍女状態・心得・掃討回数を初期化）
+          danikaState.anchorEndAt = sh.time + DANIKA_ANCHOR_DURATION;
+          danikaState.dustInsight = 0;
+          danikaState.maidMode = "none";
+          danikaState.sweepCount = 0;
+        } else if (sh.hit.label.startsWith("護衛の意思")) {
+          if (sh.actionLabel === "護衛の意思(自動)") {
+            // キャラチェンジ自動発動で既に心得消費・護衛の侍女移行済み
+          } else if (
+            anchorActive &&
+            danikaState.dustInsight >= 100 &&
+            danikaState.maidMode !== "sweep"
+          ) {
+            danikaState.dustInsight = 0;
+            danikaState.maidMode = "guard";
+            danikaState.anchorEndAt = sh.time + DANIKA_ANCHOR_DURATION;
+            grantDanikaGuardShield(sh.time);
+            effectiveHit = {
+              ...effectiveHit,
+              label: "護衛の意思 (星電導/心得100消費)",
+            };
+          } else {
+            const reason = !anchorActive
+              ? "雷の錨未展開"
+              : danikaState.maidMode === "sweep"
+                ? "掃討の侍女中は発動不可"
+                : `塵払いの心得不足(${danikaState.dustInsight}/100)`;
             warnings.push({
               time: Number(sh.time.toFixed(2)),
               slotIndex: slotIdx,
-              message: "ダニカのsEは初回通常E発動後のみ使用可能なため、初回は通常Eとして処理しました",
+              message: `ダニカの護衛の意思(sE)は不発でした（${reason}）`,
             });
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: 0,
+              gauge: 0,
+              stellarType: undefined,
+              label: `護衛の意思 (不発: ${reason})`,
+            };
+          }
+        } else if (sh.hit.label.startsWith("掃討の意思")) {
+          const isOnField = realActiveSlot === danikaState.slotIndex;
+          if (
+            anchorActive &&
+            isOnField &&
+            danikaState.dustInsight >= 100 &&
+            danikaState.maidMode !== "guard"
+          ) {
+            danikaState.dustInsight = 0;
+            danikaState.maidMode = "sweep";
+            danikaState.sweepCount += 1;
+            if (danikaState.sweepCount >= 5) {
+              // 5回発動で雷の錨は破壊され「掃討の侍女」状態終了
+              danikaState.anchorEndAt = sh.time;
+              danikaState.maidMode = "none";
+              danikaState.sweepCount = 0;
+              effectiveHit = {
+                ...effectiveHit,
+                label: "掃討の意思 (星電導/5回目・雷の錨破壊)",
+              };
+            } else {
+              const skipStages = Math.min(3, danikaState.sweepCount);
+              effectiveHit = {
+                ...effectiveHit,
+                label: `掃討の意思 (星電導/${danikaState.sweepCount}回目・通常${skipStages}段スキップ)`,
+              };
+            }
+          } else {
+            const reason = !anchorActive
+              ? "雷の錨未展開"
+              : !isOnField
+                ? "待機中は発動不可"
+                : danikaState.maidMode === "guard"
+                  ? "護衛の侍女中は発動不可"
+                  : `塵払いの心得不足(${danikaState.dustInsight}/100)`;
+            warnings.push({
+              time: Number(sh.time.toFixed(2)),
+              slotIndex: slotIdx,
+              message: `ダニカの掃討の意思は不発でした（${reason}）`,
+            });
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: 0,
+              gauge: 0,
+              stellarType: undefined,
+              label: `掃討の意思 (不発: ${reason})`,
+            };
+          }
+        } else if (sh.hit.label === "雷の錨 追加攻撃") {
+          if (!anchorActive) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: 0,
+              gauge: 0,
+              label: "雷の錨 追加攻撃 (錨終了)",
+            };
+          }
+        } else if (sh.hit.category === "normal") {
+          if (anchorActive && realActiveSlot === danikaState.slotIndex) {
+            // 掃討の侍女状態中: 発動回数分だけ通常攻撃の段をスキップ（最大1〜3段スキップ）
+            if (danikaState.maidMode === "sweep" && danikaState.sweepCount > 0) {
+              const m = sh.hit.label.match(/N(\d)/);
+              if (m) {
+                const baseStageIdx = Math.max(0, Math.min(3, Number(m[1]) - 1));
+                const skip = Math.min(3, danikaState.sweepCount);
+                const shiftedIdx = Math.min(3, baseStageIdx + skip);
+                if (shiftedIdx !== baseStageIdx) {
+                  effectiveHit = {
+                    ...effectiveHit,
+                    multiplier: DANIKA_NA_MULTS[shiftedIdx],
+                    label: `雷の錨 N${shiftedIdx + 1} (${skip}段スキップ)`,
+                  };
+                }
+              }
+            }
+            // 出場中・雷の錨による通常攻撃命中: 護衛の侍女状態以外で塵払いの心得+25
+            if (danikaState.maidMode !== "guard") {
+              danikaState.dustInsight = Math.min(100, danikaState.dustInsight + 25);
+            }
+          } else if (!anchorActive) {
+            // 雷の錨未展開時は物理通常攻撃扱い
+            effectiveHit = {
+              ...effectiveHit,
+              element: "physical",
+              gauge: 0,
+            };
           }
         }
-      } else if (sh.hit.label.startsWith("護衛の意思") && sh.time <= danikaUnlockTime + 0.5) {
-        // 初回Eと同時に実行されたsEの護衛の意思は無効化
-        effectiveHit = {
-          ...effectiveHit,
-          multiplier: 0,
-          gauge: 0,
-          label: "護衛の意思 (初回E未解放のため不発)",
-        };
+      } else if (
+        anchorActive &&
+        realActiveSlot !== danikaState.slotIndex &&
+        slotIdx === realActiveSlot &&
+        danikaState.maidMode !== "sweep" &&
+        effectiveHit.multiplier > 0 &&
+        (effectiveHit.element === "electro" || effectiveHit.element === "cryo") &&
+        sh.time >= danikaState.lastOffFieldGainAt + 0.1 - 1e-6
+      ) {
+        // ダニカ待機中: フィールド上の味方の雷/氷攻撃命中で塵払いの心得+50 (0.1s ICD)
+        danikaState.dustInsight = Math.min(100, danikaState.dustInsight + 50);
+        danikaState.lastOffFieldGainAt = sh.time;
       }
     }
     // サンドローネ: 星電導・星拡散の両方対応 (getRadiance準拠: 星電導なし＆星拡散あり時は星拡散モード・倍率1.5倍へ自動切替)
