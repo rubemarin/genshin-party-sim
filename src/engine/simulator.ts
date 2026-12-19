@@ -5,6 +5,7 @@ import { computePartyEnergy, type EnergyTimelineEvent } from "./energy";
 import {
   createEmptyStatBlock,
   mergeStatBlock,
+  optimizeMainsAndSubstats,
   optimizeSubstats,
 } from "./stats";
 import { WAIT_COMBO_ID } from "../types/sim";
@@ -1446,7 +1447,24 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         ? evalHits.map((sh) => buildHitBuffForOpt(sh.time, slotIdx, sh.activeSlot, partyStatsRef))
         : evalHits.map(() => createEmptyStatBlock());
 
-      return optimizeSubstats({
+      const isStatScaleSupport =
+        char.id === "vodyanitsa" ||
+        char.id === "nilou" ||
+        char.id === "xianyun" ||
+        char.id === "shenhe" ||
+        char.id === "prune" ||
+        char.id === "valeriy" ||
+        char.id === "danika" ||
+        char.id === "citlali" ||
+        char.id === "sucrose" ||
+        char.id === "kazuha" ||
+        char.id === "lauma" ||
+        char.id === "illuga";
+      const optFn =
+        settings.autoOptimizeMains !== false && (partyStatsRef !== null || isStatScaleSupport)
+          ? optimizeMainsAndSubstats
+          : optimizeSubstats;
+      return optFn({
         char,
         weapon: weapons[slotIdx],
         artifact: artifacts[slotIdx],
@@ -1516,6 +1534,12 @@ export function runSimulation(input: SimulationInput): SimulationResult {
               stellarSwirlStacks: hasStellarSwirl ? 4 : 0,
             });
             total += out.expectedDmg;
+          }
+          if (char.id === "odette") {
+            // オデットA4(攻撃力3000で星反応独立乗算1.3x)を最適化評価へ正確に反映
+            const a4Ratio =
+              (1 + Math.min(0.3, (Math.max(0, stats.atk - 1000) / 100) * 0.015)) / 1.3;
+            total *= a4Ratio;
           }
           return total;
         },
@@ -4739,6 +4763,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     ),
     requiredEr: energySummaries[idx]?.requiredEr ?? 100,
     stats: optimizedStats[idx],
+    resolvedMains: optimizedStats[idx].resolvedMains ?? slots[idx].mains,
     damageByCategory: charByCategory[idx],
   }));
 

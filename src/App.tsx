@@ -52,6 +52,7 @@ const DEFAULT_SETTINGS: SimSettings = {
   enemyParticlesEnabled: true,
   bossMode: true,
   compareSecondHalfOnly: false,
+  autoOptimizeMains: true,
 };
 
 export default function App() {
@@ -317,7 +318,15 @@ export default function App() {
               )}
             </div>
 
-            <PartySetup slots={slots} onChangeSlot={handleChangeSlot} />
+            <PartySetup
+              slots={slots}
+              onChangeSlot={handleChangeSlot}
+              autoOptimizeMains={settings.autoOptimizeMains !== false}
+              resolvedMainsList={result.charSummaries.map((c) => c.resolvedMains)}
+              onToggleAutoOptimizeMains={(next) =>
+                setSettings((prev) => ({ ...prev, autoOptimizeMains: next }))
+              }
+            />
 
             <RotationBuilder
               slots={slots}

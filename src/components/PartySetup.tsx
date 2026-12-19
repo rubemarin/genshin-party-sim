@@ -105,6 +105,13 @@ function getCharFeatureBadges(c: CharacterDef): CharFeatureBadge[] {
 interface Props {
   slots: PartySlotConfig[];
   onChangeSlot: (index: number, next: PartySlotConfig) => void;
+  autoOptimizeMains?: boolean;
+  resolvedMainsList?: Array<{
+    sands: MainStatType;
+    goblet: MainStatType;
+    circlet: MainStatType;
+  }>;
+  onToggleAutoOptimizeMains?: (next: boolean) => void;
 }
 
 type ModalTarget =
@@ -123,7 +130,13 @@ const CHAR_FILTER_ELEMENTS: ElementType[] = [
   "geo",
 ];
 
-export function PartySetup({ slots, onChangeSlot }: Props) {
+export function PartySetup({
+  slots,
+  onChangeSlot,
+  autoOptimizeMains = true,
+  resolvedMainsList,
+  onToggleAutoOptimizeMains,
+}: Props) {
   const [modal, setModal] = useState<ModalTarget>(null);
   const [query, setQuery] = useState("");
   const [elemFilter, setElemFilter] = useState<ElementType | "all">("all");
@@ -335,37 +348,69 @@ export function PartySetup({ slots, onChangeSlot }: Props) {
               </div>
 
               {/* メインステータス (時計 / 杯 / 冠) */}
-              <div className="grid grid-cols-3 gap-1.5 text-xs">
-                {(
-                  [
-                    ["sands", "時計", SANDS_OPTIONS],
-                    ["goblet", "杯", GOBLET_OPTIONS],
-                    ["circlet", "冠", CIRCLET_OPTIONS],
-                  ] as const
-                ).map(([piece, label, options]) => (
-                  <label key={piece} className="flex flex-col gap-0.5">
-                    <span className="text-[10px] text-slate-400">{label}</span>
-                    <select
-                      value={slot.mains[piece]}
-                      onChange={(e) =>
-                        onChangeSlot(idx, {
-                          ...slot,
-                          mains: {
-                            ...slot.mains,
-                            [piece]: e.target.value as MainStatType,
-                          },
-                        })
-                      }
-                      className="rounded-md border border-slate-700 bg-slate-950 px-1.5 py-1 text-[11px] text-slate-100 focus:border-sky-500 focus:outline-none"
+              <div className="space-y-1">
+                <div className="flex items-center justify-between text-[10px]">
+                  <span className="text-slate-400">メインOP</span>
+                  {onToggleAutoOptimizeMains && (
+                    <button
+                      type="button"
+                      onClick={() => onToggleAutoOptimizeMains(!autoOptimizeMains)}
+                      className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition ${
+                        autoOptimizeMains
+                          ? "border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25"
+                          : "border border-slate-700 bg-slate-800/80 text-slate-400 hover:text-slate-200"
+                      }`}
+                      title="クリックでメインOP自動最適化のON/OFFを切り替え"
                     >
-                      {options.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {MAIN_STAT_LABELS[opt]}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                ))}
+                      {autoOptimizeMains ? "自動最適化 ON" : "手動設定"}
+                    </button>
+                  )}
+                </div>
+                <div className="grid grid-cols-3 gap-1.5 text-xs">
+                  {(
+                    [
+                      ["sands", "時計", SANDS_OPTIONS],
+                      ["goblet", "杯", GOBLET_OPTIONS],
+                      ["circlet", "冠", CIRCLET_OPTIONS],
+                    ] as const
+                  ).map(([piece, label, options]) => {
+                    const effectiveMains =
+                      autoOptimizeMains && resolvedMainsList?.[idx]
+                        ? resolvedMainsList[idx]
+                        : slot.mains;
+                    return (
+                      <label key={piece} className="flex flex-col gap-0.5">
+                        <span className="text-[10px] text-slate-400">{label}</span>
+                        <select
+                          value={effectiveMains[piece]}
+                          onChange={(e) => {
+                            if (autoOptimizeMains && onToggleAutoOptimizeMains) {
+                              onToggleAutoOptimizeMains(false);
+                            }
+                            onChangeSlot(idx, {
+                              ...slot,
+                              mains: {
+                                ...effectiveMains,
+                                [piece]: e.target.value as MainStatType,
+                              },
+                            });
+                          }}
+                          className={`rounded-md border px-1.5 py-1 text-[11px] text-slate-100 focus:border-sky-500 focus:outline-none ${
+                            autoOptimizeMains
+                              ? "border-emerald-500/40 bg-slate-950/90"
+                              : "border-slate-700 bg-slate-950"
+                          }`}
+                        >
+                          {options.map((opt) => (
+                            <option key={opt} value={opt}>
+                              {MAIN_STAT_LABELS[opt]}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           );

@@ -704,6 +704,8 @@ export interface SimSettings {
   enemyParticlesEnabled: boolean;
   bossMode: boolean; // 凍結無効
   compareSecondHalfOnly: boolean;
+  /** メインステータス（時計・杯・冠）を必要ERと実戦バフ込みで自動最適化するか（デフォルトtrue） */
+  autoOptimizeMains?: boolean;
   /** 2D位置座標（メートル） */
   playerPos?: Vec2;
   enemyPos?: Vec2;
@@ -748,6 +750,11 @@ export interface ComputedCharStats {
   categoryCr: Partial<Record<AttackCategory, number>>;
   categoryCd: Partial<Record<AttackCategory, number>>;
   subRolls: Record<SubStatKey, number>;
+  resolvedMains?: {
+    sands: MainStatType;
+    goblet: MainStatType;
+    circlet: MainStatType;
+  };
   dmgBonus: Partial<Record<ElementType | "all" | AttackCategory, number>>;
   flatDmg: Partial<Record<ElementType | "all" | AttackCategory | ReactionType, number>>;
   independentMult: Partial<Record<ElementType | "all" | AttackCategory, number>>;
@@ -835,6 +842,11 @@ export interface CharResultSummary {
   perRotationDps: number[];
   requiredEr: number;
   stats: ComputedCharStats;
+  resolvedMains: {
+    sands: MainStatType;
+    goblet: MainStatType;
+    circlet: MainStatType;
+  };
   damageByCategory: Partial<Record<AttackCategory, number>>;
 }
 

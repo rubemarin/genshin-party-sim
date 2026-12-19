@@ -157,6 +157,28 @@ export function SettingsModal({ open, settings, onChange, onClose }: Props) {
 
           <label className="flex cursor-pointer items-start justify-between gap-3 rounded-lg border border-slate-800 bg-slate-950/60 p-3">
             <div>
+              <div className="font-semibold text-slate-200">
+                メインOP自動最適化
+              </div>
+              <div className="text-[11px] text-slate-400">
+                時計・杯・冠のメインステータスを必要ERと実戦バフ込みで自動最適化します。OFFにすると手動指定できます。
+              </div>
+            </div>
+            <input
+              type="checkbox"
+              checked={settings.autoOptimizeMains !== false}
+              onChange={(e) =>
+                onChange({
+                  ...settings,
+                  autoOptimizeMains: e.target.checked,
+                })
+              }
+              className="mt-1 h-4 w-4 accent-emerald-500"
+            />
+          </label>
+
+          <label className="flex cursor-pointer items-start justify-between gap-3 rounded-lg border border-slate-800 bg-slate-950/60 p-3">
+            <div>
               <div className="font-semibold text-slate-200">ボス想定</div>
               <div className="text-[11px] text-slate-400">
                 凍結反応は発生しますが、敵に凍結オーラは残りません。

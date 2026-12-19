@@ -380,6 +380,7 @@ export function buildCharStats(params: {
     categoryCr: { ...(block.categoryCr ?? {}) },
     categoryCd: { ...(block.categoryCd ?? {}) },
     subRolls: { ...subRolls },
+    resolvedMains: { ...slot.mains },
     dmgBonus: { ...block.dmgBonus },
     flatDmg: { ...(block.flatDmg ?? {}) },
     independentMult: { ...(block.independentMult ?? {}) },
@@ -477,6 +478,7 @@ export function buildCharStats(params: {
     categoryCr: { ...(block.categoryCr ?? {}) },
     categoryCd: { ...(block.categoryCd ?? {}) },
     subRolls: { ...subRolls },
+    resolvedMains: { ...slot.mains },
     dmgBonus: { ...block.dmgBonus },
     flatDmg: { ...(block.flatDmg ?? {}) },
     independentMult: { ...(block.independentMult ?? {}) },
@@ -642,4 +644,221 @@ export function optimizeSubstats(params: {
     subRolls: rolls,
     hasStellar,
   });
+}
+
+const ELEMENT_TO_GOBLET: Record<ElementType, MainStatType> = {
+  pyro: "pyroDmg",
+  hydro: "hydroDmg",
+  electro: "electroDmg",
+  cryo: "cryoDmg",
+  dendro: "dendroDmg",
+  anemo: "anemoDmg",
+  geo: "geoDmg",
+  physical: "physDmg",
+};
+
+/**
+ * 時計・杯・冠のメインステータスとサブステータスを必要ER・実戦バフ込みで同時最適化する
+ */
+export function optimizeMainsAndSubstats(params: {
+  char: CharacterDef;
+  weapon: WeaponDef;
+  artifact: ArtifactSetDef;
+  slot: PartySlotConfig;
+  partySlots: PartySlotConfig[];
+  partyElements: ElementType[];
+  standard: CalcStandard;
+  freeRolls?: number;
+  requiredEr: number;
+  hasStellar: boolean;
+  evaluateScore: (stats: ComputedCharStats) => number;
+}): ComputedCharStats {
+  const { char, slot, requiredEr, evaluateScore } = params;
+  const prio = char.subStatPriority ?? [];
+  const hasHp = prio.includes("hpPct") || char.defaultMains.sands === "hpPct" || char.defaultMains.goblet === "hpPct" || slot.mains.sands === "hpPct";
+  const hasDef = prio.includes("defPct") || char.defaultMains.sands === "defPct" || char.defaultMains.goblet === "defPct" || slot.mains.sands === "defPct";
+  const hasAtk = prio.includes("atkPct") || char.defaultMains.sands === "atkPct" || char.defaultMains.goblet === "atkPct" || (!hasHp && !hasDef);
+  const hasEm = prio.includes("em") || char.defaultMains.sands === "em" || char.defaultMains.goblet === "em" || char.defaultMains.circlet === "em";
+
+  // 時計候補
+  const sandsSet = new Set<MainStatType>([slot.mains.sands, char.defaultMains.sands]);
+  if (hasAtk) sandsSet.add("atkPct");
+  if (hasHp) sandsSet.add("hpPct");
+  if (hasDef) sandsSet.add("defPct");
+  if (hasEm) sandsSet.add("em");
+  if (requiredEr > 110) sandsSet.add("er");
+
+  // 杯候補
+  const gobletSet = new Set<MainStatType>([
+    slot.mains.goblet,
+    char.defaultMains.goblet,
+    ELEMENT_TO_GOBLET[char.element],
+  ]);
+  if (char.id === "eula") gobletSet.add("physDmg");
+  if (hasAtk) gobletSet.add("atkPct");
+  if (hasHp) gobletSet.add("hpPct");
+  if (hasDef) gobletSet.add("defPct");
+  if (hasEm) gobletSet.add("em");
+
+  // 冠候補
+  const circletSet = new Set<MainStatType>([
+    slot.mains.circlet,
+    char.defaultMains.circlet,
+    "cr",
+    "cd",
+  ]);
+  if (hasAtk) circletSet.add("atkPct");
+  if (hasHp) circletSet.add("hpPct");
+  if (hasDef) circletSet.add("defPct");
+  if (hasEm) circletSet.add("em");
+
+  // ステージ1: 粗スクリーニング（各候補を1回の軽量評価でスコアリングし、上位候補のみフル最適化へ送る）
+  const rule = CALC_STANDARDS[params.standard];
+  const fixed = rule.fixedPerSub;
+  const totalFree = Math.max(0, Math.round(params.freeRolls ?? rule.freeRolls));
+  const prioStats: SubStatKey[] =
+    prio.length > 0 ? [...prio] : ["cr", "cd", "atkPct", "em"];
+
+  interface CandidateScored {
+    mains: { sands: MainStatType; goblet: MainStatType; circlet: MainStatType };
+    erMet: boolean;
+    er: number;
+    roughScore: number;
+    isCurrent: boolean;
+  }
+  const scored: CandidateScored[] = [];
+
+  for (const sands of sandsSet) {
+    for (const goblet of gobletSet) {
+      for (const circlet of circletSet) {
+        const candMains = { sands, goblet, circlet };
+        const candSlot: PartySlotConfig = { ...slot, mains: candMains };
+        const rolls: Record<SubStatKey, number> = {
+          atkPct: fixed,
+          hpPct: fixed,
+          defPct: fixed,
+          atkFlat: fixed,
+          hpFlat: fixed,
+          defFlat: fixed,
+          em: fixed,
+          er: fixed,
+          cr: fixed,
+          cd: fixed,
+        };
+        let rem = totalFree;
+        const baseCheck = buildCharStats({
+          char,
+          weapon: params.weapon,
+          artifact: params.artifact,
+          slot: candSlot,
+          partySlots: params.partySlots,
+          partyElements: params.partyElements,
+          subRolls: rolls,
+          hasStellar: params.hasStellar,
+        });
+        if (requiredEr > baseCheck.er && rem > 0) {
+          const needed = Math.ceil((requiredEr - baseCheck.er) / SUB_ROLL_VALUE.er);
+          const maxEr = getMaxFreeRollsForStat("er", candMains, params.standard, params.standard === "lbs");
+          const alloc = Math.min(rem, needed, maxEr);
+          rolls.er += alloc;
+          rem -= alloc;
+        }
+        // 残余ロールを優先ステ上位へ一括概算配分（会心系は1:2比率に近づくよう配分）
+        const nonErPrio = prioStats.filter((s) => s !== "er");
+        if (rem > 0 && nonErPrio.includes("cr") && nonErPrio.includes("cd")) {
+          const maxCr = getMaxFreeRollsForStat("cr", candMains, params.standard, false);
+          const maxCd = getMaxFreeRollsForStat("cd", candMains, params.standard, false);
+          const curCr = baseCheck.cr;
+          const curCd = baseCheck.cd;
+          // 理想CR = min(92, (curCr*2 + curCd + rem*6.62)/4) に近づける
+          const targetCr = Math.min(92, (curCr * 2 + curCd + rem * SUB_ROLL_VALUE.cd) / 4);
+          const wantCrRolls = Math.max(0, Math.round((targetCr - curCr) / SUB_ROLL_VALUE.cr));
+          const addCr = Math.min(rem, maxCr, wantCrRolls);
+          rolls.cr += addCr;
+          rem -= addCr;
+          const addCd = Math.min(rem, maxCd);
+          rolls.cd += addCd;
+          rem -= addCd;
+        }
+        for (const s of nonErPrio) {
+          if (rem <= 0) break;
+          const already = rolls[s] - fixed;
+          const maxF = getMaxFreeRollsForStat(s, candMains, params.standard, false);
+          const add = Math.min(rem, Math.max(0, maxF - already));
+          rolls[s] += add;
+          rem -= add;
+        }
+        const roughStats = buildCharStats({
+          char,
+          weapon: params.weapon,
+          artifact: params.artifact,
+          slot: candSlot,
+          partySlots: params.partySlots,
+          partyElements: params.partyElements,
+          subRolls: rolls,
+          hasStellar: params.hasStellar,
+        });
+        const isCurrent =
+          sands === slot.mains.sands &&
+          goblet === slot.mains.goblet &&
+          circlet === slot.mains.circlet;
+        scored.push({
+          mains: candMains,
+          erMet: roughStats.er >= requiredEr - 0.5,
+          er: roughStats.er,
+          roughScore: evaluateScore(roughStats),
+          isCurrent,
+        });
+      }
+    }
+  }
+
+  // 粗評価でソートして上位6件＋現在の設定のみフル最適化を実行
+  scored.sort((a, b) => {
+    if (a.erMet !== b.erMet) return a.erMet ? -1 : 1;
+    if (!a.erMet && Math.abs(a.er - b.er) > 0.5) return b.er - a.er;
+    return b.roughScore - a.roughScore;
+  });
+  const finalists: CandidateScored[] = scored.slice(0, 4);
+  const currentEntry = scored.find((c) => c.isCurrent);
+  if (currentEntry && !finalists.includes(currentEntry)) {
+    finalists.push(currentEntry);
+  }
+
+  // ステージ2: 上位候補に対してのみフルのサブステ貪欲最適化を実行
+  let bestStats: ComputedCharStats | null = null;
+  let bestErMet = false;
+  let bestEr = -1;
+  let bestScore = -Infinity;
+
+  for (const cand of finalists) {
+    const candSlot: PartySlotConfig = { ...slot, mains: cand.mains };
+    const stats = optimizeSubstats({ ...params, slot: candSlot });
+    const erMet = stats.er >= requiredEr - 0.5;
+    const score = evaluateScore(stats) * (cand.isCurrent ? 1 + 1e-6 : 1);
+
+    let better = false;
+    if (!bestStats) {
+      better = true;
+    } else if (erMet && !bestErMet) {
+      better = true;
+    } else if (erMet === bestErMet) {
+      if (!erMet) {
+        if (stats.er > bestEr + 0.5 || (Math.abs(stats.er - bestEr) <= 0.5 && score > bestScore)) {
+          better = true;
+        }
+      } else if (score > bestScore) {
+        better = true;
+      }
+    }
+
+    if (better) {
+      bestStats = { ...stats, resolvedMains: cand.mains };
+      bestErMet = erMet;
+      bestEr = stats.er;
+      bestScore = score;
+    }
+  }
+
+  return bestStats ?? optimizeSubstats(params);
 }

@@ -181,8 +181,9 @@ async function exportSummaryPng(
     ctx.fill();
     ctx.fillStyle = "#cbd5e1";
     ctx.font = "13px sans-serif";
+    const effMains = sum.resolvedMains ?? slot.mains;
     ctx.fillText(
-      `時計: ${MAIN_STAT_LABELS[slot.mains.sands]}  |  杯: ${MAIN_STAT_LABELS[slot.mains.goblet]}  |  冠: ${MAIN_STAT_LABELS[slot.mains.circlet]}`,
+      `時計: ${MAIN_STAT_LABELS[effMains.sands]}  |  杯: ${MAIN_STAT_LABELS[effMains.goblet]}  |  冠: ${MAIN_STAT_LABELS[effMains.circlet]}`,
       x + 28,
       y + 132,
     );
@@ -547,13 +548,13 @@ export function DamageDashboard({ slots, settings, result, teamName }: Props) {
                     </div>
                     <div className="mt-1 flex flex-wrap gap-1 text-[10px]">
                       <span className="rounded bg-slate-800 px-1.5 py-0.5 text-slate-300">
-                        時計 {MAIN_STAT_LABELS[slot.mains.sands]}
+                        時計 {MAIN_STAT_LABELS[(sum.resolvedMains ?? slot.mains).sands]}
                       </span>
                       <span className="rounded bg-slate-800 px-1.5 py-0.5 text-slate-300">
-                        杯 {MAIN_STAT_LABELS[slot.mains.goblet]}
+                        杯 {MAIN_STAT_LABELS[(sum.resolvedMains ?? slot.mains).goblet]}
                       </span>
                       <span className="rounded bg-slate-800 px-1.5 py-0.5 text-slate-300">
-                        冠 {MAIN_STAT_LABELS[slot.mains.circlet]}
+                        冠 {MAIN_STAT_LABELS[(sum.resolvedMains ?? slot.mains).circlet]}
                       </span>
                     </div>
                   </div>
