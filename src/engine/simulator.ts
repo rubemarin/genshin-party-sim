@@ -1477,7 +1477,10 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         hasStellar: hasStellarConduct || hasStellarSwirl,
         evaluateScore: (stats) => {
           // ステータス参照型サポートは主要参照ステを優先
-          if (char.id === "vodyanitsa" || char.id === "nilou") {
+          if (char.id === "vodyanitsa") {
+            return Math.min(65000, stats.hp) * 12 + stats.hp * 0.5;
+          }
+          if (char.id === "nilou") {
             return Math.min(74444, stats.hp) * 12 + stats.hp * 0.5;
           }
           if (char.id === "xianyun" || char.id === "shenhe" || char.id === "prune" || char.id === "valeriy") {
@@ -2213,6 +2216,32 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           purgationStacks: 0,
           lv3CountInMode: 0,
           c1BonusQueuedInMode: false,
+        }
+      : null;
+
+  // ヴォジャニーツァ 動的「悠久の歌(16s/C2:25s)」「A4メロディ25層(出場)/コーラス10層(待機)」「C1〜C6」
+  const vodyanitsaSlotIdx = chars.findIndex((c) => c.id === "vodyanitsa");
+  interface VodyanitsaState {
+    slotIndex: number;
+    cons: number;
+    songEndAt: number; // 悠久の歌 (16s / C2: 25s)
+    a4EndAt: number; // メロディ/コーラス (30s)
+    melodyStacks: number; // 出場キャラ用 (最大25)
+    chorusStacks: number; // 待機キャラ用 (最大10)
+    duetEndAt: number; // C2 黒と白のデュエット (+5s, 角笛命中で更新)
+    c4HpStacks: number; // C4 HP+20% × 最大3層 (+60%)
+  }
+  const vodyanitsaState: VodyanitsaState | null =
+    vodyanitsaSlotIdx >= 0
+      ? {
+          slotIndex: vodyanitsaSlotIdx,
+          cons: slots[vodyanitsaSlotIdx].constellation,
+          songEndAt: -99,
+          a4EndAt: -99,
+          melodyStacks: 0,
+          chorusStacks: 0,
+          duetEndAt: -99,
+          c4HpStacks: 0,
         }
       : null;
 
@@ -4839,6 +4868,97 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         effectiveHit = {
           ...effectiveHit,
           multiplier: effectiveHit.multiplier * 1.18,
+        };
+      }
+    }
+    // ヴォジャニーツァ: 悠久の歌(16s/C2:25s)・A4メロディ25層/コーラス10層・Q悠久の歌ボーナス・C2デュエット・C3/C4/C5/C6
+    if (vodyanitsaState) {
+      const vCons = vodyanitsaState.cons;
+      if (slotIdx === vodyanitsaState.slotIndex) {
+        if (effectiveHit.label === "スキル初撃") {
+          vodyanitsaState.songEndAt = sh.time + (vCons >= 2 ? 25.0 : 16.0);
+          vodyanitsaState.a4EndAt = sh.time + 30.0;
+          vodyanitsaState.melodyStacks = 25;
+          vodyanitsaState.chorusStacks = 10;
+          if (vCons >= 4) {
+            vodyanitsaState.c4HpStacks = 3; // 悠久の歌1.5s毎回復により速やかに3層(+60%HP)到達
+          }
+        } else if (effectiveHit.label === "春を呼ぶ角笛") {
+          if (vCons >= 2) {
+            vodyanitsaState.duetEndAt = sh.time + 5.0;
+          }
+        } else if (effectiveHit.label === "共に沈みゆくコーダ") {
+          if (sh.time <= vodyanitsaState.songEndAt + 1e-6) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier + 0.864,
+              label: "共に沈みゆくコーダ (悠久の歌+86.4%HP)",
+            };
+          }
+        }
+        if (vCons >= 4 && vodyanitsaState.c4HpStacks > 0 && sh.time <= vodyanitsaState.songEndAt + 1e-6) {
+          activeBuff.hpPct += vodyanitsaState.c4HpStacks * 20;
+        }
+        // C3(スキルLv+3: ×1.18) / C5(爆発Lv+3: ×1.18)
+        if (vCons >= 3 && (effectiveHit.label === "スキル初撃" || effectiveHit.label === "春を呼ぶ角笛")) {
+          effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+        }
+        if (vCons >= 5 && effectiveHit.label.startsWith("共に沈みゆくコーダ")) {
+          effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+        }
+      }
+
+      const songActive = sh.time <= vodyanitsaState.songEndAt + 1e-6;
+      const a4Active = sh.time <= vodyanitsaState.a4EndAt + 1e-6;
+      const vBaseStats = optimizedStats[vodyanitsaState.slotIndex];
+      const vEffHp =
+        vBaseStats.hp +
+        (vCons >= 4 && songActive ? vBaseStats.baseHp * 0.2 * vodyanitsaState.c4HpStacks : 0);
+
+      // A4 メロディ(出場25層) / コーラス(待機10層): 星拡散編成時は星拡散ダメのみ消費(+260/1000HP 最大6500)、非星拡散時は水/氷ダメで消費(+140/1000HP 最大3500)
+      if (a4Active && effectiveHit.multiplier > 0) {
+        const isOnFieldActor = slotIdx === realActiveSlot;
+        const canConsume = isOnFieldActor
+          ? vodyanitsaState.melodyStacks > 0
+          : vodyanitsaState.chorusStacks > 0;
+        if (canConsume) {
+          if (hasStellarSwirl) {
+            if (effectiveHit.stellarType === "swirl") {
+              if (isOnFieldActor) vodyanitsaState.melodyStacks -= 1;
+              else vodyanitsaState.chorusStacks -= 1;
+              const flatSSw = Math.max(0, Math.min(6500, ((vEffHp - 40000) * 260) / 1000));
+              activeBuff.flatDmg ??= {};
+              activeBuff.flatDmg.stellarSwirl = (activeBuff.flatDmg.stellarSwirl ?? 0) + flatSSw;
+            }
+          } else if (effectiveHit.element === "hydro" || effectiveHit.element === "cryo") {
+            if (isOnFieldActor) vodyanitsaState.melodyStacks -= 1;
+            else vodyanitsaState.chorusStacks -= 1;
+            const flat = Math.max(0, Math.min(3500, ((vEffHp - 40000) * 140) / 1000));
+            activeBuff.flatDmg ??= {};
+            activeBuff.flatDmg[effectiveHit.element] =
+              (activeBuff.flatDmg[effectiveHit.element] ?? 0) + flat;
+          }
+        }
+      }
+
+      // C2「黒と白のデュエット」(C2は出場キャラのみ / C6は全員): 星拡散時 星拡散CD+60% / 非星拡散時 水・氷CD+50%
+      if (
+        vCons >= 2 &&
+        (sh.time <= vodyanitsaState.duetEndAt + 1e-6 || songActive) &&
+        (vCons >= 6 || slotIdx === realActiveSlot)
+      ) {
+        if (hasStellarSwirl) {
+          activeBuff.stellarCdBonus += 60;
+        } else if (effectiveHit.element === "hydro" || effectiveHit.element === "cryo") {
+          activeBuff.cd += 50;
+        }
+      }
+
+      // C6: 悠久の歌継続中、チーム全員の星拡散反応ダメージ25%向上（独立乗算）
+      if (vCons >= 6 && songActive && effectiveHit.stellarType === "swirl") {
+        effectiveHit = {
+          ...effectiveHit,
+          specialMult: (effectiveHit.specialMult ?? 1) * 1.25,
         };
       }
     }

@@ -26,7 +26,7 @@ export const vodyanitsa: CharacterDef = {
     {
         id: "e",
         shortLabel: "E",
-        name: "レチタティーヴォ (水氷耐性-30% + A4実数ダメ加算最大+3500)",
+        name: "流れる朝のレチタティーヴォ (悠久の歌16s/C2:25s + 水氷耐性-30% + 星拡散時風耐性-35% + A4メロディ25/コーラス10)",
         kind: "skill",
         duration: 0.93,
         cooldown: 16,
@@ -34,17 +34,24 @@ export const vodyanitsa: CharacterDef = {
         particles: [{ offset: 0.5, element: "hydro", count: 1 }],
         buffs: [
           {
-            id: "vodyanitsa-shred-a4",
-            label: "ヴォジャニーツァ E耐性-30% & A4先唱/コーラス実数加算",
+            id: "vodyanitsa-shred",
+            label: "ヴォジャニーツァ E: 水・氷耐性-30% (星拡散時 風耐性-35%)",
             target: "party",
             startOffset: 0.2,
             duration: 20,
-            dynamic: ({ sourceStats }) => {
-              const flat = Math.max(0, Math.min(3500, ((sourceStats.hp - 40000) * 140) / 1000));
-              const flatSSw = Math.max(0, Math.min(6500, ((sourceStats.hp - 40000) * 260) / 1000));
+            dynamic: ({ sourceSlot, sourceStats, stellarSwirlStacks }) => {
+              const effHp = sourceStats.hp * (sourceSlot.constellation >= 4 ? 1.4 : 1.0);
+              const c1Atk = sourceSlot.constellation >= 1 ? effHp * 0.008 : 0;
               return {
-                resShred: { hydro: 30, cryo: 30, anemo: 35 },
-                flatDmg: { cryo: flat, hydro: flat, stellarSwirl: flatSSw },
+                resShred: {
+                  hydro: 30,
+                  cryo: 30,
+                  ...(stellarSwirlStacks > 0 ? { anemo: 35 } : {}),
+                },
+                atkFlat: c1Atk,
+                ...(sourceSlot.constellation >= 6
+                  ? { dmgBonus: { hydro: 60, cryo: 60 } }
+                  : {}),
               };
             },
           },
@@ -55,13 +62,13 @@ export const vodyanitsa: CharacterDef = {
         offFields: [
           {
             id: "vodyanitsa-horn",
-            label: "春呼びの角笛",
+            label: "春を呼ぶ角笛",
             startOffset: 3.7,
             interval: 3.0,
             count: 5,
             particlePerTick: { element: "hydro", count: 1 },
             hit: {
-              label: "春呼びの角笛",
+              label: "春を呼ぶ角笛",
               category: "skill",
               element: "hydro",
               scaleStat: "hp",
@@ -75,14 +82,40 @@ export const vodyanitsa: CharacterDef = {
     {
         id: "q",
         shortLabel: "Q",
-        name: "コーダ・汝と共に沈む (168.6% HP)",
+        name: "共に沈みゆくコーダ (82.2% HP / 悠久の歌中 +86.4% = 168.6% HP)",
         kind: "burst",
         duration: 1.65,
         cooldown: 15,
         cdGroup: "burst",
         usesBurstEnergy: true,
         hits: [
-          { offset: 1.5, label: "元素爆発", category: "burst", element: "hydro", scaleStat: "hp", multiplier: 1.6862, gauge: 1, icdGroup: "none" },
+          { offset: 1.5, label: "共に沈みゆくコーダ", category: "burst", element: "hydro", scaleStat: "hp", multiplier: 0.8222, gauge: 1, icdGroup: "none" },
+        ],
+      },
+    {
+        id: "n",
+        shortLabel: "N(x)",
+        name: "水色のアリア N(x) (1〜4段)",
+        kind: "normal",
+        duration: 0.35,
+        hits: [
+          { offset: 0.2, label: "通常1段", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 0.7809, gauge: 1, icdGroup: "vodyanitsa-na" },
+        ],
+        normalSequence: [
+          { stepDuration: 0.35, hits: [{ offset: 0.2, label: "通常1段", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 0.7809, gauge: 1, icdGroup: "vodyanitsa-na" }] },
+          { stepDuration: 0.38, hits: [{ offset: 0.2, label: "通常2段", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 0.7242, gauge: 1, icdGroup: "vodyanitsa-na" }] },
+          { stepDuration: 0.42, hits: [{ offset: 0.22, label: "通常3段", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 0.8874, gauge: 1, icdGroup: "vodyanitsa-na" }] },
+          { stepDuration: 0.5, hits: [{ offset: 0.28, label: "通常4段", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 1.1801, gauge: 1, icdGroup: "vodyanitsa-na" }] },
+        ],
+      },
+    {
+        id: "ca",
+        shortLabel: "C",
+        name: "重撃 (222.8% ATK)",
+        kind: "charged",
+        duration: 0.65,
+        hits: [
+          { offset: 0.35, label: "重撃", category: "charged", element: "hydro", scaleStat: "atk", multiplier: 2.2277, gauge: 1, icdGroup: "none" },
         ],
       },
   ],
