@@ -1305,6 +1305,32 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       }
     }
+    // シロネン C2: サンプル音源起動時、雷元素味方の元素エネルギー+25回復
+    const xiloEIdx = chars.findIndex((c) => c.id === "xilonen");
+    if (xiloEIdx >= 0 && slots[xiloEIdx].constellation >= 2) {
+      const phecCnt = partyElements.filter(
+        (e) => e === "pyro" || e === "hydro" || e === "cryo" || e === "electro",
+      ).length;
+      if (phecCnt >= 2 && partyElements.includes("electro")) {
+        for (const sh of validHits) {
+          if (sh.slotIndex === xiloEIdx && sh.hit.label === "ヨワル・スクラッチ 突進") {
+            for (let eSlot = 0; eSlot < chars.length; eSlot++) {
+              if (chars[eSlot].element === "electro") {
+                validEnergyEvents.push({
+                  time: sh.time + 0.8,
+                  kind: "flat",
+                  slotIndex: eSlot,
+                  activeSlot: getActiveSlotAt(sh.time + 0.8),
+                  flatAmount: 25,
+                  target: "self",
+                  label: "シロネン C2",
+                });
+              }
+            }
+          }
+        }
+      }
+    }
   }
 
   // =========================================================================
@@ -1597,6 +1623,38 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       );
       activeBuff.dmgBonus.charged =
         (activeBuff.dmgBonus.charged ?? 0) + ([0, 15, 35, 65][layers] ?? 0);
+    }
+    const optXiloIdx = chars.findIndex((c) => c.id === "xilonen");
+    if (optXiloIdx >= 0) {
+      const xCons = slots[optXiloIdx].constellation;
+      const phecCnt = partyElements.filter(
+        (e) => e === "pyro" || e === "hydro" || e === "cryo" || e === "electro",
+      ).length;
+      const shred = xCons >= 3 ? 45 : 36;
+      activeBuff.resShred.geo = (activeBuff.resShred.geo ?? 0) + shred;
+      if (phecCnt >= 2) {
+        for (const el of ["pyro", "hydro", "cryo", "electro"] as const) {
+          if (partyElements.includes(el)) {
+            activeBuff.resShred[el] = (activeBuff.resShred[el] ?? 0) + shred;
+          }
+        }
+      }
+      if (xCons >= 2) {
+        const tEl = chars[slotIdx].element;
+        if (tEl === "geo") activeBuff.dmgBonus.geo = (activeBuff.dmgBonus.geo ?? 0) + 50;
+        if (phecCnt >= 2) {
+          if (tEl === "pyro") activeBuff.atkPct += 45;
+          if (tEl === "hydro") activeBuff.hpPct += 45;
+          if (tEl === "cryo") activeBuff.cd += 60;
+        }
+      }
+      if (slotIdx === optXiloIdx) {
+        activeBuff.defPct += 20; // A4
+        if (phecCnt < 2) {
+          activeBuff.dmgBonus.normal = (activeBuff.dmgBonus.normal ?? 0) + 30;
+          activeBuff.dmgBonus.plunge = (activeBuff.dmgBonus.plunge ?? 0) + 30;
+        }
+      }
     }
     return activeBuff;
   };
@@ -2644,6 +2702,43 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       : null;
 
+  // シロネン 動的「サンプル音源(耐性-36%/C3:-45%)」・ブレードハント・A1/A4・Q追加ビート・C2/C4/C5/C6 システム（LUNABASE準拠）
+  const xilonenSlotIdx = chars.findIndex((c) => c.id === "xilonen");
+  interface XilonenState {
+    slotIndex: number;
+    cons: number;
+    phecCount: number;
+    nightsoul: number; // 0..90
+    blessingEndAt: number; // 夜魂の加護 (9s)
+    samplerEndAt: number; // サンプル音源アクティブ (15s)
+    a4DefEndAt: number; // A4 夜魂バースト DEF+20% (15s)
+    nextNbAt: number;
+    c4StacksBySlot: number[]; // C4 栄華の恵み (15s, 各キャラ6回)
+    c4EndAt: number;
+    c6EndAt: number; // C6 永夜の祝福 (5s継続, 15s CD)
+    c6NextAt: number;
+  }
+  const xilonenState: XilonenState | null =
+    xilonenSlotIdx >= 0
+      ? {
+          slotIndex: xilonenSlotIdx,
+          cons: slots[xilonenSlotIdx].constellation,
+          phecCount: partyElements.filter(
+            (e) =>
+              e === "pyro" || e === "hydro" || e === "cryo" || e === "electro",
+          ).length,
+          nightsoul: 0,
+          blessingEndAt: -99,
+          samplerEndAt: -99,
+          a4DefEndAt: -99,
+          nextNbAt: 0,
+          c4StacksBySlot: slots.map(() => 0),
+          c4EndAt: -99,
+          c6EndAt: -99,
+          c6NextAt: -99,
+        }
+      : null;
+
   // チャスカ 動的「マルチ照準(6発PHEC変換)」・Q分裂6発・A1・A4夜魂バースト流紅弾・C1〜C6 システム（LUNABASE準拠）
   const chascaSlotIdx = chars.findIndex((c) => c.id === "chasca");
   interface ChascaState {
@@ -3625,6 +3720,16 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         });
       }
       continue;
+    }
+    // シロネン 非夜魂中のブレードハント4段および夜魂中通常2段-2のスキップ制御
+    if (xilonenState && slotIdx === xilonenState.slotIndex) {
+      const inBlessing = sh.time <= xilonenState.blessingEndAt + 1e-6;
+      if (sh.hit.label === "ブレードハント4段" && !inBlessing) {
+        continue;
+      }
+      if (sh.hit.label === "通常2段-2" && inBlessing) {
+        continue;
+      }
     }
     // スカーク 0倍率アクション (E起動 / hE長押し / 極悪技・尽) の状態遷移とC1晶刃/C6斬獲得
     if (skirkState && slotIdx === skirkState.slotIndex) {
@@ -7060,6 +7165,208 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
       if (zCons >= 5 && lbl.startsWith("三垣の威儀法")) {
         effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+      }
+    }
+    // シロネン サンプル音源・ブレードハント・A1/A4・Q追加ビート・C2/C3/C4/C5/C6 動的適用
+    if (xilonenState) {
+      // A4: 夜魂バーストで15s間 DEF+20%
+      if (sh.time >= xilonenState.nextNbAt - 1e-6) {
+        const natlanCnt = chars.filter((c) => isNatlanCharId(c.id)).length;
+        const nbInt = natlanCnt >= 3 ? 9 : natlanCnt === 2 ? 12 : 18;
+        xilonenState.a4DefEndAt = sh.time + 15.0;
+        xilonenState.nextNbAt = sh.time + nbInt;
+      }
+
+      const xStats = optimizedStats[xilonenState.slotIndex];
+      const xiloRealDef =
+        slotIdx === xilonenState.slotIndex
+          ? xStats.def +
+            xStats.baseDef *
+              ((activeBuff.defPct +
+                (sh.time <= xilonenState.a4DefEndAt + 1e-6 ? 20 : 0)) /
+                100) +
+            activeBuff.defFlat
+          : xStats.def +
+            (sh.time <= xilonenState.a4DefEndAt + 1e-6
+              ? xStats.baseDef * 0.2
+              : 0);
+
+      // シロネン本人固有
+      if (slotIdx === xilonenState.slotIndex) {
+        const lbl = effectiveHit.label;
+        const c3SkillMult = xilonenState.cons >= 3 ? 1.18 : 1.0;
+        const c5BurstMult = xilonenState.cons >= 5 ? 1.18 : 1.0;
+
+        if (sh.time <= xilonenState.a4DefEndAt + 1e-6) {
+          activeBuff.defPct += 20;
+        }
+        if (xilonenState.phecCount < 2) {
+          activeBuff.dmgBonus.normal = (activeBuff.dmgBonus.normal ?? 0) + 30;
+          activeBuff.dmgBonus.plunge = (activeBuff.dmgBonus.plunge ?? 0) + 30;
+        }
+
+        if (lbl === "ヨワル・スクラッチ 突進") {
+          xilonenState.nightsoul = 45;
+          xilonenState.blessingEndAt = sh.time + 9.0;
+          if (xilonenState.cons >= 4) {
+            xilonenState.c4EndAt = sh.time + 15.0;
+            for (let i = 0; i < slots.length; i++) {
+              xilonenState.c4StacksBySlot[i] = 6;
+            }
+          }
+          if (c3SkillMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c3SkillMult,
+            };
+          }
+        } else if (effectiveHit.category === "normal") {
+          const inBlessing = sh.time <= xilonenState.blessingEndAt + 1e-6;
+          if (inBlessing) {
+            const bhMap: Record<string, { label: string; m: number }> = {
+              "通常1段": { label: "ブレードハント1段", m: 1.1074 },
+              "通常2段-1": { label: "ブレードハント2段", m: 1.0882 },
+              "通常3段": { label: "ブレードハント3段", m: 1.301 },
+            };
+            if (bhMap[lbl]) {
+              effectiveHit = {
+                ...effectiveHit,
+                label: bhMap[lbl].label,
+                element: "geo",
+                scaleStat: "def",
+                multiplier: bhMap[lbl].m,
+                gauge: 1,
+              };
+            }
+            // C6(永夜カーニバル): 5s間 +300%DEF & 全体回復 (15s CD)
+            if (
+              xilonenState.cons >= 6 &&
+              sh.time >= xilonenState.c6NextAt - 1e-6
+            ) {
+              xilonenState.c6EndAt = sh.time + 5.0;
+              xilonenState.c6NextAt = sh.time + 15.0;
+              combatEngine.applyHeal(
+                sh.time,
+                -1,
+                xiloRealDef * 1.2,
+                "シロネンC6全体回復",
+              );
+            }
+            if (sh.time <= xilonenState.c6EndAt + 1e-6) {
+              effectiveHit = {
+                ...effectiveHit,
+                customBonus: {
+                  ...(effectiveHit.customBonus ?? {}),
+                  flatDmg:
+                    (effectiveHit.customBonus?.flatDmg ?? 0) +
+                    xiloRealDef * 3.0,
+                },
+              };
+            }
+            // A1: PHEC2名以上時、通常命中で夜魂+35 → 90到達でサンプル音源15s起動
+            if (xilonenState.phecCount >= 2) {
+              xilonenState.nightsoul += 35;
+              if (xilonenState.nightsoul >= 90) {
+                xilonenState.nightsoul = 0;
+                xilonenState.samplerEndAt = sh.time + 15.0;
+                xilonenState.a4DefEndAt = sh.time + 15.0;
+                if (sh.time > xilonenState.c6EndAt + 1e-6) {
+                  xilonenState.blessingEndAt = -99;
+                }
+              }
+            }
+          }
+        } else if (lbl === "オセロット・キューポイント") {
+          if (c5BurstMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c5BurstMult,
+            };
+          }
+          if (xilonenState.phecCount >= 2) {
+            combatEngine.applyHeal(
+              sh.time,
+              sh.activeSlot,
+              xiloRealDef * 1.872 + 1101.71,
+              "オセロット継続回復",
+            );
+          } else {
+            // PHEC2名未満: 熱烈のビート (追加2回 506.3%DEF岩爆発)
+            for (const [idx, d] of [
+              [1, 0.4],
+              [2, 0.8],
+            ] as const) {
+              enqueueInjectedHit({
+                time: sh.time + d,
+                rotationIndex: sh.rotationIndex,
+                slotIndex: slotIdx,
+                activeSlot: getActiveSlotAt(sh.time + d),
+                actionLabel: sh.actionLabel,
+                hit: {
+                  offset: 0,
+                  label: `オセロット・追加ビート #${idx}`,
+                  category: "burst",
+                  element: "geo",
+                  scaleStat: "def",
+                  multiplier: 5.063 * c5BurstMult,
+                  gauge: 1,
+                  icdGroup: "xilonen-q",
+                },
+              });
+            }
+          }
+        }
+      }
+
+      // チーム全体適用
+      const samplerActive = sh.time <= xilonenState.samplerEndAt + 1e-6;
+      const geoActive =
+        samplerActive ||
+        sh.time <= xilonenState.blessingEndAt + 1e-6 ||
+        xilonenState.cons >= 2;
+      const shredVal = xilonenState.cons >= 3 ? 45 : 36;
+      if (geoActive) {
+        activeBuff.resShred.geo = (activeBuff.resShred.geo ?? 0) + shredVal;
+      }
+      if (samplerActive && xilonenState.phecCount >= 2) {
+        for (const el of ["pyro", "hydro", "cryo", "electro"] as const) {
+          if (partyElements.includes(el)) {
+            activeBuff.resShred[el] = (activeBuff.resShred[el] ?? 0) + shredVal;
+          }
+        }
+      }
+
+      // C2 元素別バフ
+      if (xilonenState.cons >= 2) {
+        const tEl = chars[slotIdx].element;
+        if (tEl === "geo" && geoActive) {
+          activeBuff.dmgBonus.geo = (activeBuff.dmgBonus.geo ?? 0) + 50;
+        }
+        if (samplerActive && xilonenState.phecCount >= 2) {
+          if (tEl === "pyro") activeBuff.atkPct += 45;
+          if (tEl === "hydro") activeBuff.hpPct += 45;
+          if (tEl === "cryo") activeBuff.cd += 60;
+        }
+      }
+
+      // C4(栄華の恵み): 15s・各キャラ6回制限・通常/重撃/落下に +65%DEF
+      if (
+        xilonenState.cons >= 4 &&
+        sh.time <= xilonenState.c4EndAt + 1e-6 &&
+        xilonenState.c4StacksBySlot[slotIdx] > 0 &&
+        (effectiveHit.category === "normal" ||
+          effectiveHit.category === "charged" ||
+          effectiveHit.category === "plunge")
+      ) {
+        xilonenState.c4StacksBySlot[slotIdx] -= 1;
+        effectiveHit = {
+          ...effectiveHit,
+          customBonus: {
+            ...(effectiveHit.customBonus ?? {}),
+            flatDmg:
+              (effectiveHit.customBonus?.flatDmg ?? 0) + xiloRealDef * 0.65,
+          },
+        };
       }
     }
     // チャスカ A4(夜魂バースト流紅弾)・Q分裂6発＆C4・C3/C5 動的適用
