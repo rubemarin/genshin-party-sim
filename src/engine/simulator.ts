@@ -1487,6 +1487,23 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             : Math.min(160, fStats.atk * 0.08);
       }
     }
+    const optLaumaIdx = chars.findIndex((c) => c.id === "lauma");
+    if (optLaumaIdx >= 0 && partyStatsRef[optLaumaIdx]) {
+      const lStats = partyStatsRef[optLaumaIdx];
+      const lCons = slots[optLaumaIdx].constellation;
+      const lAsc = slotPartyFlags[optLaumaIdx].moonsignCount >= 2;
+      activeBuff.resShred.dendro = (activeBuff.resShred.dendro ?? 0) + 25;
+      activeBuff.resShred.hydro = (activeBuff.resShred.hydro ?? 0) + 25;
+      activeBuff.stellarBaseDmgBonus += Math.min(14, lStats.em * 0.0175);
+      if (lCons >= 2 && lAsc) {
+        activeBuff.reactionDmgBonus.lunarBloom =
+          (activeBuff.reactionDmgBonus.lunarBloom ?? 0) + 40;
+      }
+      if (slotIdx === optLaumaIdx) {
+        activeBuff.dmgBonus.skill =
+          (activeBuff.dmgBonus.skill ?? 0) + Math.min(32, lStats.em * 0.04);
+      }
+    }
     return activeBuff;
   };
 
@@ -2513,6 +2530,46 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       : null;
 
+  // ラウマ 動的「詠月」・Q「蒼の讃歌(18+詠月×6層)」・A1・A4・月兆祝福・C1〜C6 システム（LUNABASE準拠）
+  const laumaSlotIdx = chars.findIndex((c) => c.id === "lauma");
+  interface LaumaState {
+    slotIndex: number;
+    cons: number;
+    isAscendant: boolean;
+    shredEndAt: number; // スキル/聖域命中後10s 草・水耐性-25%
+    a1EndAt: number; // E後20s (初照:開花系会心15/100, 満照:月開花CR+10%/CD+20%)
+    moonSongStacks: number; // 詠月 (最大3層, 15s)
+    moonSongEndAt: number;
+    lastHoldDewConsumed: number; // 直近hEの草露消費数
+    paleHymnStacks: number; // 蒼の讃歌 (18層 + 詠月×6層 + C6聖域+2層)
+    paleHymnEndAt: number;
+    burstConvertEndAt: number; // Q後15s以内の詠月変換ウィンドウ
+    burstConverted: boolean;
+    c6SanctuaryProcs: number; // 1回の聖域継続中のC6追撃回数 (最大8回)
+    c1HealEndAt: number; // C1: E/Q後20s 月開花でEM500%回復 (1.9s CD)
+    c1NextHealAt: number;
+  }
+  const laumaState: LaumaState | null =
+    laumaSlotIdx >= 0
+      ? {
+          slotIndex: laumaSlotIdx,
+          cons: slots[laumaSlotIdx].constellation,
+          isAscendant: slotPartyFlags[laumaSlotIdx].moonsignCount >= 2,
+          shredEndAt: -99,
+          a1EndAt: -99,
+          moonSongStacks: 0,
+          moonSongEndAt: -99,
+          lastHoldDewConsumed: 0,
+          paleHymnStacks: 0,
+          paleHymnEndAt: -99,
+          burstConvertEndAt: -99,
+          burstConverted: false,
+          c6SanctuaryProcs: 0,
+          c1HealEndAt: -99,
+          c1NextHealAt: -99,
+        }
+      : null;
+
   // フリンズ 動的「幽炎の露顕」・A1・A4・月兆祝福・C1〜C6 システム（LUNABASE準拠）
   const flinsSlotIdx = chars.findIndex((c) => c.id === "flins");
   interface FlinsState {
@@ -3167,6 +3224,51 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           sh.hit.label === "雷霆のシンフォニー (C1)")
       ) {
         continue;
+      }
+    }
+    // ラウマ Q爆発(蒼の讃歌獲得)および hE長押し2段(動的草露消費)の制御
+    if (laumaState && slotIdx === laumaState.slotIndex) {
+      if (sh.hit.label === "ラウマ爆発・蒼の讃歌") {
+        laumaState.paleHymnStacks = 18;
+        laumaState.paleHymnEndAt = sh.time + 15.0;
+        laumaState.burstConvertEndAt = sh.time + 15.0;
+        laumaState.burstConverted = false;
+        if (
+          laumaState.moonSongStacks > 0 &&
+          sh.time <= laumaState.moonSongEndAt + 1e-6
+        ) {
+          laumaState.paleHymnStacks += laumaState.moonSongStacks * 6;
+          laumaState.moonSongStacks = 0;
+          laumaState.burstConverted = true;
+        }
+        if (laumaState.cons >= 1) {
+          laumaState.c1HealEndAt = sh.time + 20.0;
+        }
+        continue;
+      }
+      if (sh.hit.label === "霜林長押し月開花") {
+        let consumed = 0;
+        while (consumed < 3 && consumeOneDew()) {
+          consumed += 1;
+        }
+        laumaState.lastHoldDewConsumed = consumed;
+        if (consumed === 0) {
+          continue;
+        }
+        laumaState.moonSongStacks = consumed;
+        laumaState.moonSongEndAt = sh.time + 15.0;
+        if (
+          sh.time <= laumaState.burstConvertEndAt + 1e-6 &&
+          !laumaState.burstConverted
+        ) {
+          laumaState.paleHymnStacks += consumed * 6;
+          laumaState.paleHymnEndAt = Math.max(
+            laumaState.paleHymnEndAt,
+            sh.time + 15.0,
+          );
+          laumaState.moonSongStacks = 0;
+          laumaState.burstConverted = true;
+        }
       }
     }
 
@@ -6896,6 +6998,204 @@ export function runSimulation(input: SimulationInput): SimulationResult {
                 : "爆発2段",
           };
         }
+      }
+    }
+    // ラウマ 月兆祝福(常時チーム月開花基礎ダメ+14%)・耐性ダウン・A1(満照月開花CR+10/CD+20)・A4・蒼の讃歌・C1〜C6 動的適用
+    if (laumaState) {
+      const lStats = optimizedStats[laumaState.slotIndex];
+      const laumaRealEm =
+        slotIdx === laumaState.slotIndex
+          ? lStats.em + activeBuff.em
+          : lStats.em;
+      const c3BurstMult = laumaState.cons >= 3 ? 1.18 : 1.0;
+      const c5SkillMult = laumaState.cons >= 5 ? 1.18 : 1.0;
+
+      // ラウマ本人固有 (耐性ダウン・A1・C6聖域追撃・C6通常変換・hE月開花倍率・C5スキルLv+3)
+      if (slotIdx === laumaState.slotIndex) {
+        const lbl = effectiveHit.label;
+        // A4(甘泉に捧ぐ禊): EM1毎スキルダメ+0.04% (最大+32%)
+        activeBuff.dmgBonus.skill =
+          (activeBuff.dmgBonus.skill ?? 0) + Math.min(32, laumaRealEm * 0.04);
+
+        if (
+          lbl === "霜林一回押し" ||
+          lbl === "霜林長押し初撃" ||
+          lbl === "霜林長押し月開花" ||
+          lbl === "霜林追撃"
+        ) {
+          laumaState.shredEndAt = sh.time + 10.0;
+          if (lbl === "霜林一回押し" || lbl === "霜林長押し初撃") {
+            laumaState.a1EndAt = sh.time + 20.0;
+            laumaState.c6SanctuaryProcs = 0;
+            if (laumaState.cons >= 1) {
+              laumaState.c1HealEndAt = sh.time + 20.0;
+            }
+          }
+          if (lbl === "霜林長押し月開花") {
+            const consumed = Math.max(1, laumaState.lastHoldDewConsumed);
+            effectiveHit = {
+              ...effectiveHit,
+              label: `霜林長押し (月開花×${consumed}滴)`,
+              multiplier: 2.736 * consumed * c5SkillMult,
+            };
+          } else if (c5SkillMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c5SkillMult,
+              emMultiplier: effectiveHit.emMultiplier
+                ? effectiveHit.emMultiplier * c5SkillMult
+                : undefined,
+            };
+          }
+        }
+
+        // C6: 霜林の聖域追撃時、追加で185% EM月開花ダメージ(最大8回) & 蒼の讃歌+2層
+        if (
+          laumaState.cons >= 6 &&
+          lbl === "霜林追撃" &&
+          laumaState.c6SanctuaryProcs < 8
+        ) {
+          laumaState.c6SanctuaryProcs += 1;
+          laumaState.paleHymnStacks += 2;
+          laumaState.paleHymnEndAt = sh.time + 15.0;
+          enqueueInjectedHit({
+            time: sh.time + 0.05,
+            rotationIndex: sh.rotationIndex,
+            slotIndex: slotIdx,
+            activeSlot: getActiveSlotAt(sh.time + 0.05),
+            actionLabel: sh.actionLabel,
+            hit: {
+              offset: 0,
+              label: "霜林の聖域・C6聖域 (月開花)",
+              category: "lunar",
+              element: "dendro",
+              scaleStat: "em",
+              multiplier: 1.85,
+              gauge: 0,
+              icdGroup: "none",
+              lunarType: "bloom",
+            },
+          });
+        }
+
+        // C6: 蒼の讃歌所持中の通常攻撃 → 1層消費し150% EM月開花へ変換
+        if (
+          laumaState.cons >= 6 &&
+          lbl.startsWith("通常") &&
+          laumaState.paleHymnStacks > 0 &&
+          sh.time <= laumaState.paleHymnEndAt + 1e-6
+        ) {
+          laumaState.paleHymnStacks -= 1;
+          effectiveHit = {
+            ...effectiveHit,
+            label: `${lbl} (C6月開花)`,
+            category: "lunar",
+            element: "dendro",
+            scaleStat: "em",
+            multiplier: 1.5,
+            gauge: 0,
+            lunarType: "bloom",
+          };
+        }
+      }
+
+      // チーム全体適用
+      // 草・水耐性-25% (10s)
+      if (sh.time <= laumaState.shredEndAt + 1e-6) {
+        activeBuff.resShred.dendro = (activeBuff.resShred.dendro ?? 0) + 25;
+        activeBuff.resShred.hydro = (activeBuff.resShred.hydro ?? 0) + 25;
+      }
+
+      // 月兆祝福(千響の恩寵): 常時チーム月開花基礎ダメ+0.0175%*EM (最大+14%)
+      if (effectiveHit.lunarType === "bloom") {
+        activeBuff.stellarBaseDmgBonus += Math.min(14, laumaRealEm * 0.0175);
+      }
+
+      // A1(満照): E後20s、チーム月開花反応のCR+10% / CD+20%
+      if (
+        laumaState.isAscendant &&
+        sh.time <= laumaState.a1EndAt + 1e-6 &&
+        effectiveHit.lunarType === "bloom"
+      ) {
+        effectiveHit = {
+          ...effectiveHit,
+          customBonus: {
+            ...(effectiveHit.customBonus ?? {}),
+            cr: (effectiveHit.customBonus?.cr ?? 0) + 10,
+            cd: (effectiveHit.customBonus?.cd ?? 0) + 20,
+          },
+        };
+      }
+
+      // C2(満照): チーム全員の月開花反応ダメ+40%
+      if (laumaState.cons >= 2 && laumaState.isAscendant) {
+        activeBuff.reactionDmgBonus.lunarBloom =
+          (activeBuff.reactionDmgBonus.lunarBloom ?? 0) + 40;
+      }
+
+      // C6(満照): チーム全員の月開花反応ダメ+25%向上 (独立乗算)
+      if (
+        laumaState.cons >= 6 &&
+        laumaState.isAscendant &&
+        effectiveHit.lunarType === "bloom"
+      ) {
+        effectiveHit = {
+          ...effectiveHit,
+          specialMult: (effectiveHit.specialMult ?? 1) * 1.25,
+        };
+      }
+
+      // 蒼の讃歌 消費＆実数加算 (開花/超開花/烈開花 +499.97%EM[×C3]+C2:+500%EM / 月開花 +400.03%EM[×C3]+C2:+400%EM)
+      if (
+        laumaState.paleHymnStacks > 0 &&
+        sh.time <= laumaState.paleHymnEndAt + 1e-6
+      ) {
+        const isLaumaC6Sanctuary =
+          slotIdx === laumaState.slotIndex &&
+          effectiveHit.label.includes("C6聖域");
+        if (effectiveHit.lunarType === "bloom" && !isLaumaC6Sanctuary) {
+          laumaState.paleHymnStacks -= 1;
+          const flatAdd =
+            laumaRealEm *
+            (4.0003 * c3BurstMult + (laumaState.cons >= 2 ? 4.0 : 0));
+          effectiveHit = {
+            ...effectiveHit,
+            customBonus: {
+              ...(effectiveHit.customBonus ?? {}),
+              flatDmg: (effectiveHit.customBonus?.flatDmg ?? 0) + flatAdd,
+            },
+          };
+        } else if (
+          auraRes.transformative === "bloom" ||
+          auraRes.transformative === "hyperbloom" ||
+          auraRes.transformative === "burgeon"
+        ) {
+          laumaState.paleHymnStacks -= 1;
+          const flatAdd =
+            laumaRealEm *
+            (4.9997 * c3BurstMult + (laumaState.cons >= 2 ? 5.0 : 0));
+          if (!activeBuff.flatDmg) activeBuff.flatDmg = {};
+          activeBuff.flatDmg[auraRes.transformative] =
+            (activeBuff.flatDmg[auraRes.transformative] ?? 0) + flatAdd;
+        }
+      }
+
+      // C1: E/Q後20s間、チーム月開花反応で出場キャラをEM500%回復 (1.9s CD)
+      if (
+        laumaState.cons >= 1 &&
+        sh.time <= laumaState.c1HealEndAt + 1e-6 &&
+        sh.time >= laumaState.c1NextHealAt - 1e-6 &&
+        (effectiveHit.lunarType === "bloom" ||
+          auraRes.reaction === "bloom" ||
+          auraRes.reaction === "lunarBloom")
+      ) {
+        laumaState.c1NextHealAt = sh.time + 1.9;
+        combatEngine.applyHeal(
+          sh.time,
+          sh.activeSlot,
+          laumaRealEm * 5.0,
+          "ラウマC1回復",
+        );
       }
     }
     // 八重神子 レベレーション: 殺生櫻の強化ヒット (+0.8*ATK 実数加算, 2.5s毎)
