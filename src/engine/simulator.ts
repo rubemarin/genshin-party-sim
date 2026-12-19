@@ -1518,6 +1518,20 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         activeBuff.em += iStats.atk * 0.06;
       }
     }
+    const optEscIdx = chars.findIndex((c) => c.id === "escoffier");
+    if (optEscIdx >= 0) {
+      const eCons = slots[optEscIdx].constellation;
+      const hcCnt = Math.min(
+        4,
+        partyElements.filter((e) => e === "hydro" || e === "cryo").length,
+      );
+      const shred = [0, 5, 10, 15, 55][hcCnt] ?? 0;
+      activeBuff.resShred.cryo = (activeBuff.resShred.cryo ?? 0) + shred;
+      activeBuff.resShred.hydro = (activeBuff.resShred.hydro ?? 0) + shred;
+      if (eCons >= 1 && hcCnt >= 4 && chars[slotIdx].element === "cryo") {
+        activeBuff.cd += 60;
+      }
+    }
     return activeBuff;
   };
 
@@ -2550,6 +2564,41 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           lastSteedAt: -99,
           c4MoonFlowerReady: false,
           c6ElevEndAt: -99,
+        }
+      : null;
+
+  // エスコフィエ 動的「チルドモード」・A1回復・A4水氷耐性ダウン・C1〜C6 システム（LUNABASE準拠）
+  const escoffierSlotIdx = chars.findIndex((c) => c.id === "escoffier");
+  interface EscoffierState {
+    slotIndex: number;
+    cons: number;
+    hydroCryoCount: number;
+    shredEndAt: number; // E/パフェ/Q命中後12s 水・氷耐性-5/10/15/55%
+    chilledEndAt: number; // チルドモード20s
+    ousiaNextAt: number; // ウーシア迸発の刃 10s CD
+    c1EndAt: number; // C1: 水氷4名時 E/Q後15s チーム氷ダメCD+60%
+    c2Stacks: number; // C2: E後15s 冷製料理5層 (他出場キャラ氷ダメ +240%ATK)
+    c2EndAt: number;
+    c6Procs: number; // C6: チルドモード中 最大6回 (0.5s CD) 500%ATK氷スキル追撃
+    c6NextAt: number;
+  }
+  const escoffierState: EscoffierState | null =
+    escoffierSlotIdx >= 0
+      ? {
+          slotIndex: escoffierSlotIdx,
+          cons: slots[escoffierSlotIdx].constellation,
+          hydroCryoCount: Math.min(
+            4,
+            partyElements.filter((e) => e === "hydro" || e === "cryo").length,
+          ),
+          shredEndAt: -99,
+          chilledEndAt: -99,
+          ousiaNextAt: -99,
+          c1EndAt: -99,
+          c2Stacks: 0,
+          c2EndAt: -99,
+          c6Procs: 0,
+          c6NextAt: -99,
         }
       : null;
 
@@ -6494,6 +6543,177 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
       if (zCons >= 5 && lbl.startsWith("三垣の威儀法")) {
         effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+      }
+    }
+    // エスコフィエ A1/A4水氷耐性ダウン・ウーシア・C1氷CD+60%・C2冷製料理5層・C3/C5・C6スペシャルパフェ 動的適用
+    if (escoffierState) {
+      const eStats = optimizedStats[escoffierState.slotIndex];
+      const escRealAtk =
+        slotIdx === escoffierState.slotIndex
+          ? eStats.atk +
+            eStats.baseAtk * (activeBuff.atkPct / 100) +
+            activeBuff.atkFlat
+          : eStats.atk;
+
+      // エスコフィエ本人固有 (状態起動・ウーシア・C3/C5・全体回復)
+      if (slotIdx === escoffierState.slotIndex) {
+        const lbl = effectiveHit.label;
+        const c3SkillMult = escoffierState.cons >= 3 ? 1.18 : 1.0;
+        const c5BurstMult = escoffierState.cons >= 5 ? 1.18 : 1.0;
+
+        if (lbl === "低温調理 初撃") {
+          escoffierState.shredEndAt = sh.time + 12.0;
+          escoffierState.chilledEndAt = sh.time + 20.0;
+          escoffierState.c6Procs = 0;
+          if (escoffierState.cons >= 1) {
+            escoffierState.c1EndAt = sh.time + 15.0;
+          }
+          if (escoffierState.cons >= 2) {
+            escoffierState.c2Stacks = 5;
+            escoffierState.c2EndAt = sh.time + 15.0;
+          }
+          if (sh.time >= escoffierState.ousiaNextAt - 1e-6) {
+            escoffierState.ousiaNextAt = sh.time + 10.0;
+            enqueueInjectedHit({
+              time: sh.time + 0.15,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: slotIdx,
+              activeSlot: getActiveSlotAt(sh.time + 0.15),
+              actionLabel: sh.actionLabel,
+              hit: {
+                offset: 0,
+                label: "迸発の刃 (ウーシア)",
+                category: "skill",
+                element: "cryo",
+                scaleStat: "atk",
+                multiplier: 0.6048,
+                gauge: 0,
+                icdGroup: "none",
+              },
+            });
+          }
+          if (c3SkillMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c3SkillMult,
+            };
+          }
+        } else if (lbl === "冷製パフェ" || lbl === "迸発の刃 (ウーシア)") {
+          escoffierState.shredEndAt = Math.max(
+            escoffierState.shredEndAt,
+            sh.time + 12.0,
+          );
+          if (c3SkillMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c3SkillMult,
+            };
+          }
+        } else if (lbl === "花刀の冴え") {
+          escoffierState.shredEndAt = Math.max(
+            escoffierState.shredEndAt,
+            sh.time + 12.0,
+          );
+          if (escoffierState.cons >= 1) {
+            escoffierState.c1EndAt = sh.time + 15.0;
+          }
+          if (c5BurstMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c5BurstMult,
+            };
+          }
+          // Q全体回復 (309.66%ATK+2372.94)
+          combatEngine.applyHeal(
+            sh.time,
+            -1,
+            escRealAtk * 3.0966 + 2372.94,
+            "デコ・デコパージュ全体回復",
+          );
+        }
+      }
+
+      // チーム全体適用
+      // A4(シーズニングの中の閃き): 水/氷1/2/3/4名時、12s水・氷耐性-5/10/15/55%
+      if (sh.time <= escoffierState.shredEndAt + 1e-6) {
+        const shred = [0, 5, 10, 15, 55][escoffierState.hydroCryoCount] ?? 0;
+        if (shred > 0) {
+          activeBuff.resShred.cryo = (activeBuff.resShred.cryo ?? 0) + shred;
+          activeBuff.resShred.hydro = (activeBuff.resShred.hydro ?? 0) + shred;
+        }
+      }
+
+      // C1: 水氷4名時、E/Q後15s チーム全員の氷元素ダメージ会心ダメ+60%
+      if (
+        escoffierState.cons >= 1 &&
+        escoffierState.hydroCryoCount >= 4 &&
+        sh.time <= escoffierState.c1EndAt + 1e-6 &&
+        effectiveHit.element === "cryo"
+      ) {
+        effectiveHit = {
+          ...effectiveHit,
+          customBonus: {
+            ...(effectiveHit.customBonus ?? {}),
+            cd: (effectiveHit.customBonus?.cd ?? 0) + 60,
+          },
+        };
+      }
+
+      // C2(冷製料理): 5層制限・エスコフィエ以外の出場キャラの氷ダメ命中時 +240%ATK
+      if (
+        escoffierState.cons >= 2 &&
+        slotIdx !== escoffierState.slotIndex &&
+        slotIdx === sh.activeSlot &&
+        sh.time <= escoffierState.c2EndAt + 1e-6 &&
+        escoffierState.c2Stacks > 0 &&
+        effectiveHit.element === "cryo" &&
+        (effectiveHit.category === "normal" ||
+          effectiveHit.category === "charged" ||
+          effectiveHit.category === "plunge" ||
+          effectiveHit.category === "skill" ||
+          effectiveHit.category === "burst")
+      ) {
+        escoffierState.c2Stacks -= 1;
+        effectiveHit = {
+          ...effectiveHit,
+          customBonus: {
+            ...(effectiveHit.customBonus ?? {}),
+            flatDmg:
+              (effectiveHit.customBonus?.flatDmg ?? 0) + escRealAtk * 2.4,
+          },
+        };
+      }
+
+      // C6(スペシャル・フローズンパフェ): チルドモード中、出場キャラ通常/重撃/落下命中で500%ATK氷スキル追撃 (0.5s CD, 最大6回)
+      if (
+        escoffierState.cons >= 6 &&
+        slotIdx === sh.activeSlot &&
+        sh.time <= escoffierState.chilledEndAt + 1e-6 &&
+        escoffierState.c6Procs < 6 &&
+        sh.time >= escoffierState.c6NextAt - 1e-6 &&
+        (effectiveHit.category === "normal" ||
+          effectiveHit.category === "charged" ||
+          effectiveHit.category === "plunge")
+      ) {
+        escoffierState.c6Procs += 1;
+        escoffierState.c6NextAt = sh.time + 0.5;
+        enqueueInjectedHit({
+          time: sh.time + 0.1,
+          rotationIndex: sh.rotationIndex,
+          slotIndex: escoffierState.slotIndex,
+          activeSlot: getActiveSlotAt(sh.time + 0.1),
+          actionLabel: "エスコフィエC6",
+          hit: {
+            offset: 0,
+            label: `C6 スペシャル・フローズンパフェ #${escoffierState.c6Procs}`,
+            category: "skill",
+            element: "cryo",
+            scaleStat: "atk",
+            multiplier: 5.0,
+            gauge: 1,
+            icdGroup: "escoffier-c6",
+          },
+        });
       }
     }
     // イネファ 月兆祝福(常時チーム月感電基礎ダメ+14%)・A1過電流・A4(本人＆出場EM+6%ATK)・C1〜C6 動的適用
