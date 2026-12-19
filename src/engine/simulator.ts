@@ -2350,6 +2350,28 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       : null;
 
+  // ファルカ 動的「優先元素変換(炎>水>雷>氷)」「C1初回出づる四風/蒼牙200%」「C2 800%風追撃」「C3/C5」「C6無料蒼牙追撃」
+  const varkaSlotIdx = chars.findIndex((c) => c.id === "varka");
+  const varkaPhecEl: ElementType =
+    (["pyro", "hydro", "electro", "cryo"] as const).find((e) => partyElements.includes(e)) ?? "anemo";
+  interface VarkaState {
+    slotIndex: number;
+    cons: number;
+    phecEl: ElementType;
+    c1WineReady: boolean;
+    c1WineWindowEndAt: number;
+  }
+  const varkaState: VarkaState | null =
+    varkaSlotIdx >= 0
+      ? {
+          slotIndex: varkaSlotIdx,
+          cons: slots[varkaSlotIdx].constellation,
+          phecEl: varkaPhecEl,
+          c1WineReady: false,
+          c1WineWindowEndAt: -99,
+        }
+      : null;
+
   // コロンビーナ 動的「重力値 (0〜60)」蓄積＆60到達時の自動「重力干渉」発射システム（本家 columbina/skill.go & asc.go 準拠）
   const columbinaSlotIdx = chars.findIndex((c) => c.id === "columbina");
   type ColumbinaLunarType = "charged" | "bloom" | "crystallize";
@@ -5450,6 +5472,109 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             specialMult: (effectiveHit.specialMult ?? 1) * 1.25,
           };
         }
+      }
+    }
+    // ファルカ: 優先元素変換(炎>水>雷>氷)・C1(初回出づる四風/蒼牙200%)・C2(800%風追撃)・C3/C5・C6(無料蒼牙追撃)
+    if (varkaState && slotIdx === varkaState.slotIndex) {
+      const vCons = varkaState.cons;
+      const lbl = effectiveHit.label;
+      // 優先元素変換(炎>水>雷>氷)
+      if (lbl.includes("(変換)")) {
+        effectiveHit = { ...effectiveHit, element: varkaState.phecEl };
+      }
+      if (lbl === "堕ちる烈風" || lbl === "スキル初撃") {
+        if (vCons >= 1) {
+          varkaState.c1WineReady = true;
+        }
+      }
+      const isFourWindsOrFang =
+        (lbl.startsWith("出づる四風") || lbl.startsWith("蒼牙")) && !lbl.includes("C6");
+      if (isFourWindsOrFang) {
+        // C1「謳われる美酒」: 疾風怒濤突入後の初回「出づる四風」または「蒼牙」(風+変換ペア)を200%化
+        if (vCons >= 1 && (varkaState.c1WineReady || sh.time <= varkaState.c1WineWindowEndAt + 1e-6)) {
+          if (varkaState.c1WineReady) {
+            varkaState.c1WineReady = false;
+            varkaState.c1WineWindowEndAt = sh.time + 0.3;
+          }
+          effectiveHit = {
+            ...effectiveHit,
+            specialMult: (effectiveHit.specialMult ?? 1) * 2.0,
+          };
+        }
+        // C2(800%風追撃) & C6(無料蒼牙追撃) — 風側ヒットをトリガーに1回ずつ発火
+        if (lbl === "出づる四風(風)" || lbl === "蒼牙(風)") {
+          const rotIndex = getRotIdxByTime(sh.time);
+          if (vCons >= 2) {
+            enqueueInjectedHit({
+              time: sh.time + 0.1,
+              rotationIndex: rotIndex,
+              slotIndex: varkaState.slotIndex,
+              activeSlot: varkaState.slotIndex,
+              actionLabel: "ファルカC2",
+              hit: {
+                offset: 0,
+                label: "暁の旅路 C2 (風800%)",
+                category: "skill",
+                element: "anemo",
+                scaleStat: "atk",
+                multiplier: 8.0,
+                gauge: 1,
+                icdGroup: "none",
+              },
+            });
+          }
+          if (vCons >= 6 && lbl === "出づる四風(風)") {
+            // C6: 出づる四風発動後に無料の特殊重撃「蒼牙」を追撃
+            enqueueInjectedHit({
+              time: sh.time + 0.25,
+              rotationIndex: rotIndex,
+              slotIndex: varkaState.slotIndex,
+              activeSlot: varkaState.slotIndex,
+              actionLabel: "ファルカC6蒼牙",
+              hit: {
+                offset: 0,
+                label: "蒼牙 C6 (変換×2)",
+                category: "charged",
+                element: varkaState.phecEl,
+                scaleStat: "atk",
+                multiplier: 1.6848 * 2,
+                gauge: 1,
+                icdGroup: "none",
+              },
+            });
+            enqueueInjectedHit({
+              time: sh.time + 0.35,
+              rotationIndex: rotIndex,
+              slotIndex: varkaState.slotIndex,
+              activeSlot: varkaState.slotIndex,
+              actionLabel: "ファルカC6蒼牙",
+              hit: {
+                offset: 0,
+                label: "蒼牙 C6 (風×2)",
+                category: "charged",
+                element: "anemo",
+                scaleStat: "atk",
+                multiplier: 0.9072 * 2,
+                gauge: 1,
+                icdGroup: "none",
+              },
+            });
+          }
+        }
+      }
+      // C3(スキルLv+3: ×1.18) / C5(爆発Lv+3: ×1.18)
+      if (
+        vCons >= 3 &&
+        (lbl === "堕ちる烈風" ||
+          lbl === "スキル初撃" ||
+          lbl.startsWith("出づる四風") ||
+          lbl.startsWith("蒼牙") ||
+          lbl.startsWith("疾風"))
+      ) {
+        effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+      }
+      if (vCons >= 5 && lbl.startsWith("爆発")) {
+        effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
       }
     }
     // コロンビーナ A1(重力干渉CR+5%/層・最大15%)・C2(HP+40%)・特殊重撃(草露1消費→月開花3ヒット)
