@@ -2051,15 +2051,20 @@ export function runSimulation(input: SimulationInput): SimulationResult {
   const hutaoSlotIdx = chars.findIndex((c) => c.id === "hutao");
   const gamingSlotIdx = chars.findIndex((c) => c.id === "gaming");
 
-  // バッチ2: ヴァレサ(A4/A1情熱)・宵宮(A1積層)・魈(A1時間漸増)・アルハイゼン(琢光鏡)・エウルア(光臨の剣)・綾人(浪閃)・煙緋(丹火の印)
+  // バッチ2: ヴァレサ(夜魂/猛烈パッション/マキシマムドライブ/A1/A4/C1〜C6)・宵宮(A1積層)・魈(A1時間漸増)・アルハイゼン(琢光鏡)・エウルア(光臨の剣)・綾人(浪閃)・煙緋(丹火の印)
   const varesaSlotIdx = chars.findIndex((c) => c.id === "varesa");
   const varesaState =
     varesaSlotIdx >= 0
       ? {
           slotIndex: varesaSlotIdx,
+          cons: slots[varesaSlotIdx].constellation,
           a4Ends: [] as number[], // 夜魂バースト12s毎 攻撃+35%×最大2層
           nextNbAt: 0,
-          passionMode: false,
+          nightsoul: 0, // 0..40
+          passionEndAt: -99, // 猛烈パッション 15s
+          apexDriveEndAt: -99, // マキシマムドライブ 3s
+          rainbowEndAt: -99, // A1 レインボークラッシュ 5s
+          c4DiligentEndAt: -99, // C4 勇往邁進 15s
         }
       : null;
 
@@ -5249,27 +5254,158 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         activeBuff.dmgBonus.plunge = (activeBuff.dmgBonus.plunge ?? 0) + 20;
       }
     }
-    // ヴァレサ A4(夜魂バースト攻撃+35%×2層) & A1(情熱モード落下実数加算 50%/180%ATK)
+    // ヴァレサ 夜魂/猛烈パッション/マキシマムドライブ・A1・A4・C1〜C6 (LUNABASE準拠)
     if (varesaState && slotIdx === varesaState.slotIndex) {
+      const vc = varesaState.cons;
+      const c3BurstMult = vc >= 3 ? 1.18 : 1.0;
+      const c5NaMult = vc >= 5 ? 1.18 : 1.0;
+
+      // A4: 夜魂バースト攻撃+35% (12s, 最大2層)
       if (sh.time >= varesaState.nextNbAt - 1e-6) {
         const natlanCnt = chars.filter((c) => isNatlanCharId(c.id)).length;
         const nbInt = natlanCnt >= 3 ? 9 : natlanCnt === 2 ? 12 : 18;
-        varesaState.a4Ends = varesaState.a4Ends.filter((e) => e >= sh.time - 1e-6);
+        varesaState.a4Ends = varesaState.a4Ends.filter(
+          (e) => e >= sh.time - 1e-6,
+        );
         if (varesaState.a4Ends.length >= 2) varesaState.a4Ends.shift();
         varesaState.a4Ends.push(sh.time + 12.0);
         varesaState.nextNbAt = sh.time + nbInt;
       }
-      varesaState.a4Ends = varesaState.a4Ends.filter((e) => e >= sh.time - 1e-6);
+      varesaState.a4Ends = varesaState.a4Ends.filter(
+        (e) => e >= sh.time - 1e-6,
+      );
       if (varesaState.a4Ends.length > 0) {
         activeBuff.atkPct += Math.min(2, varesaState.a4Ends.length) * 35;
       }
-      if (sh.hit.category === "skill") {
-        varesaState.passionMode = !varesaState.passionMode;
-      } else if (sh.hit.category === "plunge") {
-        const rate = varesaState.passionMode || sh.hit.label.includes("情熱") || sh.hit.label.includes("強化") ? 1.8 : 0.5;
-        activeBuff.flatDmg ??= {};
-        activeBuff.flatDmg.plunge = (activeBuff.flatDmg.plunge ?? 0) + optimizedStats[slotIdx].atk * rate;
-        varesaState.passionMode = !varesaState.passionMode;
+
+      const vStats = optimizedStats[slotIdx];
+      const vRealAtk =
+        vStats.atk +
+        vStats.baseAtk * (activeBuff.atkPct / 100) +
+        activeBuff.atkFlat;
+      const inPassion = sh.time <= varesaState.passionEndAt + 1e-6;
+      const inApexDrive = sh.time <= varesaState.apexDriveEndAt + 1e-6;
+      const lbl = effectiveHit.label;
+
+      if (effectiveHit.category === "skill") {
+        // ホッピング・ナイトレインボー: 突進134.06% / パッション191.52% + 夜魂+20 + A1レインボークラッシュ5s
+        effectiveHit = {
+          ...effectiveHit,
+          label: inPassion ? "突進スキル (パッション)" : "突進スキル",
+          multiplier: inPassion ? 1.9152 : 1.3406,
+        };
+        varesaState.nightsoul = Math.min(40, varesaState.nightsoul + 20);
+        varesaState.rainbowEndAt = sh.time + 5.0;
+        varesaState.apexDriveEndAt = -99;
+      } else if (effectiveHit.category === "normal") {
+        const pMap: Record<string, number> = {
+          "通常1段": 0.9793,
+          "通常2段": 0.9365,
+          "通常3段": 1.3246,
+        };
+        const baseM =
+          inPassion && pMap[lbl] !== undefined
+            ? pMap[lbl]
+            : effectiveHit.multiplier;
+        effectiveHit = {
+          ...effectiveHit,
+          label: inPassion ? `${lbl} (パッション)` : lbl,
+          multiplier: baseM * c5NaMult,
+        };
+      } else if (effectiveHit.category === "charged") {
+        const baseM = inPassion ? 1.6675 : 1.607;
+        effectiveHit = {
+          ...effectiveHit,
+          label: inPassion ? "重撃 (パッション)" : "ヴァレサ重撃",
+          multiplier: baseM * c5NaMult,
+        };
+      } else if (lbl === "特殊爆発・大火山おろし") {
+        // 特殊爆発「大火山おろし」(落下ダメ扱い): 724.75% × C3
+        let extraDmgPct = 0;
+        if (vc >= 4) {
+          // マキシマムドライブ中の特殊爆発 → C4 与ダメ+100%
+          extraDmgPct += 100;
+        }
+        effectiveHit = {
+          ...effectiveHit,
+          multiplier: 7.2475 * c3BurstMult,
+          customBonus: {
+            ...(effectiveHit.customBonus ?? {}),
+            dmgPct: (effectiveHit.customBonus?.dmgPct ?? 0) + extraDmgPct,
+          },
+        };
+        if (vc >= 1) {
+          varesaState.rainbowEndAt = sh.time + 5.0;
+        }
+        varesaState.apexDriveEndAt = -99;
+      } else if (effectiveHit.category === "plunge") {
+        const isPassionPlunge =
+          inPassion || lbl.includes("パッション");
+        const baseM = isPassionPlunge ? 5.5237 : 3.6825;
+        let flatAdd = 0;
+        // A1 レインボークラッシュ消費 (通常+50%ATK / パッションorC1 +180%ATK)
+        if (sh.time <= varesaState.rainbowEndAt + 1e-6) {
+          const rate = isPassionPlunge || vc >= 1 ? 1.8 : 0.5;
+          flatAdd += vRealAtk * rate;
+          varesaState.rainbowEndAt = -99;
+        }
+        // C4 勇往邁進消費 (+500%ATK, 上限20000)
+        if (vc >= 4 && sh.time <= varesaState.c4DiligentEndAt + 1e-6) {
+          flatAdd += Math.min(20000, vRealAtk * 5.0);
+          varesaState.c4DiligentEndAt = -99;
+        }
+        effectiveHit = {
+          ...effectiveHit,
+          label: isPassionPlunge ? "猛烈パッション落下" : "落下攻撃",
+          multiplier: baseM * c5NaMult,
+          customBonus:
+            flatAdd > 0
+              ? {
+                  ...(effectiveHit.customBonus ?? {}),
+                  flatDmg: (effectiveHit.customBonus?.flatDmg ?? 0) + flatAdd,
+                }
+              : effectiveHit.customBonus,
+        };
+        if (isPassionPlunge) {
+          varesaState.nightsoul = 0;
+          varesaState.passionEndAt = -99;
+          varesaState.apexDriveEndAt = sh.time + 3.0;
+        } else {
+          varesaState.nightsoul = Math.min(40, varesaState.nightsoul + 25);
+          if (varesaState.nightsoul >= 40) {
+            varesaState.passionEndAt = sh.time + 15.0;
+          }
+          if (vc >= 2) {
+            varesaState.apexDriveEndAt = sh.time + 3.0;
+          }
+        }
+      } else if (effectiveHit.category === "burst") {
+        // シャイニングヴェント！: 621.22% / パッション時1035.36% × C3
+        const baseM = inPassion ? 10.3536 : 6.2122;
+        let extraDmgPct = 0;
+        if (vc >= 4) {
+          if (inPassion || inApexDrive) {
+            extraDmgPct += 100;
+          } else {
+            varesaState.c4DiligentEndAt = sh.time + 15.0;
+          }
+        }
+        effectiveHit = {
+          ...effectiveHit,
+          label: inPassion
+            ? "シャイニングヴェント (パッション)"
+            : "シャイニングヴェント",
+          multiplier: baseM * c3BurstMult,
+          customBonus:
+            extraDmgPct > 0
+              ? {
+                  ...(effectiveHit.customBonus ?? {}),
+                  dmgPct: (effectiveHit.customBonus?.dmgPct ?? 0) + extraDmgPct,
+                }
+              : effectiveHit.customBonus,
+        };
+        varesaState.nightsoul = 40;
+        varesaState.passionEndAt = sh.time + 15.0;
       }
     }
     // 宵宮 A1(通常命中ごとに炎ダメ+2%×最大10層=+20%, 3s持続)
