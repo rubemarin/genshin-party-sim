@@ -1504,6 +1504,20 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           (activeBuff.dmgBonus.skill ?? 0) + Math.min(32, lStats.em * 0.04);
       }
     }
+    const optIneffaIdx = chars.findIndex((c) => c.id === "ineffa");
+    if (optIneffaIdx >= 0 && partyStatsRef[optIneffaIdx]) {
+      const iStats = partyStatsRef[optIneffaIdx];
+      const iCons = slots[optIneffaIdx].constellation;
+      activeBuff.stellarBaseDmgBonus += Math.min(14, (iStats.atk / 100) * 0.7);
+      if (iCons >= 1) {
+        activeBuff.reactionDmgBonus.lunarCharged =
+          (activeBuff.reactionDmgBonus.lunarCharged ?? 0) +
+          Math.min(50, (iStats.atk / 100) * 2.5);
+      }
+      if (slotIdx === optIneffaIdx || slotIdx === activeSlot) {
+        activeBuff.em += iStats.atk * 0.06;
+      }
+    }
     return activeBuff;
   };
 
@@ -2527,6 +2541,28 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           lastSteedAt: -99,
           c4MoonFlowerReady: false,
           c6ElevEndAt: -99,
+        }
+      : null;
+
+  // イネファ 動的「ビルギッタ」・A1過電流・A4再構築プロトコル・月兆祝福・C1〜C6 システム（LUNABASE準拠）
+  const ineffaSlotIdx = chars.findIndex((c) => c.id === "ineffa");
+  interface IneffaState {
+    slotIndex: number;
+    cons: number;
+    hasHydroPartner: boolean;
+    a4EndAt: number; // Q後20s: イネファ＆出場キャラ EM+6%ATK
+    c1EndAt: number; // C1: シールド展開後20s チーム月感電ダメ+2.5%/100ATK (最大+50%)
+    c6NextAt: number; // C6: キャリア再結合中 雷雲雷撃後 135%ATK月感電 (3.5s CD)
+  }
+  const ineffaState: IneffaState | null =
+    ineffaSlotIdx >= 0
+      ? {
+          slotIndex: ineffaSlotIdx,
+          cons: slots[ineffaSlotIdx].constellation,
+          hasHydroPartner: partyElements.includes("hydro"),
+          a4EndAt: -99,
+          c1EndAt: -99,
+          c6NextAt: -99,
         }
       : null;
 
@@ -6211,6 +6247,157 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
       if (zCons >= 5 && lbl.startsWith("三垣の威儀法")) {
         effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+      }
+    }
+    // イネファ 月兆祝福(常時チーム月感電基礎ダメ+14%)・A1過電流・A4(本人＆出場EM+6%ATK)・C1〜C6 動的適用
+    if (ineffaState) {
+      const iStats = optimizedStats[ineffaState.slotIndex];
+      const inRealAtk =
+        slotIdx === ineffaState.slotIndex
+          ? iStats.atk +
+            iStats.baseAtk * (activeBuff.atkPct / 100) +
+            activeBuff.atkFlat
+          : iStats.atk;
+
+      // 月兆祝福(疑似中継): ATK100毎にチーム月感電基礎ダメ+0.7% (最大+14%)
+      if (
+        effectiveHit.lunarType === "charged" ||
+        auraRes.transformative === "lunarCharged"
+      ) {
+        activeBuff.stellarBaseDmgBonus += Math.min(14, (inRealAtk / 100) * 0.7);
+      }
+
+      // A4(再構築プロトコル): Q後20s、イネファ本人と出場キャラのEM + 6% ATK
+      if (
+        sh.time <= ineffaState.a4EndAt + 1e-6 &&
+        (slotIdx === ineffaState.slotIndex || slotIdx === sh.activeSlot)
+      ) {
+        activeBuff.em += inRealAtk * 0.06;
+      }
+
+      // C1(循環整流器): キャリア再結合20s、チーム全員の月感電ダメ +2.5%/100ATK (最大+50%)
+      if (ineffaState.cons >= 1 && sh.time <= ineffaState.c1EndAt + 1e-6) {
+        activeBuff.reactionDmgBonus.lunarCharged =
+          (activeBuff.reactionDmgBonus.lunarCharged ?? 0) +
+          Math.min(50, (inRealAtk / 100) * 2.5);
+      }
+
+      // C6(貴方に捧げる暁): キャリア再結合中、雷雲雷撃後に135% ATK月感電追撃 (3.5s CD)
+      if (
+        ineffaState.cons >= 6 &&
+        sh.time <= ineffaState.c1EndAt + 1e-6 &&
+        sh.time >= ineffaState.c6NextAt - 1e-6 &&
+        (auraRes.transformative === "lunarCharged" ||
+          effectiveHit.lunarType === "charged")
+      ) {
+        ineffaState.c6NextAt = sh.time + 3.5;
+        enqueueInjectedHit({
+          time: sh.time + 0.1,
+          rotationIndex: sh.rotationIndex,
+          slotIndex: ineffaState.slotIndex,
+          activeSlot: getActiveSlotAt(sh.time + 0.1),
+          actionLabel: "イネファC6",
+          hit: {
+            offset: 0,
+            label: "C6 貴方に捧げる暁 (月感電)",
+            category: "lunar",
+            element: "electro",
+            scaleStat: "atk",
+            multiplier: 1.35,
+            gauge: 0,
+            icdGroup: "none",
+            lunarType: "charged",
+          },
+        });
+      }
+
+      // イネファ本人固有
+      if (slotIdx === ineffaState.slotIndex) {
+        const lbl = effectiveHit.label;
+        const c3SkillMult = ineffaState.cons >= 3 ? 1.18 : 1.0;
+        const c5BurstMult = ineffaState.cons >= 5 ? 1.18 : 1.0;
+
+        if (lbl === "スキル初撃") {
+          combatEngine.addShield(
+            sh.time,
+            inRealAtk * 3.9813 + 3050.92,
+            20,
+            "オプティカルフローシールド",
+          );
+          if (ineffaState.cons >= 1) {
+            ineffaState.c1EndAt = sh.time + 20.0;
+          }
+          if (c3SkillMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c3SkillMult,
+            };
+          }
+        } else if (lbl === "ビルギッタ雷撃") {
+          if (c3SkillMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c3SkillMult,
+            };
+          }
+          // A1(オーバークロック): 雷雲存在(水キャラ在籍)時、追加65% ATK月感電ダメージ
+          if (ineffaState.hasHydroPartner) {
+            enqueueInjectedHit({
+              time: sh.time + 0.1,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: slotIdx,
+              activeSlot: getActiveSlotAt(sh.time + 0.1),
+              actionLabel: "A1 過電流",
+              hit: {
+                offset: 0,
+                label: "A1 過電流 (月感電)",
+                category: "lunar",
+                element: "electro",
+                scaleStat: "atk",
+                multiplier: 0.65,
+                gauge: 0,
+                icdGroup: "none",
+                lunarType: "charged",
+              },
+            });
+          }
+        } else if (lbl === "爆発雷撃") {
+          ineffaState.a4EndAt = sh.time + 20.0;
+          if (c5BurstMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c5BurstMult,
+            };
+          }
+          // C2: Q命中後「懲戒訓示」(300% ATK月感電) & シールド展開(=C1キャリア再結合起動)
+          if (ineffaState.cons >= 2) {
+            combatEngine.addShield(
+              sh.time,
+              inRealAtk * 3.9813 + 3050.92,
+              20,
+              "オプティカルフローシールド(C2)",
+            );
+            ineffaState.c1EndAt = sh.time + 20.0;
+            enqueueInjectedHit({
+              time: sh.time + 1.5,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: slotIdx,
+              activeSlot: getActiveSlotAt(sh.time + 1.5),
+              actionLabel: "イネファC2",
+              hit: {
+                offset: 0,
+                label: "C2 懲戒訓示 (月感電)",
+                category: "lunar",
+                element: "electro",
+                scaleStat: "atk",
+                multiplier: 3.0,
+                gauge: 0,
+                icdGroup: "none",
+                lunarType: "charged",
+              },
+            });
+          }
+        }
       }
     }
     // フリンズ 月兆祝福(常時チーム月感電基礎ダメ+14%)・A1・A4・幽炎の露顕・C1〜C6 動的適用
