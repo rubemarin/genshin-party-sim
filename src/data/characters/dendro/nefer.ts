@@ -13,7 +13,7 @@ export const nefer: CharacterDef = {
       "hp": 12703.91,
       "atk": 344.42,
       "def": 799.3,
-      "em": 100
+      "em": 0
     },
   ascension: {
       "cd": 38.4
@@ -23,29 +23,19 @@ export const nefer: CharacterDef = {
   defaultMains: { sands: "em", goblet: "em", circlet: "cd" },
   subStatPriority: ["cr", "cd", "em", "atkPct"],
   passive: () => ({
-      // 月兆祝福(+14%基礎ダメ)はEチームバフ、偽りの帳(独立乗算+8%/層 & 3層EM+100)・A4(草露生成+50%)・C1/C2/C4/C6はエンジン側で動的適用
+      // 月兆祝福(常時チーム月開花基礎ダメ最大+14%)・A1偽りの帳(満照時: 独立乗算+8%/層 & 3層EM+100/C2 5層EM+200)・A4(草露生成+50%)・C1〜C6はエンジン側で動的適用
     }),
   combos: [
     {
         id: "e",
         shortLabel: "E",
-        name: "盤術・千夜一舞 (草粒子4 + 影の舞9秒・幻の戯最大3回 + チーム月開花基礎ダメ最大+14%)",
+        name: "盤術・千夜一舞 (草粒子4 + 影の舞9秒・幻の戯最大3回)",
         kind: "skill",
         duration: 0.55,
         cooldown: 1.0, // 本家2チャージ制(9s×2): E→3C→E でCT待機が発生しないように設定
         cdGroup: "skill",
         particles: [{ offset: 0.35, element: "dendro", count: 4 }],
         buffs: [
-          {
-            id: "nefer-moonsign",
-            label: "ネフェル: チーム月開花基礎ダメ+14%",
-            target: "party",
-            startOffset: 0.2,
-            duration: 25,
-            dynamic: ({ sourceStats }) => ({
-              stellarBaseDmgBonus: Math.min(14, sourceStats.em * 0.0175),
-            }),
-          },
           {
             id: "nefer-c4-shred",
             label: "ネフェルC4: 影の舞中 周囲の敵の草耐性-20%",
@@ -57,7 +47,7 @@ export const nefer: CharacterDef = {
           },
         ],
         hits: [
-          { offset: 0.3, label: "スキル展開", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 1.375, emMultiplier: 2.75, gauge: 1, icdGroup: "none" },
+          { offset: 0.3, label: "スキル展開", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 1.3749, emMultiplier: 2.7498, gauge: 1, icdGroup: "none" },
         ],
       },
     {
@@ -80,8 +70,8 @@ export const nefer: CharacterDef = {
         cdGroup: "burst",
         usesBurstEnergy: true,
         hits: [
-          { offset: 0.75, label: "爆発1段", category: "burst", element: "dendro", scaleStat: "atk", multiplier: 4.044, emMultiplier: 8.087, gauge: 1, icdGroup: "none" },
-          { offset: 1.05, label: "爆発2段", category: "burst", element: "dendro", scaleStat: "atk", multiplier: 6.065, emMultiplier: 12.131, gauge: 1, icdGroup: "none" },
+          { offset: 0.75, label: "爆発1段", category: "burst", element: "dendro", scaleStat: "atk", multiplier: 4.0435, emMultiplier: 8.087, gauge: 1, icdGroup: "none" },
+          { offset: 1.05, label: "爆発2段", category: "burst", element: "dendro", scaleStat: "atk", multiplier: 6.0653, emMultiplier: 12.1306, gauge: 1, icdGroup: "none" },
         ],
       },
     {
@@ -91,27 +81,27 @@ export const nefer: CharacterDef = {
         kind: "normal",
         duration: 0.4,
         hits: [
-          { offset: 0.25, label: "通常1段", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.685, gauge: 1, icdGroup: "normal" },
+          { offset: 0.25, label: "通常1段", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.6853, gauge: 1, icdGroup: "normal" },
         ],
         normalSequence: [
           {
             stepDuration: 0.4,
-            hits: [{ offset: 0.25, label: "通常1段", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.685, gauge: 1, icdGroup: "normal" }],
+            hits: [{ offset: 0.25, label: "通常1段", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.6853, gauge: 1, icdGroup: "normal" }],
           },
           {
             stepDuration: 0.42,
-            hits: [{ offset: 0.25, label: "通常2段", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.676, gauge: 1, icdGroup: "normal" }],
+            hits: [{ offset: 0.25, label: "通常2段", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.6762, gauge: 1, icdGroup: "normal" }],
           },
           {
             stepDuration: 0.5,
             hits: [
-              { offset: 0.24, label: "通常3段-1", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.454, gauge: 1, icdGroup: "normal" },
-              { offset: 0.36, label: "通常3段-2", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.454, gauge: 1, icdGroup: "normal" },
+              { offset: 0.24, label: "通常3段-1", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.4543, gauge: 1, icdGroup: "normal" },
+              { offset: 0.36, label: "通常3段-2", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.4543, gauge: 1, icdGroup: "normal" },
             ],
           },
           {
             stepDuration: 0.65,
-            hits: [{ offset: 0.38, label: "通常4段", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 1.098, gauge: 1, icdGroup: "normal" }],
+            hits: [{ offset: 0.38, label: "通常4段", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 1.0979, gauge: 1, icdGroup: "normal" }],
           },
         ],
       },

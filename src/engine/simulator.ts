@@ -1460,6 +1460,13 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       }
     }
+    const optNeferIdx = chars.findIndex((c) => c.id === "nefer");
+    if (optNeferIdx >= 0 && partyStatsRef[optNeferIdx]) {
+      activeBuff.stellarBaseDmgBonus += Math.min(
+        14,
+        partyStatsRef[optNeferIdx].em * 0.0175,
+      );
+    }
     return activeBuff;
   };
 
@@ -3532,14 +3539,17 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           }
         }
       }
-      // ネフェルE: 影の舞状態(9秒・幻の戯最大3回)を起動 & C2で即時偽りの帳+2層
+      // ネフェルE: 影の舞状態(9秒・幻の戯最大3回)を起動 & 満照C2で即時偽りの帳+2層
       if (
         dewState.neferSlotIndex === slotIdx &&
         sh.hit.label === "スキル展開"
       ) {
         dewState.shadowDanceEndAt = sh.time + 9.0;
         dewState.shadowDanceCharges = 3;
-        if (slots[slotIdx].constellation >= 2) {
+        if (
+          slots[slotIdx].constellation >= 2 &&
+          slotPartyFlags[slotIdx].moonsignCount >= 2
+        ) {
           dewState.veilStacks = Math.min(5, dewState.veilStacks + 2);
         }
       }
@@ -6378,51 +6388,79 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       }
     }
-    // ネフェル 幻の戯 (草露1消費で本体2段＋残影月開花3段展開 & 偽りの帳 独立乗算+8%/層・3層EM+100/C2 5層EM+200) & 爆発 (偽りの帳消費+40%/層)
+    // ネフェル 月兆祝福(常時チーム月開花基礎ダメ最大+14%)
+    if (
+      dewState &&
+      dewState.neferSlotIndex >= 0 &&
+      effectiveHit.lunarType === "bloom"
+    ) {
+      const nefIdx = dewState.neferSlotIndex;
+      const nefEm =
+        slotIdx === nefIdx
+          ? optimizedStats[nefIdx].em + activeBuff.em
+          : optimizedStats[nefIdx].em +
+            (sh.time <= dewState.a1EmEndAt + 1e-6
+              ? slots[nefIdx].constellation >= 2
+                ? 200
+                : 100
+              : 0);
+      activeBuff.stellarBaseDmgBonus += Math.min(14, nefEm * 0.0175);
+    }
+    // ネフェル 幻の戯 (草露1消費で本体2段＋残影月開花3段展開 & 偽りの帳 独立乗算+8%/層・3層EM+100/C2 5層EM+200) & 爆発 (偽りの帳消費+40%/層) & C1〜C6
     if (dewState && dewState.neferSlotIndex === slotIdx) {
       const cons = slots[slotIdx].constellation;
+      const isAscendant = slotPartyFlags[slotIdx].moonsignCount >= 2;
       const maxVeil = cons >= 2 ? 5 : 3;
       const emBonusAmount = cons >= 2 ? 200 : 100;
       const emThreshold = cons >= 2 ? 5 : 3;
+      const c3SkillMult = cons >= 3 ? 1.18 : 1.0;
+      const c5BurstMult = cons >= 5 ? 1.18 : 1.0;
       // A1 / C2: 上限層到達後8秒間 EM+100 (C2: 5層でEM+200)
-      if (sh.time <= dewState.a1EmEndAt + 1e-6) {
+      if (isAscendant && sh.time <= dewState.a1EmEndAt + 1e-6) {
         activeBuff.em += emBonusAmount;
       }
       // C6: 満照時、ネフェルの月開花ダメージが15%向上 (独立乗算 ×1.15)
-      const c6Elevation =
-        cons >= 6 && slotPartyFlags[slotIdx].moonsignCount >= 2 ? 1.15 : 1.0;
+      const c6Elevation = cons >= 6 && isAscendant ? 1.15 : 1.0;
 
-      if (sh.hit.label === "ネフェル重撃") {
+      if (sh.hit.label === "スキル展開" && c3SkillMult !== 1.0) {
+        effectiveHit = {
+          ...effectiveHit,
+          multiplier: effectiveHit.multiplier * c3SkillMult,
+          emMultiplier: (effectiveHit.emMultiplier ?? 0) * c3SkillMult,
+        };
+      } else if (sh.hit.label === "ネフェル重撃") {
         const inShadowDance =
           sh.time <= dewState.shadowDanceEndAt + 1e-6 &&
           dewState.shadowDanceCharges > 0;
         if (inShadowDance && consumeOneDew()) {
           dewState.shadowDanceCharges -= 1;
-          dewState.veilStacks = Math.min(maxVeil, dewState.veilStacks + 1);
-          if (dewState.veilStacks >= emThreshold) {
-            const wasActive = sh.time <= dewState.a1EmEndAt + 1e-6;
-            dewState.a1EmEndAt = sh.time + 8.0;
-            if (!wasActive) {
-              activeBuff.em += emBonusAmount;
+          if (isAscendant) {
+            dewState.veilStacks = Math.min(maxVeil, dewState.veilStacks + 1);
+            if (dewState.veilStacks >= emThreshold) {
+              const wasActive = sh.time <= dewState.a1EmEndAt + 1e-6;
+              dewState.a1EmEndAt = sh.time + 8.0;
+              if (!wasActive) {
+                activeBuff.em += emBonusAmount;
+              }
             }
           }
-          // nanoka.cc: 偽りの帳 1層につき元の8%アップ (3層=1.24x, C2 5層=1.40x)
+          // LUNABASE: 偽りの帳 1層につき元の8%アップ (3層=1.24x, C2 5層=1.40x)
           const veilMult = 1 + dewState.veilStacks * 0.08;
           // C1: 幻の戯による月開花反応ダメージの基礎ダメージがEMの60%分アップ (偽りの帳と合わせて計算)
           const c1Add = cons >= 1 ? 0.6 : 0;
           const remDew = dewState.dew + dewState.moonridgeDew;
-          // 1) 残影1段目(月開花 172.8% EM)を本撃ヒットとして適用し、本体2段(スキル)＋残影2・3段(月開花)を動的挿入
+          // 1) 残影1段目(月開花 172.8% EM × C3)を本撃ヒットとして適用し、本体2段(スキル)＋残影2・3段(月開花)を動的挿入
           effectiveHit = {
             ...sh.hit,
             label: `幻影重撃・本撃 (残影1 / 残露${remDew})`,
             category: "lunar",
             element: "dendro",
             scaleStat: "em",
-            multiplier: 1.728 + c1Add,
+            multiplier: 1.728 * c3SkillMult + c1Add,
             specialMult: veilMult * c6Elevation,
             lunarType: "bloom",
           };
-          // 本体1段目 (スキルダメ: 44.4%ATK+88.7%EM)
+          // 本体1段目 (スキルダメ: 44.35%ATK+88.70%EM × C3)
           enqueueInjectedHit({
             time: sh.time + 0.05,
             rotationIndex: sh.rotationIndex,
@@ -6435,14 +6473,14 @@ export function runSimulation(input: SimulationInput): SimulationResult {
               category: "skill",
               element: "dendro",
               scaleStat: "atk",
-              multiplier: 0.444,
-              emMultiplier: 0.887,
+              multiplier: 0.4435 * c3SkillMult,
+              emMultiplier: 0.887 * c3SkillMult,
               specialMult: veilMult,
               gauge: 0,
               icdGroup: "none",
             },
           });
-          // 本体2段目 (C6時は月開花 85% EM へ変化、通常時はスキル 57.7%ATK+115.3%EM)
+          // 本体2段目 (C6時は月開花 85% EM へ変化、通常時はスキル 57.66%ATK+115.32%EM × C3)
           enqueueInjectedHit({
             time: sh.time + 0.12,
             rotationIndex: sh.rotationIndex,
@@ -6469,14 +6507,14 @@ export function runSimulation(input: SimulationInput): SimulationResult {
                     category: "skill",
                     element: "dendro",
                     scaleStat: "atk",
-                    multiplier: 0.577,
-                    emMultiplier: 1.153,
+                    multiplier: 0.5766 * c3SkillMult,
+                    emMultiplier: 1.1532 * c3SkillMult,
                     specialMult: veilMult,
                     gauge: 0,
                     icdGroup: "none",
                   },
           });
-          // 残影2段目 (月開花 172.8% EM)
+          // 残影2段目 (月開花 172.8% EM × C3)
           enqueueInjectedHit({
             time: sh.time + 0.22,
             rotationIndex: sh.rotationIndex,
@@ -6489,14 +6527,14 @@ export function runSimulation(input: SimulationInput): SimulationResult {
               category: "lunar",
               element: "dendro",
               scaleStat: "em",
-              multiplier: 1.728 + c1Add,
+              multiplier: 1.728 * c3SkillMult + c1Add,
               specialMult: veilMult * c6Elevation,
               gauge: 0,
               icdGroup: "none",
               lunarType: "bloom",
             },
           });
-          // 残影3段目 (月開花 230.4% EM)
+          // 残影3段目 (月開花 230.4% EM × C3)
           enqueueInjectedHit({
             time: sh.time + 0.4,
             rotationIndex: sh.rotationIndex,
@@ -6509,7 +6547,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
               category: "lunar",
               element: "dendro",
               scaleStat: "em",
-              multiplier: 2.304 + c1Add,
+              multiplier: 2.304 * c3SkillMult + c1Add,
               specialMult: veilMult * c6Elevation,
               gauge: 0,
               icdGroup: "none",
@@ -6539,39 +6577,52 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             });
           }
         } else {
-          // 影の舞外または草露0 → 通常重撃(Lv10: 235.6% ATK)
+          // 影の舞外または草露0 → 通常重撃(Lv10: 235.58% ATK)
           effectiveHit = {
             ...sh.hit,
             label: "通常重撃 (草露不足/影舞外)",
             category: "charged",
             scaleStat: "atk",
-            multiplier: 2.356,
+            multiplier: 2.3558,
             lunarType: undefined,
           };
         }
       } else if (sh.hit.category === "burst") {
-        // 爆発Q: 1段目発動時に偽りの帳を全消費し、1段目・2段目双方に +40%/層 のダメバフを適用
+        // 爆発Q: 1段目発動時に偽りの帳を全消費し、1段目・2段目双方に +40%/層 (C5: ×1.18) のダメバフを適用
+        const perVeilBonus = 40 * c5BurstMult;
         if (sh.hit.label === "爆発1段") {
           const consumed = dewState.veilStacks;
           dewState.veilStacks = 0;
           (artifactHitStates[slotIdx].data as Record<string, unknown>).neferQVeil = consumed;
           if (consumed > 0) {
-            activeBuff.dmgBonus.burst = (activeBuff.dmgBonus.burst ?? 0) + consumed * 40;
-            effectiveHit = {
-              ...sh.hit,
-              label: `爆発1段 (${consumed}層消費/+${consumed * 40}%)`,
-            };
+            activeBuff.dmgBonus.burst =
+              (activeBuff.dmgBonus.burst ?? 0) + consumed * perVeilBonus;
           }
+          effectiveHit = {
+            ...effectiveHit,
+            multiplier: effectiveHit.multiplier * c5BurstMult,
+            emMultiplier: (effectiveHit.emMultiplier ?? 0) * c5BurstMult,
+            label:
+              consumed > 0
+                ? `爆発1段 (${consumed}層消費/+${Math.round(consumed * perVeilBonus)}%)`
+                : "爆発1段",
+          };
         } else if (sh.hit.label === "爆発2段") {
           const consumed =
             ((artifactHitStates[slotIdx].data as Record<string, unknown>).neferQVeil as number | undefined) ?? 0;
           if (consumed > 0) {
-            activeBuff.dmgBonus.burst = (activeBuff.dmgBonus.burst ?? 0) + consumed * 40;
-            effectiveHit = {
-              ...sh.hit,
-              label: `爆発2段 (${consumed}層消費/+${consumed * 40}%)`,
-            };
+            activeBuff.dmgBonus.burst =
+              (activeBuff.dmgBonus.burst ?? 0) + consumed * perVeilBonus;
           }
+          effectiveHit = {
+            ...effectiveHit,
+            multiplier: effectiveHit.multiplier * c5BurstMult,
+            emMultiplier: (effectiveHit.emMultiplier ?? 0) * c5BurstMult,
+            label:
+              consumed > 0
+                ? `爆発2段 (${consumed}層消費/+${Math.round(consumed * perVeilBonus)}%)`
+                : "爆発2段",
+          };
         }
       }
     }
