@@ -102,19 +102,24 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-mochi-20-r1-7",
           "slotIndex": 0,
-          "comboId": "n2c_conduct"
+          "comboId": "n2c_conduct_2_first"
         },
         {
           "uid": "mutotsu-mochi-20-r1-8",
           "slotIndex": 0,
           "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-20-r1-9",
+          "slotIndex": 0,
+          "comboId": "n2c_conduct_2"
         }
       ],
       [
         {
           "uid": "mutotsu-mochi-20-r2-0",
           "slotIndex": 2,
-          "comboId": "e"
+          "comboId": "q"
         },
         {
           "uid": "mutotsu-mochi-20-r2-1",
@@ -149,12 +154,17 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-mochi-20-r2-7",
           "slotIndex": 0,
-          "comboId": "n2c_conduct"
+          "comboId": "n2c_conduct_2_first"
         },
         {
           "uid": "mutotsu-mochi-20-r2-8",
           "slotIndex": 0,
           "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-20-r2-9",
+          "slotIndex": 0,
+          "comboId": "n2c_conduct_2"
         }
       ]
     ]
@@ -7389,19 +7399,24 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-nonmochi-80-r1-7",
           "slotIndex": 0,
-          "comboId": "n2c_conduct"
+          "comboId": "n2c_conduct_2_first"
         },
         {
           "uid": "mutotsu-nonmochi-80-r1-8",
           "slotIndex": 0,
           "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r1-9",
+          "slotIndex": 0,
+          "comboId": "n2c_conduct_2"
         }
       ],
       [
         {
           "uid": "mutotsu-nonmochi-80-r2-0",
           "slotIndex": 2,
-          "comboId": "e"
+          "comboId": "q"
         },
         {
           "uid": "mutotsu-nonmochi-80-r2-1",
@@ -7436,12 +7451,17 @@ export const PRESET_TEAMS: SavedTeam[] = [
         {
           "uid": "mutotsu-nonmochi-80-r2-7",
           "slotIndex": 0,
-          "comboId": "n2c_conduct"
+          "comboId": "n2c_conduct_2_first"
         },
         {
           "uid": "mutotsu-nonmochi-80-r2-8",
           "slotIndex": 0,
           "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-80-r2-9",
+          "slotIndex": 0,
+          "comboId": "n2c_conduct_2"
         }
       ]
     ]

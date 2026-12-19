@@ -68,6 +68,68 @@ export const odette: CharacterDef = {
         ],
       },
     {
+        id: "q",
+        shortLabel: "Q",
+        name: "プレスト・ブルーバード・フィナーレ (氷斬撃×3+最終撃 + 自身星反応ダメ+50%/20s + 6s間EがsE化)",
+        kind: "burst",
+        duration: 1.78,
+        cooldown: 15,
+        cdGroup: "burst",
+        usesBurstEnergy: true,
+        buffs: [
+          {
+            id: "odette-snow-swans-dream",
+            label: "オデットQ(白鳥の夢): 自身星反応ダメ+50% (20s)",
+            target: "self",
+            startOffset: 2.4,
+            duration: 20,
+            stats: { stellarDmgBonus: 50 },
+          },
+          {
+            id: "odette-team-star",
+            label: "オデット: チーム星反応ダメ+60% & 基礎ダメ+14%",
+            target: "party",
+            startOffset: 0.2,
+            duration: 20,
+            dynamic: ({ sourceStats, sourceSlot }) => {
+              const baseB = Math.min(
+                14,
+                Math.floor(((sourceStats.atk / 100) * 0.7) * 100) / 100,
+              );
+              const consExtra = sourceSlot.constellation >= 1 ? 15 : 0;
+              return {
+                stellarDmgBonus: 60 + consExtra,
+                stellarBaseDmgBonus: baseB,
+              };
+            },
+          },
+        ],
+        hits: [
+          {
+            offset: 1.87,
+            label: "元素爆発 斬撃",
+            category: "burst",
+            element: "cryo",
+            scaleStat: "atk",
+            multiplier: 1.9832,
+            gauge: 1,
+            icdGroup: "odette-q",
+            hits: 3,
+            hitInterval: 0.23,
+          },
+          {
+            offset: 2.4,
+            label: "元素爆発 最終撃",
+            category: "burst",
+            element: "cryo",
+            scaleStat: "atk",
+            multiplier: 3.0649,
+            gauge: 1,
+            icdGroup: "odette-q",
+          },
+        ],
+      },
+    {
         id: "se",
         shortLabel: "sE",
         name: "払暁のコーダ (氷DoT×3 + 星電導 + ダンスダブル追撃)",
