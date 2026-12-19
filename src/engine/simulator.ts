@@ -1883,6 +1883,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     a4EndAt: number; // A4終了時刻 (Q後20.0s)
     lastNaGainAt: number; // 通常攻撃命中 0.1s ICD
     lastNsSlotAt: number[]; // 各ナタキャラの夜魂消費イベント簡易ICD
+    ringEndAt: number; // 焚曜の輪 展開終了時刻
+    bikeEndAt: number; // 双駆輪 搭乗終了時刻
+    c6ScorchNextAt: number; // C6 双駆輪 焚曜の輪・灼影 3s CD
   }
   const mavuikaState: MavuikaSpiritState | null =
     mavuikaSlotIdx >= 0
@@ -1895,6 +1898,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           a4EndAt: -99,
           lastNaGainAt: -99,
           lastNsSlotAt: slots.map(() => -99),
+          ringEndAt: -99,
+          bikeEndAt: -99,
+          c6ScorchNextAt: -99,
         }
       : null;
 
@@ -4691,8 +4697,20 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         activeBuff.dmgBonus.plunge = (activeBuff.dmgBonus.plunge ?? 0) + 40;
       }
     }
-    // マーヴィカ A4(出場キャラへのリアルタイム減衰与ダメバフ) & 動的戦意によるQ/双駆輪CA/NA倍率加算
+    // マーヴィカ A4(出場キャラへのリアルタイム減衰与ダメバフ)・動的戦意・C2(基礎ATK+200 & 焚曜の輪チーム防御-20%)・C3/C5・C6 (LUNABASE準拠)
     if (mavuikaState) {
+      const mCons = slots[mavuikaState.slotIndex].constellation;
+      const c3BurstMult = mCons >= 3 ? 1.18 : 1.0;
+      const c5SkillMult = mCons >= 5 ? 1.18 : 1.0;
+
+      // C2(焚曜の輪) / C6(双駆輪・灼影): 周囲の敵の防御力-20% (チーム全員)
+      const hasMavDefShred =
+        (mCons >= 2 && sh.time <= mavuikaState.ringEndAt + 1e-6) ||
+        (mCons >= 6 && sh.time <= mavuikaState.bikeEndAt + 1e-6);
+      if (hasMavDefShred) {
+        activeBuff.defShred += 20;
+      }
+
       // A4: 出場キャラに burstStacks * 0.2% (20sかけて線形減衰, C4は減衰なし＆+10%)
       if (
         realActiveSlot === slotIdx &&
@@ -4701,7 +4719,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         sh.time <= mavuikaState.a4EndAt + 1e-6 &&
         mavuikaState.burstStacks > 0
       ) {
-        const isC4 = slots[mavuikaState.slotIndex].constellation >= 4;
+        const isC4 = mCons >= 4;
         const basePct = mavuikaState.burstStacks * 0.2 + (isC4 ? 10 : 0);
         const elapsed = Math.max(0, sh.time - mavuikaState.a4StartAt);
         const decayRatio = isC4 ? 1.0 : Math.max(0, (20 - Math.floor(elapsed)) / 20);
@@ -4709,36 +4727,104 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
 
       if (slotIdx === mavuikaState.slotIndex) {
-        if (sh.hit.label.startsWith("墜陽斬")) {
-          // 戦意を全消費して死生の炉(7s) & A4(20s)を起動
+        const lbl = effectiveHit.label;
+        // C2: 基礎攻撃力+200に対する攻撃力%バフ連動分を補完 (本体200はpassive.atkFlatに計上済み)
+        if (mCons >= 2) {
+          const mSt = optimizedStats[slotIdx];
+          const staticAtkPctRatio = Math.max(
+            0,
+            (mSt.atk - 311 - 200) / Math.max(1, mSt.baseAtk) - 1,
+          );
+          const totalAtkPctRatio = staticAtkPctRatio + activeBuff.atkPct / 100;
+          if (totalAtkPctRatio > 0) {
+            activeBuff.atkFlat += 200 * totalAtkPctRatio;
+          }
+        }
+
+        if (lbl === "焚曜の輪 初撃" || lbl === "焚曜の輪 追撃") {
+          mavuikaState.ringEndAt = sh.time + 12.0;
+          if (c5SkillMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c5SkillMult,
+            };
+          }
+          // C6: 焚曜の輪追撃命中時、双駆輪突進 200% 炎スキルダメージ
+          if (mCons >= 6 && lbl === "焚曜の輪 追撃") {
+            enqueueInjectedHit({
+              time: sh.time + 0.1,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: slotIdx,
+              activeSlot: getActiveSlotAt(sh.time + 0.1),
+              actionLabel: "マーヴィカC6",
+              hit: {
+                offset: 0,
+                label: "C6 双駆輪突進 (200%)",
+                category: "skill",
+                element: "pyro",
+                scaleStat: "atk",
+                multiplier: 2.0,
+                gauge: 0,
+                icdGroup: "none",
+              },
+            });
+          }
+        } else if (lbl.startsWith("墜陽斬")) {
+          // 戦意を全消費して死生の炉(7s) & A4(20s)を起動、双駆輪形態へ切替
           const consumed = Math.round(mavuikaState.fightingSpirit);
           mavuikaState.burstStacks = consumed;
           mavuikaState.fightingSpirit = 0;
           mavuikaState.burstEndAt = sh.time + 7.0;
           mavuikaState.a4StartAt = sh.time;
           mavuikaState.a4EndAt = sh.time + 20.0;
+          mavuikaState.ringEndAt = -99;
+          mavuikaState.bikeEndAt = sh.time + 9.0;
+          if (mCons >= 6) {
+            activeBuff.defShred += 20; // C6 焚曜の輪・灼影 即時適用
+          }
           // 本家 burst.go: 墜陽斬自身にもA4最大値が乗る
-          const isC4 = slots[slotIdx].constellation >= 4;
+          const isC4 = mCons >= 4;
           const a4Now = consumed * 0.2 + (isC4 ? 10 : 0);
           activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + a4Now;
-          // 墜陽斬倍率: 基礎800.64% + 消費戦意 × 2.88%
+          // 墜陽斬倍率: (基礎800.64% + 消費戦意 × 2.88%) × C3
           effectiveHit = {
-            ...sh.hit,
+            ...effectiveHit,
             label: `墜陽斬 (戦意${consumed})`,
-            multiplier: 8.0064 + consumed * 0.0288,
+            multiplier: (8.0064 + consumed * 0.0288) * c3BurstMult,
           };
-        } else if (sh.time <= mavuikaState.burstEndAt + 1e-6) {
-          // 死生の炉(7s)中: 双駆輪・重撃/終撃に戦意×1.02%、通常/ダッシュに戦意×0.51%を加算
-          if (sh.hit.category === "charged") {
-            effectiveHit = {
-              ...sh.hit,
-              multiplier: sh.hit.multiplier + mavuikaState.burstStacks * 0.0102,
-            };
-          } else if (sh.hit.category === "normal") {
-            effectiveHit = {
-              ...sh.hit,
-              multiplier: sh.hit.multiplier + mavuikaState.burstStacks * 0.0051,
-            };
+        } else if (lbl.startsWith("双駆輪・")) {
+          mavuikaState.ringEndAt = -99;
+          mavuikaState.bikeEndAt = Math.max(mavuikaState.bikeEndAt, sh.time + 3.0);
+          let mult = effectiveHit.multiplier * c5SkillMult;
+          if (sh.time <= mavuikaState.burstEndAt + 1e-6) {
+            // 死生の炉(7s)中: 双駆輪・重撃/終撃に戦意×1.02%×C3、ダッシュに戦意×0.51%×C3を加算
+            if (effectiveHit.category === "charged") {
+              mult += mavuikaState.burstStacks * 0.0102 * c3BurstMult;
+            } else if (effectiveHit.category === "normal") {
+              mult += mavuikaState.burstStacks * 0.0051 * c3BurstMult;
+            }
+          }
+          effectiveHit = { ...effectiveHit, multiplier: mult };
+          // C6: 双駆輪搭乗中 3秒毎に焚曜の輪・灼影 (500% 炎スキルダメージ)
+          if (mCons >= 6 && sh.time >= mavuikaState.c6ScorchNextAt - 1e-6) {
+            mavuikaState.c6ScorchNextAt = sh.time + 3.0;
+            enqueueInjectedHit({
+              time: sh.time + 0.12,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: slotIdx,
+              activeSlot: getActiveSlotAt(sh.time + 0.12),
+              actionLabel: "マーヴィカC6",
+              hit: {
+                offset: 0,
+                label: "C6 焚曜の輪・灼影 (500%)",
+                category: "skill",
+                element: "pyro",
+                scaleStat: "atk",
+                multiplier: 5.0,
+                gauge: 0,
+                icdGroup: "none",
+              },
+            });
           }
         }
       }

@@ -32,10 +32,9 @@ export const mavuika: CharacterDef = {
       "em"
     ],
   passive: ({ slot }) => ({
-    atkPct: 30 + (slot.constellation >= 1 ? 40 : 0), // A1: 夜魂バースト攻撃+30%, C1: +40%
-    atkFlat: slot.constellation >= 2 ? 200 : 0, // C2: 基礎攻撃力相当+200
+    atkPct: 30 + (slot.constellation >= 1 ? 40 : 0), // A1: 夜魂バースト攻撃+30%, C1: 戦意獲得後+40%
+    atkFlat: slot.constellation >= 2 ? 200 : 0, // C2: 基礎攻撃力+200 (攻撃力%連動分・焚曜の輪チーム防御-20%・C3/C5/C6はエンジン側で動的適用)
     talentAdd: slot.constellation >= 2 ? { normal: 0.6, charged: 0.9, burst: 1.2 } : undefined,
-    defShred: slot.constellation >= 2 ? 20 : 0, // C2: 焚曜の輪の敵防御-20%
   }),
   combos: [
     {
