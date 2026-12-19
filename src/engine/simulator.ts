@@ -2265,6 +2265,24 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       : null;
 
+  // オデット 動的「独舞者(20s)」「A4実ATK連動(最大1.3x)」「C1払暁追加(300%/450%)」「C3/C5」「C4星反応追撃(66%/99%, CT3.5s)」「C6向上(全員+25%/本人+45%)」
+  const odetteSlotIdx = chars.findIndex((c) => c.id === "odette");
+  interface OdetteState {
+    slotIndex: number;
+    cons: number;
+    doubleEndAt: number;
+    c4NextAt: number;
+  }
+  const odetteState: OdetteState | null =
+    odetteSlotIdx >= 0
+      ? {
+          slotIndex: odetteSlotIdx,
+          cons: slots[odetteSlotIdx].constellation,
+          doubleEndAt: -99,
+          c4NextAt: -99,
+        }
+      : null;
+
   // コロンビーナ 動的「重力値 (0〜60)」蓄積＆60到達時の自動「重力干渉」発射システム（本家 columbina/skill.go & asc.go 準拠）
   const columbinaSlotIdx = chars.findIndex((c) => c.id === "columbina");
   type ColumbinaLunarType = "charged" | "bloom" | "crystallize";
@@ -4631,9 +4649,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         danikaState.lastOffFieldGainAt = sh.time;
       }
     }
-    // サンドローネ・アナスターシャ: 星電導・星拡散の両方対応 (星電導なし＆星拡散あり時は星拡散モード・倍率1.5倍へ自動切替)
+    // サンドローネ・アナスターシャ・オデット: 星電導・星拡散の両方対応 (星電導なし＆星拡散あり時は星拡散モード・倍率1.5倍へ自動切替)
     if (
-      (char.id === "sandrone" || char.id === "anastasia") &&
+      (char.id === "sandrone" || char.id === "anastasia" || char.id === "odette") &&
       effectiveHit.stellarType === "conduct" &&
       !hasStellarConduct &&
       hasStellarSwirl
@@ -5067,6 +5085,101 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
       if (sCons >= 5 && (lbl === "爆発砲撃" || lbl.startsWith("爆発光線"))) {
         effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+      }
+    }
+    // オデット: 独舞者・A4実ATK連動(最大1.3x)・C1(払暁追加300%/450%)・C3/C5・C4(星反応追撃CT3.5s)・C6(全員+25%/本人+45%向上)
+    if (odetteState) {
+      const oCons = odetteState.cons;
+      const isSwirlMode = !hasStellarConduct && hasStellarSwirl;
+      if (slotIdx === odetteState.slotIndex) {
+        const lbl = effectiveHit.label;
+        if (lbl === "元素スキル" || lbl === "元素爆発 斬撃") {
+          odetteState.doubleEndAt = sh.time + 20.0;
+        }
+        // A4: 実攻撃力(バフ込み)で星反応独立乗算を正確計算 (1000超過分×1.5%/100ATK, 最大1.3x)
+        if (effectiveHit.stellarType === "conduct" || effectiveHit.stellarType === "swirl") {
+          const effAtk = stats.baseAtk * (1 + (stats.atk / stats.baseAtk - 1) + activeBuff.atkPct / 100) + activeBuff.atkFlat;
+          const realA4 = 1 + Math.min(0.3, (Math.max(0, effAtk - 1000) / 100) * 0.015);
+          effectiveHit = {
+            ...effectiveHit,
+            specialMult: realA4,
+          };
+        }
+        // C1: 払暁のコーダ終了時、星電導300% / 星拡散450% の追加範囲ダメージ
+        if (oCons >= 1 && lbl.startsWith("払暁のコーダ (星")) {
+          enqueueInjectedHit({
+            time: sh.time + 0.12,
+            rotationIndex: getRotIdxByTime(sh.time),
+            slotIndex: odetteState.slotIndex,
+            activeSlot: getActiveSlotAt(sh.time + 0.12),
+            actionLabel: "C1払暁追撃",
+            hit: {
+              offset: 0,
+              label: `払暁のコーダ追加 C1 (${isSwirlMode ? "星拡散" : "星電導"})`,
+              category: isSwirlMode ? "stellarSwirl" : "stellarConduct",
+              element: "cryo",
+              scaleStat: "atk",
+              multiplier: isSwirlMode ? 4.5 : 3.0,
+              gauge: 0,
+              icdGroup: "none",
+              stellarType: isSwirlMode ? "swirl" : "conduct",
+            },
+          });
+        }
+        // C3(スキルLv+3: ×1.18) / C5(爆発Lv+3: ×1.18)
+        if (
+          oCons >= 3 &&
+          (lbl === "元素スキル" ||
+            lbl.startsWith("払暁のコーダ") && !lbl.includes("C1") ||
+            lbl.startsWith("ブルーム攻撃") ||
+            lbl.startsWith("ウィング攻撃"))
+        ) {
+          effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+        }
+        if (oCons >= 5 && lbl.startsWith("元素爆発")) {
+          effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+        }
+      }
+
+      const doubleActive = sh.time <= odetteState.doubleEndAt + 1e-6;
+      const isStellarHit =
+        effectiveHit.stellarType === "conduct" || effectiveHit.stellarType === "swirl";
+
+      // C4: チームキャラの星反応ダメ命中でオデット追加攻撃(星電導66% / 星拡散99%、CT3.5s)
+      if (
+        oCons >= 4 &&
+        isStellarHit &&
+        !effectiveHit.label.includes("C4") &&
+        sh.time >= odetteState.c4NextAt - 1e-6
+      ) {
+        odetteState.c4NextAt = sh.time + 3.5;
+        enqueueInjectedHit({
+          time: sh.time + 0.1,
+          rotationIndex: getRotIdxByTime(sh.time),
+          slotIndex: odetteState.slotIndex,
+          activeSlot: getActiveSlotAt(sh.time + 0.1),
+          actionLabel: "C4星追撃",
+          hit: {
+            offset: 0,
+            label: `雪鳥の追撃 C4 (${isSwirlMode ? "星拡散" : "星電導"})`,
+            category: isSwirlMode ? "stellarSwirl" : "stellarConduct",
+            element: "cryo",
+            scaleStat: "atk",
+            multiplier: isSwirlMode ? 0.99 : 0.66,
+            gauge: 0,
+            icdGroup: "none",
+            stellarType: isSwirlMode ? "swirl" : "conduct",
+          },
+        });
+      }
+
+      // C6: 春の華影響下のキャラ星反応ダメ+25%向上、オデット本人はさらに+20%向上(計+45%向上)
+      if (oCons >= 6 && doubleActive && isStellarHit) {
+        const elev = slotIdx === odetteState.slotIndex ? 1.45 : 1.25;
+        effectiveHit = {
+          ...effectiveHit,
+          specialMult: (effectiveHit.specialMult ?? 1) * elev,
+        };
       }
     }
     // コロンビーナ A1(重力干渉CR+5%/層・最大15%)・C2(HP+40%)・特殊重撃(草露1消費→月開花3ヒット)

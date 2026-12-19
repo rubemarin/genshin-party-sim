@@ -17,13 +17,9 @@ export const odette: CharacterDef = {
   defaultArtifactId: "heart_of_the_furnace",
   defaultMains: { sands: "atkPct", goblet: "atkPct", circlet: "cd" },
   subStatPriority: ["cr", "cd", "atkPct", "em"],
-  passive: ({ slot }) => {
-      // 星基礎ダメ+14%は E のチームバフ (odette-team-star) 側で適用し本人二重加算を防止
-      return {
-        stellarDmgBonus: slot.constellation >= 2 ? 25 : 0,
-        stellarCdBonus: slot.constellation >= 6 ? 40 : 0,
-      };
-    },
+  passive: () => ({
+      // A1(春の華)・A4(星反応最大1.3x)・C1〜C6・星反応基礎ダメ+14%は E/Q バフ＆simulator.ts の動的処理側で正確に適用
+    }),
   combos: [
     {
         id: "e",
@@ -37,19 +33,28 @@ export const odette: CharacterDef = {
         buffs: [
           {
             id: "odette-team-star",
-            label: "オデット: チーム星反応ダメ+60% & 基礎ダメ+14%",
+            label: "オデットA1春の華: チーム星反応ダメ+60% (C1:+90% / C2:攻撃+7%/層 & 耐性-20%) & 星基礎+14%",
             target: "party",
             startOffset: 0.2,
             duration: 20,
-            dynamic: ({ sourceStats, sourceSlot }) => {
+            dynamic: ({ sourceStats, sourceSlot, stellarConductStacks, stellarSwirlStacks }) => {
               const baseB = Math.min(
                 14,
                 Math.floor(((sourceStats.atk / 100) * 0.7) * 100) / 100,
               );
-              const consExtra = sourceSlot.constellation >= 1 ? 15 : 0;
+              const layers = sourceSlot.constellation >= 1 ? 6 : 4;
+              const isSwirl = stellarConductStacks === 0 && stellarSwirlStacks > 0;
               return {
-                stellarDmgBonus: 60 + consExtra,
+                stellarDmgBonus: layers * 15,
                 stellarBaseDmgBonus: baseB,
+                atkPct: sourceSlot.constellation >= 2 ? layers * 7 : 0,
+                ...(sourceSlot.constellation >= 2
+                  ? {
+                      resShred: isSwirl
+                        ? { cryo: 20, anemo: 20 }
+                        : { cryo: 20, electro: 20 },
+                    }
+                  : {}),
               };
             },
           },
@@ -70,36 +75,51 @@ export const odette: CharacterDef = {
     {
         id: "q",
         shortLabel: "Q",
-        name: "プレスト・ブルーバード・フィナーレ (氷斬撃×3+最終撃 + 自身星反応ダメ+50%/20s + 6s間EがsE化)",
+        name: "疾きブルーバードの夢 (氷斬撃×3+最終撃 + 雪鳥の夢50%/C4味方+25% + 6s間EがsE化)",
         kind: "burst",
         duration: 1.78,
         cooldown: 15,
         cdGroup: "burst",
         usesBurstEnergy: true,
+        // Q→sEルートでは直後の払暁のコーダ継続ダメで氷粒子5個(CT12s)が生成されるためここに計上
+        particles: [{ offset: 2.0, element: "cryo", count: 5 }],
         buffs: [
           {
             id: "odette-snow-swans-dream",
-            label: "オデットQ(白鳥の夢): 自身星反応ダメ+50% (20s)",
-            target: "self",
+            label: "オデットQ(雪鳥の夢): 自身星反応ダメ+50% (C4: 他キャラ+25%, 20s)",
+            target: "party",
             startOffset: 2.4,
             duration: 20,
-            stats: { stellarDmgBonus: 50 },
+            dynamic: ({ sourceSlot, targetSlot }) => {
+              const isSelf = targetSlot.charId === "odette";
+              if (isSelf) return { stellarDmgBonus: 50 };
+              return { stellarDmgBonus: sourceSlot.constellation >= 4 ? 25 : 0 };
+            },
           },
           {
             id: "odette-team-star",
-            label: "オデット: チーム星反応ダメ+60% & 基礎ダメ+14%",
+            label: "オデットA1春の華: チーム星反応ダメ+60% (C1:+90% / C2:攻撃+7%/層 & 耐性-20%) & 星基礎+14%",
             target: "party",
             startOffset: 0.2,
             duration: 20,
-            dynamic: ({ sourceStats, sourceSlot }) => {
+            dynamic: ({ sourceStats, sourceSlot, stellarConductStacks, stellarSwirlStacks }) => {
               const baseB = Math.min(
                 14,
                 Math.floor(((sourceStats.atk / 100) * 0.7) * 100) / 100,
               );
-              const consExtra = sourceSlot.constellation >= 1 ? 15 : 0;
+              const layers = sourceSlot.constellation >= 1 ? 6 : 4;
+              const isSwirl = stellarConductStacks === 0 && stellarSwirlStacks > 0;
               return {
-                stellarDmgBonus: 60 + consExtra,
+                stellarDmgBonus: layers * 15,
                 stellarBaseDmgBonus: baseB,
+                atkPct: sourceSlot.constellation >= 2 ? layers * 7 : 0,
+                ...(sourceSlot.constellation >= 2
+                  ? {
+                      resShred: isSwirl
+                        ? { cryo: 20, anemo: 20 }
+                        : { cryo: 20, electro: 20 },
+                    }
+                  : {}),
               };
             },
           },
@@ -297,6 +317,39 @@ export const odette: CharacterDef = {
             count: 5,
             hit: { label: "ウィング攻撃 (星拡散)", category: "stellarSwirl", element: "cryo", scaleStat: "atk", multiplier: 0.8724, specialMult: 1.3, gauge: 0, icdGroup: "none", stellarType: "swirl" },
           },
+        ],
+      },
+    {
+        id: "n",
+        shortLabel: "N(x)",
+        name: "雪鳥のヴァリエーション N(x) (1〜5段)",
+        kind: "normal",
+        duration: 0.35,
+        hits: [
+          { offset: 0.2, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0251, gauge: 0 },
+        ],
+        normalSequence: [
+          { stepDuration: 0.35, hits: [{ offset: 0.2, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0251, gauge: 0 }] },
+          { stepDuration: 0.38, hits: [{ offset: 0.2, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0182, gauge: 0 }] },
+          {
+            stepDuration: 0.48,
+            hits: [
+              { offset: 0.18, label: "通常3段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.6446, gauge: 0 },
+              { offset: 0.32, label: "通常3段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.7567, gauge: 0 },
+            ],
+          },
+          { stepDuration: 0.45, hits: [{ offset: 0.24, label: "通常4段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.4741, gauge: 0 }] },
+          { stepDuration: 0.55, hits: [{ offset: 0.32, label: "通常5段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.7833, gauge: 0 }] },
+        ],
+      },
+    {
+        id: "ca",
+        shortLabel: "C",
+        name: "重撃 (212.3% ATK)",
+        kind: "charged",
+        duration: 0.65,
+        hits: [
+          { offset: 0.35, label: "重撃", category: "charged", element: "physical", scaleStat: "atk", multiplier: 2.1233, gauge: 0 },
         ],
       },
   ],
