@@ -3937,6 +3937,21 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         activeBuff.dmgBonus.pyro = (activeBuff.dmgBonus.pyro ?? 0) + yanfeiState.a1Bonus;
       }
     }
+    // サンドローネ: 星電導・星拡散の両方対応 (getRadiance準拠: 星電導なし＆星拡散あり時は星拡散モード・倍率1.5倍へ自動切替)
+    if (
+      char.id === "sandrone" &&
+      effectiveHit.stellarType === "conduct" &&
+      !hasStellarConduct &&
+      hasStellarSwirl
+    ) {
+      effectiveHit = {
+        ...effectiveHit,
+        category: "stellarSwirl",
+        stellarType: "swirl",
+        multiplier: effectiveHit.multiplier * 1.5,
+        label: effectiveHit.label.replace("星電導", "星拡散"),
+      };
+    }
     // コロンビーナ A1(重力干渉CR+5%/層・最大15%)・C2(HP+40%)・特殊重撃(草露1消費→月開花3ヒット)
     if (columbinaState && slotIdx === columbinaState.slotIndex) {
       if (

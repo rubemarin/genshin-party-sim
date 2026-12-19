@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { ARTIFACT_SETS, getArtifactById } from "../data/artifacts";
 import { CHARACTERS, getCharacterById } from "../data/characters";
 import { getWeaponById, WEAPONS } from "../data/weapons";
-import { HEXEREI_CHAR_IDS } from "../data/weapons/utils";
+import { HEXEREI_CHAR_IDS, isNatlanCharId } from "../data/weapons/utils";
 import {
   assetUrl,
   CHAR_SLOT_COLORS,
@@ -39,6 +39,10 @@ function getCharFeatureBadges(c: CharacterDef): CharFeatureBadge[] {
   // 魔導系
   if (HEXEREI_CHAR_IDS.has(c.id)) {
     badges.push({ label: "魔導", className: "bg-rose-500/20 text-rose-300" });
+  }
+  // ナタ（夜魂）系
+  if (isNatlanCharId(c.id)) {
+    badges.push({ label: "夜魂", className: "bg-orange-500/20 text-orange-300" });
   }
   // 月反応系
   if (LUNAR_ALL_IDS.has(c.id)) {

@@ -12,6 +12,7 @@ export const sandrone: CharacterDef = {
   base: { hp: 13225.58, atk: 342.03, def: 752.41, em: 0 },
   ascension: { cr: 19.2 },
   enablesStellarConduct: true,
+  enablesStellarSwirl: true,
   defaultWeaponId: "a_teaspoon_of_transcendence",
   defaultArtifactId: "disenchantment_in_deep_shadow",
   defaultMains: { sands: "atkPct", goblet: "atkPct", circlet: "cd" },
@@ -25,7 +26,7 @@ export const sandrone: CharacterDef = {
         em: ladyEm,
         stellarBaseDmgBonus: baseDmg + (slot.constellation >= 4 ? 10 : 0),
         stellarCdBonus: c2Cd,
-        stellarConductDmgBonus: c6Bonus,
+        stellarDmgBonus: c6Bonus,
       };
     },
   combos: [
