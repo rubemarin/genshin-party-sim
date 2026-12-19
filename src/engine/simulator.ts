@@ -1467,6 +1467,26 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         partyStatsRef[optNeferIdx].em * 0.0175,
       );
     }
+    const optFlinsIdx = chars.findIndex((c) => c.id === "flins");
+    if (optFlinsIdx >= 0 && partyStatsRef[optFlinsIdx]) {
+      const fStats = partyStatsRef[optFlinsIdx];
+      const fCons = slots[optFlinsIdx].constellation;
+      const fAsc = slotPartyFlags[optFlinsIdx].moonsignCount >= 2;
+      activeBuff.stellarBaseDmgBonus += Math.min(14, (fStats.atk / 100) * 0.7);
+      if (fCons >= 2 && fAsc) {
+        activeBuff.resShred.electro = (activeBuff.resShred.electro ?? 0) + 25;
+      }
+      if (slotIdx === optFlinsIdx) {
+        if (fAsc) {
+          activeBuff.reactionDmgBonus.lunarCharged =
+            (activeBuff.reactionDmgBonus.lunarCharged ?? 0) + 20;
+        }
+        activeBuff.em +=
+          fCons >= 4
+            ? Math.min(220, fStats.atk * 0.1)
+            : Math.min(160, fStats.atk * 0.08);
+      }
+    }
     return activeBuff;
   };
 
@@ -2493,6 +2513,30 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       : null;
 
+  // フリンズ 動的「幽炎の露顕」・A1・A4・月兆祝福・C1〜C6 システム（LUNABASE準拠）
+  const flinsSlotIdx = chars.findIndex((c) => c.id === "flins");
+  interface FlinsState {
+    slotIndex: number;
+    cons: number;
+    isAscendant: boolean;
+    hasHydroPartner: boolean;
+    infusionEndAt: number; // 幽炎の露顕 終了時刻 (+10s)
+    c2NextNaEndAt: number; // C2: 北国の嵐槍後6s間の次通常攻撃追加50%ATK月感電
+    c2ShredEndAt: number; // C2満照: 出場雷攻撃命中後7s間 雷耐性-25%
+  }
+  const flinsState: FlinsState | null =
+    flinsSlotIdx >= 0
+      ? {
+          slotIndex: flinsSlotIdx,
+          cons: slots[flinsSlotIdx].constellation,
+          isAscendant: slotPartyFlags[flinsSlotIdx].moonsignCount >= 2,
+          hasHydroPartner: partyElements.includes("hydro"),
+          infusionEndAt: -99,
+          c2NextNaEndAt: -99,
+          c2ShredEndAt: -99,
+        }
+      : null;
+
   // ドゥリン 動的「本質変転（純白の正 / 漆黒の否）」・A1・A4「原象」・C1「輪廻啓発」・C2・C3/C5・C4・C6 システム（LUNABASE準拠）
   const durinSlotIdx = chars.findIndex((c) => c.id === "durin");
   interface DurinState {
@@ -3108,6 +3152,20 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       durinState.burstMode === "black"
     ) {
       if (durinState.blackDragonTickCount >= 16) {
+        continue;
+      }
+    }
+    // フリンズ E展開マーカー(ダメージ0)および C1限定3回目嵐槍・シンフォニーの制御
+    if (flinsState && slotIdx === flinsState.slotIndex) {
+      if (sh.hit.label === "幽炎の露顕・展開") {
+        flinsState.infusionEndAt = sh.time + 10.0;
+        continue;
+      }
+      if (
+        flinsState.cons < 1 &&
+        (sh.hit.label === "北国の嵐槍 (C1)" ||
+          sh.hit.label === "雷霆のシンフォニー (C1)")
+      ) {
         continue;
       }
     }
@@ -6053,6 +6111,220 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
       }
     }
+    // フリンズ 月兆祝福(常時チーム月感電基礎ダメ+14%)・A1・A4・幽炎の露顕・C1〜C6 動的適用
+    if (flinsState) {
+      const fStats = optimizedStats[flinsState.slotIndex];
+      const flinsRealAtk =
+        slotIdx === flinsState.slotIndex
+          ? fStats.atk +
+            fStats.baseAtk * (activeBuff.atkPct / 100) +
+            activeBuff.atkFlat
+          : fStats.atk;
+
+      // 月兆祝福(旧世の秘奥): ATK100毎にチーム月感電基礎ダメ+0.7% (最大+14%)
+      if (
+        effectiveHit.lunarType === "charged" ||
+        auraRes.transformative === "lunarCharged"
+      ) {
+        activeBuff.stellarBaseDmgBonus += Math.min(
+          14,
+          (flinsRealAtk / 100) * 0.7,
+        );
+      }
+
+      // C2満照: 出場雷攻撃命中後7s間、敵の雷耐性-25% (チーム全員)
+      if (
+        flinsState.cons >= 2 &&
+        flinsState.isAscendant &&
+        sh.time <= flinsState.c2ShredEndAt + 1e-6
+      ) {
+        activeBuff.resShred.electro =
+          (activeBuff.resShred.electro ?? 0) + 25;
+      }
+
+      // C6: フリンズ月感電+35%向上 + 満照時チーム全員月感電+10%向上
+      if (flinsState.cons >= 6 && effectiveHit.lunarType === "charged") {
+        const elev =
+          (slotIdx === flinsState.slotIndex ? 0.35 : 0) +
+          (flinsState.isAscendant ? 0.1 : 0);
+        if (elev > 0) {
+          effectiveHit = {
+            ...effectiveHit,
+            specialMult: (effectiveHit.specialMult ?? 1) * (1 + elev),
+          };
+        }
+      }
+
+      // フリンズ本人固有
+      if (slotIdx === flinsState.slotIndex) {
+        const lbl = effectiveHit.label;
+        const c3BurstMult = flinsState.cons >= 3 ? 1.18 : 1.0;
+        const c5SkillMult = flinsState.cons >= 5 ? 1.18 : 1.0;
+
+        // A1(厳冬の響き): 満照時、自身の月感電ダメ+20%
+        if (flinsState.isAscendant) {
+          activeBuff.reactionDmgBonus.lunarCharged =
+            (activeBuff.reactionDmgBonus.lunarCharged ?? 0) + 20;
+        }
+        // A4(幽炎の囁き): EM + ATKの8%(最大160) / C4で ATKの10%(最大220)
+        const a4Em =
+          flinsState.cons >= 4
+            ? Math.min(220, flinsRealAtk * 0.1)
+            : Math.min(160, flinsRealAtk * 0.08);
+        activeBuff.em += a4Em;
+
+        // 幽炎の露顕中の通常/重撃(nx/ca)を雷強化倍率へ自動変換
+        if (sh.time <= flinsState.infusionEndAt + 1e-6) {
+          const infMap: Record<string, number> = {
+            "通常1段": 1.0485,
+            "通常2段": 1.0584,
+            "通常3段": 1.3109,
+            "通常4段-1": 0.7511,
+            "通常4段-2": 0.7511,
+            "通常5段": 1.8002,
+            "重撃": 2.0693,
+          };
+          if (infMap[lbl] !== undefined) {
+            effectiveHit = {
+              ...effectiveHit,
+              label: lbl === "重撃" ? "強化重撃" : `強化${lbl}`,
+              element: "electro",
+              multiplier: infMap[lbl],
+              gauge: 1,
+            };
+          }
+        }
+
+        const effLbl = effectiveHit.label;
+
+        // C2満照トリガー: 出場時の雷攻撃命中で7s間 雷耐性-25%
+        if (
+          flinsState.cons >= 2 &&
+          flinsState.isAscendant &&
+          slotIdx === sh.activeSlot &&
+          effectiveHit.element === "electro"
+        ) {
+          const wasShred = sh.time <= flinsState.c2ShredEndAt + 1e-6;
+          flinsState.c2ShredEndAt = sh.time + 7.0;
+          if (!wasShred) {
+            activeBuff.resShred.electro =
+              (activeBuff.resShred.electro ?? 0) + 25;
+          }
+        }
+
+        // 北国の嵐槍発動: 幽炎状態維持 & C2次の通常攻撃追撃武装(6s)
+        if (effLbl === "北国の嵐槍" || effLbl === "北国の嵐槍 (C1)") {
+          flinsState.infusionEndAt = Math.max(
+            flinsState.infusionEndAt,
+            sh.time + 10.0,
+          );
+          if (flinsState.cons >= 2) {
+            flinsState.c2NextNaEndAt = sh.time + 6.0;
+          }
+        }
+
+        // C2: 北国の嵐槍後6s間の次通常攻撃命中時、ATK50%の月感電追加ダメージ
+        if (
+          flinsState.cons >= 2 &&
+          sh.time <= flinsState.c2NextNaEndAt + 1e-6 &&
+          effectiveHit.category === "normal"
+        ) {
+          flinsState.c2NextNaEndAt = -99;
+          enqueueInjectedHit({
+            time: sh.time + 0.08,
+            rotationIndex: sh.rotationIndex,
+            slotIndex: slotIdx,
+            activeSlot: getActiveSlotAt(sh.time + 0.08),
+            actionLabel: sh.actionLabel,
+            hit: {
+              offset: 0,
+              label: "北国の嵐槍・C2追撃 (月感電)",
+              category: "lunar",
+              element: "electro",
+              scaleStat: "atk",
+              multiplier: 0.5,
+              gauge: 0,
+              icdGroup: "none",
+              lunarType: "charged",
+            },
+          });
+        }
+
+        // 満照＆雷雲あり時の追加月感電ヒット動的展開
+        if (flinsState.isAscendant && flinsState.hasHydroPartner) {
+          if (
+            effLbl === "雷霆のシンフォニー" ||
+            effLbl === "雷霆のシンフォニー (C1)"
+          ) {
+            enqueueInjectedHit({
+              time: sh.time + 0.25,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: slotIdx,
+              activeSlot: getActiveSlotAt(sh.time + 0.25),
+              actionLabel: sh.actionLabel,
+              hit: {
+                offset: 0,
+                label: "雷霆のシンフォニー・追加 (月感電)",
+                category: "lunar",
+                element: "electro",
+                scaleStat: "atk",
+                multiplier: 1.8708,
+                gauge: 0,
+                icdGroup: "none",
+                lunarType: "charged",
+              },
+            });
+          } else if (effLbl === "旧儀・夜の賓客 初撃") {
+            for (const [idx, d] of [
+              [3, 0.35],
+              [4, 0.5],
+            ] as const) {
+              enqueueInjectedHit({
+                time: sh.time + d,
+                rotationIndex: sh.rotationIndex,
+                slotIndex: slotIdx,
+                activeSlot: getActiveSlotAt(sh.time + d),
+                actionLabel: sh.actionLabel,
+                hit: {
+                  offset: 0,
+                  label: `旧儀・夜の賓客 中段${idx} (満照)`,
+                  category: "lunar",
+                  element: "electro",
+                  scaleStat: "atk",
+                  multiplier: 0.2923,
+                  gauge: 0,
+                  icdGroup: "none",
+                  lunarType: "charged",
+                },
+              });
+            }
+          }
+        }
+
+        // C3(爆発Lv+3: ×1.18) / C5(スキルLv+3: ×1.18)
+        if (
+          c3BurstMult !== 1.0 &&
+          (effLbl.startsWith("旧儀・夜の賓客") ||
+            effLbl.startsWith("雷霆のシンフォニー"))
+        ) {
+          effectiveHit = {
+            ...effectiveHit,
+            multiplier: effectiveHit.multiplier * c3BurstMult,
+          };
+        }
+        if (
+          c5SkillMult !== 1.0 &&
+          (effLbl.startsWith("北国の嵐槍") && !effLbl.includes("C2追撃") ||
+            effLbl.startsWith("強化通常") ||
+            effLbl === "強化重撃")
+        ) {
+          effectiveHit = {
+            ...effectiveHit,
+            multiplier: effectiveHit.multiplier * c5SkillMult,
+          };
+        }
+      }
+    }
     // ドゥリン 本質変転(黒蝕3連変換)・白/黒龍倍率切替・A1・A4・C1〜C6 動的適用
     if (durinState) {
       const dStats = optimizedStats[durinState.slotIndex];
@@ -6659,7 +6931,13 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       lunarChargedCloudMult:
         (columbinaState && sh.time <= columbinaState.burstEndAt + 1e-6
           ? 1.33
-          : 1.0) * (columbinaState ? 1 + columbinaState.elevationBonus : 1.0),
+          : 1.0) *
+        (columbinaState ? 1 + columbinaState.elevationBonus : 1.0) *
+        (flinsState && flinsState.cons >= 6
+          ? 1 +
+            (slotIdx === flinsState.slotIndex ? 0.35 : 0) +
+            (flinsState.isAscendant ? 0.1 : 0)
+          : 1.0),
     });
 
     charTotalDpr[slotIdx] += out.expectedDmg;
