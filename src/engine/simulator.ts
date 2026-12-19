@@ -2372,6 +2372,33 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       : null;
 
+  // 茲白 動的「A1太陰降(+60%DEF)」「満照N4追加」「C1(5回目翔ける霊駒＆初回2段+220%)」「C2(満照時2段+550%DEF)」「C3/C5」「C4(次N4追加250%)」「C6(月結晶+48%向上)」
+  const zibaiSlotIdx = chars.findIndex((c) => c.id === "zibai");
+  const zibaiMoonsignCount = slots.filter((s) =>
+    ["columbina", "flins", "ineffa", "nefer", "lauma", "zibai", "linnea", "jahoda", "aino", "illuga"].includes(s.charId),
+  ).length;
+  interface ZibaiState {
+    slotIndex: number;
+    cons: number;
+    isAscendant: boolean;
+    steedCountInRot: number;
+    lastSteedAt: number;
+    c4MoonFlowerReady: boolean;
+    c6ElevEndAt: number;
+  }
+  const zibaiState: ZibaiState | null =
+    zibaiSlotIdx >= 0
+      ? {
+          slotIndex: zibaiSlotIdx,
+          cons: slots[zibaiSlotIdx].constellation,
+          isAscendant: zibaiMoonsignCount >= 2,
+          steedCountInRot: 0,
+          lastSteedAt: -99,
+          c4MoonFlowerReady: false,
+          c6ElevEndAt: -99,
+        }
+      : null;
+
   // コロンビーナ 動的「重力値 (0〜60)」蓄積＆60到達時の自動「重力干渉」発射システム（本家 columbina/skill.go & asc.go 準拠）
   const columbinaSlotIdx = chars.findIndex((c) => c.id === "columbina");
   type ColumbinaLunarType = "charged" | "bloom" | "crystallize";
@@ -5574,6 +5601,96 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
       }
       if (vCons >= 5 && lbl.startsWith("爆発")) {
+        effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+      }
+    }
+    // 茲白: A1太陰降(+60%DEF)・満照N4追加・C1(5回目翔ける霊駒＆初回2段+220%)・C2(満照時+550%DEF)・C3/C5・C4(N4追加250%)・C6(+48%向上)
+    if (zibaiState && slotIdx === zibaiState.slotIndex) {
+      const zCons = zibaiState.cons;
+      const lbl = effectiveHit.label;
+      const zDef = optimizedStats[zibaiState.slotIndex]?.def ?? 2500;
+
+      if (lbl === "隙を過ぐる月 N4追加 (月結晶)") {
+        if (!zibaiState.isAscendant) {
+          effectiveHit = { ...effectiveHit, multiplier: 0 };
+        } else if (zCons >= 4 && zibaiState.c4MoonFlowerReady) {
+          zibaiState.c4MoonFlowerReady = false;
+          effectiveHit = { ...effectiveHit, specialMult: (effectiveHit.specialMult ?? 1) * 2.5 };
+        }
+      } else if (lbl.startsWith("翔ける霊駒 2段")) {
+        if (sh.time - zibaiState.lastSteedAt > 5.0) {
+          zibaiState.steedCountInRot = 0;
+        }
+        zibaiState.steedCountInRot += 1;
+        zibaiState.lastSteedAt = sh.time;
+        zibaiState.c4MoonFlowerReady = true;
+
+        // A1太陰降: 防御力60%加算 / C2(満照時): さらに防御力550%加算
+        activeBuff.flatDmg ??= {};
+        activeBuff.flatDmg.lunar =
+          (activeBuff.flatDmg.lunar ?? 0) + zDef * (0.6 + (zCons >= 2 && zibaiState.isAscendant ? 5.5 : 0));
+
+        // C1: 初回の翔ける霊駒2段目の月結晶反応ダメ+220%
+        if (zCons >= 1 && zibaiState.steedCountInRot === 1) {
+          activeBuff.reactionDmgBonus.lunarCrystallize =
+            (activeBuff.reactionDmgBonus.lunarCrystallize ?? 0) + 220;
+        }
+        // C1: 4回目の翔ける霊駒後に5回目を自動追撃
+        if (zCons >= 1 && zibaiState.steedCountInRot === 4 && !lbl.includes("C1")) {
+          const rotIndex = getRotIdxByTime(sh.time);
+          enqueueInjectedHit({
+            time: sh.time + 0.9,
+            rotationIndex: rotIndex,
+            slotIndex: zibaiState.slotIndex,
+            activeSlot: zibaiState.slotIndex,
+            actionLabel: "C1 5回目霊駒",
+            hit: {
+              offset: 0,
+              label: "翔ける霊駒 1段 C1",
+              category: "skill",
+              element: "geo",
+              scaleStat: "def",
+              multiplier: 3.1055,
+              gauge: 1,
+              icdGroup: "none",
+            },
+          });
+          enqueueInjectedHit({
+            time: sh.time + 1.02,
+            rotationIndex: rotIndex,
+            slotIndex: zibaiState.slotIndex,
+            activeSlot: zibaiState.slotIndex,
+            actionLabel: "C1 5回目霊駒",
+            hit: {
+              offset: 0,
+              label: "翔ける霊駒 2段 C1 (月結晶)",
+              category: "lunar",
+              element: "geo",
+              scaleStat: "def",
+              multiplier: 2.5374,
+              gauge: 0,
+              icdGroup: "none",
+              lunarType: "crystallize",
+            },
+          });
+        }
+        // C6: 超過30×1.6%=+48%向上を3秒間適用
+        if (zCons >= 6) {
+          zibaiState.c6ElevEndAt = sh.time + 3.0;
+        }
+      }
+
+      if (zCons >= 6 && effectiveHit.lunarType === "crystallize" && sh.time <= zibaiState.c6ElevEndAt + 1e-6) {
+        effectiveHit = {
+          ...effectiveHit,
+          specialMult: (effectiveHit.specialMult ?? 1) * 1.48,
+        };
+      }
+      // C3(スキルLv+3: ×1.18) / C5(爆発Lv+3: ×1.18)
+      if (zCons >= 3 && (lbl.startsWith("隙を過ぐる月") || lbl.startsWith("翔ける霊駒"))) {
+        effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+      }
+      if (zCons >= 5 && lbl.startsWith("三垣の威儀法")) {
         effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
       }
     }
