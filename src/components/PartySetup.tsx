@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { ARTIFACT_SETS, getArtifactById } from "../data/artifacts";
 import { CHARACTERS, getCharacterById } from "../data/characters";
 import { getWeaponById, WEAPONS } from "../data/weapons";
+import { HEXEREI_CHAR_IDS } from "../data/weapons/utils";
 import {
   assetUrl,
   CHAR_SLOT_COLORS,
@@ -13,7 +14,61 @@ import {
   MAIN_STAT_LABELS,
   SANDS_OPTIONS,
 } from "../engine/constants";
-import type { ElementType, MainStatType, PartySlotConfig } from "../types/sim";
+import type { CharacterDef, ElementType, MainStatType, PartySlotConfig } from "../types/sim";
+
+interface CharFeatureBadge {
+  label: string;
+  className: string;
+}
+
+const LUNAR_ALL_IDS = new Set(["columbina"]);
+const LUNAR_CHARGED_IDS = new Set(["flins", "ineffa"]);
+const LUNAR_BLOOM_IDS = new Set(["nefer", "lauma"]);
+const LUNAR_CRYSTALLIZE_IDS = new Set(["zibai", "linnea"]);
+
+function getCharFeatureBadges(c: CharacterDef): CharFeatureBadge[] {
+  const badges: CharFeatureBadge[] = [];
+  // 星反応系
+  if (c.enablesStellarConduct && c.enablesStellarSwirl) {
+    badges.push({ label: "星反応", className: "bg-cyan-500/20 text-cyan-200" });
+  } else if (c.enablesStellarConduct) {
+    badges.push({ label: "星電導", className: "bg-indigo-500/20 text-indigo-300" });
+  } else if (c.enablesStellarSwirl) {
+    badges.push({ label: "星拡散", className: "bg-teal-500/20 text-teal-300" });
+  }
+  // 魔導系
+  if (HEXEREI_CHAR_IDS.has(c.id)) {
+    badges.push({ label: "魔導", className: "bg-rose-500/20 text-rose-300" });
+  }
+  // 月反応系
+  if (LUNAR_ALL_IDS.has(c.id)) {
+    badges.push({ label: "月反応", className: "bg-violet-500/25 text-violet-200" });
+  } else {
+    const hasCharged =
+      LUNAR_CHARGED_IDS.has(c.id) ||
+      c.combos.some((cb) => cb.hits.some((h) => h.lunarType === "charged"));
+    const hasBloom =
+      LUNAR_BLOOM_IDS.has(c.id) ||
+      c.combos.some((cb) => cb.hits.some((h) => h.lunarType === "bloom"));
+    const hasCrystallize =
+      LUNAR_CRYSTALLIZE_IDS.has(c.id) ||
+      c.combos.some((cb) => cb.hits.some((h) => h.lunarType === "crystallize"));
+    if (hasCharged && hasBloom && hasCrystallize) {
+      badges.push({ label: "月反応", className: "bg-violet-500/25 text-violet-200" });
+    } else {
+      if (hasCharged) {
+        badges.push({ label: "月感電", className: "bg-purple-500/20 text-purple-300" });
+      }
+      if (hasBloom) {
+        badges.push({ label: "月開花", className: "bg-emerald-500/20 text-emerald-300" });
+      }
+      if (hasCrystallize) {
+        badges.push({ label: "月結晶", className: "bg-amber-500/20 text-amber-300" });
+      }
+    }
+  }
+  return badges;
+}
 
 interface Props {
   slots: PartySlotConfig[];
@@ -54,7 +109,8 @@ export function PartySetup({ slots, onChangeSlot }: Props) {
           (!q ||
             c.name.toLowerCase().includes(q) ||
             c.enName.toLowerCase().includes(q) ||
-            ELEMENT_LABELS[c.element].includes(q)),
+            ELEMENT_LABELS[c.element].includes(q) ||
+            getCharFeatureBadges(c).some((b) => b.label.includes(q))),
       );
     }
     if (modal.kind === "weapon" && activeChar) {
@@ -399,23 +455,21 @@ export function PartySetup({ slots, onChangeSlot }: Props) {
                               <div className="truncate text-xs font-semibold text-slate-100">
                                 {c.name}
                               </div>
-                              <div className="mt-0.5 flex items-center gap-1 text-[10px]">
+                              <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[10px]">
                                 <span
                                   className="rounded px-1.5 py-0.2 font-semibold text-slate-950"
                                   style={{ backgroundColor: ELEMENT_COLORS[c.element] }}
                                 >
                                   {ELEMENT_LABELS[c.element]}
                                 </span>
-                                {c.enablesStellarConduct && (
-                                  <span className="rounded bg-indigo-500/20 px-1 text-indigo-300">
-                                    星電導
+                                {getCharFeatureBadges(c).map((badge) => (
+                                  <span
+                                    key={badge.label}
+                                    className={`rounded px-1 ${badge.className}`}
+                                  >
+                                    {badge.label}
                                   </span>
-                                )}
-                                {c.enablesStellarSwirl && (
-                                  <span className="rounded bg-teal-500/20 px-1 text-teal-300">
-                                    星拡散
-                                  </span>
-                                )}
+                                ))}
                               </div>
                             </div>
                           </button>
