@@ -1532,6 +1532,33 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         activeBuff.cd += 60;
       }
     }
+    const optMizIdx = chars.findIndex((c) => c.id === "mizuki");
+    if (optMizIdx >= 0 && partyStatsRef[optMizIdx]) {
+      const mStats = partyStatsRef[optMizIdx];
+      const mCons = slots[optMizIdx].constellation;
+      const mEm = mStats.em + 100; // A4昼想夜夢込み概算
+      const c3M = mCons >= 3 ? 1.18 : 1.0;
+      activeBuff.reactionDmgBonus.swirl =
+        (activeBuff.reactionDmgBonus.swirl ?? 0) + mEm * 0.45 * c3M;
+      activeBuff.stellarSwirlDmgBonus += mEm * 0.045 * c3M;
+      activeBuff.em += mEm * 0.1;
+      if (mCons >= 2) {
+        for (const el of ["pyro", "hydro", "cryo", "electro", "anemo"] as const) {
+          activeBuff.resShred[el] = (activeBuff.resShred[el] ?? 0) + 20;
+        }
+        if (slotIdx !== optMizIdx) {
+          for (const el of ["pyro", "hydro", "cryo", "electro"] as const) {
+            activeBuff.dmgBonus[el] =
+              (activeBuff.dmgBonus[el] ?? 0) + mEm * 0.04;
+          }
+        }
+      }
+      if (mCons >= 6 && slotIdx === optMizIdx) {
+        const over = Math.max(0, mEm - 500);
+        activeBuff.cr += Math.min(20, over * 0.04);
+        activeBuff.cd += Math.min(80, over * 0.16);
+      }
+    }
     return activeBuff;
   };
 
@@ -2569,6 +2596,34 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           lastSteedAt: -99,
           c4MoonFlowerReady: false,
           c6ElevEndAt: -99,
+        }
+      : null;
+
+  // 夢見月瑞希 動的「夢浮かみ」・A4昼想夜夢・廓然夢生(2.5s CD 1000%EM星拡散)・C1〜C6 システム（LUNABASE準拠）
+  const mizukiSlotIdx = chars.findIndex((c) => c.id === "mizuki");
+  interface MizukiState {
+    slotIndex: number;
+    cons: number;
+    hasCryoPartner: boolean;
+    floatEndAt: number; // 夢浮かみ終了時刻 (5s+A1延長最大10s)
+    a4EmEndAt: number; // A4昼想夜夢: 他キャラPHEC命中で4s間EM+100
+    radiantSwirlEndAt: number; // 輝映・星拡散 (星拡散後8s)
+    proudReady: boolean; // 廓然夢生 強化風波武装
+    proudNextAt: number; // 廓然夢生 2.5s CD
+    c1NextAt: number; // C1 二十三夜待ち 3.5s CD
+  }
+  const mizukiState: MizukiState | null =
+    mizukiSlotIdx >= 0
+      ? {
+          slotIndex: mizukiSlotIdx,
+          cons: slots[mizukiSlotIdx].constellation,
+          hasCryoPartner: partyElements.includes("cryo"),
+          floatEndAt: -99,
+          a4EmEndAt: -99,
+          radiantSwirlEndAt: -99,
+          proudReady: false,
+          proudNextAt: -99,
+          c1NextAt: -99,
         }
       : null;
 
@@ -6679,6 +6734,213 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
       if (zCons >= 5 && lbl.startsWith("三垣の威儀法")) {
         effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+      }
+    }
+    // 夢見月瑞希 夢浮かみ・A4昼想夜夢・廓然夢生(2.5s CD 1000%EM)・C1〜C6 動的適用
+    if (mizukiState) {
+      const inFloat = sh.time <= mizukiState.floatEndAt + 1e-6;
+      const c3SkillMult = mizukiState.cons >= 3 ? 1.18 : 1.0;
+      const c5BurstMult = mizukiState.cons >= 5 ? 1.18 : 1.0;
+
+      // 他キャラのPHEC命中でA4昼想夜夢 (4s間 瑞希EM+100)
+      if (
+        inFloat &&
+        slotIdx !== mizukiState.slotIndex &&
+        (effectiveHit.element === "pyro" ||
+          effectiveHit.element === "hydro" ||
+          effectiveHit.element === "cryo" ||
+          effectiveHit.element === "electro")
+      ) {
+        mizukiState.a4EmEndAt = sh.time + 4.0;
+      }
+
+      // 星拡散反応検出 → 輝映・星拡散 (8s)
+      const isStellarSwirlEvent =
+        effectiveHit.stellarType === "swirl" ||
+        auraRes.reaction === "stellarSwirl" ||
+        ((auraRes.reaction === "swirl" || auraRes.transformative === "swirl") &&
+          auraRes.swirlElement === "cryo");
+      if (isStellarSwirlEvent) {
+        mizukiState.radiantSwirlEndAt = sh.time + 8.0;
+      }
+
+      // 瑞希本人のA4適用＆実効EM算出
+      if (
+        slotIdx === mizukiState.slotIndex &&
+        sh.time <= mizukiState.a4EmEndAt + 1e-6
+      ) {
+        activeBuff.em += 100;
+      }
+      const mStats = optimizedStats[mizukiState.slotIndex];
+      const mizRealEm =
+        slotIdx === mizukiState.slotIndex
+          ? mStats.em + activeBuff.em
+          : mStats.em + (sh.time <= mizukiState.a4EmEndAt + 1e-6 ? 100 : 0);
+
+      // 夢浮かみ中のチームバフ (拡散/星拡散UP・廓然夢生チームEM+10%・C2ダメバフ＆耐性-20%・C6星拡散会心)
+      if (inFloat) {
+        activeBuff.reactionDmgBonus.swirl =
+          (activeBuff.reactionDmgBonus.swirl ?? 0) +
+          mizRealEm * 0.45 * c3SkillMult;
+        activeBuff.stellarSwirlDmgBonus += mizRealEm * 0.045 * c3SkillMult;
+        activeBuff.em += mizRealEm * 0.1;
+
+        if (mizukiState.cons >= 2) {
+          for (const el of [
+            "pyro",
+            "hydro",
+            "cryo",
+            "electro",
+            "anemo",
+          ] as const) {
+            activeBuff.resShred[el] = (activeBuff.resShred[el] ?? 0) + 20;
+          }
+          if (slotIdx !== mizukiState.slotIndex) {
+            for (const el of ["pyro", "hydro", "cryo", "electro"] as const) {
+              activeBuff.dmgBonus[el] =
+                (activeBuff.dmgBonus[el] ?? 0) + mizRealEm * 0.04;
+            }
+          }
+        }
+
+        if (mizukiState.cons >= 6 && effectiveHit.stellarType === "swirl") {
+          effectiveHit = {
+            ...effectiveHit,
+            customBonus: {
+              ...(effectiveHit.customBonus ?? {}),
+              cr: (effectiveHit.customBonus?.cr ?? 0) + 10,
+              cd: (effectiveHit.customBonus?.cd ?? 0) + 20,
+            },
+          };
+        }
+      }
+
+      // 瑞希本人固有
+      if (slotIdx === mizukiState.slotIndex) {
+        const lbl = effectiveHit.label;
+        // C6: EM500超過分1につき CR+0.04%(最大20%) / CD+0.16%(最大80%)
+        if (mizukiState.cons >= 6) {
+          const over = Math.max(0, mizRealEm - 500);
+          activeBuff.cr += Math.min(20, over * 0.04);
+          activeBuff.cd += Math.min(80, over * 0.16);
+        }
+
+        if (lbl === "秋沙歌枕巡り 初撃") {
+          mizukiState.floatEndAt = sh.time + 10.0;
+          mizukiState.proudReady = false;
+          if (c3SkillMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c3SkillMult,
+            };
+          }
+        } else if (lbl === "夢浮かみ風波") {
+          if (c3SkillMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c3SkillMult,
+            };
+          }
+          // 廓然夢生: 拡散/星拡散後、2.5s CDで継続風波に+1000%EM実数加算 + 輝映・星拡散時は追加1000%EM星拡散反応ダメ
+          if (mizukiState.proudReady && sh.time >= mizukiState.proudNextAt - 1e-6) {
+            mizukiState.proudReady = false;
+            mizukiState.proudNextAt = sh.time + 2.5;
+            effectiveHit = {
+              ...effectiveHit,
+              label: "夢浮かみ風波 (廓然夢生+1000%EM)",
+              customBonus: {
+                ...(effectiveHit.customBonus ?? {}),
+                flatDmg:
+                  (effectiveHit.customBonus?.flatDmg ?? 0) + mizRealEm * 10.0,
+              },
+            };
+            if (
+              sh.time <= mizukiState.radiantSwirlEndAt + 1e-6 ||
+              mizukiState.hasCryoPartner
+            ) {
+              enqueueInjectedHit({
+                time: sh.time + 0.08,
+                rotationIndex: sh.rotationIndex,
+                slotIndex: slotIdx,
+                activeSlot: getActiveSlotAt(sh.time + 0.08),
+                actionLabel: "廓然夢生",
+                hit: {
+                  offset: 0,
+                  label: "廓然夢生・星拡散追撃 (1000%EM)",
+                  category: "stellarSwirl",
+                  element: "anemo",
+                  scaleStat: "em",
+                  multiplier: 10.0,
+                  gauge: 0,
+                  icdGroup: "none",
+                  stellarType: "swirl",
+                },
+              });
+            }
+          }
+        } else if (
+          lbl === "極楽秘湯療法 初撃" ||
+          lbl === "夢念の衝撃波"
+        ) {
+          if (c5BurstMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c5BurstMult,
+            };
+          }
+        }
+
+        // 夢浮かみ中に拡散/星拡散を起こした時 → 廓然夢生武装 & C1二十三夜待ち (3.5s CD)
+        const didSwirl =
+          auraRes.reaction === "swirl" ||
+          auraRes.transformative === "swirl" ||
+          auraRes.reaction === "stellarSwirl" ||
+          (effectiveHit.element === "anemo" &&
+            effectiveHit.gauge > 0 &&
+            (preHitHasAura.pyro ||
+              preHitHasAura.hydro ||
+              preHitHasAura.cryo ||
+              preHitHasAura.electro));
+        if (sh.time <= mizukiState.floatEndAt + 1e-6 && didSwirl) {
+          if (sh.time >= mizukiState.proudNextAt - 1e-6) {
+            mizukiState.proudReady = true;
+          }
+          if (mizukiState.cons >= 1 && sh.time >= mizukiState.c1NextAt - 1e-6) {
+            mizukiState.c1NextAt = sh.time + 3.5;
+            const isRadiant =
+              sh.time <= mizukiState.radiantSwirlEndAt + 1e-6 ||
+              mizukiState.hasCryoPartner;
+            enqueueInjectedHit({
+              time: sh.time + 0.12,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: slotIdx,
+              activeSlot: getActiveSlotAt(sh.time + 0.12),
+              actionLabel: "瑞希C1",
+              hit: isRadiant
+                ? {
+                    offset: 0,
+                    label: "C1 二十三夜待ち (星拡散400%EM)",
+                    category: "stellarSwirl",
+                    element: "anemo",
+                    scaleStat: "em",
+                    multiplier: 4.0,
+                    gauge: 0,
+                    icdGroup: "none",
+                    stellarType: "swirl",
+                  }
+                : {
+                    offset: 0,
+                    label: "C1 二十三夜待ち (風1000%EM)",
+                    category: "skill",
+                    element: "anemo",
+                    scaleStat: "em",
+                    multiplier: 10.0,
+                    gauge: 1,
+                    icdGroup: "none",
+                  },
+            });
+          }
+        }
       }
     }
     // エスコフィエ A1/A4水氷耐性ダウン・ウーシア・C1氷CD+60%・C2冷製料理5層・C3/C5・C6スペシャルパフェ 動的適用

@@ -1,5 +1,21 @@
 import type { CharacterDef } from "../../../types/sim";
 
+/**
+ * 夢見月瑞希 (Yumemizuki Mizuki) ★5 風 / 法器
+ * LUNABASE 仕様準拠 (Lv90 / 天賦Lv10):
+ * - 通常攻撃「夢我夢心」: 94.10% / 84.45% / 128.46% (風, 1U) / 重撃 234.00% (風, 1U)
+ * - 元素スキル「秋沙歌枕巡り」(CT15s, 夢浮かみ5s+A1延長最大10s, 風粒子4):
+ *   - 初撃 103.94% ATK / 継続攻撃 80.84% ATK (0.75s毎, 1.2s ICD)
+ *   - 夢浮かみバフ: 拡散ダメ +EM×0.45% / 星拡散ダメ +EM×0.045%
+ * - 元素爆発「極楽秘湯療法」(CT15s, エネ60, 継続12s):
+ *   - 初撃 169.34% ATK (2U) + 夢念の衝撃波 127.01% ATK×8 (1.5s毎, 1U)
+ * - A1(名月浮声): 夢浮かみ中拡散/星拡散で継続+2.5s×最大2回 (計10s)
+ * - A4(昼想夜夢): 夢浮かみ中、他キャラのPHEC命中で瑞希EM+100 (4s)
+ * - 固有天賦(廓然夢生):
+ *   - 2.5s CDで次の継続風ダメに +1000% EM 実数加算 + 輝映・星拡散時は追加 1000% EM 星拡散反応ダメ
+ *   - 夢浮かみ中、チーム全員のEM + 瑞希EMの10%
+ * - C1〜C6: エンジン側 mizukiState で動的適用 (C4エネ+20は constellationEnergy)
+ */
 export const mizuki: CharacterDef = {
   id: "mizuki",
   name: "夢見月瑞希",
@@ -10,129 +26,121 @@ export const mizuki: CharacterDef = {
   icon: "assets/characters/mizuki.png",
   energyCost: 60,
   base: {
-      "hp": 12735.75,
-      "atk": 215.26,
-      "def": 757.03,
-      "em": 0
-    },
+    hp: 12735.75,
+    atk: 215.26,
+    def: 757.03,
+    em: 0,
+  },
   ascension: {
-      "em": 115.2
-    },
+    em: 115.2,
+  },
   enablesStellarSwirl: true,
   defaultWeaponId: "sunnymorningsleepin",
   defaultArtifactId: "scarletproof",
   defaultMains: { sands: "em", goblet: "em", circlet: "em" },
   subStatPriority: ["em", "cr", "cd", "er"],
   passive: () => ({
-      // C2元素ダメバフは E 夢浮きのチームバフ (mizuki-swirl-buff) 側で適用し本人二重加算を防止
-      stellarSwirlDmgBonus: 45,
-    }),
+    // 夢浮かみバフ・A4・廓然夢生・C1〜C6 はすべてエンジン側 mizukiState で動的適用
+  }),
+  constellationEnergy: (cons) => (cons >= 4 ? 20 : 0), // C4: 名菓拾い5×最大4回=+20
   combos: [
     {
-        "id": "e",
-        "shortLabel": "E",
-        "name": "スキル起動",
-        "kind": "skill",
-        "duration": 0.5,
-        "cooldown": 10,
-        "cdGroup": "skill",
-        "particles": [
-          {
-            "offset": 0.4,
-            "element": "anemo",
-            "count": 4
-          }
-        ],
-        "hits": [
-          {
-            "offset": 0.35,
-            "label": "スキル起動",
-            "category": "skill",
-            "element": "anemo",
-            "scaleStat": "em",
-            "multiplier": 1.0394,
-            "gauge": 1,
-            "icdGroup": "none"
-          }
-        ]
-      },
+      id: "e",
+      shortLabel: "E",
+      name: "秋沙歌枕巡り・起動 (103.94% ATK + 夢浮かみ開始 + 風粒子4)",
+      kind: "skill",
+      duration: 0.5,
+      cooldown: 15,
+      cdGroup: "skill",
+      particles: [{ offset: 0.4, element: "anemo", count: 4 }],
+      hits: [
+        { offset: 0.35, label: "秋沙歌枕巡り 初撃", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 1.0394, gauge: 1, icdGroup: "none" },
+      ],
+    },
     {
-        "id": "q",
-        "shortLabel": "Q",
-        "name": "元素爆発 (継続回復+風ダメ)",
-        "kind": "burst",
-        "duration": 1.57,
-        "cooldown": 15,
-        "cdGroup": "burst",
-        "usesBurstEnergy": true,
-        "hits": [
-          {
-            "offset": 0.85,
-            "label": "元素爆発",
-            "category": "burst",
-            "element": "anemo",
-            "scaleStat": "em",
-            "multiplier": 1.6934,
-            "gauge": 2,
-            "icdGroup": "none"
-          }
-        ],
-        "offFields": [
-          {
-            "id": "mizuki-q-off",
-            "label": "夢見月瑞希 爆発追撃",
-            "startOffset": 1.6,
-            "interval": 1.1,
-            "count": 5,
-            "hit": {
-              "label": "夢見月瑞希 爆発追撃",
-              "category": "burst",
-              "element": "anemo",
-              "scaleStat": "em",
-              "multiplier": 1.6,
-              "gauge": 1,
-              "icdGroup": "mizuki-qoff"
-            }
-          }
-        ]
-      },
-    {
-        id: "e_float",
-        shortLabel: "E 夢浮き",
-        name: "夢浮き連撃 (拡散ダメ大幅UP + 1000%星拡散追撃×6 + 風粒子4)",
-        kind: "skill",
-        duration: 9.7,
-        cooldown: 15,
-        cdGroup: "skill",
-        particles: [{ offset: 1.0, element: "anemo", count: 4 }],
-        buffs: [
-          {
-            id: "mizuki-swirl-buff",
-            label: "夢見月瑞希: 拡散/星拡散ダメ大幅UP & C2元素ダメバフ",
-            target: "party",
-            startOffset: 0.2,
-            duration: 12,
-            dynamic: ({ sourceStats, sourceSlot }) => ({
-              reactionDmgBonus: { swirl: Math.min(450, sourceStats.em * 0.45) },
-              stellarSwirlDmgBonus: Math.min(180, sourceStats.em * 0.18),
-              ...(sourceSlot.constellation >= 2
-                ? {
-                    dmgBonus: {
-                      cryo: sourceStats.em * 0.04,
-                      hydro: sourceStats.em * 0.04,
-                      pyro: sourceStats.em * 0.04,
-                      electro: sourceStats.em * 0.04,
-                    },
-                  }
-                : {}),
-            }),
+      id: "q",
+      shortLabel: "Q",
+      name: "極楽秘湯療法 (169.34% ATK + 夢念の衝撃波127.01%×8 + 回復)",
+      kind: "burst",
+      duration: 1.57,
+      cooldown: 15,
+      cdGroup: "burst",
+      usesBurstEnergy: true,
+      hits: [
+        { offset: 0.85, label: "極楽秘湯療法 初撃", category: "burst", element: "anemo", scaleStat: "atk", multiplier: 1.6934, gauge: 2, icdGroup: "none" },
+      ],
+      offFields: [
+        {
+          id: "mizuki-q-off",
+          label: "夢念の衝撃波",
+          startOffset: 1.8,
+          interval: 1.5,
+          count: 8,
+          hit: {
+            label: "夢念の衝撃波",
+            category: "burst",
+            element: "anemo",
+            scaleStat: "atk",
+            multiplier: 1.2701,
+            gauge: 1,
+            icdGroup: "mizuki-qoff",
           },
-        ],
-        hits: [
-          { offset: 0.6, label: "夢浮き風波", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 1.1, gauge: 1, icdGroup: "none", hits: 8, hitInterval: 0.72 },
-          // kqmsim-develop/mizuki/asc.go: AttackTagDirectStellarSwirl Mult: 10 (1000% EM/ATK)
-          { offset: 0.85, label: "夢見星拡散 (1000%)", category: "stellarSwirl", element: "anemo", scaleStat: "em", multiplier: 10.0, gauge: 0, icdGroup: "none", hits: 8, hitInterval: 0.72, stellarType: "swirl" },
-        ],
-      },
+        },
+      ],
+    },
+    {
+      id: "e_float",
+      shortLabel: "E 夢浮き",
+      name: "秋沙歌枕巡り・夢浮かみ連撃 (継続風波×13 + 廓然夢生1000%星拡散[2.5s CD] + チームEM+10%/拡散UP + 風粒子4)",
+      kind: "skill",
+      duration: 10.0,
+      cooldown: 15,
+      cdGroup: "skill",
+      particles: [
+        { offset: 0.5, element: "anemo", count: 1 },
+        { offset: 2.5, element: "anemo", count: 1 },
+        { offset: 5.0, element: "anemo", count: 1 },
+        { offset: 7.5, element: "anemo", count: 1 },
+      ],
+      buffs: [],
+      hits: [
+        { offset: 0.35, label: "秋沙歌枕巡り 初撃", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 1.0394, gauge: 1, icdGroup: "none" },
+        { offset: 0.9, label: "夢浮かみ風波", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 0.8084, gauge: 1, icdGroup: "mizuki-float", hits: 13, hitInterval: 0.72 },
+      ],
+    },
+    {
+      id: "ca",
+      shortLabel: "C",
+      name: "重撃 (234.00% 風)",
+      kind: "charged",
+      duration: 0.85,
+      hits: [
+        { offset: 0.45, label: "重撃", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 2.34, gauge: 1, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "nx",
+      shortLabel: "N(x)",
+      name: "通常攻撃 N(x) (1〜3段・上限超過時は自動で3)",
+      kind: "normal",
+      duration: 0.4,
+      hits: [
+        { offset: 0.25, label: "通常1段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.941, gauge: 1, icdGroup: "normal" },
+      ],
+      normalSequence: [
+        {
+          stepDuration: 0.38,
+          hits: [{ offset: 0.22, label: "通常1段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.941, gauge: 1, icdGroup: "normal" }],
+        },
+        {
+          stepDuration: 0.38,
+          hits: [{ offset: 0.22, label: "通常2段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.8445, gauge: 1, icdGroup: "normal" }],
+        },
+        {
+          stepDuration: 0.52,
+          hits: [{ offset: 0.3, label: "通常3段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.2846, gauge: 1, icdGroup: "normal" }],
+        },
+      ],
+    },
   ],
 };
