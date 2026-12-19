@@ -1,16 +1,20 @@
-import type { CharacterDef, ElementType } from "../../../types/sim";
-import { HEXEREI_CHAR_IDS } from "../../weapons/utils";
+import type { CharacterDef } from "../../../types/sim";
 
 /**
  * ドゥリン (Durin) ★5 炎 / 片手剣
- * 公式仕様 (kqmsim durin/asc.go, cons.go, skill.go, burst.go):
- * - A1 白龍モード(水/氷不在時): 過負荷/炎拡散/炎結晶/燃焼で該当元素+炎耐性-20%（魔導2名以上で-35%）
- * - A1 黒龍モード(水/氷編成時): ドゥリンの蒸発・溶解ダメ+40%（魔導2名以上で+70%）
- * - A4: 爆発後10ヒットに 1 + min(ATK/100 * 0.03, 0.75) の独立乗算
- * - C1: 白龍時は味方出場攻撃(最大20回)に +60%ATK 実数加算 / 黒龍時は自身爆発(10回)に +150%ATK 実数加算
- * - C2: 爆発後、反応関連元素+炎ダメ+50%(チーム全員)
- * - C4: 自身爆発ダメ+40%
- * - C6: 白龍時は敵防御-30%(チーム全員)+自身防御無視30% / 黒龍時は自身爆発防御無視70%
+ * LUNABASE 仕様準拠 (Lv90 / 天賦Lv10):
+ * - 通常攻撃「輝炎の翼斬り」: 1段90.24% / 2段81.06% / 3段57.65%+57.65% / 4段140.65% / 重撃224.23%
+ * - 元素スキル「二元術式・融合精錬」(CT12s, エネ+33, 炎粒子4):
+ *   - 変転・純白の正: 190.08% (30s)
+ *   - 変転・漆黒の否: 130.03%+95.76%+116.35% (30s)
+ * - 元素爆発 (CT18s, エネ70, 継続20s):
+ *   - 純白の法則・変転する光: 初撃 214.13%+173.52%+201.31% / 白焔の龍 170.35%×20
+ *   - 漆黒の法則・燻る星: 初撃 225.79%+183.17%+201.31% / 黒蝕の龍 233.71%×16
+ * - A1(顕現せし光霊) + 魔導秘儀(2名以上で効果1.75倍):
+ *   - 白焔の龍: 燃焼/過負荷/炎拡散/炎結晶/燃焼中炎草命中後6s、炎+関与元素耐性-20%(-35%)
+ *   - 黒蝕の龍: 自身の蒸発・溶解反応ダメ+40%(+70%)
+ * - A4(混沌を創りし闇夜): 爆発後20s「原象」10層、龍追撃消費でATK100毎+3%(最大+75%)独立乗算
+ * - C1〜C6: エンジン側 durinState で動的適用 (C4 爆発ダメ+40%は常時パッシブ)
  */
 export const durin: CharacterDef = {
   id: "durin",
@@ -38,27 +42,15 @@ export const durin: CharacterDef = {
     circlet: "cr",
   },
   subStatPriority: ["cr", "cd", "atkPct", "em"],
-  passive: ({ partySlots, partyElements, slot, stats }) => {
-    const hexCnt = partySlots.filter((s) => HEXEREI_CHAR_IDS.has(s.charId)).length;
-    const els = partyElements ?? [];
-    const isBlackMode = els.includes("cryo") || els.includes("hydro");
-    const ampBonus = isBlackMode ? (hexCnt >= 2 ? 70 : 40) : 0;
-    const c4BurstDmg = slot.constellation >= 4 ? 40 : 0;
-    const c6Def = slot.constellation >= 6 ? (isBlackMode ? 70 : 30) : 0;
-    // 黒龍C1: ドゥリン自身の爆発ヒットに +150%ATK 実数加算（20ヒット中10ヒット相当→平均+75%ATK）
-    const c1BlackFlat = isBlackMode && slot.constellation >= 1 ? stats.atk * 0.75 : 0;
-    return {
-      reactionDmgBonus: ampBonus > 0 ? { melt: ampBonus, vaporize: ampBonus } : {},
-      ...(c4BurstDmg > 0 ? { dmgBonus: { burst: c4BurstDmg } } : {}),
-      ...(c6Def > 0 ? { defShred: c6Def } : {}),
-      ...(c1BlackFlat > 0 ? { flatDmg: { burst: c1BlackFlat } } : {}),
-    };
-  },
+  passive: ({ slot }) => ({
+    // C4: 元素爆発ダメージ+40% (その他 A1/A4/C1/C2/C3/C4非消費/C5/C6 はエンジン側 durinState で動的適用)
+    ...(slot.constellation >= 4 ? { dmgBonus: { burst: 40 } } : {}),
+  }),
   combos: [
     {
       id: "e",
       shortLabel: "E",
-      name: "元素スキル (エネルギー+33固定回復 + 炎粒子4)",
+      name: "二元術式・融合精錬 (自動純白/漆黒 + エネ+33 + 炎粒子4)",
       kind: "skill",
       duration: 0.65,
       cooldown: 12,
@@ -70,100 +62,100 @@ export const durin: CharacterDef = {
       ],
     },
     {
-      id: "q",
-      shortLabel: "Q",
-      name: "白龍/黒龍顕現 (20連炎追撃 + A4最大1.75x + A1/C1/C2/C6)",
-      kind: "burst",
-      duration: 1.7,
-      cooldown: 18,
-      cdGroup: "burst",
-      usesBurstEnergy: true,
-      buffs: [
-        {
-          id: "durin-a1-c2-c6",
-          label: "ドゥリン A1耐性ダウン / C1実数加算 / C2ダメ+50% / C6防御-30%",
-          target: "party",
-          startOffset: 1.0,
-          duration: 20,
-          dynamic: ({ sourceSlot, sourceStats, targetSlot, partySlots, partyElements }) => {
-            const hexCnt = partySlots.filter((s) => HEXEREI_CHAR_IDS.has(s.charId)).length;
-            const els = partyElements ?? [];
-            const isBlackMode = els.includes("cryo") || els.includes("hydro");
-            const isSelf = sourceSlot.charId === targetSlot.charId;
-
-            // A1 白龍モード耐性ダウン（黒龍＝水/氷編成時は付与されない）
-            const resShred: Partial<Record<ElementType | "all", number>> = {};
-            if (!isBlackMode) {
-              const shred = hexCnt >= 2 ? 35 : 20;
-              resShred.pyro = shred;
-              if (els.includes("electro")) resShred.electro = shred;
-              if (els.includes("anemo")) resShred.anemo = shred;
-              if (els.includes("geo")) resShred.geo = shred;
-              if (els.includes("dendro")) resShred.dendro = shred;
-            }
-
-            // C2: 炎関連反応を起こした元素+炎ダメ+50%
-            const dmgBonus: Partial<Record<ElementType | "all", number>> = {};
-            if (sourceSlot.constellation >= 2) {
-              dmgBonus.pyro = 50;
-              for (const el of els) {
-                if (el !== "physical") dmgBonus[el] = 50;
-              }
-            }
-
-            // C1 白龍モード: 装備者以外の味方の攻撃へ +60%ATK 実数加算
-            const flatDmg =
-              !isBlackMode && !isSelf && sourceSlot.constellation >= 1
-                ? { all: sourceStats.atk * 0.6 }
-                : undefined;
-
-            // C6 白龍モード: 敵防御-30%（チーム全員）
-            const defShred = !isBlackMode && sourceSlot.constellation >= 6 && !isSelf ? 30 : 0;
-
-            return {
-              resShred,
-              dmgBonus,
-              ...(flatDmg ? { flatDmg } : {}),
-              ...(defShred > 0 ? { defShred } : {}),
-            };
-          },
-        },
-      ],
-      hits: [
-        { offset: 1.5, label: "白龍初撃", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 2.2, gauge: 1, icdGroup: "durin-q", hits: 3, hitInterval: 0.2 },
-      ],
-      offFields: [
-        {
-          id: "durin-white-dot-a4",
-          label: "白龍追撃 (A4強化)",
-          startOffset: 2.6,
-          interval: 0.98,
-          count: 10,
-          hit: { label: "白龍の炎 (A4 1.75x)", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 1.7035, specialMult: 1.75, gauge: 1, icdGroup: "durin-white" },
-        },
-        {
-          id: "durin-white-dot",
-          label: "白龍追撃",
-          startOffset: 12.4,
-          interval: 0.98,
-          count: 10,
-          hit: { label: "白龍の炎", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 1.7035, gauge: 1, icdGroup: "durin-white" },
-        },
-      ],
-    },
-    {
       id: "2e",
       shortLabel: "2E",
-      name: "元素スキル×2 (白龍モード転換 + エネ+33 + 炎粒子4)",
+      name: "変転・純白の正 (E→E: 190.08% + 純白の正30s + エネ+33 + 炎粒子4)",
       kind: "skill",
-      duration: 1.3,
+      duration: 1.0,
       cooldown: 12,
       cdGroup: "skill",
       particles: [{ offset: 0.4, element: "pyro", count: 4 }],
       flatEnergy: [{ offset: 0.4, amount: 33, target: "self" }],
       hits: [
-        { offset: 0.35, label: "白炎スキル 1段", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.9008, gauge: 1, icdGroup: "none" },
-        { offset: 0.95, label: "白炎スキル 2段", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.9008, gauge: 1, icdGroup: "durin-e" },
+        { offset: 0.6, label: "変転・純白の正", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.9008, gauge: 1, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "en",
+      shortLabel: "EN",
+      name: "変転・漆黒の否 (E→N: 130.03%+95.76%+116.35% + 漆黒の否30s + エネ+33 + 炎粒子4)",
+      kind: "skill",
+      duration: 1.1,
+      cooldown: 12,
+      cdGroup: "skill",
+      particles: [{ offset: 0.4, element: "pyro", count: 4 }],
+      flatEnergy: [{ offset: 0.4, amount: 33, target: "self" }],
+      hits: [
+        { offset: 0.45, label: "変転・漆黒の否 #1", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.3003, gauge: 1, icdGroup: "durin-e" },
+        { offset: 0.65, label: "変転・漆黒の否 #2", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 0.9576, gauge: 1, icdGroup: "durin-e" },
+        { offset: 0.85, label: "変転・漆黒の否 #3", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.1635, gauge: 1, icdGroup: "durin-e" },
+      ],
+    },
+    {
+      id: "q",
+      shortLabel: "Q",
+      name: "純白の法則 / 漆黒の法則 (白焔20連 / 黒蝕16連 + A1/A4/C1〜C6)",
+      kind: "burst",
+      duration: 1.7,
+      cooldown: 18,
+      cdGroup: "burst",
+      usesBurstEnergy: true,
+      buffs: [],
+      hits: [
+        { offset: 1.3, label: "ドゥリン爆発 1段", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 2.1413, gauge: 1, icdGroup: "durin-q" },
+        { offset: 1.5, label: "ドゥリン爆発 2段", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 1.7352, gauge: 1, icdGroup: "durin-q" },
+        { offset: 1.7, label: "ドゥリン爆発 3段", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 2.0131, gauge: 1, icdGroup: "durin-q" },
+      ],
+      offFields: [
+        {
+          id: "durin-dragon-dot",
+          label: "白焔/黒蝕の龍 追撃",
+          startOffset: 2.6,
+          interval: 1.0,
+          count: 20,
+          hit: { label: "ドゥリン龍追撃", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 1.7035, gauge: 1, icdGroup: "durin-white" },
+        },
+      ],
+    },
+    {
+      id: "ca",
+      shortLabel: "C",
+      name: "重撃 (224.23%)",
+      kind: "charged",
+      duration: 0.85,
+      hits: [
+        { offset: 0.45, label: "重撃", category: "charged", element: "physical", scaleStat: "atk", multiplier: 2.2423, gauge: 0, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "nx",
+      shortLabel: "N(x)",
+      name: "通常攻撃 N(x) (1〜4段・上限超過時は自動で4)",
+      kind: "normal",
+      duration: 0.4,
+      hits: [
+        { offset: 0.25, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9024, gauge: 0, icdGroup: "normal" },
+      ],
+      normalSequence: [
+        {
+          stepDuration: 0.38,
+          hits: [{ offset: 0.22, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9024, gauge: 0, icdGroup: "normal" }],
+        },
+        {
+          stepDuration: 0.36,
+          hits: [{ offset: 0.22, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.8106, gauge: 0, icdGroup: "normal" }],
+        },
+        {
+          stepDuration: 0.52,
+          hits: [
+            { offset: 0.2, label: "通常3段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.5765, gauge: 0, icdGroup: "normal" },
+            { offset: 0.38, label: "通常3段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.5765, gauge: 0, icdGroup: "normal" },
+          ],
+        },
+        {
+          stepDuration: 0.62,
+          hits: [{ offset: 0.35, label: "通常4段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.4065, gauge: 0, icdGroup: "normal" }],
+        },
       ],
     },
   ],

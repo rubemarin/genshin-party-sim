@@ -1433,6 +1433,33 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         (slots[optColIdx].constellation >= 2 ? cStats.baseHp * 0.4 : 0);
       activeBuff.stellarBaseDmgBonus += Math.min(7, (cHp / 1000) * 0.2);
     }
+    const optDurinIdx = chars.findIndex((c) => c.id === "durin");
+    if (optDurinIdx >= 0) {
+      const dCons = slots[optDurinIdx].constellation;
+      const dHex = slots.filter((s) => HEXEREI_CHAR_IDS.has(s.charId)).length >= 2;
+      const dBlack = partyElements.includes("hydro") || partyElements.includes("cryo");
+      if (!dBlack) {
+        const shred = dHex ? 35 : 20;
+        activeBuff.resShred.pyro = (activeBuff.resShred.pyro ?? 0) + shred;
+        for (const el of partyElements) {
+          if (el === "electro" || el === "anemo" || el === "geo" || el === "dendro") {
+            activeBuff.resShred[el] = (activeBuff.resShred[el] ?? 0) + shred;
+          }
+        }
+      } else if (slotIdx === optDurinIdx) {
+        const ampB = dHex ? 70 : 40;
+        activeBuff.reactionDmgBonus.vaporize = (activeBuff.reactionDmgBonus.vaporize ?? 0) + ampB;
+        activeBuff.reactionDmgBonus.melt = (activeBuff.reactionDmgBonus.melt ?? 0) + ampB;
+      }
+      if (dCons >= 2) {
+        activeBuff.dmgBonus.pyro = (activeBuff.dmgBonus.pyro ?? 0) + 50;
+        for (const el of partyElements) {
+          if (el !== "physical") {
+            activeBuff.dmgBonus[el] = (activeBuff.dmgBonus[el] ?? 0) + 50;
+          }
+        }
+      }
+    }
     return activeBuff;
   };
 
@@ -2459,6 +2486,52 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       : null;
 
+  // ドゥリン 動的「本質変転（純白の正 / 漆黒の否）」・A1・A4「原象」・C1「輪廻啓発」・C2・C3/C5・C4・C6 システム（LUNABASE準拠）
+  const durinSlotIdx = chars.findIndex((c) => c.id === "durin");
+  interface DurinState {
+    slotIndex: number;
+    cons: number;
+    hexCount: number;
+    defaultMode: "white" | "black";
+    formMode: "white" | "black";
+    formEndAt: number; // 純白の正 / 漆黒の否 継続終了時刻 (+30s)
+    burstMode: "white" | "black";
+    burstEndAt: number; // 爆発 継続終了時刻 (+20s)
+    a4Stacks: number; // A4 原象 (最大10層)
+    c1StacksBySlot: number[]; // C1 輪廻啓発 (白:他キャラ各20層 / 黒:本人20層、C4時期待値29層)
+    c1EndAt: number;
+    a1ShredEndAt: Partial<Record<ElementType, number>>; // 白焔A1 耐性ダウン (6s)
+    c2DmgEndAt: Partial<Record<ElementType, number>>; // C2 ダメバフ+50% (6s)
+    c6WhiteDefEndAt: number; // C6 白焔 敵防御-30% (6s)
+    blackDragonTickCount: number; // 黒蝕の龍 20s間16回上限カウンタ
+  }
+  const durinState: DurinState | null =
+    durinSlotIdx >= 0
+      ? (() => {
+          const defaultMode: "white" | "black" =
+            partyElements.includes("hydro") || partyElements.includes("cryo")
+              ? "black"
+              : "white";
+          return {
+            slotIndex: durinSlotIdx,
+            cons: slots[durinSlotIdx].constellation,
+            hexCount: slots.filter((s) => HEXEREI_CHAR_IDS.has(s.charId)).length,
+            defaultMode,
+            formMode: defaultMode,
+            formEndAt: -99,
+            burstMode: defaultMode,
+            burstEndAt: -99,
+            a4Stacks: 0,
+            c1StacksBySlot: slots.map(() => 0),
+            c1EndAt: -99,
+            a1ShredEndAt: {},
+            c2DmgEndAt: {},
+            c6WhiteDefEndAt: -99,
+            blackDragonTickCount: 0,
+          };
+        })()
+      : null;
+
   // コロンビーナ 動的「引力値 (0〜60)」蓄積＆60到達時の自動「引力の干渉」発射システム（LUNABASE準拠）
   const columbinaSlotIdx = chars.findIndex((c) => c.id === "columbina");
   type ColumbinaLunarType = "charged" | "bloom" | "crystallize";
@@ -3020,6 +3093,17 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         continue;
       }
     }
+    // ドゥリン 黒蝕の龍は20秒間に16回（1.25s間隔相当）のため17回目以降の定期追撃をスキップ
+    if (
+      durinState &&
+      slotIdx === durinState.slotIndex &&
+      sh.hit.label === "ドゥリン龍追撃" &&
+      durinState.burstMode === "black"
+    ) {
+      if (durinState.blackDragonTickCount >= 16) {
+        continue;
+      }
+    }
 
     // 1. 命中前の敵オーラ状態・戦闘フィールド状態（シールド/回復/自傷/敵攻撃）を更新してから元素付着 & 反応判定
     advanceCombatStateTo(sh.time);
@@ -3228,6 +3312,114 @@ export function runSimulation(input: SimulationInput): SimulationResult {
                     ? 25
                     : 20;
             gainMavuikaSpirit(nsAmt);
+          }
+        }
+      }
+    }
+    // ドゥリン 本質変転(純白/漆黒)・爆発発動・A1/C2反応トリガー (LUNABASE準拠)
+    if (durinState) {
+      if (slotIdx === durinState.slotIndex) {
+        if (sh.hit.label === "白炎スキル") {
+          durinState.formMode = durinState.defaultMode;
+          durinState.formEndAt = sh.time + 30.0;
+        } else if (sh.hit.label === "変転・純白の正") {
+          durinState.formMode = "white";
+          durinState.formEndAt = sh.time + 30.0;
+        } else if (sh.hit.label === "変転・漆黒の否 #1") {
+          durinState.formMode = "black";
+          durinState.formEndAt = sh.time + 30.0;
+        } else if (sh.hit.label === "ドゥリン爆発 1段") {
+          durinState.burstMode =
+            sh.time <= durinState.formEndAt + 1e-6
+              ? durinState.formMode
+              : "white";
+          durinState.burstEndAt = sh.time + 20.0;
+          durinState.a4Stacks = 10;
+          durinState.blackDragonTickCount = 0;
+          durinState.c1EndAt = sh.time + 20.0;
+          const c1Init = durinState.cons >= 4 ? 29 : 20; // C4: 30%確率非消費 → 期待値20/0.7≈29層
+          for (let i = 0; i < slots.length; i++) {
+            if (durinState.burstMode === "white") {
+              durinState.c1StacksBySlot[i] =
+                i === durinState.slotIndex ? 0 : c1Init;
+            } else {
+              durinState.c1StacksBySlot[i] =
+                i === durinState.slotIndex ? c1Init : 0;
+            }
+          }
+        }
+        // C6白焔: 爆発・白焔の龍命中時、敵防御-30% (6s)
+        if (
+          durinState.cons >= 6 &&
+          durinState.burstMode === "white" &&
+          (sh.hit.label.startsWith("ドゥリン爆発") ||
+            sh.hit.label === "ドゥリン龍追撃")
+        ) {
+          durinState.c6WhiteDefEndAt = Math.max(
+            durinState.c6WhiteDefEndAt,
+            sh.time + 6.0,
+          );
+        }
+      }
+
+      // 爆発継続中(20s)の炎関連反応検出 → A1(白焔耐性ダウン6s) & C2(チーム炎+関与元素ダメ+50% 6s)
+      if (sh.time <= durinState.burstEndAt + 1e-6) {
+        let reactPartner: ElementType | null = null;
+        let isWhiteEligible = false;
+        if (auraRes.reaction === "vaporize") {
+          reactPartner = "hydro";
+        } else if (auraRes.reaction === "melt") {
+          reactPartner = "cryo";
+        } else if (
+          auraRes.reaction === "overload" ||
+          auraRes.transformative === "overload"
+        ) {
+          reactPartner = "electro";
+          isWhiteEligible = true;
+        } else if (
+          (auraRes.reaction === "swirl" ||
+            auraRes.transformative === "swirl") &&
+          auraRes.swirlElement === "pyro"
+        ) {
+          reactPartner = "anemo";
+          isWhiteEligible = true;
+        } else if (
+          (auraRes.reaction === "crystallize" ||
+            auraRes.transformative === "crystallize") &&
+          (sh.hit.element === "pyro" || preHitHasAura.pyro)
+        ) {
+          reactPartner = "geo";
+          isWhiteEligible = true;
+        } else if (
+          auraRes.reaction === "burning" ||
+          (sh.hit.element === "pyro" && preHitHasAura.dendro) ||
+          (sh.hit.element === "dendro" && preHitHasAura.pyro)
+        ) {
+          reactPartner = "dendro";
+          isWhiteEligible = true;
+        }
+
+        if (reactPartner) {
+          const endAt = sh.time + 6.0;
+          if (durinState.burstMode === "white" && isWhiteEligible) {
+            durinState.a1ShredEndAt.pyro = Math.max(
+              durinState.a1ShredEndAt.pyro ?? -99,
+              endAt,
+            );
+            durinState.a1ShredEndAt[reactPartner] = Math.max(
+              durinState.a1ShredEndAt[reactPartner] ?? -99,
+              endAt,
+            );
+          }
+          if (durinState.cons >= 2) {
+            durinState.c2DmgEndAt.pyro = Math.max(
+              durinState.c2DmgEndAt.pyro ?? -99,
+              endAt,
+            );
+            durinState.c2DmgEndAt[reactPartner] = Math.max(
+              durinState.c2DmgEndAt[reactPartner] ?? -99,
+              endAt,
+            );
           }
         }
       }
@@ -5849,6 +6041,214 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
       if (zCons >= 5 && lbl.startsWith("三垣の威儀法")) {
         effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+      }
+    }
+    // ドゥリン 本質変転(黒蝕3連変換)・白/黒龍倍率切替・A1・A4・C1〜C6 動的適用
+    if (durinState) {
+      const dStats = optimizedStats[durinState.slotIndex];
+      const durinRealAtk =
+        slotIdx === durinState.slotIndex
+          ? dStats.atk +
+            dStats.baseAtk * (activeBuff.atkPct / 100) +
+            activeBuff.atkFlat
+          : dStats.atk;
+
+      // A1 白焔の龍: 炎+関与元素耐性ダウン (-20% / 魔導2名以上 -35%)
+      if (
+        (durinState.a1ShredEndAt[effectiveHit.element] ?? -99) >=
+        sh.time - 1e-6
+      ) {
+        const shred = durinState.hexCount >= 2 ? 35 : 20;
+        activeBuff.resShred[effectiveHit.element] =
+          (activeBuff.resShred[effectiveHit.element] ?? 0) + shred;
+      }
+
+      // C2: 炎+反応関与元素ダメージ+50% (チーム全員)
+      if (
+        durinState.cons >= 2 &&
+        (durinState.c2DmgEndAt[effectiveHit.element] ?? -99) >= sh.time - 1e-6
+      ) {
+        activeBuff.dmgBonus[effectiveHit.element] =
+          (activeBuff.dmgBonus[effectiveHit.element] ?? 0) + 50;
+      }
+
+      // C6 白焔: 敵防御-30% (他キャラ向け。ドゥリン本人の爆発は下記で防御無視30%と合成適用)
+      if (
+        durinState.cons >= 6 &&
+        sh.time <= durinState.c6WhiteDefEndAt + 1e-6 &&
+        !(
+          slotIdx === durinState.slotIndex &&
+          effectiveHit.category === "burst"
+        )
+      ) {
+        activeBuff.defShred += 30;
+      }
+
+      // C1 白焔「輪廻啓発」: ドゥリン以外の出場キャラの攻撃へ +60%ATK (各キャラ20層 / C4期待値29層)
+      if (
+        durinState.cons >= 1 &&
+        durinState.burstMode === "white" &&
+        sh.time <= durinState.c1EndAt + 1e-6 &&
+        slotIdx !== durinState.slotIndex &&
+        slotIdx === sh.activeSlot &&
+        durinState.c1StacksBySlot[slotIdx] > 0 &&
+        (effectiveHit.category === "normal" ||
+          effectiveHit.category === "charged" ||
+          effectiveHit.category === "plunge" ||
+          effectiveHit.category === "skill" ||
+          effectiveHit.category === "burst")
+      ) {
+        durinState.c1StacksBySlot[slotIdx] -= 1;
+        effectiveHit = {
+          ...effectiveHit,
+          customBonus: {
+            ...(effectiveHit.customBonus ?? {}),
+            flatDmg:
+              (effectiveHit.customBonus?.flatDmg ?? 0) + durinRealAtk * 0.6,
+          },
+        };
+      }
+
+      // ドゥリン本人固有
+      if (slotIdx === durinState.slotIndex) {
+        const lbl = effectiveHit.label;
+        const c3BurstMult = durinState.cons >= 3 ? 1.18 : 1.0;
+        const c5SkillMult = durinState.cons >= 5 ? 1.18 : 1.0;
+
+        // 自動E(白炎スキル)の水/氷編成時 → 変転・漆黒の否 3連ヒット変換
+        if (lbl === "白炎スキル" && durinState.defaultMode === "black") {
+          effectiveHit = {
+            ...effectiveHit,
+            label: "変転・漆黒の否 #1",
+            multiplier: 1.3003 * c5SkillMult,
+          };
+          for (const [idx, d, m] of [
+            [2, 0.2, 0.9576],
+            [3, 0.4, 1.1635],
+          ] as const) {
+            enqueueInjectedHit({
+              time: sh.time + d,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: slotIdx,
+              activeSlot: getActiveSlotAt(sh.time + d),
+              actionLabel: sh.actionLabel,
+              hit: {
+                offset: 0,
+                label: `変転・漆黒の否 #${idx}`,
+                category: "skill",
+                element: "pyro",
+                scaleStat: "atk",
+                multiplier: m,
+                gauge: 1,
+                icdGroup: "durin-e",
+              },
+            });
+          }
+        } else if (
+          lbl === "白炎スキル" ||
+          lbl === "変転・純白の正" ||
+          lbl.startsWith("変転・漆黒の否")
+        ) {
+          if (c5SkillMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c5SkillMult,
+            };
+          }
+        }
+
+        // A1 黒蝕の龍: 自身の蒸発・溶解反応ダメ+40% (魔導2名以上+70%)
+        if (
+          durinState.burstMode === "black" ||
+          (sh.time <= durinState.formEndAt + 1e-6 &&
+            durinState.formMode === "black")
+        ) {
+          const ampB = durinState.hexCount >= 2 ? 70 : 40;
+          activeBuff.reactionDmgBonus.vaporize =
+            (activeBuff.reactionDmgBonus.vaporize ?? 0) + ampB;
+          activeBuff.reactionDmgBonus.melt =
+            (activeBuff.reactionDmgBonus.melt ?? 0) + ampB;
+        }
+
+        // 爆発初撃3段: 白焔 / 黒蝕倍率切替 + C3
+        if (lbl === "ドゥリン爆発 1段") {
+          const m = durinState.burstMode === "black" ? 2.2579 : 2.1413;
+          effectiveHit = {
+            ...effectiveHit,
+            label:
+              durinState.burstMode === "black"
+                ? "漆黒の法則 1段"
+                : "純白の法則 1段",
+            multiplier: m * c3BurstMult,
+          };
+        } else if (lbl === "ドゥリン爆発 2段") {
+          const m = durinState.burstMode === "black" ? 1.8317 : 1.7352;
+          effectiveHit = {
+            ...effectiveHit,
+            label:
+              durinState.burstMode === "black"
+                ? "漆黒の法則 2段"
+                : "純白の法則 2段",
+            multiplier: m * c3BurstMult,
+          };
+        } else if (lbl === "ドゥリン爆発 3段") {
+          const m = 2.0131;
+          effectiveHit = {
+            ...effectiveHit,
+            label:
+              durinState.burstMode === "black"
+                ? "漆黒の法則 3段"
+                : "純白の法則 3段",
+            multiplier: m * c3BurstMult,
+          };
+        } else if (lbl === "ドゥリン龍追撃") {
+          const isBlack = durinState.burstMode === "black";
+          if (isBlack) durinState.blackDragonTickCount += 1;
+          const m = isBlack ? 2.3371 : 1.7035;
+          let a4Mult = 1.0;
+          let a4Tag = "";
+          if (durinState.a4Stacks > 0) {
+            durinState.a4Stacks -= 1;
+            a4Mult = 1 + Math.min(0.75, (durinRealAtk / 100) * 0.03);
+            a4Tag = ` (A4 ${a4Mult.toFixed(2)}x)`;
+          }
+          effectiveHit = {
+            ...effectiveHit,
+            label: `${isBlack ? "黒蝕の龍" : "白焔の龍"}${a4Tag}`,
+            multiplier: m * c3BurstMult,
+            specialMult: (effectiveHit.specialMult ?? 1) * a4Mult,
+          };
+        }
+
+        // C1 黒蝕「輪廻啓発」: 爆発ヒット時に2層消費して +150%ATK
+        if (
+          durinState.cons >= 1 &&
+          durinState.burstMode === "black" &&
+          sh.time <= durinState.c1EndAt + 1e-6 &&
+          effectiveHit.category === "burst" &&
+          durinState.c1StacksBySlot[slotIdx] >= 2
+        ) {
+          durinState.c1StacksBySlot[slotIdx] -= 2;
+          effectiveHit = {
+            ...effectiveHit,
+            customBonus: {
+              ...(effectiveHit.customBonus ?? {}),
+              flatDmg:
+                (effectiveHit.customBonus?.flatDmg ?? 0) + durinRealAtk * 1.5,
+            },
+          };
+        }
+
+        // C6: 爆発防御無視30% (+黒蝕追加40%=70% / +白焔敵防御-30%と合成51%)
+        if (durinState.cons >= 6 && effectiveHit.category === "burst") {
+          if (durinState.burstMode === "black") {
+            activeBuff.defShred += 70;
+          } else {
+            const hasWhiteDebuff =
+              sh.time <= durinState.c6WhiteDefEndAt + 1e-6;
+            activeBuff.defShred += hasWhiteDebuff ? 51 : 30;
+          }
+        }
       }
     }
     // コロンビーナ 月兆の祝福(常時チーム月反応基礎ダメ+7%)・A1・A4・C1〜C6・月露浄化重撃
