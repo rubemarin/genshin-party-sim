@@ -1455,6 +1455,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         char.id === "prune" ||
         char.id === "valeriy" ||
         char.id === "danika" ||
+        char.id === "nicole" ||
         char.id === "citlali" ||
         char.id === "sucrose" ||
         char.id === "kazuha" ||
@@ -1486,8 +1487,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           if (char.id === "xianyun" || char.id === "shenhe" || char.id === "prune" || char.id === "valeriy") {
             return Math.min(4500, stats.atk) * 15 + stats.atk * 0.5;
           }
-          if (char.id === "danika") {
-            // ダニカはQチーム攻撃力バフ上限(攻撃力4000で+400)＆シールド吸収量を最優先
+          if (char.id === "danika" || char.id === "nicole") {
+            // ダニカ/ニコは攻撃力4000上限のチーム攻撃力バフ＆シールド吸収量を最優先
             return Math.min(4000, stats.atk) * 15 + stats.atk * 0.5;
           }
           if (
@@ -2300,6 +2301,29 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           c2ReadyEndAt: -99,
           c2NextAt: -99,
           c6ExtraNextAt: -99,
+        }
+      : null;
+
+  // ニコ 動的「魔導秘儀(ミステリウムの影+300%ニコATK)」「C1ミステリウムの影・合性(600%出場ATK, CT6s)」「C3/C5」「C4導きの加護(各キャラ8回×70%ニコATK)」
+  const nicoleSlotIdx = chars.findIndex((c) => c.id === "nicole");
+  const nicoleHexCount = slots.filter((s) => HEXEREI_CHAR_IDS.has(s.charId)).length;
+  interface NicoleState {
+    slotIndex: number;
+    cons: number;
+    hasHexerei: boolean;
+    eEndAt: number;
+    c1NextAt: number;
+    c4Charges: number[];
+  }
+  const nicoleState: NicoleState | null =
+    nicoleSlotIdx >= 0
+      ? {
+          slotIndex: nicoleSlotIdx,
+          cons: slots[nicoleSlotIdx].constellation,
+          hasHexerei: nicoleHexCount >= 2,
+          eEndAt: -99,
+          c1NextAt: -99,
+          c4Charges: slots.map(() => 0),
         }
       : null;
 
@@ -5285,6 +5309,75 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
       if (lCons >= 5 && isBurst) {
         effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+      }
+    }
+    // ニコ: 魔導秘儀(ミステリウムの影+300%ニコATK)・C1(ミステリウムの影・合性600%, CT6s)・C3/C5・C4(各キャラ8回×70%ニコATK)
+    if (nicoleState) {
+      const nCons = nicoleState.cons;
+      const nicoleAtk = optimizedStats[nicoleState.slotIndex]?.atk ?? 2500;
+      if (slotIdx === nicoleState.slotIndex) {
+        if (effectiveHit.label === "ニコ E") {
+          nicoleState.eEndAt = sh.time + 20.0;
+          if (nCons >= 4) {
+            for (let i = 0; i < nicoleState.c4Charges.length; i++) {
+              nicoleState.c4Charges[i] = 8;
+            }
+          }
+        } else if (effectiveHit.label === "ニコ投影" && nicoleState.hasHexerei) {
+          // 魔導秘儀: 魔導キャラ2名以上でミステリウムの影がニコの攻撃力300%分アップ
+          activeBuff.flatDmg ??= {};
+          activeBuff.flatDmg.burst = (activeBuff.flatDmg.burst ?? 0) + nicoleAtk * 3.0;
+        }
+        // C3(スキルLv+3: ×1.18) / C5(爆発Lv+3: ×1.18)
+        if (nCons >= 3 && effectiveHit.label === "ニコ E") {
+          effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+        }
+        if (nCons >= 5 && (effectiveHit.label === "ニコ Q初撃" || effectiveHit.label === "ニコ投影")) {
+          effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+        }
+      }
+      // C1: 出場キャラの攻撃命中時、6秒毎に出場キャラ攻撃力600%・対応元素範囲ダメージ
+      if (
+        nCons >= 1 &&
+        slotIdx === realActiveSlot &&
+        effectiveHit.multiplier > 0 &&
+        !effectiveHit.label.includes("ミステリウムの影・合性") &&
+        sh.time >= nicoleState.c1NextAt - 1e-6
+      ) {
+        nicoleState.c1NextAt = sh.time + 6.0;
+        enqueueInjectedHit({
+          time: sh.time + 0.08,
+          rotationIndex: getRotIdxByTime(sh.time),
+          slotIndex: realActiveSlot,
+          activeSlot: realActiveSlot,
+          actionLabel: "ニコC1合性",
+          hit: {
+            offset: 0,
+            label: "ミステリウムの影・合性 C1",
+            category: "burst",
+            element: chars[realActiveSlot].element,
+            scaleStat: "atk",
+            multiplier: 6.0,
+            gauge: 0,
+            icdGroup: "none",
+          },
+        });
+      }
+      // C4: 「導きの加護」各キャラ最大8ヒットまでニコ攻撃力70%分の実数加算
+      if (
+        nCons >= 4 &&
+        sh.time <= nicoleState.eEndAt + 1e-6 &&
+        nicoleState.c4Charges[slotIdx] > 0 &&
+        effectiveHit.multiplier > 0 &&
+        (effectiveHit.category === "normal" ||
+          effectiveHit.category === "charged" ||
+          effectiveHit.category === "plunge" ||
+          effectiveHit.category === "skill" ||
+          effectiveHit.category === "burst")
+      ) {
+        nicoleState.c4Charges[slotIdx] -= 1;
+        activeBuff.flatDmg ??= {};
+        activeBuff.flatDmg.all = (activeBuff.flatDmg.all ?? 0) + nicoleAtk * 0.7;
       }
     }
     // コロンビーナ A1(重力干渉CR+5%/層・最大15%)・C2(HP+40%)・特殊重撃(草露1消費→月開花3ヒット)

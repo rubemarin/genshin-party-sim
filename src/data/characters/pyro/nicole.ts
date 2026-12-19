@@ -43,22 +43,41 @@ export const nicole: CharacterDef = {
       particles: [{ offset: 0.35, element: "pyro", count: 5 }],
       buffs: [
         {
-          id: "nicole-atk-buff",
-          label: "ニコ E+A1(攻撃力最大+900) / C2(ATK+300&耐性-25%) / C4 / C6",
+          id: "nicole-atk-buff-party",
+          label: "ニコ E(虚己の恵み: 攻撃力最大+600 / C2+300 / C6全員聖祝+300＆防御無視40%)",
           target: "party",
           startOffset: 0.2,
           duration: 20,
-          dynamic: ({ sourceStats, sourceSlot }) => {
-            const baseAtk = Math.min(600, sourceStats.atk * 0.15) + 300;
+          dynamic: ({ sourceStats, sourceSlot, targetSlot }) => {
+            const baseAtk = Math.min(600, sourceStats.atk * 0.15);
             const c2Atk = sourceSlot.constellation >= 2 ? 300 : 0;
-            const c2Shred = sourceSlot.constellation >= 2 ? { all: 25 } : {};
-            const c4Flat = sourceSlot.constellation >= 4 ? { all: sourceStats.atk * 0.7 } : undefined;
-            const c6Def = sourceSlot.constellation >= 6 ? 40 : 0;
+            // A4: ニコ自身は聖祝の導き(+300)を獲得 / C6: 全員が聖祝の導き(+300＆防御無視40%)を獲得
+            const isSelf = targetSlot.charId === "nicole";
+            const isC6 = sourceSlot.constellation >= 6;
+            const guideAtk = isC6 || isSelf ? 300 : 0;
             return {
-              atkFlat: baseAtk + c2Atk,
-              resShred: c2Shred,
-              ...(c4Flat ? { flatDmg: c4Flat } : {}),
-              ...(c6Def > 0 ? { defShred: c6Def } : {}),
+              atkFlat: baseAtk + c2Atk + guideAtk,
+              ...(sourceSlot.constellation >= 2 && (isC6 || isSelf)
+                ? { resShred: { all: 25 } }
+                : {}),
+              ...(isC6 ? { defShred: 40 } : {}),
+            };
+          },
+        },
+        {
+          id: "nicole-atk-buff-active",
+          label: "ニコ A1(聖祝の導き: 出場キャラ攻撃力+300 / C2耐性-25%)",
+          target: "active",
+          startOffset: 0.2,
+          duration: 20,
+          dynamic: ({ sourceSlot, targetSlot }) => {
+            // ニコ本人およびC6時は party バフ側で適用済みのため二重加算を防止
+            if (targetSlot.charId === "nicole" || sourceSlot.constellation >= 6) {
+              return {};
+            }
+            return {
+              atkFlat: 300,
+              ...(sourceSlot.constellation >= 2 ? { resShred: { all: 25 } } : {}),
             };
           },
         },
@@ -70,7 +89,7 @@ export const nicole: CharacterDef = {
     {
       id: "q",
       shortLabel: "Q",
-      name: "元素爆発 (570.2% + 魔導投影追撃4発)",
+      name: "聖言黙示・天路歴程 (570.2% + ミステリウムの影×4 / 魔導秘儀: ニコ攻撃力300%加算)",
       kind: "burst",
       duration: 1.88,
       cooldown: 15,
@@ -82,12 +101,37 @@ export const nicole: CharacterDef = {
       offFields: [
         {
           id: "nicole-proj",
-          label: "ニコ投影追撃",
+          label: "ミステリウムの影",
           startOffset: 2.2,
           interval: 3.0,
           count: 4,
           hit: { label: "ニコ投影", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 1.8, gauge: 0, icdGroup: "none" },
         },
+      ],
+    },
+    {
+      id: "n",
+      shortLabel: "N(x)",
+      name: "寓意 N(x) (通常1〜3段)",
+      kind: "normal",
+      duration: 0.35,
+      hits: [
+        { offset: 0.2, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.6332, gauge: 1, icdGroup: "nicole-na" },
+      ],
+      normalSequence: [
+        { stepDuration: 0.35, hits: [{ offset: 0.2, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.6332, gauge: 1, icdGroup: "nicole-na" }] },
+        { stepDuration: 0.38, hits: [{ offset: 0.2, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.5334, gauge: 1, icdGroup: "nicole-na" }] },
+        { stepDuration: 0.48, hits: [{ offset: 0.28, label: "通常3段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.8314, gauge: 1, icdGroup: "nicole-na" }] },
+      ],
+    },
+    {
+      id: "ca",
+      shortLabel: "C",
+      name: "重撃 (202.2% 炎)",
+      kind: "charged",
+      duration: 0.65,
+      hits: [
+        { offset: 0.35, label: "重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.0218, gauge: 1, icdGroup: "none" },
       ],
     },
   ],
