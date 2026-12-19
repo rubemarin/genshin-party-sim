@@ -2044,6 +2044,133 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     }
   };
 
+  // アナスターシャ 動的「加護(慈愛/栄光)」「封印→100pt解封→次登場時の凱旋自動発動」「蒼星の聖冠Q追撃」「星拡散1.5倍切替」「A4/C2/C3/C5/C6」
+  const anastasiaSlotIdx = chars.findIndex((c) => c.id === "anastasia");
+  interface AnastasiaSwapEntry {
+    time: number;
+    kind: "enter" | "leave";
+  }
+  const anastasiaSwapEntries: AnastasiaSwapEntry[] = [];
+  if (anastasiaSlotIdx >= 0) {
+    for (let si = 1; si < activeSegments.length; si++) {
+      const prevSeg = activeSegments[si - 1];
+      const curSeg = activeSegments[si];
+      if (curSeg.slotIndex === anastasiaSlotIdx && prevSeg.slotIndex !== anastasiaSlotIdx) {
+        anastasiaSwapEntries.push({ time: curSeg.start, kind: "enter" });
+      } else if (prevSeg.slotIndex === anastasiaSlotIdx && curSeg.slotIndex !== anastasiaSlotIdx) {
+        anastasiaSwapEntries.push({ time: curSeg.start, kind: "leave" });
+      }
+    }
+  }
+  interface AnastasiaState {
+    slotIndex: number;
+    cons: number;
+    blessing: "love" | "honor";
+    burstLoveEndAt: number;
+    c2HonorEndAt: number;
+    burstLoveToSeal: boolean;
+    sealed: boolean;
+    unsealPoints: number;
+    lastAdvanceAt: number;
+    triumphReadyEndAt: number;
+    c6LoveReady: boolean;
+    c6NextAt: number;
+    swapCursor: number;
+  }
+  const anastasiaState: AnastasiaState | null =
+    anastasiaSlotIdx >= 0
+      ? {
+          slotIndex: anastasiaSlotIdx,
+          cons: slots[anastasiaSlotIdx].constellation,
+          blessing: "love",
+          burstLoveEndAt: -99,
+          c2HonorEndAt: -99,
+          burstLoveToSeal: false,
+          sealed: false,
+          unsealPoints: 0,
+          lastAdvanceAt: 0,
+          triumphReadyEndAt: -99,
+          c6LoveReady: false,
+          c6NextAt: -99,
+          swapCursor: 0,
+        }
+      : null;
+
+  const consumeAnastasiaUnsealPoints = (amt: number, atTime: number) => {
+    if (!anastasiaState || !anastasiaState.sealed || anastasiaState.unsealPoints <= 0) return;
+    anastasiaState.unsealPoints -= amt;
+    if (anastasiaState.unsealPoints <= 0) {
+      anastasiaState.unsealPoints = 0;
+      anastasiaState.sealed = false;
+      anastasiaState.triumphReadyEndAt = atTime + 20.0;
+    }
+  };
+
+  const enqueueAnastasiaTriumph = (atTime: number, isC6Double: boolean) => {
+    if (!anastasiaState) return;
+    const isSwirl = !hasStellarConduct && hasStellarSwirl;
+    const baseMult = (isSwirl ? 6.012 : 4.008) * (isC6Double ? 2.0 : 1.0);
+    const fireT = atTime + 0.12;
+    enqueueInjectedHit({
+      time: fireT,
+      rotationIndex: getRotIdxByTime(fireT),
+      slotIndex: anastasiaState.slotIndex,
+      activeSlot: getActiveSlotAt(fireT),
+      actionLabel: isC6Double ? "凱旋(C6)" : "凱旋(自動)",
+      hit: {
+        offset: 0,
+        label: isC6Double
+          ? `蒼星の聖勅・凱旋 C6 (${isSwirl ? "星拡散" : "星電導"})`
+          : `蒼星の聖勅・凱旋 (${isSwirl ? "星拡散" : "星電導"}/解封自動発動)`,
+        category: isSwirl ? "stellarSwirl" : "stellarConduct",
+        element: "cryo",
+        scaleStat: "atk",
+        multiplier: baseMult,
+        gauge: 0,
+        icdGroup: "none",
+        stellarType: isSwirl ? "swirl" : "conduct",
+      },
+    });
+  };
+
+  const advanceAnastasiaTo = (toTime: number) => {
+    if (!anastasiaState) return;
+    const stepTime = (targetT: number) => {
+      if (targetT <= anastasiaState.lastAdvanceAt) return;
+      const dt = targetT - anastasiaState.lastAdvanceAt;
+      anastasiaState.lastAdvanceAt = targetT;
+      if (anastasiaState.sealed && anastasiaState.unsealPoints > 0) {
+        // 毎秒5ptずつ封印解除（12F毎に1pt）
+        consumeAnastasiaUnsealPoints(dt * 5.0, targetT);
+      }
+    };
+
+    while (
+      anastasiaState.swapCursor < anastasiaSwapEntries.length &&
+      anastasiaSwapEntries[anastasiaState.swapCursor].time <= toTime + 1e-6
+    ) {
+      const ev = anastasiaSwapEntries[anastasiaState.swapCursor++];
+      stepTime(ev.time);
+      if (ev.kind === "leave") {
+        if (anastasiaState.burstLoveToSeal) {
+          anastasiaState.burstLoveToSeal = false;
+          anastasiaState.sealed = true;
+          anastasiaState.unsealPoints = 100;
+        }
+        if (anastasiaState.c6LoveReady) {
+          anastasiaState.c6LoveReady = false;
+          enqueueAnastasiaTriumph(ev.time, true);
+        }
+      } else if (ev.kind === "enter") {
+        if (ev.time <= anastasiaState.triumphReadyEndAt + 1e-6) {
+          anastasiaState.triumphReadyEndAt = -99;
+          enqueueAnastasiaTriumph(ev.time, false);
+        }
+      }
+    }
+    stepTime(toTime);
+  };
+
   // コロンビーナ 動的「重力値 (0〜60)」蓄積＆60到達時の自動「重力干渉」発射システム（本家 columbina/skill.go & asc.go 準拠）
   const columbinaSlotIdx = chars.findIndex((c) => c.id === "columbina");
   type ColumbinaLunarType = "charged" | "bloom" | "crystallize";
@@ -2515,6 +2642,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     // 1. 命中前の敵オーラ状態・戦闘フィールド状態（シールド/回復/自傷/敵攻撃）を更新してから元素付着 & 反応判定
     advanceCombatStateTo(sh.time);
     advanceDanikaTo(sh.time);
+    advanceAnastasiaTo(sh.time);
     auraEngine.advanceTo(sh.time);
     const preHitHasAura = {
       pyro: auraEngine.hasElementalAura("pyro"),
@@ -4226,9 +4354,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         danikaState.lastOffFieldGainAt = sh.time;
       }
     }
-    // サンドローネ: 星電導・星拡散の両方対応 (getRadiance準拠: 星電導なし＆星拡散あり時は星拡散モード・倍率1.5倍へ自動切替)
+    // サンドローネ・アナスターシャ: 星電導・星拡散の両方対応 (星電導なし＆星拡散あり時は星拡散モード・倍率1.5倍へ自動切替)
     if (
-      char.id === "sandrone" &&
+      (char.id === "sandrone" || char.id === "anastasia") &&
       effectiveHit.stellarType === "conduct" &&
       !hasStellarConduct &&
       hasStellarSwirl
@@ -4240,6 +4368,108 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         multiplier: effectiveHit.multiplier * 1.5,
         label: effectiveHit.label.replace("星電導", "星拡散"),
       };
+    }
+    // アナスターシャ: 加護・慈愛Q聖冠追撃(+20.16%/+30.24%)・封印解除(星反応+2pt)・A4(星拡散係数+10%)・C2/C3/C5/C6
+    if (anastasiaState) {
+      // チーム全体の星反応ヒット時: 封印解除+2pt ＆ A4(星拡散+10%) ＆ C2(+5%)/C6(+10% or 本人+20%) 向上
+      const isStellarHit =
+        effectiveHit.stellarType === "conduct" || effectiveHit.stellarType === "swirl";
+      if (isStellarHit) {
+        if (anastasiaState.sealed) {
+          consumeAnastasiaUnsealPoints(2, sh.time);
+        }
+        // A4: 星拡散反応の基礎反応係数+10%
+        if (effectiveHit.stellarType === "swirl") {
+          effectiveHit = {
+            ...effectiveHit,
+            specialMult: (effectiveHit.specialMult ?? 1) * 1.1,
+          };
+        }
+        // C2(+5%) + C6(慈愛:全員+10% / 栄光:本人のみ+20%) 向上（独立乗算）
+        let elevation = 0;
+        if (anastasiaState.cons >= 2) elevation += 0.05;
+        if (anastasiaState.cons >= 6) {
+          if (anastasiaState.blessing === "honor") {
+            if (slotIdx === anastasiaState.slotIndex) elevation += 0.2;
+          } else {
+            elevation += 0.1;
+          }
+        }
+        if (elevation > 0) {
+          effectiveHit = {
+            ...effectiveHit,
+            specialMult: (effectiveHit.specialMult ?? 1) * (1 + elevation),
+          };
+        }
+      }
+
+      if (slotIdx === anastasiaState.slotIndex) {
+        const lbl = effectiveHit.label;
+        if (lbl === "極星の聖裁") {
+          anastasiaState.blessing = "love";
+          if (anastasiaState.cons >= 6 && sh.time >= anastasiaState.c6NextAt - 1e-6) {
+            anastasiaState.c6LoveReady = true;
+            anastasiaState.c6NextAt = sh.time + 15.0;
+          }
+        } else if (lbl === "極星の聖裁 (長押し)") {
+          anastasiaState.blessing = "honor";
+          if (anastasiaState.cons >= 2) {
+            anastasiaState.c2HonorEndAt = sh.time + 15.0;
+          }
+        } else if (lbl === "新世界へ 初撃") {
+          anastasiaState.blessing = "love";
+          anastasiaState.burstLoveEndAt = sh.time + 20.0;
+          anastasiaState.burstLoveToSeal = true;
+        } else if (lbl.startsWith("蒼星の聖冠 (星")) {
+          // 慈愛Q継続中は蒼星の聖冠に追加星電導(+20.16%) / 星拡散(+30.24%) を加算
+          if (sh.time <= anastasiaState.burstLoveEndAt + 1e-6) {
+            const extra = effectiveHit.stellarType === "swirl" ? 0.3024 : 0.2016;
+            const c3Mult = anastasiaState.cons >= 3 ? 1.18 : 1.0;
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier + extra * c3Mult,
+              label: `${lbl}+Q追撃`,
+            };
+          }
+        }
+
+        // C2(栄光): 15s間、通常攻撃・明けゆく極夜・殲滅が本来の130%ダメージ
+        if (
+          anastasiaState.cons >= 2 &&
+          sh.time <= anastasiaState.c2HonorEndAt + 1e-6 &&
+          (lbl.startsWith("栄光N") || lbl.startsWith("明けゆく極夜") || lbl.startsWith("殲滅"))
+        ) {
+          effectiveHit = {
+            ...effectiveHit,
+            specialMult: (effectiveHit.specialMult ?? 1) * 1.3,
+          };
+        }
+
+        // C3(爆発Lv+3: ×1.18) / C5(スキルLv+3: ×1.18)
+        if (
+          anastasiaState.cons >= 3 &&
+          (lbl.startsWith("新世界へ") ||
+            lbl.startsWith("明けゆく極夜") ||
+            lbl.startsWith("蒼星の聖勅・凱旋") ||
+            lbl.startsWith("殲滅"))
+        ) {
+          effectiveHit = {
+            ...effectiveHit,
+            multiplier: effectiveHit.multiplier * 1.18,
+          };
+        }
+        if (
+          anastasiaState.cons >= 5 &&
+          (lbl.startsWith("極星の聖裁") ||
+            lbl.startsWith("蒼星の聖冠") ||
+            lbl.startsWith("栄光N"))
+        ) {
+          effectiveHit = {
+            ...effectiveHit,
+            multiplier: effectiveHit.multiplier * 1.18,
+          };
+        }
+      }
     }
     // コロンビーナ A1(重力干渉CR+5%/層・最大15%)・C2(HP+40%)・特殊重撃(草露1消費→月開花3ヒット)
     if (columbinaState && slotIdx === columbinaState.slotIndex) {
@@ -4513,7 +4743,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       enemyBaseRes: settings.enemyBaseRes,
       superconductActive: auraEngine.isSuperconductActive(),
       polestarActive: auraEngine.isPolestarActive(),
-      stellarConductStacks: auraEngine.stellarConductStacks,
+      stellarConductStacks:
+        auraEngine.stellarConductStacks +
+        (anastasiaState && auraEngine.isPolestarActive() ? 1 : 0),
       stellarSwirlStacks: auraEngine.stellarSwirlStacks,
     });
 

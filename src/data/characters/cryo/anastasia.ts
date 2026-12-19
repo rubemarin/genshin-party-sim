@@ -40,7 +40,7 @@ export const anastasia: CharacterDef = {
     {
         id: "e",
         shortLabel: "E",
-        name: "極星の聖裁 (慈愛: 蒼星の聖冠9発 + A1会心ダメ+18% + 氷粒子5)",
+        name: "極星の聖裁 (慈愛: 蒼星の聖冠10発 + A1勲功会心ダメ+12%/慈愛封印時+16% + 氷粒子5)",
         kind: "skill",
         duration: 0.6,
         cooldown: 15,
@@ -49,13 +49,44 @@ export const anastasia: CharacterDef = {
         buffs: [
           {
             id: "anastasia-a1-cd",
-            label: "アナスターシャA1: チーム会心ダメ+18% & 星基礎ダメ+14%",
+            label: "アナスターシャA1勲功: チーム会心ダメ+12% (慈愛封印時+16% / C1+攻撃15%or熟知60 / C4×1.3) & 星基礎+14%",
             target: "party",
             startOffset: 0.2,
             duration: 20,
-            dynamic: ({ sourceStats }) => ({
-              cd: 18,
-              stellarBaseDmgBonus: Math.min(14, Math.floor((sourceStats.atk / 100) * 0.7 * 100) / 100),
+            dynamic: ({ sourceStats, sourceSlot, targetSlot, partySlots, partyElements }) => {
+              const c4 = sourceSlot.constellation >= 4 ? 1.3 : 1.0;
+              const isSelf = targetSlot.charId === "anastasia";
+              const tIdx = partySlots.indexOf(targetSlot);
+              const targetEl = tIdx >= 0 ? partyElements?.[tIdx] : undefined;
+              // C0: 慈愛封印時は自身分(12%)を味方3人に分配(+4% -> 計+16%)
+              // C1: 分配元も維持 + 慈愛封印時は300%分配(味方3人それぞれに自身分+12%＆攻撃+15%を追加)
+              if (sourceSlot.constellation >= 1) {
+                const selfCd = 12 * c4;
+                const selfAtk = 15 * c4;
+                const baseCd = 12 * c4;
+                const baseAtk = targetEl === "cryo" ? 15 * c4 : 0;
+                const baseEm = targetEl && targetEl !== "cryo" ? 60 * c4 : 0;
+                return {
+                  cd: isSelf ? baseCd : baseCd + selfCd,
+                  atkPct: isSelf ? baseAtk : baseAtk + selfAtk,
+                  em: baseEm,
+                  stellarBaseDmgBonus: Math.min(14, Math.floor((sourceStats.atk / 100) * 0.7 * 100) / 100),
+                };
+              }
+              return {
+                cd: (isSelf ? 12 : 16) * c4,
+                stellarBaseDmgBonus: Math.min(14, Math.floor((sourceStats.atk / 100) * 0.7 * 100) / 100),
+              };
+            },
+          },
+          {
+            id: "anastasia-c2-love",
+            label: "アナスターシャC2(慈愛): チーム星反応会心ダメ+50% (30s)",
+            target: "party",
+            startOffset: 0.2,
+            duration: 30,
+            dynamic: ({ sourceSlot }) => ({
+              stellarCdBonus: sourceSlot.constellation >= 2 ? 50 : 0,
             }),
           },
         ],
@@ -68,7 +99,7 @@ export const anastasia: CharacterDef = {
             label: "蒼星の聖冠 (氷)",
             startOffset: 2.0,
             interval: 1.97,
-            count: 9,
+            count: 10,
             hit: { label: "蒼星の聖冠", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 1.152, gauge: 1, icdGroup: "anastasia-e" },
           },
           {
@@ -76,15 +107,15 @@ export const anastasia: CharacterDef = {
             label: "蒼星の聖冠 (星反応)",
             startOffset: 2.07,
             interval: 1.97,
-            count: 9,
-            hit: { label: "蒼星の聖冠 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.8064, gauge: 0, icdGroup: "none", stellarType: "conduct" },
+            count: 10,
+            hit: { label: "蒼星の聖冠 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.6048, gauge: 0, icdGroup: "none", stellarType: "conduct" },
           },
         ],
       },
     {
         id: "q",
         shortLabel: "Q",
-        name: "新世界へ (慈愛爆発: チーム星反応ダメ+30% + 凱旋400.8%)",
+        name: "新世界へ (慈愛爆発: チーム星反応ダメ+30%/20s + 聖冠追撃強化 + 待機封印→次登場で凱旋自動発動)",
         kind: "burst",
         duration: 1.82,
         cooldown: 18,
@@ -93,7 +124,7 @@ export const anastasia: CharacterDef = {
         buffs: [
           {
             id: "anastasia-q-stellar",
-            label: "アナスターシャQ: チーム星反応ダメ+30%",
+            label: "アナスターシャQ(新世界へ): チーム星反応ダメ+30% (20s)",
             target: "party",
             startOffset: 0.5,
             duration: 20,
@@ -101,15 +132,13 @@ export const anastasia: CharacterDef = {
           },
         ],
         hits: [
-          { offset: 0.9, label: "新世界へ 初撃", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 3.6072, gauge: 1, icdGroup: "none" },
-          { offset: 1.4, label: "凱旋 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 4.008, gauge: 1, icdGroup: "none", stellarType: "conduct" },
-          { offset: 1.75, label: "明けゆく極夜 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 5.6112, gauge: 1, icdGroup: "none", stellarType: "conduct" },
+          { offset: 1.75, label: "新世界へ 初撃", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 3.6072, gauge: 1, icdGroup: "none" },
         ],
       },
     {
         id: "he",
         shortLabel: "hE",
-        name: "極星の聖裁・長押し (栄光の加護 + A1偉勲会心ダメ+12% + 氷粒子5)",
+        name: "極星の聖裁・長押し (栄光の加護15s + A1勲功会心ダメ+12% + 氷粒子5)",
         kind: "skill",
         duration: 0.65,
         cooldown: 15,
@@ -118,14 +147,21 @@ export const anastasia: CharacterDef = {
         buffs: [
           {
             id: "anastasia-a1-cd",
-            label: "アナスターシャA1偉勲: チーム会心ダメ+12% & 星基礎ダメ+14%",
+            label: "アナスターシャA1勲功: チーム会心ダメ+12% & 星基礎ダメ+14%",
             target: "party",
             startOffset: 0.2,
             duration: 20,
-            dynamic: ({ sourceStats }) => ({
-              cd: 12,
-              stellarBaseDmgBonus: Math.min(14, Math.floor((sourceStats.atk / 100) * 0.7 * 100) / 100),
-            }),
+            dynamic: ({ sourceStats, sourceSlot, targetSlot, partySlots, partyElements }) => {
+              const c4 = sourceSlot.constellation >= 4 ? 1.3 : 1.0;
+              const tIdx = partySlots.indexOf(targetSlot);
+              const targetEl = tIdx >= 0 ? partyElements?.[tIdx] : undefined;
+              return {
+                cd: 12 * c4,
+                atkPct: sourceSlot.constellation >= 1 && targetEl === "cryo" ? 15 * c4 : 0,
+                em: sourceSlot.constellation >= 1 && targetEl && targetEl !== "cryo" ? 60 * c4 : 0,
+                stellarBaseDmgBonus: Math.min(14, Math.floor((sourceStats.atk / 100) * 0.7 * 100) / 100),
+              };
+            },
           },
         ],
         hits: [
@@ -144,15 +180,63 @@ export const anastasia: CharacterDef = {
         buffs: [
           {
             id: "anastasia-seal-cd",
-            label: "アナスターシャ封印分配: 本人会心ダメ追加+36% (A1と計+48%)",
+            label: "アナスターシャ封印分配: 本人会心ダメ追加+36% (A1と計+48% / C4×1.3)",
             target: "self",
             startOffset: 0.4,
             duration: 16,
-            stats: { cd: 36 },
+            dynamic: ({ sourceSlot }) => {
+              const c4 = sourceSlot.constellation >= 4 ? 1.3 : 1.0;
+              return { cd: 36 * c4 };
+            },
           },
         ],
         hits: [
-          { offset: 1.15, label: "明けゆく極夜 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 5.6112, gauge: 2, icdGroup: "none", stellarType: "conduct" },
+          { offset: 1.15, label: "明けゆく極夜 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 5.6112, gauge: 0, icdGroup: "none", stellarType: "conduct" },
+        ],
+      },
+    {
+        id: "n",
+        shortLabel: "N(x)",
+        name: "栄光 槍通常 N(x) (1〜5段自由指定・星閃時は各段最後が星反応)",
+        kind: "normal",
+        duration: 0.4,
+        hits: [
+          { offset: 0.22, label: "栄光N1 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.7801, gauge: 0, icdGroup: "anastasia-na", stellarType: "conduct" },
+        ],
+        normalSequence: [
+          {
+            stepDuration: 0.4,
+            hits: [
+              { offset: 0.22, label: "栄光N1 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.7801, gauge: 0, icdGroup: "anastasia-na", stellarType: "conduct" },
+            ],
+          },
+          {
+            stepDuration: 0.42,
+            hits: [
+              { offset: 0.14, label: "栄光N2 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.5913, gauge: 1, icdGroup: "anastasia-na" },
+              { offset: 0.26, label: "栄光N2 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.8174, gauge: 0, icdGroup: "anastasia-na", stellarType: "conduct" },
+            ],
+          },
+          {
+            stepDuration: 0.46,
+            hits: [
+              { offset: 0.22, label: "栄光N3 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.9922, gauge: 0, icdGroup: "anastasia-na", stellarType: "conduct" },
+            ],
+          },
+          {
+            stepDuration: 0.82,
+            hits: [
+              { offset: 0.2, label: "栄光N4 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.5295, gauge: 1, icdGroup: "anastasia-na", hits: 2, hitInterval: 0.14 },
+              { offset: 0.54, label: "栄光N4 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.134, gauge: 0, icdGroup: "anastasia-na", stellarType: "conduct" },
+            ],
+          },
+          {
+            stepDuration: 0.9,
+            hits: [
+              { offset: 0.2, label: "栄光N5 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.6378, gauge: 1, icdGroup: "anastasia-na", hits: 2, hitInterval: 0.16 },
+              { offset: 0.6, label: "栄光N5 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.3837, gauge: 0, icdGroup: "anastasia-na", stellarType: "conduct" },
+            ],
+          },
         ],
       },
     {
