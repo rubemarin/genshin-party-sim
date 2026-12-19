@@ -1583,6 +1583,21 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         6 +
         (isNatlanCharId(chars[slotIdx].id) ? 9 : 0);
     }
+    if (chars[slotIdx].id === "chasca") {
+      const phecSet = new Set(
+        partyElements.filter(
+          (e, i) =>
+            i !== slotIdx &&
+            (e === "pyro" || e === "hydro" || e === "cryo" || e === "electro"),
+        ),
+      );
+      const layers = Math.min(
+        3,
+        phecSet.size + (slots[slotIdx].constellation >= 2 ? 1 : 0),
+      );
+      activeBuff.dmgBonus.charged =
+        (activeBuff.dmgBonus.charged ?? 0) + ([0, 15, 35, 65][layers] ?? 0);
+    }
     return activeBuff;
   };
 
@@ -2629,6 +2644,47 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       : null;
 
+  // チャスカ 動的「マルチ照準(6発PHEC変換)」・Q分裂6発・A1・A4夜魂バースト流紅弾・C1〜C6 システム（LUNABASE準拠）
+  const chascaSlotIdx = chars.findIndex((c) => c.id === "chasca");
+  interface ChascaState {
+    slotIndex: number;
+    cons: number;
+    phecAllies: ElementType[];
+    uniquePhecCount: number;
+    a1BonusPct: number;
+    shotCounter: number;
+    multiAimIdx: number;
+    c6NextAt: number; // C6 猛襲 3s CD (マルチ照準CD+120%)
+    nextNbAt: number; // A4 夜魂バースト流紅弾
+  }
+  const chascaState: ChascaState | null =
+    chascaSlotIdx >= 0
+      ? (() => {
+          const cons = slots[chascaSlotIdx].constellation;
+          const phecAllies = partyElements.filter(
+            (e, i) =>
+              i !== chascaSlotIdx &&
+              (e === "pyro" ||
+                e === "hydro" ||
+                e === "cryo" ||
+                e === "electro"),
+          );
+          const uniquePhecCount = new Set(phecAllies).size;
+          const a1Layers = Math.min(3, uniquePhecCount + (cons >= 2 ? 1 : 0));
+          return {
+            slotIndex: chascaSlotIdx,
+            cons,
+            phecAllies,
+            uniquePhecCount,
+            a1BonusPct: [0, 15, 35, 65][a1Layers] ?? 0,
+            shotCounter: 0,
+            multiAimIdx: 0,
+            c6NextAt: -99,
+            nextNbAt: 0,
+          };
+        })()
+      : null;
+
   // 炎主人公 動的「流火の剣(夜魂の加護12s)」・異邦の星炎(聖火の刃→咬炎)・C1〜C6 システム（LUNABASE準拠）
   const pyroTravelerSlotIdx = chars.findIndex((c) => c.id === "aetherpyro");
   interface PyroTravelerState {
@@ -3457,6 +3513,118 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       ) {
         continue;
       }
+    }
+    // チャスカ マルチ照準6発の動的PHEC元素変換＆C1/C2/C3/C6展開
+    if (
+      chascaState &&
+      slotIdx === chascaState.slotIndex &&
+      sh.hit.label.startsWith("マルチ照準・発射")
+    ) {
+      const c3SkillMult = chascaState.cons >= 3 ? 1.18 : 1.0;
+      const baseConv = Math.min(3, chascaState.phecAllies.length);
+      let extraConv = 0;
+      if (chascaState.uniquePhecCount > 0) {
+        if (chascaState.cons >= 1) {
+          // C1: 発動確率+33.3%(2種で100%) & 2発目も追加変換(計+2発)
+          const trig =
+            chascaState.uniquePhecCount >= 2 ||
+            chascaState.multiAimIdx % 3 !== 2;
+          if (trig) extraConv = 2;
+        } else {
+          // A1: 異PHEC 1/2/3種で33%/66.7%/100%で3発目変換(+1発)
+          const trig =
+            chascaState.uniquePhecCount >= 3 ||
+            (chascaState.uniquePhecCount === 2 &&
+              chascaState.multiAimIdx % 3 !== 2) ||
+            (chascaState.uniquePhecCount === 1 &&
+              chascaState.multiAimIdx % 3 === 0);
+          if (trig) extraConv = 1;
+        }
+      }
+      chascaState.multiAimIdx += 1;
+      const convCount = Math.min(6, baseConv + extraConv);
+      const windCount = 6 - convCount;
+      const isC6Fatal =
+        chascaState.cons >= 6 &&
+        extraConv > 0 &&
+        sh.time >= chascaState.c6NextAt - 1e-6;
+      if (isC6Fatal) {
+        chascaState.c6NextAt = sh.time + 3.0;
+      }
+
+      // 光輝弾(後に装填された弾から優先発射)
+      let firstConvEl: ElementType = "anemo";
+      for (let i = 0; i < convCount; i++) {
+        const el =
+          chascaState.phecAllies[
+            chascaState.shotCounter % chascaState.phecAllies.length
+          ];
+        chascaState.shotCounter += 1;
+        if (i === 0) firstConvEl = el;
+        enqueueInjectedHit({
+          time: sh.time + i * 0.08,
+          rotationIndex: sh.rotationIndex,
+          slotIndex: slotIdx,
+          activeSlot: getActiveSlotAt(sh.time + i * 0.08),
+          actionLabel: sh.actionLabel,
+          hit: {
+            offset: 0,
+            label: `シャドウチェイサー弾・光輝(${el})${isC6Fatal ? " [C6]" : ""}`,
+            category: "charged",
+            element: el,
+            scaleStat: "atk",
+            multiplier: 2.9983 * c3SkillMult,
+            gauge: 1,
+            icdGroup: `chasca-${el}`,
+            customBonus: {
+              dmgPct: chascaState.a1BonusPct,
+              cd: isC6Fatal ? 120 : 0,
+            },
+          },
+        });
+      }
+      // 残り風弾
+      for (let i = 0; i < windCount; i++) {
+        enqueueInjectedHit({
+          time: sh.time + (convCount + i) * 0.08,
+          rotationIndex: sh.rotationIndex,
+          slotIndex: slotIdx,
+          activeSlot: getActiveSlotAt(sh.time + (convCount + i) * 0.08),
+          actionLabel: sh.actionLabel,
+          hit: {
+            offset: 0,
+            label: `シャドウチェイサー弾(風)${isC6Fatal ? " [C6]" : ""}`,
+            category: "charged",
+            element: "anemo",
+            scaleStat: "atk",
+            multiplier: 0.8784 * c3SkillMult,
+            gauge: 1,
+            icdGroup: "chasca-wind",
+            customBonus: isC6Fatal ? { cd: 120 } : undefined,
+          },
+        });
+      }
+      // C2: マルチ照準毎に400%ATK同一元素範囲ダメージ (重撃扱い, 1U ICDなし)
+      if (chascaState.cons >= 2 && convCount > 0) {
+        enqueueInjectedHit({
+          time: sh.time + 0.12,
+          rotationIndex: sh.rotationIndex,
+          slotIndex: slotIdx,
+          activeSlot: getActiveSlotAt(sh.time + 0.12),
+          actionLabel: "チャスカC2",
+          hit: {
+            offset: 0,
+            label: `C2 銃口・灼熱のスモーク(${firstConvEl})`,
+            category: "charged",
+            element: firstConvEl,
+            scaleStat: "atk",
+            multiplier: 4.0,
+            gauge: 1,
+            icdGroup: "none",
+          },
+        });
+      }
+      continue;
     }
     // スカーク 0倍率アクション (E起動 / hE長押し / 極悪技・尽) の状態遷移とC1晶刃/C6斬獲得
     if (skirkState && slotIdx === skirkState.slotIndex) {
@@ -6892,6 +7060,124 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
       if (zCons >= 5 && lbl.startsWith("三垣の威儀法")) {
         effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+      }
+    }
+    // チャスカ A4(夜魂バースト流紅弾)・Q分裂6発＆C4・C3/C5 動的適用
+    if (chascaState) {
+      // A4(援護の気持ち): 夜魂バースト時に流紅弾 (光輝弾150% or 風弾150%, 重撃扱い)
+      if (sh.time >= chascaState.nextNbAt - 1e-6) {
+        const natlanCnt = chars.filter((c) => isNatlanCharId(c.id)).length;
+        const nbInt = natlanCnt >= 3 ? 9 : natlanCnt === 2 ? 12 : 18;
+        chascaState.nextNbAt = sh.time + nbInt;
+        const c3SkillMult = chascaState.cons >= 3 ? 1.18 : 1.0;
+        const hasPhec = chascaState.phecAllies.length > 0;
+        const el: ElementType = hasPhec
+          ? chascaState.phecAllies[
+              chascaState.shotCounter % chascaState.phecAllies.length
+            ]
+          : "anemo";
+        if (hasPhec) chascaState.shotCounter += 1;
+        enqueueInjectedHit({
+          time: sh.time + 0.2,
+          rotationIndex: sh.rotationIndex,
+          slotIndex: chascaState.slotIndex,
+          activeSlot: getActiveSlotAt(sh.time + 0.2),
+          actionLabel: "チャスカA4",
+          hit: {
+            offset: 0,
+            label: `A4 シャドウチェイサー弾・流紅(${el})`,
+            category: "charged",
+            element: el,
+            scaleStat: "atk",
+            multiplier: (hasPhec ? 2.9983 : 0.8784) * 1.5 * c3SkillMult,
+            gauge: 1,
+            icdGroup: "none",
+          },
+        });
+      }
+
+      if (slotIdx === chascaState.slotIndex) {
+        const lbl = effectiveHit.label;
+        const c3SkillMult = chascaState.cons >= 3 ? 1.18 : 1.0;
+        const c5BurstMult = chascaState.cons >= 5 ? 1.18 : 1.0;
+
+        if (lbl === "スピリット・レインズ 共鳴" && c3SkillMult !== 1.0) {
+          effectiveHit = {
+            ...effectiveHit,
+            multiplier: effectiveHit.multiplier * c3SkillMult,
+          };
+        } else if (lbl === "ソウルリーパー弾・裂風") {
+          if (c5BurstMult !== 1.0) {
+            effectiveHit = {
+              ...effectiveHit,
+              multiplier: effectiveHit.multiplier * c5BurstMult,
+            };
+          }
+          // Q分裂6発: PHEC味方1名につき2発が光溢弾(372.24%), 残りは風弾(186.12%)
+          const radCnt = Math.min(6, chascaState.phecAllies.length * 2);
+          const windCnt = 6 - radCnt;
+          let firstRadEl: ElementType = "anemo";
+          for (let i = 0; i < radCnt; i++) {
+            const el = chascaState.phecAllies[i % chascaState.phecAllies.length];
+            if (i === 0) firstRadEl = el;
+            enqueueInjectedHit({
+              time: sh.time + 0.35 + i * 0.08,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: slotIdx,
+              activeSlot: getActiveSlotAt(sh.time + 0.35 + i * 0.08),
+              actionLabel: sh.actionLabel,
+              hit: {
+                offset: 0,
+                label: `ソウルリーパー弾・光溢(${el})`,
+                category: "burst",
+                element: el,
+                scaleStat: "atk",
+                multiplier: 3.7224 * c5BurstMult,
+                gauge: 1,
+                icdGroup: "chasca-q",
+              },
+            });
+          }
+          for (let i = 0; i < windCnt; i++) {
+            enqueueInjectedHit({
+              time: sh.time + 0.35 + (radCnt + i) * 0.08,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: slotIdx,
+              activeSlot: getActiveSlotAt(sh.time + 0.35 + (radCnt + i) * 0.08),
+              actionLabel: sh.actionLabel,
+              hit: {
+                offset: 0,
+                label: "ソウルリーパー弾(風)",
+                category: "burst",
+                element: "anemo",
+                scaleStat: "atk",
+                multiplier: 1.8612 * c5BurstMult,
+                gauge: 1,
+                icdGroup: "chasca-q",
+              },
+            });
+          }
+          // C4: Q毎に400%ATK同一元素範囲ダメージ (重撃扱い)
+          if (chascaState.cons >= 4 && radCnt > 0) {
+            enqueueInjectedHit({
+              time: sh.time + 0.55,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: slotIdx,
+              activeSlot: getActiveSlotAt(sh.time + 0.55),
+              actionLabel: "チャスカC4",
+              hit: {
+                offset: 0,
+                label: `C4 火花・刹那のショット(${firstRadEl})`,
+                category: "charged",
+                element: firstRadEl,
+                scaleStat: "atk",
+                multiplier: 4.0,
+                gauge: 1,
+                icdGroup: "none",
+              },
+            });
+          }
+        }
       }
     }
     // 炎主人公 流火の剣(夜魂の加護12s)・異邦の星炎(重撃・咬炎)・C1〜C6 動的適用
