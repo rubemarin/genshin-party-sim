@@ -2327,6 +2327,29 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       : null;
 
+  // リンネア 動的「C1文献調査(最大18層・月結晶75%DEF/100万トン5層×150%DEF)」「C2(100万トンCD+150%)」「C3」「C6(即18層・消費2倍/効果150%・満照時月結晶25%向上)」
+  const linneaSlotIdx = chars.findIndex((c) => c.id === "linnea");
+  const linneaMoonsignCount = slots.filter((s) =>
+    ["columbina", "flins", "ineffa", "nefer", "lauma", "zibai", "linnea", "jahoda", "aino", "illuga"].includes(s.charId),
+  ).length;
+  interface LinneaState {
+    slotIndex: number;
+    cons: number;
+    isAscendant: boolean;
+    stacks: number; // C1文献調査 (0..18)
+    stacksEndAt: number;
+  }
+  const linneaState: LinneaState | null =
+    linneaSlotIdx >= 0
+      ? {
+          slotIndex: linneaSlotIdx,
+          cons: slots[linneaSlotIdx].constellation,
+          isAscendant: linneaMoonsignCount >= 2,
+          stacks: 0,
+          stacksEndAt: -99,
+        }
+      : null;
+
   // コロンビーナ 動的「重力値 (0〜60)」蓄積＆60到達時の自動「重力干渉」発射システム（本家 columbina/skill.go & asc.go 準拠）
   const columbinaSlotIdx = chars.findIndex((c) => c.id === "columbina");
   type ColumbinaLunarType = "charged" | "bloom" | "crystallize";
@@ -5378,6 +5401,55 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         nicoleState.c4Charges[slotIdx] -= 1;
         activeBuff.flatDmg ??= {};
         activeBuff.flatDmg.all = (activeBuff.flatDmg.all ?? 0) + nicoleAtk * 0.7;
+      }
+    }
+    // リンネア: C1文献調査(最大18層)・C2(100万トンCD+150%)・C3(スキルLv+3)・C6(即18層・150%効果・満照時月結晶25%向上)
+    if (linneaState) {
+      const lCons = linneaState.cons;
+      const lDef = optimizedStats[linneaState.slotIndex]?.def ?? 2500;
+      if (slotIdx === linneaState.slotIndex) {
+        const lbl = effectiveHit.label;
+        if (lbl === "ルミ召喚" || lbl.startsWith("ルミの100万トンハンマー")) {
+          if (lCons >= 1) {
+            linneaState.stacks = lCons >= 6 ? 18 : Math.min(18, linneaState.stacks + 6);
+            linneaState.stacksEndAt = sh.time + 10.0;
+          }
+        }
+        if (lCons >= 2 && lbl.startsWith("ルミの100万トンハンマー")) {
+          activeBuff.cd += 150;
+        }
+        if (
+          lCons >= 3 &&
+          (lbl.startsWith("ルミのポコポコハンマー") ||
+            lbl.startsWith("ルミのパワーハンマー") ||
+            lbl.startsWith("ルミの100万トンハンマー"))
+        ) {
+          effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.18 };
+        }
+      }
+      // チーム全体の月結晶ダメ: C1文献調査消費 & C6満照25%向上
+      if (effectiveHit.lunarType === "crystallize" && effectiveHit.multiplier > 0) {
+        if (lCons >= 1 && linneaState.stacks > 0 && sh.time <= linneaState.stacksEndAt + 1e-6) {
+          const isMillion = slotIdx === linneaState.slotIndex && effectiveHit.label.startsWith("ルミの100万トンハンマー");
+          const c6Mult = lCons >= 6 ? 1.5 : 1.0;
+          const consumeFactor = lCons >= 6 ? 2 : 1;
+          if (isMillion) {
+            const baseUse = Math.min(5, Math.ceil(linneaState.stacks / consumeFactor));
+            linneaState.stacks = Math.max(0, linneaState.stacks - baseUse * consumeFactor);
+            activeBuff.flatDmg ??= {};
+            activeBuff.flatDmg.lunar = (activeBuff.flatDmg.lunar ?? 0) + lDef * 1.5 * baseUse * c6Mult;
+          } else {
+            linneaState.stacks = Math.max(0, linneaState.stacks - consumeFactor);
+            activeBuff.flatDmg ??= {};
+            activeBuff.flatDmg.lunar = (activeBuff.flatDmg.lunar ?? 0) + lDef * 0.75 * c6Mult;
+          }
+        }
+        if (lCons >= 6 && linneaState.isAscendant) {
+          effectiveHit = {
+            ...effectiveHit,
+            specialMult: (effectiveHit.specialMult ?? 1) * 1.25,
+          };
+        }
       }
     }
     // コロンビーナ A1(重力干渉CR+5%/層・最大15%)・C2(HP+40%)・特殊重撃(草露1消費→月開花3ヒット)
