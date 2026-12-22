@@ -533,7 +533,7 @@ export function RotationBuilder({
                   <div key={step.uid} className="flex items-center gap-1.5">
                     {isSwap && (
                       <span
-                        title="キャラチェンジ時間 (+0.13s / 切替CT 1.0s適用)"
+                        title="キャラチェンジ時間 (+0.20s / 12f・切替CT 1.0s適用)"
                         className="rounded bg-slate-800/90 px-1.5 py-0.5 font-mono text-[9px] text-slate-400"
                       >
                         ⇄切替
@@ -603,7 +603,7 @@ export function RotationBuilder({
                   <div key={step.uid} className="flex items-center gap-1.5">
                     {isSwap && (
                       <span
-                        title="キャラチェンジ時間 (+0.13s / 切替CT 1.0s適用)"
+                        title="キャラチェンジ時間 (+0.20s / 12f・切替CT 1.0s適用)"
                         className="rounded bg-slate-800/90 px-1.5 py-0.5 font-mono text-[9px] text-slate-400"
                       >
                         ⇄切替
@@ -704,7 +704,7 @@ export function RotationBuilder({
                 <div key={step.uid} className="flex items-center gap-1.5">
                   {isSwap && (
                     <span
-                      title="キャラチェンジ時間 (+0.13s / 切替CT 1.0s適用)"
+                      title="キャラチェンジ時間 (+0.20s / 12f・切替CT 1.0s適用)"
                       className="rounded bg-slate-800/90 px-1.5 py-0.5 font-mono text-[9px] text-slate-400"
                     >
                       ⇄切替

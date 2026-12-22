@@ -147,7 +147,8 @@ export const aethercryo: CharacterDef = {
         shortLabel: "C",
         name: "重撃 (星反応CT明け初回は自動で星重撃533.3% / 通常は強化氷重撃413.3%)",
         kind: "charged",
-        duration: 0.6,
+        duration: 0.917,
+        cancelDuration: { dash: 0.333, jump: 0.333, walk: 0.733 },
         hits: [
           { offset: 0.15, label: "氷重撃1", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 1.905, gauge: 1, icdGroup: "mc-ca" },
           { offset: 0.333, label: "氷重撃2", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 2.228, gauge: 1, icdGroup: "mc-ca" },
@@ -159,7 +160,8 @@ export const aethercryo: CharacterDef = {
         hidden: true,
         name: "星重撃(星電導: 250.5%+282.8% = 533.3%)",
         kind: "charged",
-        duration: 0.6,
+        duration: 0.917,
+        cancelDuration: { dash: 0.333, jump: 0.333, walk: 0.733 },
         hits: [
           { offset: 0.15, label: "星重撃(星電導1)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.505, gauge: 0, icdGroup: "none", stellarType: "conduct" },
           { offset: 0.333, label: "星重撃(星電導2)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.828, gauge: 0, icdGroup: "none", stellarType: "conduct" },
@@ -171,7 +173,8 @@ export const aethercryo: CharacterDef = {
         hidden: true,
         name: "星重撃(星拡散: 250.5%+282.8% = 533.3%)",
         kind: "charged",
-        duration: 0.6,
+        duration: 0.917,
+        cancelDuration: { dash: 0.333, jump: 0.333, walk: 0.733 },
         hits: [
           { offset: 0.15, label: "星重撃(星拡散1)", category: "stellarSwirl", element: "cryo", scaleStat: "atk", multiplier: 2.505, gauge: 0, icdGroup: "none", stellarType: "swirl" },
           { offset: 0.333, label: "星重撃(星拡散2)", category: "stellarSwirl", element: "cryo", scaleStat: "atk", multiplier: 2.828, gauge: 0, icdGroup: "none", stellarType: "swirl" },

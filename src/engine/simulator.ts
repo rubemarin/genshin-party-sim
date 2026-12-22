@@ -136,7 +136,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     }
   };
 
-  const SWAP_DELAY = 8 / 60; // KQMsim 標準 swap_delay=8 (8F = 0.133s)
+  const SWAP_DELAY = 12 / 60; // KQMsim デフォルト規格 swap_delay=12 (12F = 0.20s)
   const SWAP_CD = 1.0; // 原神 / kqmsim 公式 キャラ切替クールタイム (60F = 1.00s)
 
   let currentTime = 0;
@@ -486,7 +486,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
       currentGroupActions.push(combo.shortLabel);
 
-      // キャラチェンジ時間反映（Swap CD 1.00秒チェック + 切替ディレイ 8f）
+      // キャラチェンジ時間反映（Swap CD 1.00秒チェック + 切替ディレイ 12f）
       if (lastActiveSlot >= 0 && lastActiveSlot !== slotIdx) {
         const swapReadyAt = lastSwapAt + SWAP_CD;
         if (swapReadyAt > currentTime + 0.005) {
