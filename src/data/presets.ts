@@ -10697,7 +10697,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-mochi-9",
-    "name": "[無凸餅] ムアラニ / モナ(2凸) / マーヴィカ / スクロース",
+    "name": "[無凸餅] ムアラニ / モナ(6凸) / マーヴィカ / スクロース",
     "category": "mutotsu-mochi",
     "sheetRefDps": 143045,
     "updatedAt": "2025-01-01",
@@ -10718,7 +10718,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
       },
       {
         "charId": "mona",
-        "constellation": 2,
+        "constellation": 6,
         "level": 90,
         "weaponId": "favoniuscodex",
         "refinement": 5,
@@ -11190,7 +11190,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-mochi-42",
-    "name": "[無凸餅] ティナリ(2凸) / ナヒーダ / フィッシュル / 八重神子(1凸)",
+    "name": "[無凸餅] ティナリ(6凸) / ナヒーダ / フィッシュル / 八重神子(1凸)",
     "category": "mutotsu-mochi",
     "sheetRefDps": 78912,
     "updatedAt": "2022-11-02",
@@ -11198,7 +11198,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "slots": [
       {
         "charId": "tighnari",
-        "constellation": 2,
+        "constellation": 6,
         "level": 90,
         "weaponId": "hunterspath",
         "refinement": 1,
@@ -11468,7 +11468,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-mochi-3",
-    "name": "[無凸餅] 胡桃(1凸) / 夜蘭 / モナ(4凸) / フィッシュル",
+    "name": "[無凸餅] 胡桃(1凸) / 夜蘭 / モナ(6凸) / フィッシュル",
     "category": "mutotsu-mochi",
     "sheetRefDps": 151238,
     "updatedAt": "2022-06-01",
@@ -11502,7 +11502,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
       },
       {
         "charId": "mona",
-        "constellation": 4,
+        "constellation": 6,
         "level": 90,
         "weaponId": "favoniuscodex",
         "refinement": 5,
@@ -16971,7 +16971,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "wolffang",
-        "refinement": 1,
+        "refinement": 5,
         "artifactSetId": "adaycarvedfromrisingwinds",
         "mains": {
           "sands": "atkPct",
@@ -20262,7 +20262,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "wolffang",
-        "refinement": 1,
+        "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
           "sands": "atkPct",
@@ -22417,7 +22417,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-nonmochi-54",
-    "name": "[無凸餅なし] ムアラニ / モナ(2凸) / マーヴィカ / スクロース",
+    "name": "[無凸餅なし] ムアラニ / モナ(6凸) / マーヴィカ / スクロース",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 126688,
     "updatedAt": "2025-01-01",
@@ -22428,7 +22428,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "sacrificialjade",
-        "refinement": 1,
+        "refinement": 5,
         "artifactSetId": "obsidiancodex",
         "mains": {
           "sands": "hpPct",
@@ -22438,7 +22438,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
       },
       {
         "charId": "mona",
-        "constellation": 2,
+        "constellation": 6,
         "level": 90,
         "weaponId": "favoniuscodex",
         "refinement": 5,
@@ -22910,7 +22910,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-nonmochi-76",
-    "name": "[無凸餅なし] ティナリ(2凸) / ナヒーダ / フィッシュル / 八重神子(1凸)",
+    "name": "[無凸餅なし] ティナリ(6凸) / ナヒーダ / フィッシュル / 八重神子(1凸)",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 72614,
     "updatedAt": "2022-11-02",
@@ -22918,7 +22918,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "slots": [
       {
         "charId": "tighnari",
-        "constellation": 2,
+        "constellation": 6,
         "level": 90,
         "weaponId": "slingshot",
         "refinement": 5,
@@ -23199,7 +23199,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 6,
         "level": 90,
         "weaponId": "serpentspine",
-        "refinement": 1,
+        "refinement": 5,
         "artifactSetId": "crimsonwitchofflames",
         "mains": {
           "sands": "em",
@@ -23401,7 +23401,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-nonmochi-48",
-    "name": "[無凸餅なし] 胡桃(1凸) / 夜蘭 / モナ(2凸) / フィッシュル",
+    "name": "[無凸餅なし] 胡桃(1凸) / 夜蘭 / モナ(6凸) / フィッシュル",
     "category": "mutotsu-nonmochi",
     "sheetRefDps": 119142,
     "updatedAt": "2022-06-01",
@@ -23435,7 +23435,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
       },
       {
         "charId": "mona",
-        "constellation": 2,
+        "constellation": 6,
         "level": 90,
         "weaponId": "prototypeamber",
         "refinement": 5,
