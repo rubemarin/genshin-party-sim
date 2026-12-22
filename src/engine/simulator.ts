@@ -170,6 +170,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     mavuikaBikeEndAt: -99,
     durinPendingTransformAt: -99,
     clorindeVigilEndAt: -99,
+    xianyunLeapCount: 0,
+    xianyunLeapEndAt: -99,
   };
 
   for (let rIdx = 0; rIdx < activeRotations.length; rIdx++) {
@@ -455,6 +457,19 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         } else if (resolvedComboId === "n" && currentTime <= tlState.clorindeVigilEndAt + 1e-6) {
           resolvedComboId = "sn";
         }
+      } else if (char.id === "xianyun") {
+        if (resolvedComboId === "e" && tlState.xianyunLeapCount > 0 && tlState.xianyunLeapCount < 3 && currentTime <= tlState.xianyunLeapEndAt + 1e-6) {
+          resolvedComboId = "se_leap";
+        } else if (resolvedComboId === "p" && tlState.xianyunLeapCount > 0 && currentTime <= tlState.xianyunLeapEndAt + 1e-6) {
+          resolvedComboId = tlState.xianyunLeapCount >= 3 ? "sp3" : tlState.xianyunLeapCount === 2 ? "sp2" : "sp1";
+          tlState.xianyunLeapCount = 0;
+          tlState.xianyunLeapEndAt = -99;
+        }
+      } else if (char.id === "wriothesley") {
+        if (hasStellarConduct) {
+          if (resolvedComboId === "n") resolvedComboId = "n_stellar";
+          else if (resolvedComboId === "c") resolvedComboId = "c_stellar";
+        }
       }
 
       const baseCombo = combos.find((c) => c.id === resolvedComboId);
@@ -705,6 +720,14 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       } else if (char.id === "clorinde") {
         if (resolvedComboId === "e") {
           tlState.clorindeVigilEndAt = actionStart + 8.5;
+        }
+      } else if (char.id === "xianyun") {
+        if (resolvedComboId === "e") {
+          tlState.xianyunLeapCount = 1;
+          tlState.xianyunLeapEndAt = actionStart + 4.0;
+        } else if (resolvedComboId === "se_leap") {
+          tlState.xianyunLeapCount = Math.min(3, tlState.xianyunLeapCount + 1);
+          tlState.xianyunLeapEndAt = actionStart + 4.0;
         }
       }
 
