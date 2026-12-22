@@ -339,23 +339,6 @@ export function RotationBuilder({
                       </span>
                     </button>
                   ))}
-                {([DASH_COMBO_ID, JUMP_COMBO_ID, WALK_COMBO_ID] as const).map((mvId) => {
-                  const meta = MOVE_CANCEL_META[mvId];
-                  return (
-                    <button
-                      key={mvId}
-                      type="button"
-                      title={`${char.name}: ${meta.name} (${meta.frames}f / ${meta.duration.toFixed(2)}s) — 直前の攻撃後隙をキャンセル`}
-                      onClick={() => addMoveStep(slotIdx, mvId)}
-                      className="rounded-md border border-emerald-500/40 bg-emerald-950/40 px-2 py-1 text-xs font-semibold text-emerald-200 transition hover:border-emerald-400 hover:bg-emerald-500/25 active:scale-95"
-                    >
-                      {meta.shortLabel}
-                      <span className="ml-0.5 text-[9px] font-normal text-emerald-400/80">
-                        {meta.frames}f
-                      </span>
-                    </button>
-                  );
-                })}
               </div>
             </div>
           );
@@ -449,10 +432,13 @@ export function RotationBuilder({
                 key={mvId}
                 type="button"
                 onClick={() => addMoveStep(-1, mvId)}
-                title={`現在の出場キャラで ${meta.name} (${meta.frames}f) を追加`}
+                title={`現在の出場キャラで ${meta.name} (${meta.frames}f / ${meta.duration.toFixed(2)}s) を追加`}
                 className="rounded border border-emerald-500/50 bg-emerald-950/50 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-200 transition hover:border-emerald-400 hover:bg-emerald-500/25 active:scale-95"
               >
                 {meta.shortLabel}
+                <span className="ml-0.5 text-[9px] font-normal text-emerald-400/80">
+                  {meta.frames}f
+                </span>
               </button>
             );
           })}
