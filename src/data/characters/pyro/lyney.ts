@@ -1,4 +1,96 @@
-import type { CharacterDef } from "../../../types/sim";
+import type { CharacterDef, ComboActionDef } from "../../../types/sim";
+
+/**
+ * リネ (Lyney) ★5 炎 / 弓
+ * KQMsim (lyney) 準拠:
+ * - E (ビウィルダー・ライト): 41F (Swap), CD15s, 300.96% (+プロップ層数×95.76%はエンジン側動的加算) + 炎粒子5
+ * - Q (大魔術・ミラクルパレード): 1.92s (即キャンセル運用), CD15s, 60族, 277.2% + 花火745.2% + 召喚ハット花火381.6%
+ * - C (プロップアロー): 111F (1.85s, D/J 1.7s), 311.04% + プロップ花火381.6% (C1追加ハット/C6 80%追撃)
+ * - N(x) (通常4段): 22/24/39/59F
+ * - A4: 炎付着敵へ+60%+他炎×20%, C1: 追加ハット, C2: 出場2s毎CD+20%×3, C3: 通常Lv+3, C4: 敵炎耐性-20%(6s), C5: Q Lv+3, C6: 重撃追撃
+ */
+function buildLyneyCombos(cons: number): ComboActionDef[] {
+  const naMult = cons >= 3 ? 1.1806 : 1.0;
+  const qMult = cons >= 5 ? 1.1806 : 1.0;
+
+  return [
+    {
+      id: "e",
+      shortLabel: "E",
+      name: "ビウィルダー・ライト (301% + プロップ層数×95.7% + 炎粒子5)",
+      kind: "skill",
+      duration: 0.683,
+      cancelDuration: { dash: 0.717, jump: 0.7, walk: 0.7 },
+      cooldown: 15,
+      cdGroup: "skill",
+      particles: [{ offset: 0.3, element: "pyro", count: 5 }],
+      hits: [
+        { offset: 0.3, label: "ビウィルダー・ライト", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 3.0096, gauge: 1, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "q",
+      shortLabel: "Q",
+      name: "大魔術・ミラクルパレード (277.2% + 花火745.2% + ハット花火 + プロップ+1)",
+      kind: "burst",
+      duration: 1.917,
+      cooldown: 15,
+      cdGroup: "burst",
+      usesBurstEnergy: true,
+      hits: [
+        { offset: 0.9, label: "大魔術・ミラクルパレード", category: "burst", element: "pyro", scaleStat: "atk", multiplier: Number((2.772 * qMult).toFixed(4)), gauge: 2, icdGroup: "none" },
+        { offset: 1.7, label: "ミラクルパレード 花火", category: "burst", element: "pyro", scaleStat: "atk", multiplier: Number((7.452 * qMult).toFixed(4)), gauge: 1, icdGroup: "none" },
+        { offset: 1.9, label: "プロップ花火 (Q召喚)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: Number((3.816 * naMult).toFixed(4)), gauge: 1, icdGroup: "lyney-hat" },
+      ],
+    },
+    {
+      id: "c",
+      shortLabel: "C",
+      name: "プロップアロー (311% + プロップ花火381.6% + プロップ+1)",
+      kind: "charged",
+      duration: 1.85,
+      cancelDuration: { dash: 1.7, jump: 1.7 },
+      hits: [
+        { offset: 1.65, label: "プロップアロー", category: "charged", element: "pyro", scaleStat: "atk", multiplier: Number((3.1104 * naMult).toFixed(4)), gauge: 1, icdGroup: "none" },
+        { offset: 1.85, label: "プロップ花火", category: "charged", element: "pyro", scaleStat: "atk", multiplier: Number((3.816 * naMult * (cons >= 6 ? 1.8 : 1.0)).toFixed(4)), gauge: 1, icdGroup: "lyney-hat" },
+        ...(cons >= 1
+          ? [{ offset: 1.95, label: "C1 追加ハット花火", category: "charged" as const, element: "pyro" as const, scaleStat: "atk" as const, multiplier: Number((3.816 * 0.25 * naMult).toFixed(4)), gauge: 1, icdGroup: "lyney-hat" }]
+          : []),
+      ],
+    },
+    {
+      id: "n",
+      shortLabel: "N(x)",
+      name: "通常攻撃 N(x) (1〜4段)",
+      kind: "normal",
+      duration: 0.367,
+      hits: [
+        { offset: 0.25, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: Number((0.7667 * naMult).toFixed(4)), gauge: 0, icdGroup: "none" },
+      ],
+      normalSequence: [
+        {
+          stepDuration: 0.367,
+          hits: [{ offset: 0.25, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: Number((0.7667 * naMult).toFixed(4)), gauge: 0, icdGroup: "none" }],
+        },
+        {
+          stepDuration: 0.4,
+          hits: [{ offset: 0.25, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: Number((0.7514 * naMult).toFixed(4)), gauge: 0, icdGroup: "none" }],
+        },
+        {
+          stepDuration: 0.65,
+          hits: [
+            { offset: 0.3, label: "通常3段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: Number((0.5389 * naMult).toFixed(4)), gauge: 0, icdGroup: "none" },
+            { offset: 0.45, label: "通常3段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: Number((0.5389 * naMult).toFixed(4)), gauge: 0, icdGroup: "none" },
+          ],
+        },
+        {
+          stepDuration: 0.983,
+          hits: [{ offset: 0.55, label: "通常4段", category: "normal", element: "physical", scaleStat: "atk", multiplier: Number((1.1254 * naMult).toFixed(4)), gauge: 0, icdGroup: "none" }],
+        },
+      ],
+    },
+  ];
+}
 
 export const lyney: CharacterDef = {
   id: "lyney",
@@ -10,121 +102,25 @@ export const lyney: CharacterDef = {
   icon: "assets/characters/lyney.png",
   energyCost: 60,
   base: {
-      "hp": 11021.32,
-      "atk": 318.11,
-      "def": 537.99,
-      "em": 0
-    },
+    hp: 11021.32,
+    atk: 318.11,
+    def: 537.99,
+    em: 0,
+  },
   ascension: {
-      "cr": 19.2
-    },
+    cr: 19.2,
+  },
   defaultWeaponId: "thefirstgreatmagic",
   defaultArtifactId: "marechausseehunter",
   defaultMains: {
-      "sands": "atkPct",
-      "goblet": "pyroDmg",
-      "circlet": "cd"
-    },
-  subStatPriority: [
-      "cr",
-      "cd",
-      "atkPct"
-    ],
+    sands: "atkPct",
+    goblet: "pyroDmg",
+    circlet: "cd",
+  },
+  subStatPriority: ["cr", "cd", "atkPct"],
   passive: () => ({
     // A4(炎付着時ダメ)・C2(出場2s毎CD+20%×3)・C4(重撃6s炎耐性-20%)はエンジン側でリアルタイム計算
   }),
-  combos: [
-    {
-        "id": "e",
-        "shortLabel": "E",
-        "name": "ビウィルダー・ライト",
-        "kind": "skill",
-        "duration": 0.68,
-        "cooldown": 10,
-        "cdGroup": "skill",
-        "particles": [
-          {
-            "offset": 0.4,
-            "element": "pyro",
-            "count": 5
-          }
-        ],
-        "hits": [
-          {
-            "offset": 0.35,
-            "label": "ビウィルダー・ライト",
-            "category": "skill",
-            "element": "pyro",
-            "scaleStat": "atk",
-            "multiplier": 3.0096,
-            "gauge": 1,
-            "icdGroup": "none"
-          }
-        ]
-      },
-    {
-        "id": "q",
-        "shortLabel": "Q",
-        "name": "大魔術・ミラクルパレード",
-        "kind": "burst",
-        "duration": 1.8,
-        "cooldown": 15,
-        "cdGroup": "burst",
-        "usesBurstEnergy": true,
-        "hits": [
-          {
-            "offset": 0.85,
-            "label": "元素爆発",
-            "category": "burst",
-            "element": "pyro",
-            "scaleStat": "atk",
-            "multiplier": 2.772,
-            "gauge": 2,
-            "icdGroup": "none"
-          }
-        ]
-      },
-    {
-        id: "4ca_q_e",
-        shortLabel: "4CA Q E",
-        name: "プロップ重撃×4 + 爆発 + 5層スキル (炎粒子5)",
-        kind: "charged",
-        duration: 10.8,
-        cooldown: 15,
-        cdGroup: "burst",
-        usesBurstEnergy: true,
-        particles: [{ offset: 8.8, element: "pyro", count: 5 }],
-        hits: [
-          { offset: 1.5, label: "プロップアロー", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 3.11, gauge: 1, icdGroup: "none", hits: 4, hitInterval: 1.65 },
-          { offset: 2.1, label: "プロップ花火 (A1)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.92, gauge: 1, icdGroup: "lyney-hat", hits: 4, hitInterval: 1.65 },
-          { offset: 7.7, label: "大魔術・ミラクルパレード", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 10.22, gauge: 1, icdGroup: "none" },
-          { offset: 8.8, label: "ビウィルダリングライト", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 3.0096, gauge: 1, icdGroup: "none" },
-        ],
-      },
-    {
-        id: "5ca_q_e",
-        shortLabel: "3CA Q 2CA E",
-        name: "最新コンボ 3CA + Q即キャンセル + 2CA + 5層E (C1追加ハット込 + 炎粒子5)",
-        kind: "charged",
-        duration: 12.22,
-        cooldown: 15,
-        cdGroup: "burst",
-        usesBurstEnergy: true,
-        particles: [{ offset: 11.7, element: "pyro", count: 5 }],
-        hits: [
-          // 前半 3CA (aim:3 = 5.55s) + C1追加ハット1体
-          { offset: 1.72, label: "プロップアロー", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 3.1104, gauge: 1, icdGroup: "none", hits: 3, hitInterval: 1.85 },
-          { offset: 2.35, label: "プロップ花火 (A1/C1)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.9232, gauge: 1, icdGroup: "lyney-hat", hits: 4, hitInterval: 1.35 },
-          // Q + delay(11) + 即キャンセル (5.55 - 7.70s) + Q召喚ハット花火
-          { offset: 6.45, label: "大魔術・ミラクルパレード", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 2.772, gauge: 2, icdGroup: "none" },
-          { offset: 7.25, label: "ミラクルパレード 花火", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 7.452, gauge: 1, icdGroup: "none" },
-          { offset: 7.60, label: "プロップ花火 (Q召喚)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.9232, gauge: 1, icdGroup: "lyney-hat" },
-          // 後半 2CA (7.70 - 11.40s)
-          { offset: 9.42, label: "プロップアロー", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 3.1104, gauge: 1, icdGroup: "none", hits: 2, hitInterval: 1.85 },
-          { offset: 10.05, label: "プロップ花火 (A1)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.9232, gauge: 1, icdGroup: "lyney-hat", hits: 2, hitInterval: 1.60 },
-          // 5層E (11.40 - 12.22s)
-          { offset: 11.75, label: "ビウィルダリングライト", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 3.0096, gauge: 1, icdGroup: "none" },
-        ],
-      },
-  ],
+  combos: buildLyneyCombos(0),
+  getCombos: buildLyneyCombos,
 };
