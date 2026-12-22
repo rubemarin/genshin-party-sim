@@ -177,6 +177,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     cynoBurstEndAt: -99,
     tighnariFastCa: 0,
     tighnariFastCaEndAt: -99,
+    ayatoSkillEndAt: -99,
+    yaeTotemCount: 0,
+    yaeTotemEndAt: -99,
   };
 
   for (let rIdx = 0; rIdx < activeRotations.length; rIdx++) {
@@ -492,6 +495,18 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           resolvedComboId = "c_fast";
           tlState.tighnariFastCa -= 1;
         }
+      } else if (char.id === "kamisatoayato") {
+        if (resolvedComboId === "n" && currentTime <= tlState.ayatoSkillEndAt + 1e-6) {
+          resolvedComboId = "sn";
+        }
+      } else if (char.id === "yaemiko") {
+        if (resolvedComboId === "e") {
+          if (currentTime > tlState.yaeTotemEndAt) tlState.yaeTotemCount = 0;
+          if (tlState.yaeTotemCount >= 2) {
+            resolvedComboId = "se_full";
+            tlState.yaeTotemCount = 0;
+          }
+        }
       }
 
       const baseCombo = combos.find((c) => c.id === resolvedComboId);
@@ -771,6 +786,18 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         if (resolvedComboId === "e") {
           tlState.tighnariFastCa = 3;
           tlState.tighnariFastCaEndAt = actionStart + 12.0;
+        }
+      } else if (char.id === "kamisatoayato") {
+        if (resolvedComboId === "e") {
+          tlState.ayatoSkillEndAt = actionStart + 6.0;
+        }
+      } else if (char.id === "yaemiko") {
+        if (resolvedComboId === "e") {
+          tlState.yaeTotemCount += 1;
+          tlState.yaeTotemEndAt = actionStart + 14.0;
+        } else if (resolvedComboId === "q") {
+          tlState.yaeTotemCount = 0;
+          tlState.yaeTotemEndAt = -99;
         }
       }
 
