@@ -183,6 +183,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     kokomiBurstEndAt: -99,
     raidenBurstEndAt: -99,
     tartagliaMeleeEndAt: -99,
+    dilucEStep: 0,
+    dilucEEndAt: -99,
+    keqingStilettoEndAt: -99,
   };
 
   for (let rIdx = 0; rIdx < activeRotations.length; rIdx++) {
@@ -523,6 +526,14 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         if (resolvedComboId === "q" && currentTime <= tlState.tartagliaMeleeEndAt + 1e-6) {
           resolvedComboId = "sq";
         }
+      } else if (char.id === "diluc") {
+        if (resolvedComboId === "e" && tlState.dilucEStep > 0 && currentTime <= tlState.dilucEEndAt + 1e-6) {
+          resolvedComboId = tlState.dilucEStep === 1 ? "se2" : "se3";
+        }
+      } else if (char.id === "keqing") {
+        if (resolvedComboId === "e" && currentTime <= tlState.keqingStilettoEndAt + 1e-6) {
+          resolvedComboId = "se";
+        }
       }
 
       const baseCombo = combos.find((c) => c.id === resolvedComboId);
@@ -826,6 +837,23 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       } else if (char.id === "tartaglia") {
         if (resolvedComboId === "e") {
           tlState.tartagliaMeleeEndAt = actionStart + 10.0;
+        }
+      } else if (char.id === "diluc") {
+        if (resolvedComboId === "e") {
+          tlState.dilucEStep = 1;
+          tlState.dilucEEndAt = actionStart + 4.5;
+        } else if (resolvedComboId === "se2") {
+          tlState.dilucEStep = 2;
+          tlState.dilucEEndAt = actionStart + 4.5;
+        } else if (resolvedComboId === "se3") {
+          tlState.dilucEStep = 0;
+          tlState.dilucEEndAt = -99;
+        }
+      } else if (char.id === "keqing") {
+        if (resolvedComboId === "e") {
+          tlState.keqingStilettoEndAt = actionStart + 5.0;
+        } else if (resolvedComboId === "se") {
+          tlState.keqingStilettoEndAt = -99;
         }
       }
 
