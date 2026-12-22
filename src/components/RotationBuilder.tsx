@@ -356,19 +356,6 @@ export function RotationBuilder({
                     </button>
                   );
                 })}
-                <button
-                  type="button"
-                  title={`${char.name} 出場状態で待機を追加（粒子受取・バフ/付着タイミング調整用。追加後にチップ内で数値変更可）`}
-                  onClick={() => addWaitStep(slotIdx)}
-                  className="inline-flex items-center gap-1 rounded-md border border-amber-500/40 bg-amber-950/40 px-2 py-1 text-xs font-semibold text-amber-200 transition hover:border-amber-400 hover:bg-amber-500/25 active:scale-95"
-                >
-                  <Clock className="h-3 w-3 text-amber-400" />
-                  wait(
-                  {waitUnit === "frame"
-                    ? `${waitInputFrames}f`
-                    : `${waitInputSec}s`}
-                  )
-                </button>
               </div>
             </div>
           );
