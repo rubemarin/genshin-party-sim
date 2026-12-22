@@ -186,6 +186,10 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     dilucEStep: 0,
     dilucEEndAt: -99,
     keqingStilettoEndAt: -99,
+    sethosBurstEndAt: -99,
+    gamingBurstEndAt: -99,
+    chevreuseC4Shots: 0,
+    chevreuseC4EndAt: -99,
   };
 
   for (let rIdx = 0; rIdx < activeRotations.length; rIdx++) {
@@ -534,6 +538,19 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         if (resolvedComboId === "e" && currentTime <= tlState.keqingStilettoEndAt + 1e-6) {
           resolvedComboId = "se";
         }
+      } else if (char.id === "sethos") {
+        if (resolvedComboId === "n" && currentTime <= tlState.sethosBurstEndAt + 1e-6) {
+          resolvedComboId = "sn";
+        }
+      } else if (char.id === "gaming") {
+        if (resolvedComboId === "e" && currentTime <= tlState.gamingBurstEndAt + 1e-6) {
+          resolvedComboId = "se";
+        }
+      } else if (char.id === "chevreuse") {
+        if (resolvedComboId === "he" && tlState.chevreuseC4Shots > 0 && currentTime <= tlState.chevreuseC4EndAt + 1e-6) {
+          resolvedComboId = "she_free";
+          tlState.chevreuseC4Shots -= 1;
+        }
       }
 
       const baseCombo = combos.find((c) => c.id === resolvedComboId);
@@ -854,6 +871,19 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           tlState.keqingStilettoEndAt = actionStart + 5.0;
         } else if (resolvedComboId === "se") {
           tlState.keqingStilettoEndAt = -99;
+        }
+      } else if (char.id === "sethos") {
+        if (resolvedComboId === "q") {
+          tlState.sethosBurstEndAt = actionStart + 8.0;
+        }
+      } else if (char.id === "gaming") {
+        if (resolvedComboId === "q") {
+          tlState.gamingBurstEndAt = actionStart + 13.5;
+        }
+      } else if (char.id === "chevreuse") {
+        if (resolvedComboId === "q" && slot.constellation >= 4) {
+          tlState.chevreuseC4Shots = 2;
+          tlState.chevreuseC4EndAt = actionStart + 6.5;
         }
       }
 

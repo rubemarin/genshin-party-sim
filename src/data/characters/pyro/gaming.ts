@@ -1,5 +1,14 @@
 import type { CharacterDef } from "../../../types/sim";
 
+/**
+ * 嘉明 (Gaming) ★4 炎 / 両手剣
+ * 公式仕様 (kqmsim gaming, Lv10):
+ * - E (瑞獣登楼→踏雲献瑞): 23F+52F(1.25s), CD6s (414.72%落下 + 炎粒子2)
+ *   - Q後13.5秒間はウェンツァイ回収で E が自動的に `se` (CTなし連続E落下) へ切替！
+ * - Q (璨焔金猊の舞): 77F(1.28s), CD15s (666.72%)
+ * - N1〜N4: 30/32/79/87F
+ * - C2: 超過回復ATK+20% / C4: 踏雲献瑞エネ回復 / C6: 落下CR+20%/CD+40%
+ */
 export const gaming: CharacterDef = {
   id: "gaming",
   name: "嘉明",
@@ -9,94 +18,94 @@ export const gaming: CharacterDef = {
   rarity: 4,
   icon: "assets/characters/gaming.png",
   energyCost: 60,
-  base: {
-      "hp": 11418.66,
-      "atk": 301.6,
-      "def": 703,
-      "em": 0
-    },
-  ascension: {
-      "atkPct": 24
-    },
+  base: { hp: 11418.66, atk: 301.6, def: 703, em: 0 },
+  ascension: { atkPct: 24 },
   defaultWeaponId: "fruitfulhook",
   defaultArtifactId: "crimsonwitchofflames",
   defaultMains: { sands: "em", goblet: "pyroDmg", circlet: "cd" },
-  subStatPriority: [
-      "cr",
-      "cd",
-      "em",
-      "atkPct"
-    ],
+  subStatPriority: ["cr", "cd", "em", "atkPct"],
   passive: ({ slot }) => ({
-    atkPct: slot.constellation >= 2 ? 20 : 0, // C2: 超過回復時 攻撃力+20% (5s)
-    // A4(実HP50%以上で踏雲献瑞ダメ+20%)はエンジン側で実HP%からリアルタイム計算
+    atkPct: slot.constellation >= 2 ? 20 : 0,
     ...(slot.constellation >= 6
-      ? { categoryCr: { plunge: 20 }, categoryCd: { plunge: 40 } } // C6: 踏雲献瑞(落下)の会心率+20%/会心ダメ+40%
+      ? { categoryCr: { plunge: 20 }, categoryCd: { plunge: 40 } }
       : {}),
   }),
   constellationEnergy: (cons) => (cons >= 4 ? 14 : 0),
   combos: [
     {
-        id: "e",
-        shortLabel: "E落下",
-        name: "瑞獣登楼・初手E+低空落下 (炎下地付与 + 炎粒子2)",
-        kind: "skill",
-        duration: 1.45,
-        cooldown: 6,
-        cdGroup: "skill",
-        particles: [{ offset: 0.9, element: "pyro", count: 2 }],
-        hits: [
-          { offset: 0.9, label: "踏雲献瑞 (初手E落下)", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
-        ],
-      },
+      id: "e",
+      shortLabel: "E落下",
+      name: "瑞獣登楼・踏雲献瑞 (414.7%落下 + 炎粒子2 / Q中は自動CTリセット)",
+      kind: "skill",
+      duration: 1.45,
+      cooldown: 6,
+      cdGroup: "skill",
+      particles: [{ offset: 0.9, element: "pyro", count: 2 }],
+      hits: [
+        { offset: 0.9, label: "踏雲献瑞", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
+      ],
+    },
     {
-        "id": "q",
-        "shortLabel": "Q",
-        "name": "璨焔金猊の舞",
-        "kind": "burst",
-        "duration": 1.28,
-        "cooldown": 15,
-        "cdGroup": "burst",
-        "usesBurstEnergy": true,
-        "hits": [
-          {
-            "offset": 0.85,
-            "label": "元素爆発",
-            "category": "burst",
-            "element": "pyro",
-            "scaleStat": "atk",
-            "multiplier": 6.6672,
-            "gauge": 2,
-            "icdGroup": "none"
-          }
-        ]
-      },
+      id: "se",
+      shortLabel: "E落下",
+      name: "踏雲献瑞 (Qウェンツァイ回収・自動切替)",
+      kind: "skill",
+      hidden: true,
+      duration: 1.68,
+      particles: [{ offset: 0.9, element: "pyro", count: 1.15 }],
+      hits: [
+        { offset: 0.9, label: "踏雲献瑞", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
+      ],
+    },
     {
-        id: "q_6e",
-        shortLabel: "Q 7(E落下)",
-        name: "燦炎金猊舞 + 踏雲献瑞×7 (本家最新Config: 爆発+溶解6連+7発目炎残し)",
-        kind: "burst",
-        duration: 13.0,
-        cooldown: 15,
-        cdGroup: "burst",
-        usesBurstEnergy: true,
-        particles: [
-          { offset: 2.1, element: "pyro", count: 2 },
-          { offset: 5.4, element: "pyro", count: 2 },
-          { offset: 9.0, element: "pyro", count: 2 },
-          { offset: 12.6, element: "pyro", count: 2 },
-        ],
-        hits: [
-          // 本家最新 KQMsim Config (19.75s): Q激突 + 溶解6落下(plunge 1〜6) + 炎残し7発目(plunge 7, R2翠緑用)
-          { offset: 0.70, label: "ウェンツァイ激突", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 6.6672, gauge: 1, icdGroup: "none" },
-          { offset: 2.05, label: "踏雲献瑞 (1)", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
-          { offset: 3.65, label: "踏雲献瑞 (2)", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
-          { offset: 5.35, label: "踏雲献瑞 (3)", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
-          { offset: 7.15, label: "踏雲献瑞 (4)", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
-          { offset: 9.00, label: "踏雲献瑞 (5)", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
-          { offset: 11.10, label: "踏雲献瑞 (6)", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
-          { offset: 12.55, label: "踏雲献瑞 (7・炎残し)", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
-        ],
-      },
+      id: "q",
+      shortLabel: "Q",
+      name: "璨焔金猊の舞 (666.7% + 13.5s間 E 自動CTリセット)",
+      kind: "burst",
+      duration: 1.28,
+      cooldown: 15,
+      cdGroup: "burst",
+      usesBurstEnergy: true,
+      hits: [
+        { offset: 0.85, label: "ウェンツァイ激突", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 6.6672, gauge: 1, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "p",
+      shortLabel: "P",
+      name: "高空落下攻撃 (316.7%)",
+      kind: "normal",
+      duration: 1.15,
+      cancelDuration: { dash: 0.77 },
+      hits: [
+        { offset: 0.77, label: "高空落下攻撃", category: "plunge", element: "physical", scaleStat: "atk", multiplier: 3.1669, gauge: 0, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "n",
+      shortLabel: "N(x)",
+      name: "通常攻撃 (N1〜N4 可変段数)",
+      kind: "normal",
+      duration: 0.5,
+      hits: [],
+      normalSequence: [
+        {
+          stepDuration: 0.5,
+          hits: [{ offset: 0.42, label: "通常1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.6576, gauge: 0, icdGroup: "gaming-n" }],
+        },
+        {
+          stepDuration: 0.53,
+          hits: [{ offset: 0.3, label: "通常2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.5625, gauge: 0, icdGroup: "gaming-n" }],
+        },
+        {
+          stepDuration: 1.32,
+          hits: [{ offset: 0.57, label: "通常3", category: "normal", element: "physical", scaleStat: "atk", multiplier: 2.1081, gauge: 0, icdGroup: "gaming-n" }],
+        },
+        {
+          stepDuration: 1.45,
+          hits: [{ offset: 0.8, label: "通常4", category: "normal", element: "physical", scaleStat: "atk", multiplier: 2.5292, gauge: 0, icdGroup: "gaming-n" }],
+        },
+      ],
+    },
   ],
 };
