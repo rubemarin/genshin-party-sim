@@ -7,6 +7,7 @@ import { nefer } from "./nefer";
 import { lauma } from "./lauma";
 import { alhaitham } from "./alhaitham";
 import { aetherdendro } from "./aetherdendro";
+import { luminedendro } from "./luminedendro";
 import { baizhu } from "./baizhu";
 import { kaveh } from "./kaveh";
 import { collei } from "./collei";
@@ -22,6 +23,7 @@ export const DENDRO_CHARACTERS: CharacterDef[] = [
   lauma,
   alhaitham,
   aetherdendro,
+  luminedendro,
   baizhu,
   kaveh,
   collei,

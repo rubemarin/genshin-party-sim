@@ -8,6 +8,7 @@ import { citlali } from "./citlali";
 import { skirk } from "./skirk";
 import { lohen } from "./lohen";
 import { aethercryo } from "./aethercryo";
+import { luminecryo } from "./luminecryo";
 import { ganyu } from "./ganyu";
 import { shenhe } from "./shenhe";
 import { ayaka } from "./ayaka";
@@ -33,6 +34,7 @@ export const CRYO_CHARACTERS: CharacterDef[] = [
   skirk,
   lohen,
   aethercryo,
+  luminecryo,
   ganyu,
   shenhe,
   ayaka,

@@ -92,8 +92,8 @@ function buildAetherHydroCombos(cons: number): ComboActionDef[] {
 
 export const aetherhydro: CharacterDef = {
   id: "aetherhydro",
-  name: "水主人公",
-  enName: "Traveler (Hydro)",
+  name: "水主人公(空)",
+  enName: "Aether (Hydro)",
   element: "hydro",
   weaponType: "sword",
   rarity: 5,

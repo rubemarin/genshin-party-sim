@@ -13,6 +13,7 @@ import { sigewinne } from "./sigewinne";
 import { tartaglia } from "./tartaglia";
 import { kamisatoayato } from "./kamisatoayato";
 import { aetherhydro } from "./aetherhydro";
+import { luminehydro } from "./luminehydro";
 import { aino } from "./aino";
 import { candace } from "./candace";
 import { dahlia } from "./dahlia";
@@ -33,6 +34,7 @@ export const HYDRO_CHARACTERS: CharacterDef[] = [
   tartaglia,
   kamisatoayato,
   aetherhydro,
+  luminehydro,
   aino,
   candace,
   dahlia,

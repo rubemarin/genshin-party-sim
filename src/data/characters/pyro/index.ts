@@ -13,6 +13,7 @@ import { hutao } from "./hutao";
 import { dehya } from "./dehya";
 import { diluc } from "./diluc";
 import { aetherpyro } from "./aetherpyro";
+import { luminepyro } from "./luminepyro";
 import { amber } from "./amber";
 import { thoma } from "./thoma";
 import { yanfei } from "./yanfei";
@@ -34,6 +35,7 @@ export const PYRO_CHARACTERS: CharacterDef[] = [
   dehya,
   diluc,
   aetherpyro,
+  luminepyro,
   amber,
   thoma,
   yanfei,

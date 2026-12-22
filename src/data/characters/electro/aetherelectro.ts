@@ -124,8 +124,8 @@ function buildAetherElectroCombos(cons: number): ComboActionDef[] {
 
 export const aetherelectro: CharacterDef = {
   id: "aetherelectro",
-  name: "雷主人公",
-  enName: "Traveler (Electro)",
+  name: "雷主人公(空)",
+  enName: "Aether (Electro)",
   element: "electro",
   weaponType: "sword",
   rarity: 5,

@@ -6,6 +6,7 @@ import { linnea } from "./linnea";
 import { zibai } from "./zibai";
 import { albedo } from "./albedo";
 import { aethergeo } from "./aethergeo";
+import { luminegeo } from "./luminegeo";
 import { aratakiitto } from "./aratakiitto";
 import { zhongli } from "./zhongli";
 import { chiori } from "./chiori";
@@ -23,6 +24,7 @@ export const GEO_CHARACTERS: CharacterDef[] = [
   zibai,
   albedo,
   aethergeo,
+  luminegeo,
   aratakiitto,
   zhongli,
   chiori,

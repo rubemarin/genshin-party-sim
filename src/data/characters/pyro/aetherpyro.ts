@@ -14,8 +14,8 @@ import type { CharacterDef } from "../../../types/sim";
  */
 export const aetherpyro: CharacterDef = {
   id: "aetherpyro",
-  name: "炎主人公",
-  enName: "Traveler (Pyro)",
+  name: "炎主人公(空)",
+  enName: "Aether (Pyro)",
   element: "pyro",
   weaponType: "sword",
   rarity: 5,
@@ -150,12 +150,13 @@ export const aetherpyro: CharacterDef = {
     {
       id: "ca",
       shortLabel: "C",
-      name: "重撃 (110.50%+142.80% / 聖火の刃2層時は咬炎+200%ATK炎)",
+      name: "重撃 (110.50%+120.02% / 聖火の刃2層時は咬炎+200%ATK炎)",
       kind: "charged",
-      duration: 0.6,
+      duration: 0.733,
+      cancelDuration: { dash: 0.333, jump: 0.333 },
       hits: [
         { offset: 0.15, label: "重撃1段", category: "charged", element: "physical", scaleStat: "atk", multiplier: 1.105, gauge: 0, icdGroup: "aetherpyro-ca" },
-        { offset: 0.333, label: "重撃2段", category: "charged", element: "physical", scaleStat: "atk", multiplier: 1.428, gauge: 0, icdGroup: "aetherpyro-ca" },
+        { offset: 0.333, label: "重撃2段", category: "charged", element: "physical", scaleStat: "atk", multiplier: 1.2002, gauge: 0, icdGroup: "aetherpyro-ca" },
       ],
     },
     {

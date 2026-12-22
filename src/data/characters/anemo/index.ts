@@ -13,6 +13,7 @@ import { xiao } from "./xiao";
 import { venti } from "./venti";
 import { jean } from "./jean";
 import { aetheranemo } from "./aetheranemo";
+import { lumineanemo } from "./lumineanemo";
 import { ifa } from "./ifa";
 import { jahoda } from "./jahoda";
 import { lynette } from "./lynette";
@@ -35,6 +36,7 @@ export const ANEMO_CHARACTERS: CharacterDef[] = [
   venti,
   jean,
   aetheranemo,
+  lumineanemo,
   ifa,
   jahoda,
   lynette,

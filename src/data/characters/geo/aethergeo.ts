@@ -10,8 +10,8 @@ import type { CharacterDef } from "../../../types/sim";
  */
 export const aethergeo: CharacterDef = {
   id: "aethergeo",
-  name: "岩主人公",
-  enName: "Traveler (Geo)",
+  name: "岩主人公(空)",
+  enName: "Aether (Geo)",
   element: "geo",
   weaponType: "sword",
   rarity: 5,

@@ -372,7 +372,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
                 : step.comboId;
 
       // 状態に応じた単一ボタンからの自動切替
-      if (char.id === "aethercryo") {
+      if (char.id === "aethercryo" || char.id === "luminecryo") {
         if (resolvedComboId === "q") {
           resolvedComboId = isSwirlOnly ? "q_swirl" : "q";
         } else if (resolvedComboId === "ca") {
@@ -1410,7 +1410,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     perRotationDuration.push(Number(rotDur.toFixed(2)));
 
     // 凸効果・聖遺物2セット(絵巻)・エネルギー回復武器によるローテ毎の固定エネルギー
-    const natlanIds = new Set(["mavuika", "citlali", "xilonen", "mualani", "kinich", "chasca", "varesa", "ororon", "iansan", "kachina", "ifa", "aetherpyro"]);
+    const natlanIds = new Set(["mavuika", "citlali", "xilonen", "mualani", "kinich", "chasca", "varesa", "ororon", "iansan", "kachina", "ifa", "aetherpyro", "luminepyro"]);
     const natlanCount = chars.filter((c) => natlanIds.has(c.id)).length;
     const nightsoulInterval = natlanCount >= 3 ? 9 : natlanCount === 2 ? 12 : natlanCount === 1 ? 18 : 999;
 
@@ -2085,7 +2085,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       }
     }
-    const optPmcIdx = chars.findIndex((c) => c.id === "aetherpyro");
+    const optPmcIdx = chars.findIndex((c) => c.id === "aetherpyro" || c.id === "luminepyro");
     if (optPmcIdx >= 0 && slots[optPmcIdx].constellation >= 1 && slotIdx === activeSlot) {
       activeBuff.dmgBonus.all =
         (activeBuff.dmgBonus.all ?? 0) +
@@ -3295,7 +3295,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       : null;
 
   // 炎主人公 動的「流火の剣(夜魂の加護12s)」・異邦の星炎(聖火の刃→咬炎)・C1〜C6 システム（LUNABASE準拠）
-  const pyroTravelerSlotIdx = chars.findIndex((c) => c.id === "aetherpyro");
+  const pyroTravelerSlotIdx = chars.findIndex((c) => c.id === "aetherpyro" || c.id === "luminepyro");
   interface PyroTravelerState {
     slotIndex: number;
     cons: number;

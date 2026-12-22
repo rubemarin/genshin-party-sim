@@ -119,8 +119,8 @@ function buildAetherDendroCombos(cons: number): ComboActionDef[] {
 
 export const aetherdendro: CharacterDef = {
   id: "aetherdendro",
-  name: "草主人公",
-  enName: "Traveler (Dendro)",
+  name: "草主人公(空)",
+  enName: "Aether (Dendro)",
   element: "dendro",
   weaponType: "sword",
   rarity: 5,

@@ -12,8 +12,8 @@ import type { CharacterDef } from "../../../types/sim";
  */
 export const aetheranemo: CharacterDef = {
   id: "aetheranemo",
-  name: "風主人公",
-  enName: "Traveler (Anemo)",
+  name: "風主人公(空)",
+  enName: "Aether (Anemo)",
   element: "anemo",
   weaponType: "sword",
   rarity: 5,

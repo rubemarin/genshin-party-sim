@@ -12,7 +12,8 @@ export const CHARACTER_RELEASE_DATES: Record<string, string> = {
   "valeriy": "2026-11-04", // バレリー
   "vesna": "2026-09-23", // ヴェスナ
   "vodyanitsa": "2026-09-23", // ヴォジャニーツァ
-  "aethercryo": "2026-08-12", // 氷主人公
+  "aethercryo": "2026-08-12", // 氷主人公(空)
+  "luminecryo": "2026-08-12", // 氷主人公(蛍)
   "alyosha": "2026-08-12", // アリョーシャ
   "odette": "2026-08-12", // オデット
   "sandrone": "2026-07-01", // サンドローネ
@@ -39,7 +40,8 @@ export const CHARACTER_RELEASE_DATES: Record<string, string> = {
   "varesa": "2025-03-26", // ヴァレサ
   "mizuki": "2025-02-12", // 夢見月瑞希
   "lanyan": "2025-01-21", // 藍硯
-  "aetherpyro": "2025-01-01", // 炎主人公
+  "aetherpyro": "2025-01-01", // 炎主人公(空)
+  "luminepyro": "2025-01-01", // 炎主人公(蛍)
   "citlali": "2025-01-01", // シトラリ
   "mavuika": "2025-01-01", // マーヴィカ
   "chasca": "2024-11-20", // チャスカ
@@ -63,7 +65,8 @@ export const CHARACTER_RELEASE_DATES: Record<string, string> = {
   "wriothesley": "2023-10-17", // リオセスリ
   "neuvillette": "2023-09-27", // ヌヴィレット
   "freminet": "2023-09-05", // フレミネ
-  "aetherhydro": "2023-08-16", // 水主人公
+  "aetherhydro": "2023-08-16", // 水主人公(空)
+  "luminehydro": "2023-08-16", // 水主人公(蛍)
   "lynette": "2023-08-16", // リネット
   "lyney": "2023-08-16", // リネ
   "kirara": "2023-05-24", // 綺良々
@@ -81,7 +84,8 @@ export const CHARACTER_RELEASE_DATES: Record<string, string> = {
   "candace": "2022-09-28", // キャンディス
   "cyno": "2022-09-28", // セノ
   "dori": "2022-09-09", // ドリー
-  "aetherdendro": "2022-08-24", // 草主人公
+  "aetherdendro": "2022-08-24", // 草主人公(空)
+  "luminedendro": "2022-08-24", // 草主人公(蛍)
   "collei": "2022-08-24", // コレイ
   "tighnari": "2022-08-24", // ティナリ
   "shikanoinheizou": "2022-07-13", // 鹿野院平蔵
@@ -100,7 +104,8 @@ export const CHARACTER_RELEASE_DATES: Record<string, string> = {
   "raiden": "2021-09-01", // 雷電将軍
   "sayu": "2021-08-10", // 早柚
   "yoimiya": "2021-08-10", // 宵宮
-  "aetherelectro": "2021-07-21", // 雷主人公
+  "aetherelectro": "2021-07-21", // 雷主人公(空)
+  "lumineelectro": "2021-07-21", // 雷主人公(蛍)
   "ayaka": "2021-07-21", // 神里綾華
   "kazuha": "2021-06-29", // 楓原万葉
   "eula": "2021-05-18", // エウルア
@@ -115,8 +120,10 @@ export const CHARACTER_RELEASE_DATES: Record<string, string> = {
   "diona": "2020-11-11", // ディオナ
   "tartaglia": "2020-11-11", // タルタリヤ
   "klee": "2020-10-20", // クレー
-  "aetheranemo": "2020-09-28", // 風主人公
-  "aethergeo": "2020-09-28", // 岩主人公
+  "aetheranemo": "2020-09-28", // 風主人公(空)
+  "lumineanemo": "2020-09-28", // 風主人公(蛍)
+  "aethergeo": "2020-09-28", // 岩主人公(空)
+  "luminegeo": "2020-09-28", // 岩主人公(蛍)
   "amber": "2020-09-28", // アンバー
   "barbara": "2020-09-28", // バーバラ
   "beidou": "2020-09-28", // 北斗
