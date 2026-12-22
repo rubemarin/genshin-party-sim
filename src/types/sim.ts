@@ -197,6 +197,14 @@ export interface ComboActionDef {
     stepDuration: number;
     hits: HitSpec[];
   }[];
+  /** D/J/W キャンセル時の直前モーション打ち切り秒数（省略時は最終ヒット発生時刻で自動短縮） */
+  cancelDuration?: {
+    dash?: number;
+    jump?: number;
+    walk?: number;
+  };
+  /** true の場合、UI のアクションボタン一覧には表示せず、状態自動切替や後方互換の内部定義として扱う */
+  hidden?: boolean;
 }
 
 export interface DynamicBuffContext {
@@ -684,6 +692,18 @@ export interface PartySlotConfig {
 }
 
 export const WAIT_COMBO_ID = "__wait__";
+export const DASH_COMBO_ID = "__dash__";
+export const JUMP_COMBO_ID = "__jump__";
+export const WALK_COMBO_ID = "__walk__";
+
+export const MOVE_CANCEL_META: Record<
+  string,
+  { shortLabel: string; name: string; duration: number; frames: number; cancelKey: "dash" | "jump" | "walk" }
+> = {
+  [DASH_COMBO_ID]: { shortLabel: "D", name: "ダッシュ (攻撃後キャンセル)", duration: 20 / 60, frames: 20, cancelKey: "dash" },
+  [JUMP_COMBO_ID]: { shortLabel: "J", name: "ジャンプ (攻撃後キャンセル)", duration: 30 / 60, frames: 30, cancelKey: "jump" },
+  [WALK_COMBO_ID]: { shortLabel: "W", name: "歩き (攻撃後キャンセル・コンボリセット)", duration: 6 / 60, frames: 6, cancelKey: "walk" },
+};
 
 export interface RotationStep {
   uid: string;

@@ -99,6 +99,7 @@ export const varka: CharacterDef = {
     {
         id: "se",
         shortLabel: "sE",
+        hidden: true,
         name: "出づる四風 (316.4%対応元素 + 170.4%風)",
         kind: "skill",
         duration: 0.917,

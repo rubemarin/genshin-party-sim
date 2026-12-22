@@ -96,6 +96,7 @@ export const lohen: CharacterDef = {
     {
         id: "se",
         shortLabel: "sE",
+        hidden: true,
         name: "魂を穿つ痛み (108.0%×4 × 闘争心1.4x / C1:2.2x)",
         kind: "skill",
         duration: 1.3,

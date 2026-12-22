@@ -152,6 +152,7 @@ export const odette: CharacterDef = {
     {
         id: "se",
         shortLabel: "sE",
+        hidden: true,
         name: "払暁のコーダ (氷DoT×3 + 星電導 + ダンスダブル追撃)",
         kind: "special",
         duration: 1.233,
@@ -255,6 +256,7 @@ export const odette: CharacterDef = {
     {
         id: "se_swirl",
         shortLabel: "sE(拡散)",
+        hidden: true,
         name: "払暁のコーダ (星拡散モード + ダンスダブル星拡散追撃)",
         kind: "special",
         duration: 1.233,

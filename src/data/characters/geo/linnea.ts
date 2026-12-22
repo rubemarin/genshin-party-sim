@@ -96,6 +96,7 @@ export const linnea: CharacterDef = {
     {
         id: "se",
         shortLabel: "sE",
+        hidden: true,
         name: "ルミのやっふー作戦・再発動 (100万トンハンマー720%DEF月結晶 → がんばり形態25s)",
         kind: "skill",
         duration: 0.167,

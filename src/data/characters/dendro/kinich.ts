@@ -56,6 +56,7 @@ export const kinich: CharacterDef = {
     {
       id: "loop",
       shortLabel: "円軌道",
+      hidden: true,
       name: "円軌道射撃 (103.10%×2 草スキル扱い)",
       kind: "skill",
       duration: 0.667,
@@ -67,6 +68,7 @@ export const kinich: CharacterDef = {
     {
       id: "se",
       shortLabel: "貫鱗砲",
+      hidden: true,
       name: "廻狩貫鱗砲 (1237.39% + A4狩人の心得 + C1/C2/C6)",
       kind: "skill",
       duration: 0.983,

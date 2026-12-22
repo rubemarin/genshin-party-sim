@@ -56,6 +56,7 @@ export const vesna: CharacterDef = {
     {
         id: "se1",
         shortLabel: "sE1",
+        hidden: true,
         name: "風翔剣 Lv1 (羽根追撃56.16%×2 + 風粒子1)",
         kind: "special",
         duration: 0.417,
@@ -67,6 +68,7 @@ export const vesna: CharacterDef = {
     {
         id: "se2",
         shortLabel: "sE2",
+        hidden: true,
         name: "風翔剣 Lv2 (星拡散 201.6% × A1 1.2x + 羽根追撃×2 + 風粒子1)",
         kind: "special",
         duration: 0.667,
@@ -79,6 +81,7 @@ export const vesna: CharacterDef = {
     {
         id: "se3",
         shortLabel: "sE3",
+        hidden: true,
         name: "風翔剣 Lv3 (星拡散 80.64%×4 + 終撃282.24% × A1 1.45x + 羽根追撃×2 + 風粒子1)",
         kind: "special",
         duration: 1.167,

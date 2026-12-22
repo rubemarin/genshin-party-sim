@@ -78,6 +78,7 @@ export const varesa: CharacterDef = {
     {
       id: "sq",
       shortLabel: "sQ",
+      hidden: true,
       name: "大火山おろし (特殊爆発エネ30: 724.75% 落下扱い + C4与ダメ+100%)",
       kind: "burst",
       duration: 0.75,

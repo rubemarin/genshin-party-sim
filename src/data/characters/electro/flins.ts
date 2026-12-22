@@ -65,6 +65,7 @@ export const flins: CharacterDef = {
     {
       id: "se",
       shortLabel: "sE",
+      hidden: true,
       name: "北国の嵐槍 (321.12% 雷スキル / CT6s・C1:4s / 6s間sQ解放)",
       kind: "skill",
       duration: 0.467,
@@ -78,6 +79,7 @@ export const flins: CharacterDef = {
     {
       id: "sq",
       shortLabel: "sQ",
+      hidden: true,
       name: "雷霆のシンフォニー (特殊爆発エネ30: 128.62% + 満照追加187.08% 月感電)",
       kind: "burst",
       duration: 0.883,

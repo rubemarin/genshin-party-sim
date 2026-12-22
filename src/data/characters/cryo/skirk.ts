@@ -96,6 +96,7 @@ export const skirk: CharacterDef = {
     {
       id: "q_ext",
       shortLabel: "Q(尽)",
+      hidden: true,
       name: "極悪技・尽 (七相一閃中Q: 裂け目吸収→通常10ヒット与ダメ+8/12/16/20% & C2攻撃+70%)",
       kind: "burst",
       duration: 0.65,

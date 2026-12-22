@@ -171,6 +171,7 @@ export const anastasia: CharacterDef = {
     {
         id: "q_honor",
         shortLabel: "Q(栄光)",
+        hidden: true,
         name: "明けゆく極夜 (栄光爆発 561.1% + 他3名封印で本人会心ダメ+36%/計+48%)",
         kind: "burst",
         duration: 1.8,
@@ -252,6 +253,7 @@ export const anastasia: CharacterDef = {
     {
         id: "se1",
         shortLabel: "sE1",
+        hidden: true,
         name: "蒼星の聖勅・殲滅 1段目 (氷48.1%×5 + 星電導120.2%)",
         kind: "special",
         duration: 0.567,
@@ -263,6 +265,7 @@ export const anastasia: CharacterDef = {
     {
         id: "se2",
         shortLabel: "sE2",
+        hidden: true,
         name: "蒼星の聖勅・殲滅 2段目 (星電導200.4%)",
         kind: "special",
         duration: 0.75,
@@ -273,6 +276,7 @@ export const anastasia: CharacterDef = {
     {
         id: "se3",
         shortLabel: "sE3",
+        hidden: true,
         name: "蒼星の聖勅・殲滅 3段目 (星電導280.6% / 加護停止解除)",
         kind: "special",
         duration: 1.667,

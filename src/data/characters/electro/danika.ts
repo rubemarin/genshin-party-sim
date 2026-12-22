@@ -64,6 +64,7 @@ export const danika: CharacterDef = {
     {
         id: "se",
         shortLabel: "sE",
+        hidden: true,
         name: "護衛の意思 (待機中「塵払いの心得」100→キャラチェンジ自動発動: 星電導122.1% + 錨25sリセット + 護衛シールド + A4攻撃+20% + 雷粒子5)",
         kind: "skill",
         duration: 0.3,
@@ -108,6 +109,7 @@ export const danika: CharacterDef = {
     {
         id: "sweep_e",
         shortLabel: "掃討E",
+        hidden: true,
         name: "掃討の意思 (出場中「塵払いの心得」100で発動: 星電導143.7% + 掃討の侍女 / A4攻速+20%＆心得+25×最大3層・5回で錨破壊)",
         kind: "skill",
         duration: 0.567,

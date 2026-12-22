@@ -106,6 +106,7 @@ export const mavuika: CharacterDef = {
     {
         id: "d",
         shortLabel: "d",
+        hidden: true,
         name: "双駆輪・ダッシュキャンセル (死生の炉中は戦意×0.51%加算)",
         kind: "normal",
         duration: 0.25,

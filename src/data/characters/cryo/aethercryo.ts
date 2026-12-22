@@ -85,8 +85,8 @@ export const aethercryo: CharacterDef = {
       },
     {
         id: "q",
-        shortLabel: "Q(星電導)",
-        name: "飛氷の鉾 (星電導 109.3%×5 + C6他キャラ星反応+40%/15s)",
+        shortLabel: "Q",
+        name: "飛氷の鉾 (状態自動切替: 星電導109.3%×5 / 星拡散164.0%×5 + C6他キャラ星反応+40%/15s)",
         kind: "burst",
         duration: 1.217,
         cooldown: 15,
@@ -115,6 +115,7 @@ export const aethercryo: CharacterDef = {
     {
         id: "q_swirl",
         shortLabel: "Q(星拡散)",
+        hidden: true,
         name: "氷槍の嵐 (星拡散 164.0%×5 + C6味方星反応+40%)",
         kind: "burst",
         duration: 1.217,
@@ -144,7 +145,7 @@ export const aethercryo: CharacterDef = {
     {
         id: "ca",
         shortLabel: "C",
-        name: "強化重撃 (A1氷付与+80%ATK 計413.3%)",
+        name: "重撃 (星反応CT明け初回は自動で星重撃533.3% / 通常は強化氷重撃413.3%)",
         kind: "charged",
         duration: 0.6,
         hits: [
@@ -155,6 +156,7 @@ export const aethercryo: CharacterDef = {
     {
         id: "ca_conduct",
         shortLabel: "sC(電導)",
+        hidden: true,
         name: "星重撃(星電導: 250.5%+282.8% = 533.3%)",
         kind: "charged",
         duration: 0.6,
@@ -166,6 +168,7 @@ export const aethercryo: CharacterDef = {
     {
         id: "ca_swirl",
         shortLabel: "sC(拡散)",
+        hidden: true,
         name: "星重撃(星拡散: 250.5%+282.8% = 533.3%)",
         kind: "charged",
         duration: 0.6,

@@ -49,8 +49,8 @@ export const durin: CharacterDef = {
   combos: [
     {
       id: "e",
-      shortLabel: "E(純白)",
-      name: "二元術式・純白の正 (190.08% + 純白の正30s + エネ+33 + 炎粒子4)",
+      shortLabel: "E",
+      name: "二元術式・融合精錬 (E単発→純白の正 / E後N→漆黒の否に自動変転 + エネ+33 + 炎粒子4)",
       kind: "skill",
       duration: 0.8,
       cooldown: 12,
@@ -64,6 +64,7 @@ export const durin: CharacterDef = {
     {
       id: "se_black",
       shortLabel: "sE(漆黒)",
+      hidden: true,
       name: "二元術式・漆黒の否 (130.03%+95.76%+116.35% + 漆黒の否30s + エネ+33 + 炎粒子4)",
       kind: "skill",
       duration: 0.717,

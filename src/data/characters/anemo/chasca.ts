@@ -59,6 +59,7 @@ export const chasca: CharacterDef = {
     {
       id: "ca_multi",
       shortLabel: "sC(6発)",
+      hidden: true,
       name: "マルチ照準・発射 (動的PHEC6発装填発射[C1で光輝5発] + C2/C6)",
       kind: "charged",
       duration: 2.117,

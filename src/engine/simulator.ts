@@ -8,7 +8,11 @@ import {
   optimizeMainsAndSubstats,
   optimizeSubstats,
 } from "./stats";
-import { WAIT_COMBO_ID } from "../types/sim";
+import {
+  DASH_COMBO_ID,
+  MOVE_CANCEL_META,
+  WAIT_COMBO_ID,
+} from "../types/sim";
 import {
   analyzePartyWeaponFlags,
   getHealActionSpanSec,
@@ -141,6 +145,32 @@ export function runSimulation(input: SimulationInput): SimulationResult {
   const perRotationDuration: number[] = [];
   const rotationTextParts: string[] = [];
 
+  // 状態依存アクション自動切替用（Pass 1 タイムライン展開状態）
+  const tlState = {
+    anastasiaHonorEndAt: -99,
+    anastasiaDoomEndAt: -99,
+    anastasiaDoomStage: 0,
+    danikaAnchorEndAt: -99,
+    odetteRecastEndAt: -99,
+    aethercryoStarCaReadyAt: -99,
+    skirkSevenPhaseEndAt: -99,
+    flinsEEndAt: -99,
+    flinsSqEndAt: -99,
+    varesaPassionate: false,
+    varesaApexEndAt: -99,
+    vesnaModeEndAt: -99,
+    vesnaSwordStage: 0,
+    lohenModeEndAt: -99,
+    varkaModeEndAt: -99,
+    zibaiModeEndAt: -99,
+    linneaRecastEndAt: -99,
+    chascaFlyEndAt: -99,
+    kinichLinkEndAt: -99,
+    mualaniSurfEndAt: -99,
+    mavuikaBikeEndAt: -99,
+    durinPendingTransformAt: -99,
+  };
+
   for (let rIdx = 0; rIdx < activeRotations.length; rIdx++) {
     const rotStart = currentTime;
     const steps = activeRotations[rIdx] ?? [];
@@ -158,8 +188,57 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       currentGroupActions = [];
     };
 
-    for (const step of steps) {
-      const slotIdx = step.slotIndex;
+    for (let stepIdx = 0; stepIdx < steps.length; stepIdx++) {
+      const step = steps[stepIdx];
+      let slotIdx = step.slotIndex;
+
+      // 共通移動・キャンセルアクション (D / J / W)
+      const moveMeta = MOVE_CANCEL_META[step.comboId];
+      if (moveMeta) {
+        const targetSlotIdx =
+          slotIdx >= 0 && slotIdx < slots.length ? slotIdx : lastActiveSlot;
+        const targetChar = targetSlotIdx >= 0 ? chars[targetSlotIdx] : undefined;
+        // マーヴィカ双駆輪中の D は自動的に双駆輪ダッシュ攻撃 (159.8%) として実行
+        if (
+          step.comboId === DASH_COMBO_ID &&
+          targetChar?.id === "mavuika" &&
+          currentTime <= tlState.mavuikaBikeEndAt + 1e-6
+        ) {
+          slotIdx = targetSlotIdx;
+        } else {
+          if (slotIdx >= 0 && slotIdx < slots.length) {
+            if (currentGroupSlot !== slotIdx) {
+              flushGroupLabel();
+              currentGroupSlot = slotIdx;
+            }
+            currentGroupActions.push(moveMeta.shortLabel);
+            if (lastActiveSlot >= 0 && lastActiveSlot !== slotIdx) {
+              const swapReadyAt = lastSwapAt + SWAP_CD;
+              if (swapReadyAt > currentTime + 0.005) currentTime = swapReadyAt;
+              currentTime += SWAP_DELAY;
+              lastSwapAt = currentTime;
+            } else if (lastActiveSlot < 0) {
+              lastSwapAt = -99;
+            }
+            lastActiveSlot = slotIdx;
+          } else {
+            if (currentGroupSlot >= 0) {
+              currentGroupActions.push(moveMeta.shortLabel);
+            } else {
+              rotStepLabels.push(moveMeta.shortLabel);
+            }
+          }
+          if (targetSlotIdx >= 0) {
+            activeSegments.push({
+              start: currentTime,
+              end: currentTime + moveMeta.duration,
+              slotIndex: targetSlotIdx,
+            });
+          }
+          currentTime += moveMeta.duration;
+          continue;
+        }
+      }
 
       // 待機アクション wait() の処理（秒 / フレーム指定対応・オーラ減衰・追撃・CD消化・粒子受取を反映）
       if (step.comboId === WAIT_COMBO_ID) {
@@ -257,14 +336,120 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       const weapon = weapons[slotIdx];
       const artifact = artifacts[slotIdx];
       const combos = getCharCombos(char, slot.constellation);
-      const resolvedComboId =
-        char.id === "mitya" && (step.comboId === "ca5" || step.comboId === "ca4")
-          ? "ca"
-          : char.id === "navia" && (step.comboId === "e_3n2" || step.comboId === "2e_n3")
-            ? "e"
-            : char.id === "nefer" && step.comboId === "mabo"
-              ? "ca"
-              : step.comboId;
+      const isSwappingIn = lastActiveSlot >= 0 && lastActiveSlot !== slotIdx;
+      const isSwirlOnly = !hasStellarConduct && hasStellarSwirl;
+
+      let resolvedComboId =
+        step.comboId === DASH_COMBO_ID && char.id === "mavuika"
+          ? "d"
+          : char.id === "mitya" && (step.comboId === "ca5" || step.comboId === "ca4")
+            ? "ca"
+            : char.id === "navia" && (step.comboId === "e_3n2" || step.comboId === "2e_n3")
+              ? "e"
+              : char.id === "nefer" && step.comboId === "mabo"
+                ? "ca"
+                : step.comboId;
+
+      // 状態に応じた単一ボタンからの自動切替
+      if (char.id === "aethercryo") {
+        if (resolvedComboId === "q") {
+          resolvedComboId = isSwirlOnly ? "q_swirl" : "q";
+        } else if (resolvedComboId === "ca") {
+          if ((hasStellarConduct || hasStellarSwirl) && currentTime >= tlState.aethercryoStarCaReadyAt - 1e-6) {
+            resolvedComboId = isSwirlOnly ? "ca_swirl" : "ca_conduct";
+            tlState.aethercryoStarCaReadyAt = currentTime + 15;
+          }
+        }
+      } else if (char.id === "odette") {
+        if (resolvedComboId === "e" && currentTime <= tlState.odetteRecastEndAt + 1e-6) {
+          resolvedComboId = isSwirlOnly ? "se_swirl" : "se";
+          tlState.odetteRecastEndAt = -99;
+        } else if (resolvedComboId === "se" && isSwirlOnly) {
+          resolvedComboId = "se_swirl";
+        }
+      } else if (char.id === "anastasia") {
+        if (resolvedComboId === "q" && currentTime <= tlState.anastasiaHonorEndAt + 1e-6) {
+          resolvedComboId = "q_honor";
+        } else if (resolvedComboId === "e" && currentTime <= tlState.anastasiaDoomEndAt + 1e-6) {
+          tlState.anastasiaDoomStage += 1;
+          resolvedComboId =
+            tlState.anastasiaDoomStage === 1
+              ? "se1"
+              : tlState.anastasiaDoomStage === 2
+                ? "se2"
+                : "se3";
+          if (tlState.anastasiaDoomStage >= 3) {
+            tlState.anastasiaDoomEndAt = -99;
+            tlState.anastasiaHonorEndAt = -99;
+            tlState.anastasiaDoomStage = 0;
+          }
+        }
+      } else if (char.id === "danika") {
+        if (resolvedComboId === "e" && currentTime <= tlState.danikaAnchorEndAt + 1e-6) {
+          resolvedComboId = isSwappingIn ? "se" : "sweep_e";
+        }
+      } else if (char.id === "skirk") {
+        if (resolvedComboId === "q" && currentTime <= tlState.skirkSevenPhaseEndAt + 1e-6) {
+          resolvedComboId = "q_ext";
+        }
+      } else if (char.id === "flins") {
+        if (resolvedComboId === "e" && currentTime <= tlState.flinsEEndAt + 1e-6) {
+          resolvedComboId = "se";
+        } else if (resolvedComboId === "q" && currentTime <= tlState.flinsSqEndAt + 1e-6) {
+          resolvedComboId = "sq";
+        }
+      } else if (char.id === "varesa") {
+        if (resolvedComboId === "q" && currentTime <= tlState.varesaApexEndAt + 1e-6) {
+          resolvedComboId = "sq";
+        }
+      } else if (char.id === "vesna") {
+        if (resolvedComboId === "e" && currentTime <= tlState.vesnaModeEndAt + 1e-6) {
+          tlState.vesnaSwordStage = Math.min(3, tlState.vesnaSwordStage + 1);
+          resolvedComboId =
+            tlState.vesnaSwordStage === 1
+              ? "se1"
+              : tlState.vesnaSwordStage === 2
+                ? "se2"
+                : "se3";
+        }
+      } else if (char.id === "lohen") {
+        if (resolvedComboId === "e" && currentTime <= tlState.lohenModeEndAt + 1e-6) {
+          resolvedComboId = "se";
+        }
+      } else if (char.id === "varka") {
+        if (resolvedComboId === "e" && currentTime <= tlState.varkaModeEndAt + 1e-6) {
+          resolvedComboId = "se";
+        }
+      } else if (char.id === "zibai") {
+        if (resolvedComboId === "e" && currentTime <= tlState.zibaiModeEndAt + 1e-6) {
+          resolvedComboId = "se";
+        }
+      } else if (char.id === "linnea") {
+        if (resolvedComboId === "e" && currentTime <= tlState.linneaRecastEndAt + 1e-6) {
+          resolvedComboId = "se";
+          tlState.linneaRecastEndAt = -99;
+        }
+      } else if (char.id === "chasca") {
+        if (resolvedComboId === "ca" && currentTime <= tlState.chascaFlyEndAt + 1e-6) {
+          resolvedComboId = "ca_multi";
+        }
+      } else if (char.id === "kinich") {
+        if (resolvedComboId === "e" && currentTime <= tlState.kinichLinkEndAt + 1e-6) {
+          resolvedComboId = "se";
+        } else if (resolvedComboId === "nx" && currentTime <= tlState.kinichLinkEndAt + 1e-6) {
+          resolvedComboId = "loop";
+        }
+      } else if (char.id === "mualani") {
+        if (resolvedComboId === "nx" && currentTime <= tlState.mualaniSurfEndAt + 1e-6) {
+          resolvedComboId = "se";
+        }
+      } else if (char.id === "durin") {
+        if (resolvedComboId === "nx" && currentTime <= tlState.durinPendingTransformAt + 1e-6) {
+          resolvedComboId = "se_black";
+          tlState.durinPendingTransformAt = -99;
+        }
+      }
+
       const baseCombo = combos.find((c) => c.id === resolvedComboId);
       if (!baseCombo) continue;
 
@@ -404,9 +589,114 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         cdReadyAt.set(key, Math.max(actionStart, prev - combo.reducesCd.amount));
       }
 
+      // 攻撃後の D / J / W キャンセルによるモーション短縮を先読み計算
+      const nextStep = steps[stepIdx + 1];
+      const nextMoveMeta = nextStep ? MOVE_CANCEL_META[nextStep.comboId] : undefined;
+      const isCanceledByNext =
+        !!nextMoveMeta &&
+        (nextStep.slotIndex < 0 || nextStep.slotIndex === slotIdx);
+
+      let effectiveDuration = combo.duration;
+      if (isCanceledByNext && nextMoveMeta) {
+        const explicit = combo.cancelDuration?.[nextMoveMeta.cancelKey];
+        if (explicit != null) {
+          effectiveDuration = Math.min(combo.duration, explicit);
+        } else if (combo.hits.length > 0) {
+          const maxHitOffset = Math.max(
+            ...combo.hits.map(
+              (h) => h.offset + (h.hits && h.hits > 1 ? (h.hits - 1) * (h.hitInterval ?? 0) : 0),
+            ),
+          );
+          if (nextMoveMeta.cancelKey === "walk") {
+            effectiveDuration = Math.min(
+              combo.duration,
+              Math.max(maxHitOffset + 0.05, combo.duration * 0.78),
+            );
+          } else {
+            effectiveDuration = Math.min(combo.duration, maxHitOffset + 1 / 60);
+          }
+        }
+      }
+
+      // タイムライン状態の更新（次アクション自動切替用）
+      if (char.id === "anastasia") {
+        if (resolvedComboId === "he") {
+          tlState.anastasiaHonorEndAt = actionStart + 15;
+          tlState.anastasiaDoomEndAt = -99;
+          tlState.anastasiaDoomStage = 0;
+        } else if (resolvedComboId === "e") {
+          tlState.anastasiaHonorEndAt = -99;
+          tlState.anastasiaDoomEndAt = -99;
+          tlState.anastasiaDoomStage = 0;
+        } else if (resolvedComboId === "q_honor") {
+          tlState.anastasiaHonorEndAt = actionStart + 14;
+          tlState.anastasiaDoomEndAt = actionStart + 14;
+          tlState.anastasiaDoomStage = 0;
+        }
+      } else if (char.id === "danika") {
+        if (resolvedComboId === "e" || resolvedComboId === "se") {
+          tlState.danikaAnchorEndAt = actionStart + 25;
+        }
+      } else if (char.id === "odette") {
+        if (resolvedComboId === "e" || resolvedComboId === "q") {
+          tlState.odetteRecastEndAt = actionStart + 6;
+        }
+      } else if (char.id === "skirk") {
+        if (resolvedComboId === "e") tlState.skirkSevenPhaseEndAt = actionStart + 12.5;
+        if (resolvedComboId === "q") tlState.skirkSevenPhaseEndAt = -99;
+      } else if (char.id === "flins") {
+        if (resolvedComboId === "e") tlState.flinsEEndAt = actionStart + 10;
+        if (resolvedComboId === "se") tlState.flinsSqEndAt = actionStart + 6;
+        if (resolvedComboId === "sq") tlState.flinsSqEndAt = -99;
+      } else if (char.id === "varesa") {
+        if (resolvedComboId === "q") {
+          tlState.varesaPassionate = true;
+        } else if (resolvedComboId === "p") {
+          if (tlState.varesaPassionate) {
+            tlState.varesaApexEndAt = actionStart + 3;
+            tlState.varesaPassionate = false;
+          } else {
+            tlState.varesaPassionate = true;
+          }
+        } else if (resolvedComboId === "sq") {
+          tlState.varesaApexEndAt = -99;
+        }
+      } else if (char.id === "vesna") {
+        if (resolvedComboId === "e") {
+          tlState.vesnaModeEndAt = actionStart + 15;
+          tlState.vesnaSwordStage = 0;
+        }
+      } else if (char.id === "lohen") {
+        if (resolvedComboId === "e") tlState.lohenModeEndAt = actionStart + 13;
+      } else if (char.id === "varka") {
+        if (resolvedComboId === "e") tlState.varkaModeEndAt = actionStart + 12;
+      } else if (char.id === "zibai") {
+        if (resolvedComboId === "e") tlState.zibaiModeEndAt = actionStart + 15;
+      } else if (char.id === "linnea") {
+        if (resolvedComboId === "e") tlState.linneaRecastEndAt = actionStart + 3;
+      } else if (char.id === "chasca") {
+        if (resolvedComboId === "e") tlState.chascaFlyEndAt = actionStart + 10;
+        if (resolvedComboId === "q") tlState.chascaFlyEndAt = -99;
+      } else if (char.id === "kinich") {
+        if (resolvedComboId === "e") tlState.kinichLinkEndAt = actionStart + 10;
+      } else if (char.id === "mualani") {
+        if (resolvedComboId === "e") tlState.mualaniSurfEndAt = actionStart + 10;
+        if (resolvedComboId === "q") tlState.mualaniSurfEndAt = -99;
+      } else if (char.id === "mavuika") {
+        if (resolvedComboId === "q" || resolvedComboId === "c" || resolvedComboId === "f") {
+          tlState.mavuikaBikeEndAt = actionStart + 9;
+        } else if (resolvedComboId === "e") {
+          tlState.mavuikaBikeEndAt = -99;
+        }
+      } else if (char.id === "durin") {
+        if (resolvedComboId === "e") {
+          tlState.durinPendingTransformAt = actionStart + 6;
+        }
+      }
+
       activeSegments.push({
         start: actionStart,
-        end: actionStart + combo.duration,
+        end: actionStart + effectiveDuration,
         slotIndex: slotIdx,
       });
 
@@ -915,7 +1205,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       }
 
-      currentTime = actionStart + combo.duration;
+      currentTime = actionStart + effectiveDuration;
     }
 
     flushGroupLabel();

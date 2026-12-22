@@ -2,7 +2,13 @@ import { AlertTriangle, Clock, Copy, GripVertical, Plus, Trash2, X } from "lucid
 import { useState } from "react";
 import { getCharacterById } from "../data/characters";
 import { assetUrl, CHAR_SLOT_COLORS } from "../engine/constants";
-import { WAIT_COMBO_ID } from "../types/sim";
+import {
+  DASH_COMBO_ID,
+  JUMP_COMBO_ID,
+  MOVE_CANCEL_META,
+  WAIT_COMBO_ID,
+  WALK_COMBO_ID,
+} from "../types/sim";
 import type {
   PartySlotConfig,
   RotationMode,
@@ -78,6 +84,15 @@ export function RotationBuilder({
     const next = [...currentSteps];
     next[index] = { ...target, normalCount: clamped };
     updateCurrentSteps(next);
+  };
+
+  const addMoveStep = (slotIndex: number, moveComboId: string) => {
+    const step: RotationStep = {
+      uid: `mv-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      slotIndex,
+      comboId: moveComboId,
+    };
+    updateCurrentSteps([...currentSteps, step]);
   };
 
   const addWaitStep = (
@@ -308,20 +323,39 @@ export function RotationBuilder({
                 </span>
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {char.combos.map((combo) => (
-                  <button
-                    key={combo.id}
-                    type="button"
-                    title={`${combo.name} (${combo.duration}s${combo.cooldown ? ` / CT ${combo.cooldown}s` : ""})`}
-                    onClick={() => addCombo(slotIdx, combo.id)}
-                    className="rounded-md border border-slate-700 bg-slate-800/90 px-2 py-1 text-xs font-semibold text-slate-100 transition hover:border-sky-400 hover:bg-sky-500/20 hover:text-sky-200 active:scale-95"
-                  >
-                    {combo.shortLabel}
-                    <span className="ml-1 text-[9px] font-normal text-slate-400">
-                      {combo.duration}s
-                    </span>
-                  </button>
-                ))}
+                {char.combos
+                  .filter((combo) => !combo.hidden)
+                  .map((combo) => (
+                    <button
+                      key={combo.id}
+                      type="button"
+                      title={`${combo.name} (${combo.duration}s${combo.cooldown ? ` / CT ${combo.cooldown}s` : ""})`}
+                      onClick={() => addCombo(slotIdx, combo.id)}
+                      className="rounded-md border border-slate-700 bg-slate-800/90 px-2 py-1 text-xs font-semibold text-slate-100 transition hover:border-sky-400 hover:bg-sky-500/20 hover:text-sky-200 active:scale-95"
+                    >
+                      {combo.shortLabel}
+                      <span className="ml-1 text-[9px] font-normal text-slate-400">
+                        {combo.duration}s
+                      </span>
+                    </button>
+                  ))}
+                {([DASH_COMBO_ID, JUMP_COMBO_ID, WALK_COMBO_ID] as const).map((mvId) => {
+                  const meta = MOVE_CANCEL_META[mvId];
+                  return (
+                    <button
+                      key={mvId}
+                      type="button"
+                      title={`${char.name}: ${meta.name} (${meta.frames}f / ${meta.duration.toFixed(2)}s) — 直前の攻撃後隙をキャンセル`}
+                      onClick={() => addMoveStep(slotIdx, mvId)}
+                      className="rounded-md border border-emerald-500/40 bg-emerald-950/40 px-2 py-1 text-xs font-semibold text-emerald-200 transition hover:border-emerald-400 hover:bg-emerald-500/25 active:scale-95"
+                    >
+                      {meta.shortLabel}
+                      <span className="ml-0.5 text-[9px] font-normal text-emerald-400/80">
+                        {meta.frames}f
+                      </span>
+                    </button>
+                  );
+                })}
                 <button
                   type="button"
                   title={`${char.name} 出場状態で待機を追加（粒子受取・バフ/付着タイミング調整用。追加後にチップ内で数値変更可）`}
@@ -419,6 +453,24 @@ export function RotationBuilder({
           wait() 追加
         </button>
 
+        <div className="flex items-center gap-1 border-l border-slate-700/80 pl-2">
+          <span className="text-[10px] text-emerald-300/90">キャンセル:</span>
+          {([DASH_COMBO_ID, JUMP_COMBO_ID, WALK_COMBO_ID] as const).map((mvId) => {
+            const meta = MOVE_CANCEL_META[mvId];
+            return (
+              <button
+                key={mvId}
+                type="button"
+                onClick={() => addMoveStep(-1, mvId)}
+                title={`現在の出場キャラで ${meta.name} (${meta.frames}f) を追加`}
+                className="rounded border border-emerald-500/50 bg-emerald-950/50 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-200 transition hover:border-emerald-400 hover:bg-emerald-500/25 active:scale-95"
+              >
+                {meta.shortLabel}
+              </button>
+            );
+          })}
+        </div>
+
         <div className="ml-auto flex flex-wrap items-center gap-1">
           <span className="mr-1 text-[10px] text-slate-400">クイック:</span>
           {waitUnit === "frame"
@@ -455,7 +507,77 @@ export function RotationBuilder({
           <div className="flex flex-wrap items-center gap-1.5">
             {currentSteps.map((step, i) => {
               const isWait = step.comboId === WAIT_COMBO_ID;
+              const moveMeta = MOVE_CANCEL_META[step.comboId];
               const prevActiveSlot = findPrevActiveSlot(i);
+
+              if (moveMeta) {
+                const assignedSlot =
+                  step.slotIndex >= 0 ? slots[step.slotIndex] : undefined;
+                const assignedChar = assignedSlot
+                  ? getCharacterById(assignedSlot.charId)
+                  : undefined;
+                const slotColor =
+                  step.slotIndex >= 0 ? CHAR_SLOT_COLORS[step.slotIndex] : "#10b981";
+                const isSwap =
+                  step.slotIndex >= 0 &&
+                  prevActiveSlot >= 0 &&
+                  prevActiveSlot !== step.slotIndex;
+                const prevStep = i > 0 ? currentSteps[i - 1] : undefined;
+                const isCancelingPrev =
+                  !!prevStep &&
+                  prevStep.comboId !== WAIT_COMBO_ID &&
+                  !MOVE_CANCEL_META[prevStep.comboId] &&
+                  (step.slotIndex < 0 || prevStep.slotIndex === step.slotIndex);
+
+                return (
+                  <div key={step.uid} className="flex items-center gap-1.5">
+                    {isSwap && (
+                      <span
+                        title="キャラチェンジ時間 (+0.13s / 切替CT 1.0s適用)"
+                        className="rounded bg-slate-800/90 px-1.5 py-0.5 font-mono text-[9px] text-slate-400"
+                      >
+                        ⇄切替
+                      </span>
+                    )}
+                    <div
+                      draggable
+                      onDragStart={() => setDragIndex(i)}
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={() => handleDropStep(i)}
+                      className={`group flex cursor-grab items-center gap-1 rounded-lg border bg-emerald-950/45 px-2 py-1 text-xs shadow-xs transition active:cursor-grabbing ${
+                        dragIndex === i
+                          ? "border-emerald-400 opacity-50"
+                          : "border-emerald-500/45 hover:border-emerald-400"
+                      }`}
+                      style={{ borderLeft: `3px solid ${slotColor}` }}
+                      title={`${moveMeta.name} (${moveMeta.frames}f / ${moveMeta.duration.toFixed(2)}s)${isCancelingPrev ? " — 直前の攻撃をキャンセル" : ""}`}
+                    >
+                      <GripVertical className="h-3 w-3 text-emerald-500/70" />
+                      {assignedChar && (
+                        <img
+                          src={assetUrl(assignedChar.icon)}
+                          alt={assignedChar.name}
+                          className="h-4 w-4 rounded-sm object-cover"
+                        />
+                      )}
+                      <span className="font-mono text-xs font-bold text-emerald-200">
+                        {isCancelingPrev ? `⚡${moveMeta.shortLabel}` : moveMeta.shortLabel}
+                      </span>
+                      <span className="font-mono text-[9px] text-emerald-400/80">
+                        {moveMeta.frames}f
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => removeStep(i)}
+                        className="ml-0.5 rounded p-0.5 text-emerald-400/70 hover:bg-slate-800 hover:text-rose-400"
+                        aria-label="削除"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              }
 
               if (isWait) {
                 const assignedSlot =

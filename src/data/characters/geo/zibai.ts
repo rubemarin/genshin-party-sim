@@ -76,6 +76,7 @@ export const zibai: CharacterDef = {
     {
         id: "se",
         shortLabel: "sE",
+        hidden: true,
         name: "翔ける霊駒 (1段310.6%DEF岩 + 2段253.7%DEF月結晶 + A1:+60%DEF + 岩粒子1)",
         kind: "skill",
         duration: 0.75,

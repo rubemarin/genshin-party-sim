@@ -51,6 +51,7 @@ export const mualani: CharacterDef = {
     {
       id: "se",
       shortLabel: "sE(噛み)",
+      hidden: true,
       name: "サメサメバイト・3層ビッグウェーブ (78.11% HP 通常扱い・1U ICDなし)",
       kind: "normal",
       duration: 2.4,
