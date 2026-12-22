@@ -169,6 +169,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     mualaniSurfEndAt: -99,
     mavuikaBikeEndAt: -99,
     durinPendingTransformAt: -99,
+    clorindeVigilEndAt: -99,
   };
 
   for (let rIdx = 0; rIdx < activeRotations.length; rIdx++) {
@@ -448,6 +449,12 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           resolvedComboId = "se_black";
           tlState.durinPendingTransformAt = -99;
         }
+      } else if (char.id === "clorinde") {
+        if (resolvedComboId === "e" && currentTime <= tlState.clorindeVigilEndAt + 1e-6) {
+          resolvedComboId = "se";
+        } else if (resolvedComboId === "n" && currentTime <= tlState.clorindeVigilEndAt + 1e-6) {
+          resolvedComboId = "sn";
+        }
       }
 
       const baseCombo = combos.find((c) => c.id === resolvedComboId);
@@ -477,6 +484,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           name: `通常攻撃 N(${clampedN})`,
           duration: Number(accDur.toFixed(2)),
           hits: seqHits,
+          ...(baseCombo.reducesCd
+            ? { reducesCd: { ...baseCombo.reducesCd, amount: baseCombo.reducesCd.amount * clampedN } }
+            : {}),
         };
       }
 
@@ -691,6 +701,10 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       } else if (char.id === "durin") {
         if (resolvedComboId === "e") {
           tlState.durinPendingTransformAt = actionStart + 6;
+        }
+      } else if (char.id === "clorinde") {
+        if (resolvedComboId === "e") {
+          tlState.clorindeVigilEndAt = actionStart + 8.5;
         }
       }
 
