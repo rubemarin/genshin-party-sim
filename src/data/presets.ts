@@ -11961,7 +11961,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "breezebornerefrain",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "heartofthefurnace",
         "mains": {
           "sands": "atkPct",
@@ -11974,7 +11974,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "newbough",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
@@ -12183,7 +12183,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "breezebornerefrain",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "relicofhistory",
         "mains": {
           "sands": "atkPct",
@@ -12196,7 +12196,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "newbough",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "heartofthefurnace",
         "mains": {
           "sands": "atkPct",
@@ -12408,7 +12408,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "wintersheavyheart",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "em_2_2",
         "mains": {
           "sands": "em",
@@ -12421,7 +12421,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "newbough",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "heartofthefurnace",
         "mains": {
           "sands": "atkPct",
@@ -12608,7 +12608,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "breezebornerefrain",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "relicofhistory",
         "mains": {
           "sands": "atkPct",
@@ -12621,7 +12621,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "newbough",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "heartofthefurnace",
         "mains": {
           "sands": "atkPct",
@@ -12900,7 +12900,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "breezebornerefrain",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "heartofthefurnace",
         "mains": {
           "sands": "atkPct",
@@ -12913,7 +12913,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "newbough",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "relicofhistory",
         "mains": {
           "sands": "atkPct",
@@ -13192,7 +13192,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "newbough",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "heartofthefurnace",
         "mains": {
           "sands": "atkPct",
@@ -13441,7 +13441,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 1,
         "level": 90,
         "weaponId": "clashofkings",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
@@ -13454,7 +13454,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "newbough",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "heartofthefurnace",
         "mains": {
           "sands": "atkPct",
@@ -13676,7 +13676,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 1,
         "level": 90,
         "weaponId": "deathmatch",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "em",
@@ -13689,7 +13689,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "newbough",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "heartofthefurnace",
         "mains": {
           "sands": "atkPct",
@@ -13959,7 +13959,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "wintersheavyheart",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "em",
@@ -13972,7 +13972,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "newbough",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "heartofthefurnace",
         "mains": {
           "sands": "atkPct",
@@ -14294,7 +14294,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "wintersheavyheart",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "em",
@@ -14307,7 +14307,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "newbough",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "heartofthefurnace",
         "mains": {
           "sands": "atkPct",
@@ -14672,7 +14672,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "newbough",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "heartofthefurnace",
         "mains": {
           "sands": "atkPct",
@@ -15137,7 +15137,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "newbough",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "heartofthefurnace",
         "mains": {
           "sands": "atkPct",
@@ -15405,7 +15405,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "newbough",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "heartofthefurnace",
         "mains": {
           "sands": "atkPct",
@@ -15654,7 +15654,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "newbough",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "heartofthefurnace",
         "mains": {
           "sands": "atkPct",
@@ -15800,7 +15800,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 1,
         "level": 90,
         "weaponId": "deathmatch",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "em",
@@ -15813,7 +15813,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "newbough",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "heartofthefurnace",
         "mains": {
           "sands": "atkPct",
@@ -16084,7 +16084,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 1,
         "level": 90,
         "weaponId": "clashofkings",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
@@ -16097,7 +16097,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "newbough",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "heartofthefurnace",
         "mains": {
           "sands": "atkPct",
@@ -16310,7 +16310,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "deathmatch",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "adaycarvedfromrisingwinds",
         "mains": {
           "sands": "atkPct",
@@ -16323,7 +16323,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "wolffang",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "adaycarvedfromrisingwinds",
         "mains": {
           "sands": "atkPct",
@@ -16663,7 +16663,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "serpentspine",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "adaycarvedfromrisingwinds",
         "mains": {
           "sands": "atkPct",
@@ -16971,7 +16971,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "wolffang",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "adaycarvedfromrisingwinds",
         "mains": {
           "sands": "atkPct",
@@ -17467,7 +17467,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "flowerwreathedfeathers",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "obsidiancodex",
         "mains": {
           "sands": "atkPct",
@@ -17480,7 +17480,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "wolffang",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "adaycarvedfromrisingwinds",
         "mains": {
           "sands": "atkPct",
@@ -17645,7 +17645,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 1,
         "level": 90,
         "weaponId": "serpentspine",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "nighttimewhispersintheechoingwoods",
         "mains": {
           "sands": "atkPct",
@@ -17899,7 +17899,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "serpentspine",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "obsidiancodex",
         "mains": {
           "sands": "atkPct",
@@ -17912,7 +17912,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 1,
         "level": 90,
         "weaponId": "deathmatch",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "deepwoodmemories",
         "mains": {
           "sands": "atkPct",
@@ -18136,7 +18136,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 1,
         "level": 90,
         "weaponId": "clashofkings",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "marechausseehunter",
         "mains": {
           "sands": "em",
@@ -18149,7 +18149,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "wolffang",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "adaycarvedfromrisingwinds",
         "mains": {
           "sands": "atkPct",
@@ -18175,7 +18175,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 1,
         "level": 90,
         "weaponId": "deathmatch",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "unfinishedreverie",
         "mains": {
           "sands": "atkPct",
@@ -18408,7 +18408,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 1,
         "level": 90,
         "weaponId": "scionoftheblazingsun",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "unfinishedreverie",
         "mains": {
           "sands": "em",
@@ -18447,7 +18447,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 1,
         "level": 90,
         "weaponId": "deathmatch",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "unfinishedreverie",
         "mains": {
           "sands": "atkPct",
@@ -18619,7 +18619,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "wolffang",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "adaycarvedfromrisingwinds",
         "mains": {
           "sands": "atkPct",
@@ -19055,7 +19055,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 1,
         "level": 90,
         "weaponId": "deathmatch",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "longnightsoath",
         "mains": {
           "sands": "er",
@@ -19943,7 +19943,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 1,
         "level": 90,
         "weaponId": "deathmatch",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "thunderingfury",
         "mains": {
           "sands": "em",
@@ -20262,7 +20262,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "wolffang",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "celestialgift",
         "mains": {
           "sands": "atkPct",
@@ -20506,7 +20506,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 1,
         "level": 90,
         "weaponId": "flowerwreathedfeathers",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "marechausseehunter",
         "mains": {
           "sands": "atkPct",
@@ -21074,7 +21074,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 1,
         "level": 90,
         "weaponId": "jadevista",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "shimenawasreminiscence",
         "mains": {
           "sands": "atkPct",
@@ -21320,7 +21320,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 1,
         "level": 90,
         "weaponId": "thedockhandsassistant",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "hp_2_2",
         "mains": {
           "sands": "hpPct",
@@ -21908,7 +21908,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "serpentspine",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "obsidiancodex",
         "mains": {
           "sands": "em",
@@ -22230,7 +22230,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "sacrificialjade",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "marechausseehunter",
         "mains": {
           "sands": "hpPct",
@@ -22243,7 +22243,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "wolffang",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "goldentroupe",
         "mains": {
           "sands": "er",
@@ -22428,7 +22428,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "sacrificialjade",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "obsidiancodex",
         "mains": {
           "sands": "hpPct",
@@ -22637,7 +22637,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 0,
         "level": 90,
         "weaponId": "balladofthefjords",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "fragmentofharmonicwhimsy",
         "mains": {
           "sands": "atkPct",
@@ -22947,7 +22947,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 6,
         "level": 90,
         "weaponId": "jadevista",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "goldentroupe",
         "mains": {
           "sands": "atkPct",
@@ -23199,7 +23199,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 6,
         "level": 90,
         "weaponId": "serpentspine",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "crimsonwitchofflames",
         "mains": {
           "sands": "em",
@@ -23412,7 +23412,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "constellation": 1,
         "level": 90,
         "weaponId": "balladofthefjords",
-        "refinement": 5,
+        "refinement": 1,
         "artifactSetId": "shimenawasreminiscence",
         "mains": {
           "sands": "hpPct",
