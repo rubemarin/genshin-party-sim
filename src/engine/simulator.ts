@@ -5673,28 +5673,39 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         activeBuff.flatDmg.burst = (activeBuff.flatDmg.burst ?? 0) + a1Flat;
       }
     }
-    // ムアラニ 動的A4(爆発+15%×層数HP) & C1(1噛み目のみ+66%HP)
+    // ムアラニ 動的A4(爆発+15%×層数HP) & C1(1噛み目のみ+66%HP) & C3(スキルLv+3) & C5(爆発Lv+3) & C6(全噛み+66%HP)
     if (mualaniState && slotIdx === mualaniState.slotIndex) {
       const mc = slots[slotIdx].constellation;
+      const c3SkillMult = mc >= 3 ? 1.18 : 1.0;
+      const c5BurstMult = mc >= 5 ? 1.18 : 1.0;
       if (sh.hit.category === "burst") {
         const a4Bonus = mualaniState.a4Stacks * 0.15;
         effectiveHit = {
           ...effectiveHit,
-          multiplier: effectiveHit.multiplier + a4Bonus,
+          multiplier: effectiveHit.multiplier * c5BurstMult + a4Bonus,
           label: `${effectiveHit.label} [A4:${mualaniState.a4Stacks}層]`,
         };
         mualaniState.a4Stacks = 0;
       } else if (sh.hit.category === "normal" && sh.hit.label.includes("噛みつき")) {
+        const baseM = effectiveHit.multiplier * c3SkillMult;
         if (mc >= 6) {
-          effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier + 0.66 };
+          effectiveHit = {
+            ...effectiveHit,
+            multiplier: baseM + 0.66,
+            label: `${effectiveHit.label} [C6+66%HP]`,
+          };
         } else if (mc >= 1 && mualaniState.c1UsedInRot !== sh.rotationIndex) {
           mualaniState.c1UsedInRot = sh.rotationIndex;
           effectiveHit = {
             ...effectiveHit,
-            multiplier: effectiveHit.multiplier + 0.66,
+            multiplier: baseM + 0.66,
             label: `${effectiveHit.label} [C1+66%HP]`,
           };
+        } else if (c3SkillMult !== 1.0) {
+          effectiveHit = { ...effectiveHit, multiplier: baseM };
         }
+      } else if (sh.hit.label === "サメサメバイト 基礎" && c3SkillMult !== 1.0) {
+        effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * c3SkillMult };
       }
     }
     // リネ 動的「プロップ残数(0〜5層)」＆A4(炎付着時+60%+他炎×20%)＆C2(出場2s毎CD+20%×3)＆C4(重撃後6s炎耐性-20%)
