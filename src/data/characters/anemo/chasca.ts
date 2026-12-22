@@ -48,12 +48,22 @@ export const chasca: CharacterDef = {
       shortLabel: "E",
       name: "スピリット・レインズ (共鳴108% + 夜魂80 + 風粒子5)",
       kind: "skill",
-      duration: 0.6,
+      duration: 0.45,
       cooldown: 6.5,
       cdGroup: "skill",
       particles: [{ offset: 0.4, element: "anemo", count: 5 }],
       hits: [
-        { offset: 0.35, label: "スピリット・レインズ 共鳴", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 1.08, gauge: 1, icdGroup: "none" },
+        { offset: 0.05, label: "スピリット・レインズ 共鳴", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 1.08, gauge: 1, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "ca_multi",
+      shortLabel: "sC(6発)",
+      name: "マルチ照準・発射 (動的PHEC6発装填発射[C1で光輝5発] + C2/C6)",
+      kind: "charged",
+      duration: 2.117,
+      hits: [
+        { offset: 1.8, label: "マルチ照準・発射", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 0, gauge: 0, icdGroup: "none" },
       ],
     },
     {
@@ -61,29 +71,12 @@ export const chasca: CharacterDef = {
       shortLabel: "Q",
       name: "ソウルリーパーの猛襲 (裂風弾158.4% + 動的PHEC光溢弾372.24% / 風弾186.12% 計6発)",
       kind: "burst",
-      duration: 1.65,
+      duration: 1.633,
       cooldown: 15,
       cdGroup: "burst",
       usesBurstEnergy: true,
       hits: [
-        { offset: 0.9, label: "ソウルリーパー弾・裂風", category: "burst", element: "anemo", scaleStat: "atk", multiplier: 1.584, gauge: 1, icdGroup: "none" },
-      ],
-    },
-    {
-      id: "e_4ca",
-      shortLabel: "E 4CA",
-      name: "スピリット・レインズ 4CA (共鳴 + 動的6発×4回[C1で光輝5発/回] + C2/C6 + 風粒子5)",
-      kind: "charged",
-      duration: 9.72,
-      cooldown: 16,
-      cdGroup: "skill",
-      particles: [{ offset: 1.5, element: "anemo", count: 5 }],
-      hits: [
-        { offset: 0.35, label: "スピリット・レインズ 共鳴", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 1.08, gauge: 1, icdGroup: "none" },
-        { offset: 1.7, label: "マルチ照準・発射 #1", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 0, gauge: 0, icdGroup: "none" },
-        { offset: 3.7, label: "マルチ照準・発射 #2", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 0, gauge: 0, icdGroup: "none" },
-        { offset: 5.7, label: "マルチ照準・発射 #3", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 0, gauge: 0, icdGroup: "none" },
-        { offset: 7.7, label: "マルチ照準・発射 #4", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 0, gauge: 0, icdGroup: "none" },
+        { offset: 1.6, label: "ソウルリーパー弾・裂風", category: "burst", element: "anemo", scaleStat: "atk", multiplier: 1.584, gauge: 1, icdGroup: "none" },
       ],
     },
     {
@@ -91,9 +84,9 @@ export const chasca: CharacterDef = {
       shortLabel: "C",
       name: "フルチャージ狙い撃ち (223.20% 風)",
       kind: "charged",
-      duration: 1.1,
+      duration: 1.433,
       hits: [
-        { offset: 0.9, label: "フルチャージ狙い撃ち", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 2.232, gauge: 1, icdGroup: "none" },
+        { offset: 1.433, label: "フルチャージ狙い撃ち", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 2.232, gauge: 1, icdGroup: "none" },
       ],
     },
     {
@@ -101,32 +94,32 @@ export const chasca: CharacterDef = {
       shortLabel: "N(x)",
       name: "通常攻撃 N(x) (1〜4段・上限超過時は自動で4)",
       kind: "normal",
-      duration: 0.4,
+      duration: 0.283,
       hits: [
-        { offset: 0.22, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.949, gauge: 0, icdGroup: "normal" },
+        { offset: 0.167, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.949, gauge: 0, icdGroup: "normal" },
       ],
       normalSequence: [
         {
-          stepDuration: 0.36,
-          hits: [{ offset: 0.22, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.949, gauge: 0, icdGroup: "normal" }],
+          stepDuration: 0.283,
+          hits: [{ offset: 0.167, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.949, gauge: 0, icdGroup: "normal" }],
         },
         {
-          stepDuration: 0.36,
-          hits: [{ offset: 0.22, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.8814, gauge: 0, icdGroup: "normal" }],
-        },
-        {
-          stepDuration: 0.48,
-          hits: [
-            { offset: 0.2, label: "通常3段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.587, gauge: 0, icdGroup: "normal" },
-            { offset: 0.36, label: "通常3段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.587, gauge: 0, icdGroup: "normal" },
-          ],
+          stepDuration: 0.317,
+          hits: [{ offset: 0.133, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.8814, gauge: 0, icdGroup: "normal" }],
         },
         {
           stepDuration: 0.6,
           hits: [
-            { offset: 0.2, label: "通常4段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.5034, gauge: 0, icdGroup: "normal" },
-            { offset: 0.34, label: "通常4段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.5034, gauge: 0, icdGroup: "normal" },
-            { offset: 0.48, label: "通常4段-3", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.5034, gauge: 0, icdGroup: "normal" },
+            { offset: 0.233, label: "通常3段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.587, gauge: 0, icdGroup: "normal" },
+            { offset: 0.333, label: "通常3段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.587, gauge: 0, icdGroup: "normal" },
+          ],
+        },
+        {
+          stepDuration: 0.833,
+          hits: [
+            { offset: 0.55, label: "通常4段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.5034, gauge: 0, icdGroup: "normal" },
+            { offset: 0.65, label: "通常4段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.5034, gauge: 0, icdGroup: "normal" },
+            { offset: 0.75, label: "通常4段-3", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.5034, gauge: 0, icdGroup: "normal" },
           ],
         },
       ],

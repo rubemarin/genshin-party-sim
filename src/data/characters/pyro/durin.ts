@@ -49,46 +49,32 @@ export const durin: CharacterDef = {
   combos: [
     {
       id: "e",
-      shortLabel: "E",
-      name: "二元術式・融合精錬 (自動純白/漆黒 + エネ+33 + 炎粒子4)",
+      shortLabel: "E(純白)",
+      name: "二元術式・純白の正 (190.08% + 純白の正30s + エネ+33 + 炎粒子4)",
       kind: "skill",
-      duration: 0.65,
+      duration: 0.8,
       cooldown: 12,
       cdGroup: "skill",
       particles: [{ offset: 0.4, element: "pyro", count: 4 }],
       flatEnergy: [{ offset: 0.4, amount: 33, target: "self" }],
       hits: [
-        { offset: 0.35, label: "白炎スキル", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.9008, gauge: 1, icdGroup: "none" },
+        { offset: 0.583, label: "変転・純白の正", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.9008, gauge: 1, icdGroup: "none" },
       ],
     },
     {
-      id: "2e",
-      shortLabel: "2E",
-      name: "変転・純白の正 (E→E: 190.08% + 純白の正30s + エネ+33 + 炎粒子4)",
+      id: "se_black",
+      shortLabel: "sE(漆黒)",
+      name: "二元術式・漆黒の否 (130.03%+95.76%+116.35% + 漆黒の否30s + エネ+33 + 炎粒子4)",
       kind: "skill",
-      duration: 1.0,
+      duration: 0.717,
       cooldown: 12,
       cdGroup: "skill",
       particles: [{ offset: 0.4, element: "pyro", count: 4 }],
       flatEnergy: [{ offset: 0.4, amount: 33, target: "self" }],
       hits: [
-        { offset: 0.6, label: "変転・純白の正", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.9008, gauge: 1, icdGroup: "none" },
-      ],
-    },
-    {
-      id: "en",
-      shortLabel: "EN",
-      name: "変転・漆黒の否 (E→N: 130.03%+95.76%+116.35% + 漆黒の否30s + エネ+33 + 炎粒子4)",
-      kind: "skill",
-      duration: 1.1,
-      cooldown: 12,
-      cdGroup: "skill",
-      particles: [{ offset: 0.4, element: "pyro", count: 4 }],
-      flatEnergy: [{ offset: 0.4, amount: 33, target: "self" }],
-      hits: [
-        { offset: 0.45, label: "変転・漆黒の否 #1", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.3003, gauge: 1, icdGroup: "durin-e" },
-        { offset: 0.65, label: "変転・漆黒の否 #2", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 0.9576, gauge: 1, icdGroup: "durin-e" },
-        { offset: 0.85, label: "変転・漆黒の否 #3", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.1635, gauge: 1, icdGroup: "durin-e" },
+        { offset: 0.533, label: "変転・漆黒の否 #1", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.3003, gauge: 1, icdGroup: "durin-e" },
+        { offset: 0.617, label: "変転・漆黒の否 #2", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 0.9576, gauge: 1, icdGroup: "durin-e" },
+        { offset: 0.7, label: "変転・漆黒の否 #3", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.1635, gauge: 1, icdGroup: "durin-e" },
       ],
     },
     {
@@ -102,9 +88,9 @@ export const durin: CharacterDef = {
       usesBurstEnergy: true,
       buffs: [],
       hits: [
-        { offset: 1.3, label: "ドゥリン爆発 1段", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 2.1413, gauge: 1, icdGroup: "durin-q" },
-        { offset: 1.5, label: "ドゥリン爆発 2段", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 1.7352, gauge: 1, icdGroup: "durin-q" },
-        { offset: 1.7, label: "ドゥリン爆発 3段", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 2.0131, gauge: 1, icdGroup: "durin-q" },
+        { offset: 1.617, label: "ドゥリン爆発 1段", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 2.1413, gauge: 1, icdGroup: "durin-q" },
+        { offset: 2.017, label: "ドゥリン爆発 2段", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 1.7352, gauge: 1, icdGroup: "durin-q" },
+        { offset: 2.567, label: "ドゥリン爆発 3段", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 2.0131, gauge: 1, icdGroup: "durin-q" },
       ],
       offFields: [
         {
@@ -124,7 +110,7 @@ export const durin: CharacterDef = {
       kind: "charged",
       duration: 0.85,
       hits: [
-        { offset: 0.45, label: "重撃", category: "charged", element: "physical", scaleStat: "atk", multiplier: 2.2423, gauge: 0, icdGroup: "none" },
+        { offset: 0.283, label: "重撃", category: "charged", element: "physical", scaleStat: "atk", multiplier: 2.2423, gauge: 0, icdGroup: "none" },
       ],
     },
     {
@@ -132,29 +118,29 @@ export const durin: CharacterDef = {
       shortLabel: "N(x)",
       name: "通常攻撃 N(x) (1〜4段・上限超過時は自動で4)",
       kind: "normal",
-      duration: 0.4,
+      duration: 0.317,
       hits: [
-        { offset: 0.25, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9024, gauge: 0, icdGroup: "normal" },
+        { offset: 0.183, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9024, gauge: 0, icdGroup: "normal" },
       ],
       normalSequence: [
         {
-          stepDuration: 0.38,
-          hits: [{ offset: 0.22, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9024, gauge: 0, icdGroup: "normal" }],
+          stepDuration: 0.317,
+          hits: [{ offset: 0.183, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9024, gauge: 0, icdGroup: "normal" }],
         },
         {
-          stepDuration: 0.36,
-          hits: [{ offset: 0.22, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.8106, gauge: 0, icdGroup: "normal" }],
+          stepDuration: 0.233,
+          hits: [{ offset: 0.15, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.8106, gauge: 0, icdGroup: "normal" }],
         },
         {
-          stepDuration: 0.52,
+          stepDuration: 0.8,
           hits: [
-            { offset: 0.2, label: "通常3段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.5765, gauge: 0, icdGroup: "normal" },
-            { offset: 0.38, label: "通常3段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.5765, gauge: 0, icdGroup: "normal" },
+            { offset: 0.233, label: "通常3段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.5765, gauge: 0, icdGroup: "normal" },
+            { offset: 0.617, label: "通常3段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.5765, gauge: 0, icdGroup: "normal" },
           ],
         },
         {
-          stepDuration: 0.62,
-          hits: [{ offset: 0.35, label: "通常4段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.4065, gauge: 0, icdGroup: "normal" }],
+          stepDuration: 0.917,
+          hits: [{ offset: 0.633, label: "通常4段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.4065, gauge: 0, icdGroup: "normal" }],
         },
       ],
     },

@@ -44,13 +44,13 @@ export const citlali: CharacterDef = {
       shortLabel: "E",
       name: "霜暁の黒星 (シールド20s + 2s毎1U氷付着 + A1炎水耐性-20% + 氷粒子5)",
       kind: "skill",
-      duration: 0.68,
+      duration: 0.683,
       cooldown: 16,
       cdGroup: "skill",
-      particles: [{ offset: 0.4, element: "cryo", count: 5 }],
+      particles: [{ offset: 0.333, element: "cryo", count: 5 }],
       buffs: [],
       hits: [
-        { offset: 0.35, label: "黒曜のツィツィミトル", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 1.3133, gauge: 1, icdGroup: "none" },
+        { offset: 0.333, label: "黒曜のツィツィミトル", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 1.3133, gauge: 1, icdGroup: "none" },
       ],
       offFields: [
         // イツパパ: 1.0s毎攻撃、2.0s毎1U氷付着
@@ -95,34 +95,13 @@ export const citlali: CharacterDef = {
       shortLabel: "Q",
       name: "諸曜の令 (氷嵐967.68%+1200%EM + 憑霊のスカル241.92%)",
       kind: "burst",
-      duration: 1.83,
+      duration: 1.833,
       cooldown: 15,
       cdGroup: "burst",
       usesBurstEnergy: true,
       hits: [
-        { offset: 1.15, label: "氷嵐 (A4+1200%EM)", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 9.6768, emMultiplier: 12.0, gauge: 2, icdGroup: "none" },
-        { offset: 2.75, label: "霊骸の頭蓋", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 2.4192, gauge: 1, icdGroup: "none" },
-      ],
-    },
-    {
-      id: "n1",
-      shortLabel: "N1",
-      name: "通常1段 (78.13% 氷)",
-      kind: "normal",
-      duration: 0.35,
-      hits: [
-        { offset: 0.2, label: "シトラリ通常1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.7813, gauge: 1, icdGroup: "none" },
-      ],
-    },
-    {
-      id: "n2",
-      shortLabel: "N2",
-      name: "通常2段 (78.13% + 69.86% 氷)",
-      kind: "normal",
-      duration: 0.65,
-      hits: [
-        { offset: 0.25, label: "シトラリ通常1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.7813, gauge: 1, icdGroup: "citlali-na" },
-        { offset: 0.55, label: "シトラリ通常2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.6986, gauge: 1, icdGroup: "none" },
+        { offset: 1.967, label: "氷嵐 (A4+1200%EM)", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 9.6768, emMultiplier: 12.0, gauge: 2, icdGroup: "none" },
+        { offset: 2.917, label: "霊骸の頭蓋", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 2.4192, gauge: 1, icdGroup: "none" },
       ],
     },
     {
@@ -130,9 +109,9 @@ export const citlali: CharacterDef = {
       shortLabel: "C",
       name: "重撃 (178.56% 氷)",
       kind: "charged",
-      duration: 0.85,
+      duration: 0.833,
       hits: [
-        { offset: 0.45, label: "重撃", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 1.7856, gauge: 1, icdGroup: "none" },
+        { offset: 0.833, label: "重撃", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 1.7856, gauge: 1, icdGroup: "none" },
       ],
     },
     {
@@ -140,22 +119,22 @@ export const citlali: CharacterDef = {
       shortLabel: "N(x)",
       name: "通常攻撃 N(x) (1〜3段・上限超過時は自動で3)",
       kind: "normal",
-      duration: 0.38,
+      duration: 0.567,
       hits: [
-        { offset: 0.22, label: "通常1段", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.7813, gauge: 1, icdGroup: "normal" },
+        { offset: 0.267, label: "通常1段", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.7813, gauge: 1, icdGroup: "citlali-na" },
       ],
       normalSequence: [
         {
-          stepDuration: 0.35,
-          hits: [{ offset: 0.22, label: "通常1段", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.7813, gauge: 1, icdGroup: "normal" }],
+          stepDuration: 0.567,
+          hits: [{ offset: 0.267, label: "通常1段", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.7813, gauge: 1, icdGroup: "citlali-na" }],
         },
         {
-          stepDuration: 0.35,
-          hits: [{ offset: 0.22, label: "通常2段", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.6986, gauge: 1, icdGroup: "normal" }],
+          stepDuration: 0.617,
+          hits: [{ offset: 0.267, label: "通常2段", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.6986, gauge: 1, icdGroup: "citlali-na" }],
         },
         {
-          stepDuration: 0.5,
-          hits: [{ offset: 0.28, label: "通常3段", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.9679, gauge: 1, icdGroup: "normal" }],
+          stepDuration: 0.817,
+          hits: [{ offset: 0.6, label: "通常3段", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.9679, gauge: 1, icdGroup: "citlali-na" }],
         },
       ],
     },

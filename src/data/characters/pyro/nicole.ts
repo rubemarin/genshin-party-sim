@@ -37,10 +37,10 @@ export const nicole: CharacterDef = {
       shortLabel: "E",
       name: "元素スキル (チーム攻撃力最大+900 & シールド & 炎粒子5)",
       kind: "skill",
-      duration: 0.55,
+      duration: 0.517,
       cooldown: 16,
       cdGroup: "skill",
-      particles: [{ offset: 0.35, element: "pyro", count: 5 }],
+      particles: [{ offset: 0.15, element: "pyro", count: 5 }],
       buffs: [
         {
           id: "nicole-atk-buff-party",
@@ -83,7 +83,7 @@ export const nicole: CharacterDef = {
         },
       ],
       hits: [
-        { offset: 0.25, label: "ニコ E", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 2.4912, gauge: 1, icdGroup: "none" },
+        { offset: 0.15, label: "ニコ E", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 2.4912, gauge: 1, icdGroup: "none" },
       ],
     },
     {
@@ -91,12 +91,12 @@ export const nicole: CharacterDef = {
       shortLabel: "Q",
       name: "聖言黙示・天路歴程 (570.2% + ミステリウムの影×4 / 魔導秘儀: ニコ攻撃力300%加算)",
       kind: "burst",
-      duration: 1.88,
+      duration: 1.883,
       cooldown: 15,
       cdGroup: "burst",
       usesBurstEnergy: true,
       hits: [
-        { offset: 0.9, label: "ニコ Q初撃", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 5.7024, gauge: 1, icdGroup: "none" },
+        { offset: 1.8, label: "ニコ Q初撃", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 5.7024, gauge: 1, icdGroup: "none" },
       ],
       offFields: [
         {
@@ -114,14 +114,14 @@ export const nicole: CharacterDef = {
       shortLabel: "N(x)",
       name: "寓意 N(x) (通常1〜3段)",
       kind: "normal",
-      duration: 0.35,
+      duration: 0.3,
       hits: [
-        { offset: 0.2, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.6332, gauge: 1, icdGroup: "nicole-na" },
+        { offset: 0.167, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.6332, gauge: 1, icdGroup: "nicole-na" },
       ],
       normalSequence: [
-        { stepDuration: 0.35, hits: [{ offset: 0.2, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.6332, gauge: 1, icdGroup: "nicole-na" }] },
-        { stepDuration: 0.38, hits: [{ offset: 0.2, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.5334, gauge: 1, icdGroup: "nicole-na" }] },
-        { stepDuration: 0.48, hits: [{ offset: 0.28, label: "通常3段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.8314, gauge: 1, icdGroup: "nicole-na" }] },
+        { stepDuration: 0.3, hits: [{ offset: 0.167, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.6332, gauge: 1, icdGroup: "nicole-na" }] },
+        { stepDuration: 0.367, hits: [{ offset: 0.133, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.5334, gauge: 1, icdGroup: "nicole-na" }] },
+        { stepDuration: 0.867, hits: [{ offset: 0.633, label: "通常3段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.8314, gauge: 1, icdGroup: "nicole-na" }] },
       ],
     },
     {
@@ -129,9 +129,9 @@ export const nicole: CharacterDef = {
       shortLabel: "C",
       name: "重撃 (202.2% 炎)",
       kind: "charged",
-      duration: 0.65,
+      duration: 1.1,
       hits: [
-        { offset: 0.35, label: "重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.0218, gauge: 1, icdGroup: "none" },
+        { offset: 1.1, label: "重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.0218, gauge: 1, icdGroup: "none" },
       ],
     },
   ],

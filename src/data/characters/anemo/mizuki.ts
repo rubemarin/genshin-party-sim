@@ -47,14 +47,37 @@ export const mizuki: CharacterDef = {
     {
       id: "e",
       shortLabel: "E",
-      name: "秋沙歌枕巡り・起動 (103.94% ATK + 夢浮かみ開始 + 風粒子4)",
+      name: "秋沙歌枕巡り (103.94% ATK + 夢浮かみ風波×13 + 廓然夢生1000%星拡散 + 風粒子4)",
       kind: "skill",
       duration: 0.5,
       cooldown: 15,
       cdGroup: "skill",
-      particles: [{ offset: 0.4, element: "anemo", count: 4 }],
+      particles: [
+        { offset: 0.5, element: "anemo", count: 1 },
+        { offset: 2.5, element: "anemo", count: 1 },
+        { offset: 5.0, element: "anemo", count: 1 },
+        { offset: 7.5, element: "anemo", count: 1 },
+      ],
       hits: [
-        { offset: 0.35, label: "秋沙歌枕巡り 初撃", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 1.0394, gauge: 1, icdGroup: "none" },
+        { offset: 0.033, label: "秋沙歌枕巡り 初撃", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 1.0394, gauge: 1, icdGroup: "none" },
+      ],
+      offFields: [
+        {
+          id: "mizuki-float-wave",
+          label: "夢浮かみ風波",
+          startOffset: 0.9,
+          interval: 0.72,
+          count: 13,
+          hit: {
+            label: "夢浮かみ風波",
+            category: "skill",
+            element: "anemo",
+            scaleStat: "atk",
+            multiplier: 0.8084,
+            gauge: 1,
+            icdGroup: "mizuki-float",
+          },
+        },
       ],
     },
     {
@@ -62,12 +85,12 @@ export const mizuki: CharacterDef = {
       shortLabel: "Q",
       name: "極楽秘湯療法 (169.34% ATK + 夢念の衝撃波127.01%×8 + 回復)",
       kind: "burst",
-      duration: 1.57,
+      duration: 1.567,
       cooldown: 15,
       cdGroup: "burst",
       usesBurstEnergy: true,
       hits: [
-        { offset: 0.85, label: "極楽秘湯療法 初撃", category: "burst", element: "anemo", scaleStat: "atk", multiplier: 1.6934, gauge: 2, icdGroup: "none" },
+        { offset: 1.55, label: "極楽秘湯療法 初撃", category: "burst", element: "anemo", scaleStat: "atk", multiplier: 1.6934, gauge: 2, icdGroup: "none" },
       ],
       offFields: [
         {
@@ -89,33 +112,13 @@ export const mizuki: CharacterDef = {
       ],
     },
     {
-      id: "e_float",
-      shortLabel: "E 夢浮き",
-      name: "秋沙歌枕巡り・夢浮かみ連撃 (継続風波×13 + 廓然夢生1000%星拡散[2.5s CD] + チームEM+10%/拡散UP + 風粒子4)",
-      kind: "skill",
-      duration: 10.0,
-      cooldown: 15,
-      cdGroup: "skill",
-      particles: [
-        { offset: 0.5, element: "anemo", count: 1 },
-        { offset: 2.5, element: "anemo", count: 1 },
-        { offset: 5.0, element: "anemo", count: 1 },
-        { offset: 7.5, element: "anemo", count: 1 },
-      ],
-      buffs: [],
-      hits: [
-        { offset: 0.35, label: "秋沙歌枕巡り 初撃", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 1.0394, gauge: 1, icdGroup: "none" },
-        { offset: 0.9, label: "夢浮かみ風波", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 0.8084, gauge: 1, icdGroup: "mizuki-float", hits: 13, hitInterval: 0.72 },
-      ],
-    },
-    {
       id: "ca",
       shortLabel: "C",
       name: "重撃 (234.00% 風)",
       kind: "charged",
-      duration: 0.85,
+      duration: 1.033,
       hits: [
-        { offset: 0.45, label: "重撃", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 2.34, gauge: 1, icdGroup: "none" },
+        { offset: 0.65, label: "重撃", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 2.34, gauge: 1, icdGroup: "none" },
       ],
     },
     {
@@ -123,22 +126,22 @@ export const mizuki: CharacterDef = {
       shortLabel: "N(x)",
       name: "通常攻撃 N(x) (1〜3段・上限超過時は自動で3)",
       kind: "normal",
-      duration: 0.4,
+      duration: 0.3,
       hits: [
-        { offset: 0.25, label: "通常1段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.941, gauge: 1, icdGroup: "normal" },
+        { offset: 0.117, label: "通常1段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.941, gauge: 1, icdGroup: "normal" },
       ],
       normalSequence: [
         {
-          stepDuration: 0.38,
-          hits: [{ offset: 0.22, label: "通常1段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.941, gauge: 1, icdGroup: "normal" }],
+          stepDuration: 0.3,
+          hits: [{ offset: 0.117, label: "通常1段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.941, gauge: 1, icdGroup: "normal" }],
         },
         {
-          stepDuration: 0.38,
-          hits: [{ offset: 0.22, label: "通常2段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.8445, gauge: 1, icdGroup: "normal" }],
+          stepDuration: 0.617,
+          hits: [{ offset: 0.317, label: "通常2段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.8445, gauge: 1, icdGroup: "normal" }],
         },
         {
-          stepDuration: 0.52,
-          hits: [{ offset: 0.3, label: "通常3段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.2846, gauge: 1, icdGroup: "normal" }],
+          stepDuration: 1.217,
+          hits: [{ offset: 0.617, label: "通常3段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.2846, gauge: 1, icdGroup: "normal" }],
         },
       ],
     },

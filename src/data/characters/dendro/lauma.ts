@@ -49,7 +49,7 @@ export const lauma: CharacterDef = {
       shortLabel: "E",
       name: "聖言のルノ・一回押し (218.88% + 霜林の聖域15s + 草/水耐性-25% + 草粒子5.3)",
       kind: "skill",
-      duration: 0.65,
+      duration: 0.6,
       cooldown: 12,
       cdGroup: "skill",
       particles: [
@@ -59,7 +59,7 @@ export const lauma: CharacterDef = {
         { offset: 11.5, element: "dendro", count: 1.34 },
       ],
       hits: [
-        { offset: 0.35, label: "霜林一回押し", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 2.1888, gauge: 1, icdGroup: "none" },
+        { offset: 0.267, label: "霜林一回押し", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 2.1888, gauge: 1, icdGroup: "none" },
       ],
       offFields: [
         {
@@ -77,7 +77,7 @@ export const lauma: CharacterDef = {
       shortLabel: "hE",
       name: "聖言のルノ・長押し (草露消費×273.6%EM月開花 + 詠月 + 霜林の聖域 + 草/水耐性-25%)",
       kind: "skill",
-      duration: 0.85,
+      duration: 0.933,
       cooldown: 12,
       cdGroup: "skill",
       particles: [
@@ -87,8 +87,8 @@ export const lauma: CharacterDef = {
         { offset: 11.5, element: "dendro", count: 1.34 },
       ],
       hits: [
-        { offset: 0.45, label: "霜林長押し初撃", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 2.8454, gauge: 1, icdGroup: "none" },
-        { offset: 0.75, label: "霜林長押し月開花", category: "lunar", element: "dendro", scaleStat: "em", multiplier: 2.736, gauge: 0, icdGroup: "none", lunarType: "bloom" },
+        { offset: 0.75, label: "霜林長押し初撃", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 2.8454, gauge: 1, icdGroup: "none" },
+        { offset: 0.8, label: "霜林長押し月開花", category: "lunar", element: "dendro", scaleStat: "em", multiplier: 2.736, gauge: 0, icdGroup: "none", lunarType: "bloom" },
       ],
       offFields: [
         {
@@ -106,7 +106,7 @@ export const lauma: CharacterDef = {
       shortLabel: "Q",
       name: "聖言のルノ・月の心 (蒼の讃歌18層 + 詠月×6層: 開花+500%EM / 月開花+400%EM)",
       kind: "burst",
-      duration: 1.82,
+      duration: 1.817,
       cooldown: 15,
       cdGroup: "burst",
       usesBurstEnergy: true,
@@ -119,9 +119,9 @@ export const lauma: CharacterDef = {
       shortLabel: "C",
       name: "召霊の祈り (232.27% 草重撃)",
       kind: "charged",
-      duration: 0.9,
+      duration: 1.133,
       hits: [
-        { offset: 0.45, label: "召霊の祈り", category: "charged", element: "dendro", scaleStat: "atk", multiplier: 2.3227, gauge: 1, icdGroup: "none" },
+        { offset: 1.217, label: "召霊の祈り", category: "charged", element: "dendro", scaleStat: "atk", multiplier: 2.3227, gauge: 1, icdGroup: "none" },
       ],
     },
     {
@@ -129,22 +129,22 @@ export const lauma: CharacterDef = {
       shortLabel: "N(x)",
       name: "通常攻撃 N(x) (1〜3段・上限超過時は自動で3 / C6蒼の讃歌時は月開花150%EM)",
       kind: "normal",
-      duration: 0.4,
+      duration: 0.483,
       hits: [
-        { offset: 0.25, label: "通常1段", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.6066, gauge: 1, icdGroup: "normal" },
+        { offset: 0.233, label: "通常1段", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.6066, gauge: 1, icdGroup: "normal" },
       ],
       normalSequence: [
         {
-          stepDuration: 0.38,
-          hits: [{ offset: 0.22, label: "通常1段", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.6066, gauge: 1, icdGroup: "normal" }],
+          stepDuration: 0.483,
+          hits: [{ offset: 0.233, label: "通常1段", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.6066, gauge: 1, icdGroup: "normal" }],
         },
         {
-          stepDuration: 0.38,
-          hits: [{ offset: 0.22, label: "通常2段", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.5725, gauge: 1, icdGroup: "normal" }],
+          stepDuration: 0.55,
+          hits: [{ offset: 0.183, label: "通常2段", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.5725, gauge: 1, icdGroup: "normal" }],
         },
         {
-          stepDuration: 0.52,
-          hits: [{ offset: 0.3, label: "通常3段", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.8009, gauge: 1, icdGroup: "normal" }],
+          stepDuration: 0.633,
+          hits: [{ offset: 0.267, label: "通常3段", category: "normal", element: "dendro", scaleStat: "atk", multiplier: 0.8009, gauge: 1, icdGroup: "normal" }],
         },
       ],
     },

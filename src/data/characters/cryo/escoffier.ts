@@ -47,13 +47,13 @@ export const escoffier: CharacterDef = {
       shortLabel: "E",
       name: "ミ・キュイ (初撃90.72% + ウーシア60.48% + パフェ216%×20 + 水氷耐性最大-55% + 氷粒子4)",
       kind: "skill",
-      duration: 0.65,
+      duration: 0.517,
       cooldown: 15,
       cdGroup: "skill",
-      particles: [{ offset: 0.4, element: "cryo", count: 4 }],
+      particles: [{ offset: 0.383, element: "cryo", count: 4 }],
       buffs: [],
       hits: [
-        { offset: 0.35, label: "低温調理 初撃", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 0.9072, gauge: 1, icdGroup: "none" },
+        { offset: 0.383, label: "低温調理 初撃", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 0.9072, gauge: 1, icdGroup: "none" },
       ],
       offFields: [
         {
@@ -92,9 +92,9 @@ export const escoffier: CharacterDef = {
       shortLabel: "C",
       name: "重撃 (228.14%)",
       kind: "charged",
-      duration: 0.85,
+      duration: 0.867,
       hits: [
-        { offset: 0.45, label: "重撃", category: "charged", element: "physical", scaleStat: "atk", multiplier: 2.2814, gauge: 0, icdGroup: "none" },
+        { offset: 0.333, label: "重撃", category: "charged", element: "physical", scaleStat: "atk", multiplier: 2.2814, gauge: 0, icdGroup: "none" },
       ],
     },
     {
@@ -102,24 +102,24 @@ export const escoffier: CharacterDef = {
       shortLabel: "N(x)",
       name: "通常攻撃 N(x) (1〜3段・上限超過時は自動で3)",
       kind: "normal",
-      duration: 0.4,
+      duration: 0.283,
       hits: [
-        { offset: 0.25, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.019, gauge: 0, icdGroup: "normal" },
+        { offset: 0.117, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.019, gauge: 0, icdGroup: "normal" },
       ],
       normalSequence: [
         {
-          stepDuration: 0.38,
-          hits: [{ offset: 0.22, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.019, gauge: 0, icdGroup: "normal" }],
+          stepDuration: 0.283,
+          hits: [{ offset: 0.117, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.019, gauge: 0, icdGroup: "normal" }],
         },
         {
-          stepDuration: 0.38,
-          hits: [{ offset: 0.22, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9408, gauge: 0, icdGroup: "normal" }],
+          stepDuration: 0.483,
+          hits: [{ offset: 0.267, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9408, gauge: 0, icdGroup: "normal" }],
         },
         {
-          stepDuration: 0.55,
+          stepDuration: 1.033,
           hits: [
-            { offset: 0.22, label: "通常3段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.6523, gauge: 0, icdGroup: "normal" },
-            { offset: 0.4, label: "通常3段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.7973, gauge: 0, icdGroup: "normal" },
+            { offset: 0.45, label: "通常3段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.6523, gauge: 0, icdGroup: "normal" },
+            { offset: 0.667, label: "通常3段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.7973, gauge: 0, icdGroup: "normal" },
           ],
         },
       ],

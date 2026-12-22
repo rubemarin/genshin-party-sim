@@ -43,10 +43,10 @@ export const aethercryo: CharacterDef = {
         shortLabel: "E",
         name: "霧氷の剣 (氷粒子3 + 氷晶追撃×8 + C2出場熟知+120 + 星基礎+7%)",
         kind: "skill",
-        duration: 0.65,
+        duration: 0.533,
         cooldown: 15,
         cdGroup: "skill",
-        particles: [{ offset: 0.4, element: "cryo", count: 3 }],
+        particles: [{ offset: 0.317, element: "cryo", count: 3 }],
         buffs: [
           {
             id: "aethercryo-stellar",
@@ -70,7 +70,7 @@ export const aethercryo: CharacterDef = {
           },
         ],
         hits: [
-          { offset: 0.35, label: "霧氷の剣", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 1.9482, gauge: 1, icdGroup: "aethercryo-e-cast" },
+          { offset: 0.317, label: "霧氷の剣", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 1.9482, gauge: 1, icdGroup: "aethercryo-e-cast" },
         ],
         offFields: [
           {
@@ -88,7 +88,7 @@ export const aethercryo: CharacterDef = {
         shortLabel: "Q(星電導)",
         name: "飛氷の鉾 (星電導 109.3%×5 + C6他キャラ星反応+40%/15s)",
         kind: "burst",
-        duration: 1.35,
+        duration: 1.217,
         cooldown: 15,
         cdGroup: "burst",
         usesBurstEnergy: true,
@@ -109,65 +109,7 @@ export const aethercryo: CharacterDef = {
         ],
         hits: [
           // burstSSC Lv13 (0.781) + 8層 (0.03905*8 = 0.3124) = 1.0934 × 5ヒット
-          { offset: 0.7, label: "氷槍(星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.0934, gauge: 0, icdGroup: "none", hits: 5, hitInterval: 0.14, stellarType: "conduct" },
-        ],
-      },
-    {
-        id: "n2c_conduct",
-        shortLabel: "4×N2C(星電導)",
-        name: "星重撃(星電導533.3%) + 強化N2C×4 (A1氷付与+80%ATK)",
-        kind: "charged",
-        duration: 5.8,
-        hits: [
-          // 1セット目: N2 (A1 +80%) + 星重撃 (星電導扱い: 110.5%+140% + 142.8%+140% = 533.3%)
-          { offset: 0.35, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6789, gauge: 1, icdGroup: "mc-na" },
-          { offset: 0.65, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6585, gauge: 1, icdGroup: "mc-na" },
-          { offset: 1.1, label: "星重撃(星電導1)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.505, gauge: 0, icdGroup: "none", stellarType: "conduct" },
-          { offset: 1.25, label: "星重撃(星電導2)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.828, gauge: 0, icdGroup: "none", stellarType: "conduct" },
-          // 2〜4セット目: A1氷強化 N2C×3
-          { offset: 1.8, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6789, gauge: 1, icdGroup: "mc-na", hits: 3, hitInterval: 1.35 },
-          { offset: 2.1, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6585, gauge: 1, icdGroup: "mc-na", hits: 3, hitInterval: 1.35 },
-          { offset: 2.5, label: "氷重撃", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 4.133, gauge: 1, icdGroup: "mc-ca", hits: 3, hitInterval: 1.35 },
-        ],
-      },
-    {
-        id: "n2c_conduct_2_first",
-        shortLabel: "2×N2C(星電導)",
-        name: "星重撃(星電導533.3%) + 強化N2C×1 (前半2×N2C)",
-        kind: "charged",
-        duration: 2.9,
-        hits: [
-          { offset: 0.35, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6789, gauge: 1, icdGroup: "mc-na" },
-          { offset: 0.65, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6585, gauge: 1, icdGroup: "mc-na" },
-          { offset: 1.1, label: "星重撃(星電導1)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.505, gauge: 0, icdGroup: "none", stellarType: "conduct" },
-          { offset: 1.25, label: "星重撃(星電導2)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.828, gauge: 0, icdGroup: "none", stellarType: "conduct" },
-          { offset: 1.8, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6789, gauge: 1, icdGroup: "mc-na" },
-          { offset: 2.1, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6585, gauge: 1, icdGroup: "mc-na" },
-          { offset: 2.5, label: "氷重撃", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 4.133, gauge: 1, icdGroup: "mc-ca" },
-        ],
-      },
-    {
-        id: "n2c_conduct_2",
-        shortLabel: "2×N2C",
-        name: "強化N2C×2 (後半2×N2C・A1氷付与+80%ATK)",
-        kind: "charged",
-        duration: 2.9,
-        hits: [
-          { offset: 0.35, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6789, gauge: 1, icdGroup: "mc-na", hits: 2, hitInterval: 1.35 },
-          { offset: 0.65, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6585, gauge: 1, icdGroup: "mc-na", hits: 2, hitInterval: 1.35 },
-          { offset: 1.1, label: "氷重撃", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 4.133, gauge: 1, icdGroup: "mc-ca", hits: 2, hitInterval: 1.35 },
-        ],
-      },
-    {
-        id: "n2c_swirl",
-        shortLabel: "N2C(星拡散)",
-        name: "N2 + 星重撃(星拡散533.3%)",
-        kind: "charged",
-        duration: 1.35,
-        hits: [
-          { offset: 0.3, label: "通常1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.8789, gauge: 1, icdGroup: "mc-na" },
-          { offset: 0.75, label: "星重撃(星拡散1)", category: "stellarSwirl", element: "cryo", scaleStat: "atk", multiplier: 2.505, gauge: 0, icdGroup: "none", stellarType: "swirl" },
-          { offset: 0.9, label: "星重撃(星拡散2)", category: "stellarSwirl", element: "cryo", scaleStat: "atk", multiplier: 2.828, gauge: 0, icdGroup: "none", stellarType: "swirl" },
+          { offset: 0.6, label: "氷槍(星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.0934, gauge: 0, icdGroup: "none", hits: 5, hitInterval: 0.14, stellarType: "conduct" },
         ],
       },
     {
@@ -175,7 +117,7 @@ export const aethercryo: CharacterDef = {
         shortLabel: "Q(星拡散)",
         name: "氷槍の嵐 (星拡散 164.0%×5 + C6味方星反応+40%)",
         kind: "burst",
-        duration: 1.35,
+        duration: 1.217,
         cooldown: 15,
         cdGroup: "burst",
         usesBurstEnergy: true,
@@ -196,7 +138,40 @@ export const aethercryo: CharacterDef = {
         ],
         hits: [
           // burstSSw Lv13 (1.1715) + 8層 (0.05858*8 = 0.4686) = 1.6401 × 5ヒット
-          { offset: 0.7, label: "氷槍(星拡散)", category: "stellarSwirl", element: "cryo", scaleStat: "atk", multiplier: 1.6401, gauge: 0, icdGroup: "none", hits: 5, hitInterval: 0.14, stellarType: "swirl" },
+          { offset: 0.6, label: "氷槍(星拡散)", category: "stellarSwirl", element: "cryo", scaleStat: "atk", multiplier: 1.6401, gauge: 0, icdGroup: "none", hits: 5, hitInterval: 0.14, stellarType: "swirl" },
+        ],
+      },
+    {
+        id: "ca",
+        shortLabel: "C",
+        name: "強化重撃 (A1氷付与+80%ATK 計413.3%)",
+        kind: "charged",
+        duration: 0.6,
+        hits: [
+          { offset: 0.15, label: "氷重撃1", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 1.905, gauge: 1, icdGroup: "mc-ca" },
+          { offset: 0.333, label: "氷重撃2", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 2.228, gauge: 1, icdGroup: "mc-ca" },
+        ],
+      },
+    {
+        id: "ca_conduct",
+        shortLabel: "sC(電導)",
+        name: "星重撃(星電導: 250.5%+282.8% = 533.3%)",
+        kind: "charged",
+        duration: 0.6,
+        hits: [
+          { offset: 0.15, label: "星重撃(星電導1)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.505, gauge: 0, icdGroup: "none", stellarType: "conduct" },
+          { offset: 0.333, label: "星重撃(星電導2)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.828, gauge: 0, icdGroup: "none", stellarType: "conduct" },
+        ],
+      },
+    {
+        id: "ca_swirl",
+        shortLabel: "sC(拡散)",
+        name: "星重撃(星拡散: 250.5%+282.8% = 533.3%)",
+        kind: "charged",
+        duration: 0.6,
+        hits: [
+          { offset: 0.15, label: "星重撃(星拡散1)", category: "stellarSwirl", element: "cryo", scaleStat: "atk", multiplier: 2.505, gauge: 0, icdGroup: "none", stellarType: "swirl" },
+          { offset: 0.333, label: "星重撃(星拡散2)", category: "stellarSwirl", element: "cryo", scaleStat: "atk", multiplier: 2.828, gauge: 0, icdGroup: "none", stellarType: "swirl" },
         ],
       },
     {
@@ -204,16 +179,16 @@ export const aethercryo: CharacterDef = {
         shortLabel: "N(x)",
         name: "異邦の寒光 N(x) (1〜5段・A1氷付与+80%ATK)",
         kind: "normal",
-        duration: 0.35,
+        duration: 0.283,
         hits: [
-          { offset: 0.2, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6789, gauge: 1, icdGroup: "mc-na" },
+          { offset: 0.217, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6789, gauge: 1, icdGroup: "mc-na" },
         ],
         normalSequence: [
-          { stepDuration: 0.35, hits: [{ offset: 0.2, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6789, gauge: 1, icdGroup: "mc-na" }] },
-          { stepDuration: 0.35, hits: [{ offset: 0.2, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6585, gauge: 1, icdGroup: "mc-na" }] },
-          { stepDuration: 0.42, hits: [{ offset: 0.24, label: "氷N3", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.8472, gauge: 1, icdGroup: "mc-na" }] },
-          { stepDuration: 0.46, hits: [{ offset: 0.26, label: "氷N4", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.9526, gauge: 1, icdGroup: "mc-na" }] },
-          { stepDuration: 0.55, hits: [{ offset: 0.32, label: "氷N5", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 2.1991, gauge: 1, icdGroup: "mc-na" }] },
+          { stepDuration: 0.283, hits: [{ offset: 0.217, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6789, gauge: 1, icdGroup: "mc-na" }] },
+          { stepDuration: 0.433, hits: [{ offset: 0.217, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6585, gauge: 1, icdGroup: "mc-na" }] },
+          { stepDuration: 0.533, hits: [{ offset: 0.267, label: "氷N3", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.8472, gauge: 1, icdGroup: "mc-na" }] },
+          { stepDuration: 0.65, hits: [{ offset: 0.5, label: "氷N4", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.9526, gauge: 1, icdGroup: "mc-na" }] },
+          { stepDuration: 1.15, hits: [{ offset: 0.417, label: "氷N5", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 2.1991, gauge: 1, icdGroup: "mc-na" }] },
         ],
       },
   ],

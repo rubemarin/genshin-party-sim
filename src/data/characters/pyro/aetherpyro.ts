@@ -54,7 +54,7 @@ export const aetherpyro: CharacterDef = {
       shortLabel: "E",
       name: "流火の剣・一回押し (ブレイジング・ロック50.54%×12 + A4エネ+9 + 炎粒子4)",
       kind: "skill",
-      duration: 0.65,
+      duration: 0.8,
       cooldown: 18,
       cdGroup: "skill",
       particles: [
@@ -91,7 +91,7 @@ export const aetherpyro: CharacterDef = {
       shortLabel: "hE",
       name: "流火の剣・長押し (初撃177.84% + バーニング・ロック146.59%×4 + A4エネ+9 + 炎粒子4)",
       kind: "skill",
-      duration: 0.85,
+      duration: 0.983,
       cooldown: 18,
       cdGroup: "skill",
       particles: [
@@ -102,7 +102,7 @@ export const aetherpyro: CharacterDef = {
       ],
       flatEnergy: [{ offset: 2.0, amount: 9, target: "self" }],
       hits: [
-        { offset: 0.45, label: "流火の剣 長押し", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.7784, gauge: 1, icdGroup: "aetherpyro-hold-start" },
+        { offset: 0.833, label: "流火の剣 長押し", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.7784, gauge: 1, icdGroup: "aetherpyro-hold-start" },
       ],
       offFields: [
         {
@@ -128,7 +128,7 @@ export const aetherpyro: CharacterDef = {
       shortLabel: "Q",
       name: "燎原の灼炎 (768.96% 炎爆発 + 4s毎秒夜魂+7 + C4炎ダメ+20%)",
       kind: "burst",
-      duration: 1.55,
+      duration: 0.783,
       cooldown: 18,
       cdGroup: "burst",
       usesBurstEnergy: true,
@@ -137,28 +137,14 @@ export const aetherpyro: CharacterDef = {
           id: "aetherpyro-c4",
           label: "炎主人公C4: 炎ダメ+20%",
           target: "self",
-          startOffset: 0.85,
+          startOffset: 0.667,
           duration: 9,
           dynamic: ({ sourceSlot }) =>
             sourceSlot.constellation >= 4 ? { dmgBonus: { pyro: 20 } } : {},
         },
       ],
       hits: [
-        { offset: 0.85, label: "燎原の灼炎", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 7.6896, gauge: 1, icdGroup: "none" },
-      ],
-    },
-    {
-      id: "n3c",
-      shortLabel: "N3C",
-      name: "通常3段 + 重撃 (C6夜魂中は炎付与＆CD+40%)",
-      kind: "normal",
-      duration: 1.85,
-      hits: [
-        { offset: 0.22, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.8789, gauge: 0, icdGroup: "aetherpyro-n" },
-        { offset: 0.55, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.8585, gauge: 0, icdGroup: "aetherpyro-n" },
-        { offset: 0.95, label: "通常3段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0472, gauge: 0, icdGroup: "aetherpyro-n" },
-        { offset: 1.45, label: "重撃1段", category: "charged", element: "physical", scaleStat: "atk", multiplier: 1.105, gauge: 0, icdGroup: "aetherpyro-ca" },
-        { offset: 1.65, label: "重撃2段", category: "charged", element: "physical", scaleStat: "atk", multiplier: 1.428, gauge: 0, icdGroup: "aetherpyro-ca" },
+        { offset: 0.667, label: "燎原の灼炎", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 7.6896, gauge: 1, icdGroup: "none" },
       ],
     },
     {
@@ -166,10 +152,10 @@ export const aetherpyro: CharacterDef = {
       shortLabel: "C",
       name: "重撃 (110.50%+142.80% / 聖火の刃2層時は咬炎+200%ATK炎)",
       kind: "charged",
-      duration: 0.85,
+      duration: 0.6,
       hits: [
-        { offset: 0.35, label: "重撃1段", category: "charged", element: "physical", scaleStat: "atk", multiplier: 1.105, gauge: 0, icdGroup: "aetherpyro-ca" },
-        { offset: 0.55, label: "重撃2段", category: "charged", element: "physical", scaleStat: "atk", multiplier: 1.428, gauge: 0, icdGroup: "aetherpyro-ca" },
+        { offset: 0.15, label: "重撃1段", category: "charged", element: "physical", scaleStat: "atk", multiplier: 1.105, gauge: 0, icdGroup: "aetherpyro-ca" },
+        { offset: 0.333, label: "重撃2段", category: "charged", element: "physical", scaleStat: "atk", multiplier: 1.428, gauge: 0, icdGroup: "aetherpyro-ca" },
       ],
     },
     {
@@ -177,30 +163,30 @@ export const aetherpyro: CharacterDef = {
       shortLabel: "N(x)",
       name: "通常攻撃 N(x) (1〜5段・上限超過時は自動で5 / C6夜魂中は炎付与＆CD+40%)",
       kind: "normal",
-      duration: 0.4,
+      duration: 0.283,
       hits: [
-        { offset: 0.22, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.8789, gauge: 0, icdGroup: "aetherpyro-n" },
+        { offset: 0.217, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.8789, gauge: 0, icdGroup: "aetherpyro-n" },
       ],
       normalSequence: [
         {
-          stepDuration: 0.36,
-          hits: [{ offset: 0.22, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.8789, gauge: 0, icdGroup: "aetherpyro-n" }],
+          stepDuration: 0.283,
+          hits: [{ offset: 0.217, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.8789, gauge: 0, icdGroup: "aetherpyro-n" }],
         },
         {
-          stepDuration: 0.36,
-          hits: [{ offset: 0.22, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.8585, gauge: 0, icdGroup: "aetherpyro-n" }],
+          stepDuration: 0.433,
+          hits: [{ offset: 0.217, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.8585, gauge: 0, icdGroup: "aetherpyro-n" }],
         },
         {
-          stepDuration: 0.45,
-          hits: [{ offset: 0.25, label: "通常3段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0472, gauge: 0, icdGroup: "aetherpyro-n" }],
+          stepDuration: 0.533,
+          hits: [{ offset: 0.267, label: "通常3段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0472, gauge: 0, icdGroup: "aetherpyro-n" }],
         },
         {
-          stepDuration: 0.48,
-          hits: [{ offset: 0.28, label: "通常4段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.1526, gauge: 0, icdGroup: "aetherpyro-n" }],
+          stepDuration: 0.65,
+          hits: [{ offset: 0.5, label: "通常4段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.1526, gauge: 0, icdGroup: "aetherpyro-n" }],
         },
         {
-          stepDuration: 0.62,
-          hits: [{ offset: 0.35, label: "通常5段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.3991, gauge: 0, icdGroup: "aetherpyro-n" }],
+          stepDuration: 1.15,
+          hits: [{ offset: 0.417, label: "通常5段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.3991, gauge: 0, icdGroup: "aetherpyro-n" }],
         },
       ],
     },

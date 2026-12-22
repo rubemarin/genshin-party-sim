@@ -54,12 +54,12 @@ export const varesa: CharacterDef = {
       shortLabel: "E",
       name: "ホッピング・ナイトレインボー (突進134.06%/パッション191.52% + 夜魂+20 + A1レインボークラッシュ)",
       kind: "skill",
-      duration: 0.35,
-      cooldown: 9,
+      duration: 0.367,
+      cooldown: 1.0, // 本家2チャージ制＋猛烈パッション突入時CTリセット
       cdGroup: "skill",
-      particles: [{ offset: 0.4, element: "electro", count: 3 }],
+      particles: [{ offset: 0.15, element: "electro", count: 1.2 }],
       hits: [
-        { offset: 0.35, label: "突進スキル", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.3406, gauge: 1, icdGroup: "none" },
+        { offset: 0.083, label: "突進スキル", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.3406, gauge: 1, icdGroup: "none" },
       ],
     },
     {
@@ -72,7 +72,7 @@ export const varesa: CharacterDef = {
       cdGroup: "burst",
       usesBurstEnergy: true,
       hits: [
-        { offset: 0.85, label: "シャイニングヴェント", category: "burst", element: "electro", scaleStat: "atk", multiplier: 6.2122, gauge: 2, icdGroup: "none" },
+        { offset: 1.467, label: "シャイニングヴェント", category: "burst", element: "electro", scaleStat: "atk", multiplier: 6.2122, gauge: 2, icdGroup: "none" },
       ],
     },
     {
@@ -80,11 +80,11 @@ export const varesa: CharacterDef = {
       shortLabel: "sQ",
       name: "大火山おろし (特殊爆発エネ30: 724.75% 落下扱い + C4与ダメ+100%)",
       kind: "burst",
-      duration: 0.85,
+      duration: 0.75,
       cooldown: 2,
       cdGroup: "varesa-sq",
       hits: [
-        { offset: 0.45, label: "特殊爆発・大火山おろし", category: "plunge", element: "electro", scaleStat: "atk", multiplier: 7.2475, gauge: 1, icdGroup: "none" },
+        { offset: 0.7, label: "特殊爆発・大火山おろし", category: "plunge", element: "electro", scaleStat: "atk", multiplier: 7.2475, gauge: 1, icdGroup: "none" },
       ],
     },
     {
@@ -92,52 +92,19 @@ export const varesa: CharacterDef = {
       shortLabel: "P",
       name: "落下攻撃 (368.25% / パッション時552.37% + A1レインボークラッシュ消費)",
       kind: "special",
-      duration: 0.85,
+      duration: 0.667,
       hits: [
-        { offset: 0.45, label: "落下攻撃", category: "plunge", element: "electro", scaleStat: "atk", multiplier: 3.6825, gauge: 1, icdGroup: "none" },
-      ],
-    },
-    {
-      id: "plunge_combo",
-      shortLabel: "落下ループ",
-      name: "ECP×4 + 特殊爆発・大火山おろし×2[C2:×4] (正確Lv10倍率 + A1/A4/C1〜C6 + 雷粒子6)",
-      kind: "special",
-      duration: 11.55,
-      particles: [
-        { offset: 0.6, element: "electro", count: 3 },
-        { offset: 4.5, element: "electro", count: 3 },
-      ],
-      hits: [
-        // セット1: E→C→落下(夜魂45→パッション突入) → パッションE→C→パッション落下 → 大火山おろし
-        { offset: 0.35, label: "突進スキル", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.3406, gauge: 1, icdGroup: "none" },
-        { offset: 0.65, label: "ヴァレサ重撃", category: "charged", element: "electro", scaleStat: "atk", multiplier: 1.607, gauge: 1, icdGroup: "varesa-ca" },
-        { offset: 1.2, label: "落下攻撃", category: "plunge", element: "electro", scaleStat: "atk", multiplier: 3.6825, gauge: 1, icdGroup: "none" },
-        { offset: 1.75, label: "突進スキル", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.3406, gauge: 1, icdGroup: "none" },
-        { offset: 2.05, label: "ヴァレサ重撃", category: "charged", element: "electro", scaleStat: "atk", multiplier: 1.607, gauge: 1, icdGroup: "varesa-ca" },
-        { offset: 2.6, label: "猛烈パッション落下", category: "plunge", element: "electro", scaleStat: "atk", multiplier: 5.5237, gauge: 1, icdGroup: "none" },
-        { offset: 3.3, label: "特殊爆発・大火山おろし", category: "plunge", element: "electro", scaleStat: "atk", multiplier: 7.2475, gauge: 1, icdGroup: "none" },
-        // セット2: E→C→落下 → パッションE→C→パッション落下 → 大火山おろし
-        { offset: 4.4, label: "突進スキル", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.3406, gauge: 1, icdGroup: "none" },
-        { offset: 4.7, label: "ヴァレサ重撃", category: "charged", element: "electro", scaleStat: "atk", multiplier: 1.607, gauge: 1, icdGroup: "varesa-ca" },
-        { offset: 5.25, label: "落下攻撃", category: "plunge", element: "electro", scaleStat: "atk", multiplier: 3.6825, gauge: 1, icdGroup: "none" },
-        { offset: 5.8, label: "突進スキル", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.3406, gauge: 1, icdGroup: "none" },
-        { offset: 6.1, label: "ヴァレサ重撃", category: "charged", element: "electro", scaleStat: "atk", multiplier: 1.607, gauge: 1, icdGroup: "varesa-ca" },
-        { offset: 6.65, label: "猛烈パッション落下", category: "plunge", element: "electro", scaleStat: "atk", multiplier: 5.5237, gauge: 1, icdGroup: "none" },
-        { offset: 7.35, label: "特殊爆発・大火山おろし", category: "plunge", element: "electro", scaleStat: "atk", multiplier: 7.2475, gauge: 1, icdGroup: "none" },
-        // 締め: E→C→パッション落下
-        { offset: 8.5, label: "突進スキル", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.3406, gauge: 1, icdGroup: "none" },
-        { offset: 8.8, label: "ヴァレサ重撃", category: "charged", element: "electro", scaleStat: "atk", multiplier: 1.607, gauge: 1, icdGroup: "varesa-ca" },
-        { offset: 9.4, label: "猛烈パッション落下", category: "plunge", element: "electro", scaleStat: "atk", multiplier: 5.5237, gauge: 1, icdGroup: "none" },
+        { offset: 0.617, label: "落下攻撃", category: "plunge", element: "electro", scaleStat: "atk", multiplier: 3.6825, gauge: 1, icdGroup: "none" },
       ],
     },
     {
       id: "ca",
       shortLabel: "C",
-      name: "重撃 (160.70% / パッション時166.75% 雷)",
+      name: "重撃 (160.70% / パッション時166.75% 雷・E後即発動→落下へ連携)",
       kind: "charged",
-      duration: 0.7,
+      duration: 0.5,
       hits: [
-        { offset: 0.35, label: "ヴァレサ重撃", category: "charged", element: "electro", scaleStat: "atk", multiplier: 1.607, gauge: 1, icdGroup: "varesa-ca" },
+        { offset: 0.183, label: "ヴァレサ重撃", category: "charged", element: "electro", scaleStat: "atk", multiplier: 1.607, gauge: 1, icdGroup: "varesa-ca" },
       ],
     },
     {
@@ -145,22 +112,22 @@ export const varesa: CharacterDef = {
       shortLabel: "N(x)",
       name: "通常攻撃 N(x) (1〜3段・上限超過時は自動で3 / パッション時強化)",
       kind: "normal",
-      duration: 0.4,
+      duration: 0.55,
       hits: [
-        { offset: 0.25, label: "通常1段", category: "normal", element: "electro", scaleStat: "atk", multiplier: 0.842, gauge: 1, icdGroup: "normal" },
+        { offset: 0.383, label: "通常1段", category: "normal", element: "electro", scaleStat: "atk", multiplier: 0.842, gauge: 1, icdGroup: "normal" },
       ],
       normalSequence: [
         {
-          stepDuration: 0.38,
-          hits: [{ offset: 0.22, label: "通常1段", category: "normal", element: "electro", scaleStat: "atk", multiplier: 0.842, gauge: 1, icdGroup: "normal" }],
+          stepDuration: 0.55,
+          hits: [{ offset: 0.383, label: "通常1段", category: "normal", element: "electro", scaleStat: "atk", multiplier: 0.842, gauge: 1, icdGroup: "normal" }],
         },
         {
-          stepDuration: 0.38,
-          hits: [{ offset: 0.22, label: "通常2段", category: "normal", element: "electro", scaleStat: "atk", multiplier: 0.7205, gauge: 1, icdGroup: "normal" }],
+          stepDuration: 0.417,
+          hits: [{ offset: 0.117, label: "通常2段", category: "normal", element: "electro", scaleStat: "atk", multiplier: 0.7205, gauge: 1, icdGroup: "normal" }],
         },
         {
-          stepDuration: 0.52,
-          hits: [{ offset: 0.3, label: "通常3段", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.0136, gauge: 1, icdGroup: "normal" }],
+          stepDuration: 0.75,
+          hits: [{ offset: 0.55, label: "通常3段", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.0136, gauge: 1, icdGroup: "normal" }],
         },
       ],
     },

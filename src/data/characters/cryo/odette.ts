@@ -26,10 +26,10 @@ export const odette: CharacterDef = {
         shortLabel: "E",
         name: "元素スキル (粒子生成 + チーム星バフ)",
         kind: "skill",
-        duration: 0.68,
+        duration: 0.667,
         cooldown: 15,
         cdGroup: "skill",
-        particles: [{ offset: 0.35, element: "cryo", count: 5 }],
+        particles: [{ offset: 0.383, element: "cryo", count: 5 }],
         buffs: [
           {
             id: "odette-team-star",
@@ -61,7 +61,7 @@ export const odette: CharacterDef = {
         ],
         hits: [
           {
-            offset: 0.3,
+            offset: 0.383,
             label: "元素スキル",
             category: "skill",
             element: "cryo",
@@ -77,7 +77,7 @@ export const odette: CharacterDef = {
         shortLabel: "Q",
         name: "疾きブルーバードの夢 (氷斬撃×3+最終撃 + 雪鳥の夢50%/C4味方+25% + 6s間EがsE化)",
         kind: "burst",
-        duration: 1.78,
+        duration: 1.767,
         cooldown: 15,
         cdGroup: "burst",
         usesBurstEnergy: true,
@@ -154,7 +154,7 @@ export const odette: CharacterDef = {
         shortLabel: "sE",
         name: "払暁のコーダ (氷DoT×3 + 星電導 + ダンスダブル追撃)",
         kind: "special",
-        duration: 1.23,
+        duration: 1.233,
         hits: [
           {
             offset: 0.18,
@@ -257,7 +257,7 @@ export const odette: CharacterDef = {
         shortLabel: "sE(拡散)",
         name: "払暁のコーダ (星拡散モード + ダンスダブル星拡散追撃)",
         kind: "special",
-        duration: 1.23,
+        duration: 1.233,
         hits: [
           {
             offset: 0.18,
@@ -324,22 +324,22 @@ export const odette: CharacterDef = {
         shortLabel: "N(x)",
         name: "雪鳥のヴァリエーション N(x) (1〜5段)",
         kind: "normal",
-        duration: 0.35,
+        duration: 0.283,
         hits: [
-          { offset: 0.2, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0251, gauge: 0 },
+          { offset: 0.15, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0251, gauge: 0 },
         ],
         normalSequence: [
-          { stepDuration: 0.35, hits: [{ offset: 0.2, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0251, gauge: 0 }] },
-          { stepDuration: 0.38, hits: [{ offset: 0.2, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0182, gauge: 0 }] },
+          { stepDuration: 0.283, hits: [{ offset: 0.15, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0251, gauge: 0 }] },
+          { stepDuration: 0.317, hits: [{ offset: 0.15, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0182, gauge: 0 }] },
           {
-            stepDuration: 0.48,
+            stepDuration: 0.9,
             hits: [
-              { offset: 0.18, label: "通常3段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.6446, gauge: 0 },
-              { offset: 0.32, label: "通常3段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.7567, gauge: 0 },
+              { offset: 0.267, label: "通常3段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.6446, gauge: 0 },
+              { offset: 0.517, label: "通常3段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.7567, gauge: 0 },
             ],
           },
-          { stepDuration: 0.45, hits: [{ offset: 0.24, label: "通常4段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.4741, gauge: 0 }] },
-          { stepDuration: 0.55, hits: [{ offset: 0.32, label: "通常5段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.7833, gauge: 0 }] },
+          { stepDuration: 0.883, hits: [{ offset: 0.25, label: "通常4段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.4741, gauge: 0 }] },
+          { stepDuration: 1.033, hits: [{ offset: 0.25, label: "通常5段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.7833, gauge: 0 }] },
         ],
       },
     {
@@ -347,7 +347,7 @@ export const odette: CharacterDef = {
         shortLabel: "C",
         name: "重撃 (212.3% ATK)",
         kind: "charged",
-        duration: 0.65,
+        duration: 0.5,
         hits: [
           { offset: 0.35, label: "重撃", category: "charged", element: "physical", scaleStat: "atk", multiplier: 2.1233, gauge: 0 },
         ],

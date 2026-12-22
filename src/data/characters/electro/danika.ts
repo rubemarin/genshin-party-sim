@@ -30,10 +30,10 @@ export const danika: CharacterDef = {
         shortLabel: "E",
         name: "塵を払う錨 (スキルボタン発動: 雷の錨25s展開 + A1氷雷耐性-30% + 雷粒子5 / 塵払いの心得蓄積開始)",
         kind: "skill",
-        duration: 0.65,
+        duration: 0.567,
         cooldown: 18,
         cdGroup: "skill",
-        particles: [{ offset: 0.4, element: "electro", count: 5 }],
+        particles: [{ offset: 0.367, element: "electro", count: 5 }],
         buffs: [
           {
             id: "danika-a1-shred",
@@ -48,7 +48,7 @@ export const danika: CharacterDef = {
           },
         ],
         hits: [
-          { offset: 0.35, label: "塵を払う錨", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.7695, gauge: 1, icdGroup: "none" },
+          { offset: 0.367, label: "塵を払う錨", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.7695, gauge: 1, icdGroup: "none" },
         ],
         offFields: [
           {
@@ -110,10 +110,10 @@ export const danika: CharacterDef = {
         shortLabel: "掃討E",
         name: "掃討の意思 (出場中「塵払いの心得」100で発動: 星電導143.7% + 掃討の侍女 / A4攻速+20%＆心得+25×最大3層・5回で錨破壊)",
         kind: "skill",
-        duration: 0.45,
+        duration: 0.567,
         cooldown: 0.5,
         hits: [
-          { offset: 0.25, label: "掃討の意思 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.4365, gauge: 0, icdGroup: "none", stellarType: "conduct" },
+          { offset: 0.367, label: "掃討の意思 (星電導)", category: "stellarConduct", element: "electro", scaleStat: "atk", multiplier: 1.4365, gauge: 0, icdGroup: "none", stellarType: "conduct" },
         ],
       },
     {
@@ -121,28 +121,28 @@ export const danika: CharacterDef = {
         shortLabel: "N(x)",
         name: "通常攻撃 N(x) (1〜4段・雷の錨存在中は各段命中で塵払いの心得+25 / A4掃討層で追加獲得)",
         kind: "normal",
-        duration: 0.45,
+        duration: 0.633,
         hits: [
-          { offset: 0.25, label: "雷の錨 N1", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.3261, gauge: 1, icdGroup: "danika-na" },
+          { offset: 0.45, label: "雷の錨 N1", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.3261, gauge: 1, icdGroup: "danika-na" },
         ],
         normalSequence: [
           {
-            stepDuration: 0.45,
-            hits: [{ offset: 0.25, label: "雷の錨 N1", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.3261, gauge: 1, icdGroup: "danika-na" }],
+            stepDuration: 0.633,
+            hits: [{ offset: 0.45, label: "雷の錨 N1", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.3261, gauge: 1, icdGroup: "danika-na" }],
           },
           {
-            stepDuration: 0.48,
-            hits: [{ offset: 0.26, label: "雷の錨 N2", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.2131, gauge: 1, icdGroup: "danika-na" }],
+            stepDuration: 0.767,
+            hits: [{ offset: 0.4, label: "雷の錨 N2", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.2131, gauge: 1, icdGroup: "danika-na" }],
           },
           {
-            stepDuration: 0.58,
+            stepDuration: 0.517,
             hits: [
-              { offset: 0.24, label: "雷の錨 N3", category: "normal", element: "electro", scaleStat: "atk", multiplier: 0.7911, gauge: 1, icdGroup: "danika-na", hits: 2, hitInterval: 0.14 },
+              { offset: 0.317, label: "雷の錨 N3", category: "normal", element: "electro", scaleStat: "atk", multiplier: 0.7911, gauge: 1, icdGroup: "danika-na", hits: 2, hitInterval: 0.14 },
             ],
           },
           {
-            stepDuration: 0.65,
-            hits: [{ offset: 0.38, label: "雷の錨 N4", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.9386, gauge: 1, icdGroup: "danika-na" }],
+            stepDuration: 1.767,
+            hits: [{ offset: 0.683, label: "雷の錨 N4", category: "normal", element: "electro", scaleStat: "atk", multiplier: 1.9386, gauge: 1, icdGroup: "danika-na" }],
           },
         ],
       },
@@ -151,7 +151,7 @@ export const danika: CharacterDef = {
         shortLabel: "Q",
         name: "世祓いの威儀 (護衛: チーム攻撃+10%最大400/C1最大800・掃討: 心得100＆掃討ダメ+70.3%/C1+154.6% + 1/5段星電導)",
         kind: "burst",
-        duration: 1.55,
+        duration: 1.667,
         cooldown: 18,
         cdGroup: "burst",
         usesBurstEnergy: true,

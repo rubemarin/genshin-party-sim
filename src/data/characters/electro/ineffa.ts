@@ -49,13 +49,13 @@ export const ineffa: CharacterDef = {
       shortLabel: "E",
       name: "洗浄モード・定常周波数 (155.52% + シールド20s + ビルギッタ172.8%×10 + A1月感電65% + 雷粒子5)",
       kind: "skill",
-      duration: 0.65,
+      duration: 0.517,
       cooldown: 16,
       cdGroup: "skill",
-      particles: [{ offset: 0.4, element: "electro", count: 5 }],
+      particles: [{ offset: 0.433, element: "electro", count: 5 }],
       buffs: [],
       hits: [
-        { offset: 0.35, label: "スキル初撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.5552, gauge: 1, icdGroup: "none" },
+        { offset: 0.433, label: "スキル初撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.5552, gauge: 1, icdGroup: "none" },
       ],
       offFields: [
         {
@@ -87,9 +87,9 @@ export const ineffa: CharacterDef = {
       shortLabel: "C",
       name: "重撃 (187.68%)",
       kind: "charged",
-      duration: 0.85,
+      duration: 0.717,
       hits: [
-        { offset: 0.45, label: "重撃", category: "charged", element: "physical", scaleStat: "atk", multiplier: 1.8768, gauge: 0, icdGroup: "none" },
+        { offset: 0.383, label: "重撃", category: "charged", element: "physical", scaleStat: "atk", multiplier: 1.8768, gauge: 0, icdGroup: "none" },
       ],
     },
     {
@@ -97,29 +97,29 @@ export const ineffa: CharacterDef = {
       shortLabel: "N(x)",
       name: "通常攻撃 N(x) (1〜4段・上限超過時は自動で4)",
       kind: "normal",
-      duration: 0.4,
+      duration: 0.2,
       hits: [
-        { offset: 0.25, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.6886, gauge: 0, icdGroup: "normal" },
+        { offset: 0.15, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.6886, gauge: 0, icdGroup: "normal" },
       ],
       normalSequence: [
         {
-          stepDuration: 0.38,
-          hits: [{ offset: 0.22, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.6886, gauge: 0, icdGroup: "normal" }],
+          stepDuration: 0.2,
+          hits: [{ offset: 0.15, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.6886, gauge: 0, icdGroup: "normal" }],
         },
         {
-          stepDuration: 0.38,
-          hits: [{ offset: 0.22, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.6765, gauge: 0, icdGroup: "normal" }],
+          stepDuration: 0.317,
+          hits: [{ offset: 0.283, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.6765, gauge: 0, icdGroup: "normal" }],
         },
         {
-          stepDuration: 0.5,
+          stepDuration: 0.55,
           hits: [
-            { offset: 0.2, label: "通常3段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.4498, gauge: 0, icdGroup: "normal" },
-            { offset: 0.36, label: "通常3段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.4498, gauge: 0, icdGroup: "normal" },
+            { offset: 0.167, label: "通常3段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.4498, gauge: 0, icdGroup: "normal" },
+            { offset: 0.35, label: "通常3段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.4498, gauge: 0, icdGroup: "normal" },
           ],
         },
         {
-          stepDuration: 0.6,
-          hits: [{ offset: 0.34, label: "通常4段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.1083, gauge: 0, icdGroup: "normal" }],
+          stepDuration: 0.867,
+          hits: [{ offset: 0.45, label: "通常4段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.1083, gauge: 0, icdGroup: "normal" }],
         },
       ],
     },

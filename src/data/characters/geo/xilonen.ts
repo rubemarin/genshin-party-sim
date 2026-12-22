@@ -44,32 +44,16 @@ export const xilonen: CharacterDef = {
   }),
   combos: [
     {
-      id: "e_n2",
-      shortLabel: "E N2",
-      name: "ヨワル・スクラッチ + ブレードハントN2 (サンプル音源起動15s 耐性-36%[C3:-45%] + 岩粒子4)",
-      kind: "skill",
-      duration: 1.35,
-      cooldown: 7,
-      cdGroup: "skill",
-      particles: [{ offset: 0.8, element: "geo", count: 4 }],
-      buffs: [],
-      hits: [
-        { offset: 0.4, label: "ヨワル・スクラッチ 突進", category: "skill", element: "geo", scaleStat: "def", multiplier: 3.2256, gauge: 1, icdGroup: "none" },
-        { offset: 0.85, label: "ブレードハント1段", category: "normal", element: "geo", scaleStat: "def", multiplier: 1.1074, gauge: 1, icdGroup: "xilonen-na" },
-        { offset: 1.15, label: "ブレードハント2段", category: "normal", element: "geo", scaleStat: "def", multiplier: 1.0882, gauge: 1, icdGroup: "xilonen-na" },
-      ],
-    },
-    {
       id: "e",
       shortLabel: "E",
-      name: "ヨワル・スクラッチ (322.56% DEF + 夜魂の加護9s + 岩粒子4)",
+      name: "ヨワル・スクラッチ (322.56% DEF + 夜魂の加護9s + 岩粒子4 / 後続N2でサンプル音源起動)",
       kind: "skill",
-      duration: 0.55,
+      duration: 0.317,
       cooldown: 7,
       cdGroup: "skill",
-      particles: [{ offset: 0.4, element: "geo", count: 4 }],
+      particles: [{ offset: 0.1, element: "geo", count: 4 }],
       hits: [
-        { offset: 0.35, label: "ヨワル・スクラッチ 突進", category: "skill", element: "geo", scaleStat: "def", multiplier: 3.2256, gauge: 1, icdGroup: "none" },
+        { offset: 0.1, label: "ヨワル・スクラッチ 突進", category: "skill", element: "geo", scaleStat: "def", multiplier: 3.2256, gauge: 1, icdGroup: "none" },
       ],
     },
     {
@@ -77,12 +61,12 @@ export const xilonen: CharacterDef = {
       shortLabel: "Q",
       name: "オセロット・キューポイント！ (506.30% DEF + PHEC2以上回復 / PHEC2未満追加ビート×2)",
       kind: "burst",
-      duration: 1.53,
+      duration: 1.533,
       cooldown: 15,
       cdGroup: "burst",
       usesBurstEnergy: true,
       hits: [
-        { offset: 0.85, label: "オセロット・キューポイント", category: "burst", element: "geo", scaleStat: "def", multiplier: 5.063, gauge: 1, icdGroup: "xilonen-q" },
+        { offset: 1.6, label: "オセロット・キューポイント", category: "burst", element: "geo", scaleStat: "def", multiplier: 5.063, gauge: 1, icdGroup: "xilonen-q" },
       ],
     },
     {
@@ -90,9 +74,9 @@ export const xilonen: CharacterDef = {
       shortLabel: "C",
       name: "重撃 (180.54%)",
       kind: "charged",
-      duration: 0.8,
+      duration: 0.45,
       hits: [
-        { offset: 0.4, label: "重撃", category: "charged", element: "physical", scaleStat: "atk", multiplier: 1.8054, gauge: 0, icdGroup: "none" },
+        { offset: 0.383, label: "重撃", category: "charged", element: "physical", scaleStat: "atk", multiplier: 1.8054, gauge: 0, icdGroup: "none" },
       ],
     },
     {
@@ -100,29 +84,29 @@ export const xilonen: CharacterDef = {
       shortLabel: "N(x)",
       name: "通常攻撃 N(x) (1〜4段・夜魂中はブレードハントDEF岩倍率、通常時は3段まで)",
       kind: "normal",
-      duration: 0.4,
+      duration: 0.333,
       hits: [
-        { offset: 0.22, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0238, gauge: 0, icdGroup: "xilonen-na" },
+        { offset: 0.283, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0238, gauge: 0, icdGroup: "xilonen-na" },
       ],
       normalSequence: [
         {
-          stepDuration: 0.35,
-          hits: [{ offset: 0.22, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0238, gauge: 0, icdGroup: "xilonen-na" }],
+          stepDuration: 0.333,
+          hits: [{ offset: 0.283, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0238, gauge: 0, icdGroup: "xilonen-na" }],
         },
         {
-          stepDuration: 0.4,
+          stepDuration: 0.467,
           hits: [
-            { offset: 0.18, label: "通常2段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.5411, gauge: 0, icdGroup: "xilonen-na" },
-            { offset: 0.32, label: "通常2段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.5411, gauge: 0, icdGroup: "xilonen-na" },
+            { offset: 0.267, label: "通常2段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.5411, gauge: 0, icdGroup: "xilonen-na" },
+            { offset: 0.533, label: "通常2段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.5411, gauge: 0, icdGroup: "xilonen-na" },
           ],
         },
         {
           stepDuration: 0.5,
-          hits: [{ offset: 0.28, label: "通常3段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.442, gauge: 0, icdGroup: "xilonen-na" }],
+          hits: [{ offset: 0.367, label: "通常3段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.442, gauge: 0, icdGroup: "xilonen-na" }],
         },
         {
-          stepDuration: 0.58,
-          hits: [{ offset: 0.32, label: "ブレードハント4段", category: "normal", element: "geo", scaleStat: "def", multiplier: 1.7005, gauge: 1, icdGroup: "xilonen-na" }],
+          stepDuration: 1.133,
+          hits: [{ offset: 0.533, label: "ブレードハント4段", category: "normal", element: "geo", scaleStat: "def", multiplier: 1.7005, gauge: 1, icdGroup: "xilonen-na" }],
         },
       ],
     },

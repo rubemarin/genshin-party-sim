@@ -28,7 +28,7 @@ export const vodyanitsa: CharacterDef = {
         shortLabel: "E",
         name: "流れる朝のレチタティーヴォ (悠久の歌16s/C2:25s + 水氷耐性-30% + 星拡散時風耐性-35% + A4メロディ25/コーラス10)",
         kind: "skill",
-        duration: 0.93,
+        duration: 0.933,
         cooldown: 16,
         cdGroup: "skill",
         particles: [{ offset: 0.5, element: "hydro", count: 1 }],
@@ -89,7 +89,7 @@ export const vodyanitsa: CharacterDef = {
         cdGroup: "burst",
         usesBurstEnergy: true,
         hits: [
-          { offset: 1.5, label: "共に沈みゆくコーダ", category: "burst", element: "hydro", scaleStat: "hp", multiplier: 0.8222, gauge: 1, icdGroup: "none" },
+          { offset: 1.517, label: "共に沈みゆくコーダ", category: "burst", element: "hydro", scaleStat: "hp", multiplier: 0.8222, gauge: 1, icdGroup: "none" },
         ],
       },
     {
@@ -97,15 +97,15 @@ export const vodyanitsa: CharacterDef = {
         shortLabel: "N(x)",
         name: "水色のアリア N(x) (1〜4段)",
         kind: "normal",
-        duration: 0.35,
+        duration: 0.55,
         hits: [
-          { offset: 0.2, label: "通常1段", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 0.7809, gauge: 1, icdGroup: "vodyanitsa-na" },
+          { offset: 0.3, label: "通常1段", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 0.7809, gauge: 1, icdGroup: "vodyanitsa-na" },
         ],
         normalSequence: [
-          { stepDuration: 0.35, hits: [{ offset: 0.2, label: "通常1段", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 0.7809, gauge: 1, icdGroup: "vodyanitsa-na" }] },
-          { stepDuration: 0.38, hits: [{ offset: 0.2, label: "通常2段", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 0.7242, gauge: 1, icdGroup: "vodyanitsa-na" }] },
-          { stepDuration: 0.42, hits: [{ offset: 0.22, label: "通常3段", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 0.8874, gauge: 1, icdGroup: "vodyanitsa-na" }] },
-          { stepDuration: 0.5, hits: [{ offset: 0.28, label: "通常4段", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 1.1801, gauge: 1, icdGroup: "vodyanitsa-na" }] },
+          { stepDuration: 0.55, hits: [{ offset: 0.3, label: "通常1段", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 0.7809, gauge: 1, icdGroup: "vodyanitsa-na" }] },
+          { stepDuration: 0.433, hits: [{ offset: 0.2, label: "通常2段", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 0.7242, gauge: 1, icdGroup: "vodyanitsa-na" }] },
+          { stepDuration: 0.75, hits: [{ offset: 0.4, label: "通常3段", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 0.8874, gauge: 1, icdGroup: "vodyanitsa-na" }] },
+          { stepDuration: 1.0, hits: [{ offset: 0.533, label: "通常4段", category: "normal", element: "hydro", scaleStat: "atk", multiplier: 1.1801, gauge: 1, icdGroup: "vodyanitsa-na" }] },
         ],
       },
     {
@@ -113,9 +113,9 @@ export const vodyanitsa: CharacterDef = {
         shortLabel: "C",
         name: "重撃 (222.8% ATK)",
         kind: "charged",
-        duration: 0.65,
+        duration: 0.683,
         hits: [
-          { offset: 0.35, label: "重撃", category: "charged", element: "hydro", scaleStat: "atk", multiplier: 2.2277, gauge: 1, icdGroup: "none" },
+          { offset: 0.567, label: "重撃", category: "charged", element: "hydro", scaleStat: "atk", multiplier: 2.2277, gauge: 1, icdGroup: "none" },
         ],
       },
   ],

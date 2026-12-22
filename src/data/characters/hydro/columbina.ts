@@ -31,10 +31,10 @@ export const columbina: CharacterDef = {
         shortLabel: "E",
         name: "万古の潮汐 (25秒継続水追撃 + チーム月反応で引力値蓄積→60到達で自動「引力の干渉」発動 + 水粒子5)",
         kind: "skill",
-        duration: 0.65,
+        duration: 0.433,
         cooldown: 17,
         cdGroup: "skill",
-        particles: [{ offset: 0.4, element: "hydro", count: 5 }],
+        particles: [{ offset: 0.35, element: "hydro", count: 5 }],
         buffs: [],
         hits: [
           { offset: 0.35, label: "引力初撃", category: "skill", element: "hydro", scaleStat: "hp", multiplier: 0.301, gauge: 1, icdGroup: "none" },
@@ -55,7 +55,7 @@ export const columbina: CharacterDef = {
         shortLabel: "Q",
         name: "月明かりの郷愁 (20秒「月の領域」チーム月反応ダメ+40% + 58.03%HP)",
         kind: "burst",
-        duration: 2.03,
+        duration: 2.033,
         cooldown: 15,
         cdGroup: "burst",
         usesBurstEnergy: true,
@@ -72,7 +72,7 @@ export const columbina: CharacterDef = {
           },
         ],
         hits: [
-          { offset: 0.9, label: "月の領域", category: "burst", element: "hydro", scaleStat: "hp", multiplier: 0.5803, gauge: 2, icdGroup: "none" },
+          { offset: 1.833, label: "月の領域", category: "burst", element: "hydro", scaleStat: "hp", multiplier: 0.5803, gauge: 2, icdGroup: "none" },
         ],
       },
     {
@@ -80,9 +80,9 @@ export const columbina: CharacterDef = {
         shortLabel: "C",
         name: "月露浄化重撃 (草露1消費で月開花2.72%HP×3 / 草露0は通常重撃)",
         kind: "charged",
-        duration: 0.9,
+        duration: 0.95,
         hits: [
-          { offset: 0.45, label: "コロンビーナ重撃", category: "charged", element: "hydro", scaleStat: "atk", multiplier: 2.08944, gauge: 1, icdGroup: "none" },
+          { offset: 0.95, label: "コロンビーナ重撃", category: "charged", element: "hydro", scaleStat: "atk", multiplier: 2.08944, gauge: 1, icdGroup: "none" },
         ],
       },
     {
