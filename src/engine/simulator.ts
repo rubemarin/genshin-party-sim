@@ -180,6 +180,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     ayatoSkillEndAt: -99,
     yaeTotemCount: 0,
     yaeTotemEndAt: -99,
+    kokomiBurstEndAt: -99,
+    raidenBurstEndAt: -99,
   };
 
   for (let rIdx = 0; rIdx < activeRotations.length; rIdx++) {
@@ -507,6 +509,15 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             tlState.yaeTotemCount = 0;
           }
         }
+      } else if (char.id === "kokomi") {
+        if (resolvedComboId === "n" && currentTime <= tlState.kokomiBurstEndAt + 1e-6) {
+          resolvedComboId = "sn";
+        }
+      } else if (char.id === "raiden") {
+        if (currentTime <= tlState.raidenBurstEndAt + 1e-6) {
+          if (resolvedComboId === "n") resolvedComboId = "sn";
+          else if (resolvedComboId === "c") resolvedComboId = "sc";
+        }
       }
 
       const baseCombo = combos.find((c) => c.id === resolvedComboId);
@@ -798,6 +809,14 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         } else if (resolvedComboId === "q") {
           tlState.yaeTotemCount = 0;
           tlState.yaeTotemEndAt = -99;
+        }
+      } else if (char.id === "kokomi") {
+        if (resolvedComboId === "q") {
+          tlState.kokomiBurstEndAt = actionStart + 10.5;
+        }
+      } else if (char.id === "raiden") {
+        if (resolvedComboId === "q") {
+          tlState.raidenBurstEndAt = actionStart + 9.0;
         }
       }
 
