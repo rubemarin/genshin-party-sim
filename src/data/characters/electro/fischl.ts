@@ -1,6 +1,14 @@
 import type { CharacterDef } from "../../../types/sim";
 import { HEXEREI_CHAR_IDS } from "../../weapons/utils";
 
+/**
+ * フィッシュル (Fischl) ★4 雷 / 弓
+ * 公式仕様 (kqmsim fischl, Lv10):
+ * - E (夜巡りの翼): 42F(0.70s) / D14F / J16F (オズ召喚207.79% + 連撃159.84%×10/C6:12 + A4断罪の雷影80%×10 + C6協同30% + 魔導バフ)
+ * - Q (至夜の幻現): 1.05s, CD15s (374.4% + オズ再召喚)
+ * - C (狙い撃ち): 96F(1.60s), 223.2%
+ * - N1〜N5: 25/22/38/32/67F
+ */
 export const fischl: CharacterDef = {
   id: "fischl",
   name: "フィッシュル",
@@ -48,107 +56,149 @@ export const fischl: CharacterDef = {
   },
   combos: [
     {
-        id: "e",
-        shortLabel: "E",
-        name: "夜巡りの翼 (オズ12連 + A4落雷80%×10 + 魔導2人バフ)",
-        kind: "skill",
-        duration: 0.7,
-        cooldown: 12,
-        cdGroup: "skill",
-        buffs: [
-          {
-            id: "fischl-hexerei-buff",
-            label: "フィッシュル魔導共鳴 (過負荷攻撃+22.5〜45% / 感電熟知+90〜180)",
-            target: "active",
-            startOffset: 0.3,
-            duration: 14,
-            dynamic: ({ sourceSlot, partySlots, partyElements }) => {
-              const hexCnt = partySlots.filter((s) => HEXEREI_CHAR_IDS.has(s.charId)).length;
-              if (hexCnt < 2) return {};
-              const mult = sourceSlot.constellation >= 6 ? 2.0 : 1.0;
-              const hasPyro = (partyElements ?? []).includes("pyro");
-              const hasHydro = (partyElements ?? []).includes("hydro");
-              return {
-                atkPct: hasPyro ? 22.5 * mult : 0,
-                em: hasHydro ? 90 * mult : 0,
-              };
-            },
+      id: "e",
+      shortLabel: "E",
+      name: "夜巡りの翼 (オズ10〜12連 + A4落雷80%×10 + 魔導2人バフ)",
+      kind: "skill",
+      duration: 0.7,
+      cancelDuration: { dash: 0.23, jump: 0.27 },
+      cooldown: 12,
+      cdGroup: "skill",
+      buffs: [
+        {
+          id: "fischl-hexerei-buff",
+          label: "フィッシュル魔導共鳴 (過負荷攻撃+22.5〜45% / 感電熟知+90〜180)",
+          target: "active",
+          startOffset: 0.3,
+          duration: 14,
+          dynamic: ({ sourceSlot, partySlots, partyElements }) => {
+            const hexCnt = partySlots.filter((s) => HEXEREI_CHAR_IDS.has(s.charId)).length;
+            if (hexCnt < 2) return {};
+            const mult = sourceSlot.constellation >= 6 ? 2.0 : 1.0;
+            const hasPyro = (partyElements ?? []).includes("pyro");
+            const hasHydro = (partyElements ?? []).includes("hydro");
+            return {
+              atkPct: hasPyro ? 22.5 * mult : 0,
+              em: hasHydro ? 90 * mult : 0,
+            };
           },
-        ],
-        hits: [
-          { offset: 0.3, label: "オズ召喚", category: "skill", element: "electro", scaleStat: "atk", multiplier: 2.0772, gauge: 1, icdGroup: "none" },
-        ],
-        offFields: [
-          {
-            id: "fischl-oz",
-            label: "オズ連撃",
-            startOffset: 1.0,
-            interval: 1.0,
-            count: 12,
-            particlePerTick: { element: "electro", count: 0.67 },
-            hit: { label: "オズ攻撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.5984, gauge: 1, icdGroup: "fischl-oz" },
-          },
-          {
-            id: "fischl-a4",
-            label: "A4 断罪の雷影",
-            startOffset: 1.4,
-            interval: 1.2,
-            count: 10,
-            hit: { label: "断罪の雷影 (A4)", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.8, gauge: 1, icdGroup: "none" },
-          },
-        ],
-      },
+        },
+      ],
+      hits: [
+        { offset: 0.3, label: "オズ召喚", category: "skill", element: "electro", scaleStat: "atk", multiplier: 2.0779, gauge: 1, icdGroup: "none" },
+      ],
+      offFields: [
+        {
+          id: "fischl-oz",
+          label: "オズ連撃",
+          startOffset: 1.0,
+          interval: 1.0,
+          count: 12,
+          particlePerTick: { element: "electro", count: 0.67 },
+          hit: { label: "オズ攻撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.5984, gauge: 1, icdGroup: "fischl-oz" },
+        },
+        {
+          id: "fischl-a4",
+          label: "A4 断罪の雷影",
+          startOffset: 1.4,
+          interval: 1.2,
+          count: 10,
+          hit: { label: "断罪の雷影 (A4)", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.8, gauge: 1, icdGroup: "none" },
+        },
+      ],
+    },
     {
-        id: "q",
-        shortLabel: "Q",
-        name: "至夜の幻現 (オズ再召喚 + A4断罪の雷影 + 魔導共鳴バフ)",
-        kind: "burst",
-        duration: 1.05,
-        cooldown: 15,
-        cdGroup: "burst",
-        usesBurstEnergy: true,
-        buffs: [
-          {
-            id: "fischl-hexerei-buff",
-            label: "フィッシュル魔導共鳴 (過負荷攻撃+22.5〜45% / 感電熟知+90〜180)",
-            target: "active",
-            startOffset: 0.4,
-            duration: 14,
-            dynamic: ({ sourceSlot, partySlots, partyElements }) => {
-              const hexCnt = partySlots.filter((s) => HEXEREI_CHAR_IDS.has(s.charId)).length;
-              if (hexCnt < 2) return {};
-              const mult = sourceSlot.constellation >= 6 ? 2.0 : 1.0;
-              const hasPyro = (partyElements ?? []).includes("pyro");
-              const hasHydro = (partyElements ?? []).includes("hydro");
-              return {
-                atkPct: hasPyro ? 22.5 * mult : 0,
-                em: hasHydro ? 90 * mult : 0,
-              };
-            },
+      id: "q",
+      shortLabel: "Q",
+      name: "至夜の幻現 (オズ再召喚 + A4断罪の雷影 + 魔導共鳴バフ)",
+      kind: "burst",
+      duration: 1.05,
+      cooldown: 15,
+      cdGroup: "burst",
+      usesBurstEnergy: true,
+      buffs: [
+        {
+          id: "fischl-hexerei-buff",
+          label: "フィッシュル魔導共鳴 (過負荷攻撃+22.5〜45% / 感電熟知+90〜180)",
+          target: "active",
+          startOffset: 0.4,
+          duration: 14,
+          dynamic: ({ sourceSlot, partySlots, partyElements }) => {
+            const hexCnt = partySlots.filter((s) => HEXEREI_CHAR_IDS.has(s.charId)).length;
+            if (hexCnt < 2) return {};
+            const mult = sourceSlot.constellation >= 6 ? 2.0 : 1.0;
+            const hasPyro = (partyElements ?? []).includes("pyro");
+            const hasHydro = (partyElements ?? []).includes("hydro");
+            return {
+              atkPct: hasPyro ? 22.5 * mult : 0,
+              em: hasHydro ? 90 * mult : 0,
+            };
           },
-        ],
-        hits: [
-          { offset: 0.4, label: "至夜の幻現・落雷", category: "burst", element: "electro", scaleStat: "atk", multiplier: 3.744, gauge: 2, icdGroup: "none" },
-        ],
-        offFields: [
-          {
-            id: "fischl-oz",
-            label: "オズ連撃 (Q召喚)",
-            startOffset: 1.1,
-            interval: 1.0,
-            count: 12,
-            particlePerTick: { element: "electro", count: 0.67 },
-            hit: { label: "オズ攻撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.5984, gauge: 1, icdGroup: "fischl-oz" },
-          },
-          {
-            id: "fischl-a4",
-            label: "A4 断罪の雷影",
-            startOffset: 1.5,
-            interval: 1.2,
-            count: 10,
-            hit: { label: "断罪の雷影 (A4)", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.8, gauge: 1, icdGroup: "none" },
-          },
-        ],
-      },
+        },
+      ],
+      hits: [
+        { offset: 0.3, label: "至夜の幻現・落雷", category: "burst", element: "electro", scaleStat: "atk", multiplier: 3.744, gauge: 2, icdGroup: "none" },
+      ],
+      offFields: [
+        {
+          id: "fischl-oz",
+          label: "オズ連撃 (Q召喚)",
+          startOffset: 1.1,
+          interval: 1.0,
+          count: 12,
+          particlePerTick: { element: "electro", count: 0.67 },
+          hit: { label: "オズ攻撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.5984, gauge: 1, icdGroup: "fischl-oz" },
+        },
+        {
+          id: "fischl-a4",
+          label: "A4 断罪の雷影",
+          startOffset: 1.5,
+          interval: 1.2,
+          count: 10,
+          hit: { label: "断罪の雷影 (A4)", category: "skill", element: "electro", scaleStat: "atk", multiplier: 0.8, gauge: 1, icdGroup: "none" },
+        },
+      ],
+    },
+    {
+      id: "c",
+      shortLabel: "C",
+      name: "重撃・狙い撃ち (223.2%)",
+      kind: "charged",
+      duration: 1.6,
+      cancelDuration: { dash: 1.43, jump: 1.43 },
+      hits: [
+        { offset: 1.43, label: "狙い撃ち", category: "charged", element: "electro", scaleStat: "atk", multiplier: 2.232, gauge: 1, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "n",
+      shortLabel: "N(x)",
+      name: "通常攻撃 (N1〜N5 可変段数)",
+      kind: "normal",
+      duration: 0.42,
+      hits: [],
+      normalSequence: [
+        {
+          stepDuration: 0.42,
+          hits: [{ offset: 0.25, label: "通常1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.8721, gauge: 0, icdGroup: "fischl-n" }],
+        },
+        {
+          stepDuration: 0.37,
+          hits: [{ offset: 0.18, label: "通常2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9248, gauge: 0, icdGroup: "fischl-n" }],
+        },
+        {
+          stepDuration: 0.63,
+          hits: [{ offset: 0.4, label: "通常3", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.1492, gauge: 0, icdGroup: "fischl-n" }],
+        },
+        {
+          stepDuration: 0.53,
+          hits: [{ offset: 0.43, label: "通常4", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.1407, gauge: 0, icdGroup: "fischl-n" }],
+        },
+        {
+          stepDuration: 1.12,
+          hits: [{ offset: 0.35, label: "通常5", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.4246, gauge: 0, icdGroup: "fischl-n" }],
+        },
+      ],
+    },
   ],
 };
