@@ -1,4 +1,94 @@
-import type { CharacterDef } from "../../../types/sim";
+import type { CharacterDef, ComboActionDef } from "../../../types/sim";
+
+/**
+ * 放浪者 (Wanderer) ★5 風 / 法器
+ * KQMsim (wanderer) 準拠:
+ * - E (羽画・風姿華伝): 28F, CD6s, 171.36% 風 + 浮遊状態(独立乗算 N1.537x / C1.430x + 風粒子5)
+ * - Q (狂言・式楽伍番): 94F (Swap), CD15s, 60族, 264.96%×5
+ * - C (重撃): 49F (D/J 38F), 237.74% 風
+ * - N(x) (通常3段・空居基準): 30/17/54F (135.8% / 128.5% / 94.2%×2 + A4風矢)
+ * - A1: 炎ATK+30%/氷CR+20%, C1: 攻速+10%&風矢+25%, C2: Qダメ+200%, C3: Q Lv+3, C5: E Lv+3, C6: 空居通常40%追撃
+ */
+function buildWandererCombos(cons: number): ComboActionDef[] {
+  const qMult = cons >= 3 ? 1.1806 : 1.0;
+  const c6Mult = cons >= 6 ? 1.4 : 1.0;
+  const a4Mult = cons >= 1 ? 0.6 : 0.35;
+
+  return [
+    {
+      id: "e",
+      shortLabel: "E",
+      name: "羽画・風姿華伝 (浮遊起動 + 風粒子5)",
+      kind: "skill",
+      duration: 0.467,
+      cooldown: 6,
+      cdGroup: "skill",
+      particles: [
+        { offset: 1.2, element: "anemo", count: 1 },
+        { offset: 2.8, element: "anemo", count: 1 },
+        { offset: 4.4, element: "anemo", count: 1 },
+        { offset: 6.0, element: "anemo", count: 1 },
+        { offset: 7.6, element: "anemo", count: 1 },
+      ],
+      hits: [
+        { offset: 0.033, label: "浮遊起動", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 1.7136, gauge: 1, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "q",
+      shortLabel: "Q",
+      name: "狂言・式楽伍番 (265%×5)",
+      kind: "burst",
+      duration: 1.567,
+      cancelDuration: { dash: 1.617, jump: 1.6 },
+      cooldown: 15,
+      cdGroup: "burst",
+      usesBurstEnergy: true,
+      hits: [
+        { offset: 1.533, label: "式楽伍番", category: "burst", element: "anemo", scaleStat: "atk", multiplier: Number((2.6496 * qMult).toFixed(4)), gauge: 1, icdGroup: "wand-q", hits: 5, hitInterval: 0.1 },
+      ],
+    },
+    {
+      id: "c",
+      shortLabel: "C",
+      name: "重撃 (237.7% 風)",
+      kind: "charged",
+      duration: 0.817,
+      cancelDuration: { dash: 0.633, jump: 0.633 },
+      hits: [
+        { offset: 0.6, label: "重撃", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 2.3774, gauge: 1, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "n",
+      shortLabel: "N(x)",
+      name: "通常攻撃 N(x) (1〜3段 + A4風矢)",
+      kind: "normal",
+      duration: 0.5,
+      hits: [
+        { offset: 0.25, label: "空居N1", category: "normal", element: "anemo", scaleStat: "atk", multiplier: Number((1.3583 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "wand-na" },
+      ],
+      normalSequence: [
+        {
+          stepDuration: 0.5,
+          hits: [{ offset: 0.25, label: "空居N1", category: "normal", element: "anemo", scaleStat: "atk", multiplier: Number((1.3583 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "wand-na" }],
+        },
+        {
+          stepDuration: 0.283,
+          hits: [{ offset: 0.2, label: "空居N2", category: "normal", element: "anemo", scaleStat: "atk", multiplier: Number((1.2852 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "wand-na" }],
+        },
+        {
+          stepDuration: 0.9,
+          hits: [
+            { offset: 0.35, label: "空居N3-1", category: "normal", element: "anemo", scaleStat: "atk", multiplier: Number((0.9418 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "wand-na" },
+            { offset: 0.5, label: "空居N3-2", category: "normal", element: "anemo", scaleStat: "atk", multiplier: Number((0.9418 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "wand-na" },
+            { offset: 0.7, label: "A4 風矢×4", category: "skill", element: "anemo", scaleStat: "atk", multiplier: Number((a4Mult * 4 * 0.65).toFixed(4)), gauge: 0, icdGroup: "none" },
+          ],
+        },
+      ],
+    },
+  ];
+}
 
 export const wanderer: CharacterDef = {
   id: "wanderer",
@@ -10,100 +100,36 @@ export const wanderer: CharacterDef = {
   icon: "assets/characters/wanderer.png",
   energyCost: 60,
   base: {
-      "hp": 10164.11,
-      "atk": 327.67,
-      "def": 607.16,
-      "em": 0
-    },
+    hp: 10164.11,
+    atk: 327.67,
+    def: 607.16,
+    em: 0,
+  },
   ascension: {
-      "cr": 19.2
-    },
+    cr: 19.2,
+  },
   defaultWeaponId: "tulaytullahsremembrance",
   defaultArtifactId: "desertpavilionchronicle",
   defaultMains: {
-      "sands": "atkPct",
-      "goblet": "anemoDmg",
-      "circlet": "cd"
-    },
-  subStatPriority: [
-      "cr",
-      "cd",
-      "atkPct"
-    ],
+    sands: "atkPct",
+    goblet: "anemoDmg",
+    circlet: "cd",
+  },
+  subStatPriority: ["cr", "cd", "atkPct"],
   passive: ({ slot, partyElements }) => {
     const els = partyElements ?? [];
     const hasPyro = els.includes("pyro");
     const hasCryo = els.includes("cryo");
     return {
-      independentMult: { normal: 1.537, charged: 1.43 },
-      atkPct: hasPyro ? 30 : 0, // A1: 炎吸収時のみ攻撃力+30%
-      cr: hasCryo ? 20 : 0, // A1: 氷吸収時のみ会心率+20%
-      ...(slot.constellation >= 2 ? { dmgBonus: { burst: 200 } } : {}), // C2: 爆発ダメ最大+200%
+      independentMult: {
+        normal: slot.constellation >= 5 ? 1.6142 : 1.5372,
+        charged: slot.constellation >= 5 ? 1.4914 : 1.4298,
+      },
+      atkPct: hasPyro ? 30 : 0, // A1: 炎吸収
+      cr: hasCryo ? 20 : 0, // A1: 氷吸収
+      ...(slot.constellation >= 2 ? { dmgBonus: { burst: 200 } } : {}),
     };
   },
-  combos: [
-    {
-        "id": "e",
-        "shortLabel": "E",
-        "name": "浮遊起動",
-        "kind": "skill",
-        "duration": 0.6,
-        "cooldown": 6,
-        "cdGroup": "skill",
-        "particles": [
-          {
-            "offset": 0.4,
-            "element": "anemo",
-            "count": 4
-          }
-        ],
-        "hits": [
-          {
-            "offset": 0.35,
-            "label": "浮遊起動",
-            "category": "skill",
-            "element": "anemo",
-            "scaleStat": "atk",
-            "multiplier": 1.7136,
-            "gauge": 1,
-            "icdGroup": "none"
-          }
-        ]
-      },
-    {
-        id: "q",
-        shortLabel: "Q",
-        name: "狂言・式楽伍番 (265%×5 = 1325%)",
-        kind: "burst",
-        duration: 1.65,
-        cooldown: 15,
-        cdGroup: "burst",
-        usesBurstEnergy: true,
-        hits: [
-          { offset: 1.0, label: "式楽伍番", category: "burst", element: "anemo", scaleStat: "atk", multiplier: 2.65, gauge: 1, icdGroup: "wand-q", hits: 5, hitInterval: 0.08 },
-        ],
-      },
-    {
-        id: "e_6n3",
-        shortLabel: "E 6N3",
-        name: "羽画・風姿華伝 (独立乗算1.54x N2C/N3連撃 + A4風矢×16 + 風粒子5)",
-        kind: "normal",
-        duration: 9.8,
-        cooldown: 6,
-        cdGroup: "skill",
-        particles: [
-          { offset: 1.2, element: "anemo", count: 1 },
-          { offset: 2.8, element: "anemo", count: 1 },
-          { offset: 4.4, element: "anemo", count: 1 },
-          { offset: 6.0, element: "anemo", count: 1 },
-          { offset: 7.6, element: "anemo", count: 1 },
-        ],
-        hits: [
-          { offset: 0.45, label: "空居N1", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.358, gauge: 1, icdGroup: "wand-na", hits: 8, hitInterval: 1.02 },
-          { offset: 0.78, label: "空居N2", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.285, gauge: 1, icdGroup: "wand-na", hits: 8, hitInterval: 1.02 },
-          { offset: 1.15, label: "空居N3×2", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 1.88, gauge: 1, icdGroup: "wand-na", hits: 5, hitInterval: 1.55 },
-          { offset: 1.4, label: "A4 風矢×4 (C1強化)", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 2.4, gauge: 0, icdGroup: "none", hits: 4, hitInterval: 2.0 },
-        ],
-      },
-  ],
+  combos: buildWandererCombos(0),
+  getCombos: buildWandererCombos,
 };

@@ -172,6 +172,11 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     clorindeVigilEndAt: -99,
     xianyunLeapCount: 0,
     xianyunLeapEndAt: -99,
+    nilouStep: 0,
+    nilouEndAt: -99,
+    cynoBurstEndAt: -99,
+    tighnariFastCa: 0,
+    tighnariFastCaEndAt: -99,
   };
 
   for (let rIdx = 0; rIdx < activeRotations.length; rIdx++) {
@@ -470,6 +475,23 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           if (resolvedComboId === "n") resolvedComboId = "n_stellar";
           else if (resolvedComboId === "c") resolvedComboId = "c_stellar";
         }
+      } else if (char.id === "nilou") {
+        if (resolvedComboId === "e" && tlState.nilouStep > 0 && currentTime <= tlState.nilouEndAt + 1e-6) {
+          resolvedComboId = tlState.nilouStep === 1 ? "se1" : tlState.nilouStep === 2 ? "se2" : "se3";
+        }
+      } else if (char.id === "cyno") {
+        if (resolvedComboId === "q" && hasStellarConduct) {
+          resolvedComboId = "q_stellar";
+        } else if (resolvedComboId === "e" && currentTime <= tlState.cynoBurstEndAt + 1e-6) {
+          resolvedComboId = hasStellarConduct ? "se_stellar" : "se";
+        } else if (resolvedComboId === "n" && currentTime <= tlState.cynoBurstEndAt + 1e-6) {
+          resolvedComboId = "sn";
+        }
+      } else if (char.id === "tighnari") {
+        if (resolvedComboId === "c" && tlState.tighnariFastCa > 0 && currentTime <= tlState.tighnariFastCaEndAt + 1e-6) {
+          resolvedComboId = "c_fast";
+          tlState.tighnariFastCa -= 1;
+        }
       }
 
       const baseCombo = combos.find((c) => c.id === resolvedComboId);
@@ -728,6 +750,27 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         } else if (resolvedComboId === "se_leap") {
           tlState.xianyunLeapCount = Math.min(3, tlState.xianyunLeapCount + 1);
           tlState.xianyunLeapEndAt = actionStart + 4.0;
+        }
+      } else if (char.id === "nilou") {
+        if (resolvedComboId === "e") {
+          tlState.nilouStep = 1;
+          tlState.nilouEndAt = actionStart + 10.0;
+        } else if (resolvedComboId === "se1") {
+          tlState.nilouStep = 2;
+        } else if (resolvedComboId === "se2") {
+          tlState.nilouStep = 3;
+        } else if (resolvedComboId === "se3") {
+          tlState.nilouStep = 0;
+          tlState.nilouEndAt = -99;
+        }
+      } else if (char.id === "cyno") {
+        if (resolvedComboId === "q" || resolvedComboId === "q_stellar") {
+          tlState.cynoBurstEndAt = actionStart + 18.0;
+        }
+      } else if (char.id === "tighnari") {
+        if (resolvedComboId === "e") {
+          tlState.tighnariFastCa = 3;
+          tlState.tighnariFastCaEndAt = actionStart + 12.0;
         }
       }
 
