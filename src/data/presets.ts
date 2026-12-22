@@ -9576,9 +9576,37 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "q"
         },
         {
-          "uid": "mutotsu-mochi-11-r1-8",
+          "uid": "mutotsu-mochi-11-r1-8-0",
           "slotIndex": 0,
-          "comboId": "3n2c"
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-11-r1-8-1",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-11-r1-8-2",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-11-r1-8-3",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-11-r1-8-4",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-11-r1-8-5",
+          "slotIndex": 0,
+          "comboId": "c"
         },
         {
           "uid": "mutotsu-mochi-11-r1-9",
@@ -9591,9 +9619,15 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "mutotsu-mochi-11-r1-11",
+          "uid": "mutotsu-mochi-11-r1-11-0",
           "slotIndex": 0,
-          "comboId": "n2c"
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-11-r1-11-1",
+          "slotIndex": 0,
+          "comboId": "c"
         }
       ],
       [
@@ -9638,9 +9672,37 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "q"
         },
         {
-          "uid": "mutotsu-mochi-11-r2-8",
+          "uid": "mutotsu-mochi-11-r2-8-0",
           "slotIndex": 0,
-          "comboId": "3n2c"
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-11-r2-8-1",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-11-r2-8-2",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-11-r2-8-3",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-11-r2-8-4",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-11-r2-8-5",
+          "slotIndex": 0,
+          "comboId": "c"
         },
         {
           "uid": "mutotsu-mochi-11-r2-9",
@@ -9653,9 +9715,15 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "mutotsu-mochi-11-r2-11",
+          "uid": "mutotsu-mochi-11-r2-11-0",
           "slotIndex": 0,
-          "comboId": "n2c"
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-11-r2-11-1",
+          "slotIndex": 0,
+          "comboId": "c"
         }
       ]
     ]
@@ -11033,9 +11101,169 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "mutotsu-mochi-3-r1-6",
+          "uid": "mutotsu-mochi-3-r1-6-0",
           "slotIndex": 0,
-          "comboId": "e_8n2c_2n1c"
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-1",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-2",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-3",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-4",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-5",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-6",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-7",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-8",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-9",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-10",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-11",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-12",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-13",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-14",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-15",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-16",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-17",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-18",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-19",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-20",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-21",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-22",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-23",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-24",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-25",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-26",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-27",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-28",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-29",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r1-6-30",
+          "slotIndex": 0,
+          "comboId": "__dash__"
         }
       ],
       [
@@ -11070,9 +11298,169 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "mutotsu-mochi-3-r2-6",
+          "uid": "mutotsu-mochi-3-r2-6-0",
           "slotIndex": 0,
-          "comboId": "e_8n2c_2n1c"
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-1",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-2",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-3",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-4",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-5",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-6",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-7",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-8",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-9",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-10",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-11",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-12",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-13",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-14",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-15",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-16",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-17",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-18",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-19",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-20",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-21",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-22",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-23",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-24",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-25",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-26",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-27",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-28",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-29",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-3-r2-6-30",
+          "slotIndex": 0,
+          "comboId": "__dash__"
         }
       ]
     ]
@@ -20497,9 +20885,37 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "q"
         },
         {
-          "uid": "mutotsu-nonmochi-56-r1-8",
+          "uid": "mutotsu-nonmochi-56-r1-8-0",
           "slotIndex": 0,
-          "comboId": "3n2c"
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-r1-8-1",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-r1-8-2",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-r1-8-3",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-r1-8-4",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-r1-8-5",
+          "slotIndex": 0,
+          "comboId": "c"
         },
         {
           "uid": "mutotsu-nonmochi-56-r1-9",
@@ -20512,9 +20928,15 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "mutotsu-nonmochi-56-r1-11",
+          "uid": "mutotsu-nonmochi-56-r1-11-0",
           "slotIndex": 0,
-          "comboId": "n2c"
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-r1-11-1",
+          "slotIndex": 0,
+          "comboId": "c"
         }
       ],
       [
@@ -20559,9 +20981,37 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "q"
         },
         {
-          "uid": "mutotsu-nonmochi-56-r2-8",
+          "uid": "mutotsu-nonmochi-56-r2-8-0",
           "slotIndex": 0,
-          "comboId": "3n2c"
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-r2-8-1",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-r2-8-2",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-r2-8-3",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-r2-8-4",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-r2-8-5",
+          "slotIndex": 0,
+          "comboId": "c"
         },
         {
           "uid": "mutotsu-nonmochi-56-r2-9",
@@ -20574,9 +21024,15 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "mutotsu-nonmochi-56-r2-11",
+          "uid": "mutotsu-nonmochi-56-r2-11-0",
           "slotIndex": 0,
-          "comboId": "n2c"
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-r2-11-1",
+          "slotIndex": 0,
+          "comboId": "c"
         }
       ]
     ]
@@ -22092,9 +22548,169 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "mutotsu-nonmochi-48-r1-5",
+          "uid": "mutotsu-nonmochi-48-r1-5-0",
           "slotIndex": 0,
-          "comboId": "e_8n2c_2n1c"
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-1",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-2",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-3",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-4",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-5",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-6",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-7",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-8",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-9",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-10",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-11",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-12",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-13",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-14",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-15",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-16",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-17",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-18",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-19",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-20",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-21",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-22",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-23",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-24",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-25",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-26",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-27",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-28",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-29",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r1-5-30",
+          "slotIndex": 0,
+          "comboId": "__dash__"
         }
       ],
       [
@@ -22124,9 +22740,169 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "comboId": "e"
         },
         {
-          "uid": "mutotsu-nonmochi-48-r2-5",
+          "uid": "mutotsu-nonmochi-48-r2-5-0",
           "slotIndex": 0,
-          "comboId": "e_8n2c_2n1c"
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-1",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-2",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-3",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-4",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-5",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-6",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-7",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-8",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-9",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-10",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-11",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-12",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-13",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-14",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-15",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-16",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-17",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-18",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-19",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-20",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-21",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-22",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-23",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-24",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-25",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-26",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-27",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-28",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-29",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-r2-5-30",
+          "slotIndex": 0,
+          "comboId": "__dash__"
         }
       ]
     ]

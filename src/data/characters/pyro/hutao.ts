@@ -1,4 +1,116 @@
-import type { CharacterDef } from "../../../types/sim";
+import type { CharacterDef, ComboActionDef } from "../../../types/sim";
+
+/**
+ * 胡桃 (Hu Tao) ★5 炎 / 長柄武器
+ * KQMsim (hutao) 準拠:
+ * - E (蝶引来生): 29F (E->N), CD16s, 彼岸蝶舞9s(HP→ATK変換) + 血梅香115.2%×2 + 炎粒子3
+ * - Q (安神秘法): 95F (Swap), CD15s, 60族, 617.44% (HP50%以下)
+ * - C (重撃): 42F (彼岸蝶舞中は D/J で 5F=0.083s 即キャンセル可能!), 242.57% 炎 (ICDなし毎回蒸発!)
+ * - N(x) (通常6段): 14/12/26/31/36/72F
+ * - D (ダッシュキャンセル・個別ボタン): 20F (0.333s) ※N2CD/N1CD多用キャラのため個別配置
+ * - A4: HP50%以下炎ダメ+33%, C1: 重撃スタミナ0, C2: 血梅香+HP10%, C3: E Lv+3(HP7.15%), C5: Q Lv+3, C6: HP25%以下CR+100%
+ */
+function buildHuTaoCombos(cons: number): ComboActionDef[] {
+  const eMult = cons >= 3 ? 1.1806 : 1.0;
+  const qMult = cons >= 5 ? 1.1434 : 1.0;
+
+  return [
+    {
+      id: "e",
+      shortLabel: "E",
+      name: "蝶引来生 (9s彼岸蝶舞 + 血梅香×2 + 炎粒子3)",
+      kind: "skill",
+      duration: 0.483,
+      cancelDuration: { dash: 0.617, jump: 0.617 },
+      cooldown: 16,
+      cdGroup: "skill",
+      particles: [{ offset: 1.5, element: "pyro", count: 3 }],
+      hits: [],
+      offFields: [
+        {
+          id: "hutao-bloodblossom",
+          label: "血梅香",
+          startOffset: 4.0,
+          interval: 4.0,
+          count: 2,
+          hit: { label: "血梅香", category: "skill", element: "pyro", scaleStat: "atk", multiplier: Number((1.152 * eMult).toFixed(4)), gauge: 1, icdGroup: "none" },
+        },
+      ],
+    },
+    {
+      id: "q",
+      shortLabel: "Q",
+      name: "安神秘法 (HP50%以下 617.4%)",
+      kind: "burst",
+      duration: 1.583,
+      cancelDuration: { dash: 1.633, jump: 1.633 },
+      cooldown: 15,
+      cdGroup: "burst",
+      usesBurstEnergy: true,
+      hits: [
+        { offset: 1.1, label: "安神秘法", category: "burst", element: "pyro", scaleStat: "atk", multiplier: Number((6.1744 * qMult).toFixed(4)), gauge: 2, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "c",
+      shortLabel: "C",
+      name: "重撃 (242.6% 炎・ICDなし毎回蒸発 / D・J即キャンセル対応)",
+      kind: "charged",
+      duration: 0.7,
+      cancelDuration: { dash: 0.15, jump: 0.15 },
+      hits: [
+        { offset: 0.12, label: "胡桃 重撃 (蒸発)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.4257, gauge: 1, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "n",
+      shortLabel: "N(x)",
+      name: "通常攻撃 N(x) (1〜6段・彼岸蝶舞炎付与)",
+      kind: "normal",
+      duration: 0.233,
+      hits: [
+        { offset: 0.2, label: "胡桃 N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.8365, gauge: 1, icdGroup: "hutao-na" },
+      ],
+      normalSequence: [
+        {
+          stepDuration: 0.233,
+          hits: [{ offset: 0.2, label: "胡桃 N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.8365, gauge: 1, icdGroup: "hutao-na" }],
+        },
+        {
+          stepDuration: 0.2,
+          hits: [{ offset: 0.15, label: "胡桃 N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.8609, gauge: 1, icdGroup: "hutao-na" }],
+        },
+        {
+          stepDuration: 0.433,
+          hits: [{ offset: 0.283, label: "胡桃 N3", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.0892, gauge: 1, icdGroup: "hutao-na" }],
+        },
+        {
+          stepDuration: 0.517,
+          hits: [{ offset: 0.367, label: "胡桃 N4", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.1711, gauge: 1, icdGroup: "hutao-na" }],
+        },
+        {
+          stepDuration: 0.6,
+          hits: [
+            { offset: 0.25, label: "胡桃 N5-1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.5936, gauge: 1, icdGroup: "hutao-na" },
+            { offset: 0.433, label: "胡桃 N5-2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.628, gauge: 1, icdGroup: "hutao-na" },
+          ],
+        },
+        {
+          stepDuration: 1.2,
+          hits: [{ offset: 0.45, label: "胡桃 N6", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.534, gauge: 1, icdGroup: "hutao-na" }],
+        },
+      ],
+    },
+    {
+      id: "d",
+      shortLabel: "D",
+      name: "ダッシュキャンセル (20F / N2CD・N1CD用)",
+      kind: "special",
+      duration: 0.333,
+      hits: [],
+    },
+  ];
+}
 
 export const hutao: CharacterDef = {
   id: "hutao",
@@ -10,110 +122,25 @@ export const hutao: CharacterDef = {
   icon: "assets/characters/hutao.png",
   energyCost: 60,
   base: {
-      "hp": 15552.31,
-      "atk": 106.43,
-      "def": 876.15,
-      "em": 0
-    },
+    hp: 15552.31,
+    atk: 106.43,
+    def: 876.15,
+    em: 0,
+  },
   ascension: {
-      "cd": 38.4
-    },
+    cd: 38.4,
+  },
   defaultWeaponId: "staffofhoma",
   defaultArtifactId: "shimenawasreminiscence",
   defaultMains: { sands: "hpPct", goblet: "pyroDmg", circlet: "cr" },
   subStatPriority: ["cr", "cd", "em", "hpPct"],
   passive: ({ stats, slot }) => {
-    // 蝶引来生 HP→ATK変換: Lv10=6.26%、C3(Lv13)=7.15%
     const rate = slot.constellation >= 3 ? 0.0715 : 0.0626;
     return {
       atkFlat: Math.min(stats.baseAtk * 4, stats.hp * rate),
-      // A4(実HP50%以下炎ダメ+33%)・C6(HP25%以下CR+100%)はエンジン側で実HP%からリアルタイム計算
-      ...(slot.constellation >= 2 ? { flatDmg: { skill: stats.hp * 0.1 } } : {}), // C2: 血梅香にHP10%加算
+      ...(slot.constellation >= 2 ? { flatDmg: { skill: stats.hp * 0.1 } } : {}),
     };
   },
-  combos: [
-    {
-        "id": "e",
-        "shortLabel": "E",
-        "name": "蝶引来生",
-        "kind": "skill",
-        "duration": 0.87,
-        "cooldown": 16,
-        "cdGroup": "skill",
-        "particles": [
-          {
-            "offset": 0.4,
-            "element": "pyro",
-            "count": 2.5
-          }
-        ],
-        "hits": [
-          {
-            "offset": 0.35,
-            "label": "血梅香",
-            "category": "skill",
-            "element": "pyro",
-            "scaleStat": "atk",
-            "multiplier": 1.152,
-            "gauge": 1,
-            "icdGroup": "none"
-          }
-        ]
-      },
-    {
-        "id": "q",
-        "shortLabel": "Q",
-        "name": "安神秘法 (HP50%以下 617.4% ATK)",
-        "kind": "burst",
-        "duration": 1.58,
-        "cooldown": 15,
-        "cdGroup": "burst",
-        "usesBurstEnergy": true,
-        "hits": [
-          {
-            "offset": 0.85,
-            "label": "安神秘法",
-            "category": "burst",
-            "element": "pyro",
-            "scaleStat": "atk",
-            "multiplier": 6.1744,
-            "gauge": 2,
-            "icdGroup": "none"
-          }
-        ]
-      },
-    {
-        id: "e_9n1cd",
-        shortLabel: "E 9N1CD",
-        name: "蝶導来世 (9×N1+重撃 毎回蒸発 + 血梅香 + 炎粒子3)",
-        kind: "charged",
-        duration: 10.53,
-        cooldown: 16,
-        cdGroup: "skill",
-        particles: [{ offset: 1.5, element: "pyro", count: 3 }],
-        hits: [
-          // 9×N1 (83.6%) + 9×重撃 (242.6%, ICDなし毎回蒸発!)
-          { offset: 0.45, label: "胡桃 N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.836, gauge: 1, icdGroup: "hutao-na", hits: 9, hitInterval: 0.92 },
-          { offset: 0.72, label: "胡桃 重撃 (蒸発)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.426, gauge: 1, icdGroup: "none", hits: 9, hitInterval: 0.92 },
-          { offset: 4.2, label: "血梅香", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.152, gauge: 1, icdGroup: "none", hits: 2, hitInterval: 4.0 },
-        ],
-      },
-    {
-        id: "e_8n2c_2n1c",
-        shortLabel: "E 8N2C 2N1C",
-        name: "蝶導来世 (8×N2CD + 2×N1C: 重撃10連毎回蒸発 + 血梅香 + 炎粒子3)",
-        kind: "charged",
-        duration: 10.8,
-        cooldown: 16,
-        cdGroup: "skill",
-        particles: [{ offset: 1.5, element: "pyro", count: 3 }],
-        hits: [
-          // 本家 KQMsim Config: 8×(N2CD) + 2×(N1C) = N1×10, N2×8, 重撃×10(ICDなし毎回蒸発!) + 血梅香×2
-          { offset: 0.35, label: "胡桃 N1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.8365, gauge: 1, icdGroup: "hutao-na", hits: 10, hitInterval: 0.88 },
-          { offset: 0.55, label: "胡桃 N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.8609, gauge: 1, icdGroup: "hutao-na", hits: 8, hitInterval: 0.88 },
-          { offset: 0.78, label: "胡桃 重撃 (蒸発)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.4257, gauge: 1, icdGroup: "none", hits: 10, hitInterval: 0.88 },
-          { offset: 4.2, label: "血梅香", category: "skill", element: "pyro", scaleStat: "atk", multiplier: 1.152, gauge: 1, icdGroup: "none", hits: 2, hitInterval: 4.0 },
-        ],
-      },
-  ],
+  combos: buildHuTaoCombos(0),
+  getCombos: buildHuTaoCombos,
 };
