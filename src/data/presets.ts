@@ -10,7 +10,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "mode": "spiral",
     "slots": [
       {
-        "charId": "aethercryo",
+        "charId": "luminecryo",
         "constellation": 6,
         "level": 90,
         "weaponId": "exaiphanesblade",
@@ -2730,7 +2730,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         }
       },
       {
-        "charId": "aethercryo",
+        "charId": "luminecryo",
         "constellation": 6,
         "level": 90,
         "weaponId": "exaiphanesblade",
@@ -3463,7 +3463,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "mode": "spiral",
     "slots": [
       {
-        "charId": "aethercryo",
+        "charId": "luminecryo",
         "constellation": 6,
         "level": 90,
         "weaponId": "exaiphanesblade",
@@ -3738,7 +3738,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         }
       },
       {
-        "charId": "aethercryo",
+        "charId": "luminecryo",
         "constellation": 6,
         "level": 90,
         "weaponId": "exaiphanesblade",
@@ -11944,7 +11944,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "mode": "spiral",
     "slots": [
       {
-        "charId": "aethercryo",
+        "charId": "luminecryo",
         "constellation": 6,
         "level": 90,
         "weaponId": "exaiphanesblade",
@@ -14655,7 +14655,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         }
       },
       {
-        "charId": "aethercryo",
+        "charId": "luminecryo",
         "constellation": 6,
         "level": 90,
         "weaponId": "exaiphanesblade",
@@ -15388,7 +15388,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "mode": "spiral",
     "slots": [
       {
-        "charId": "aethercryo",
+        "charId": "luminecryo",
         "constellation": 6,
         "level": 90,
         "weaponId": "exaiphanesblade",
@@ -15663,7 +15663,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         }
       },
       {
-        "charId": "aethercryo",
+        "charId": "luminecryo",
         "constellation": 6,
         "level": 90,
         "weaponId": "exaiphanesblade",
