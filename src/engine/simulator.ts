@@ -182,6 +182,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     yaeTotemEndAt: -99,
     kokomiBurstEndAt: -99,
     raidenBurstEndAt: -99,
+    tartagliaMeleeEndAt: -99,
   };
 
   for (let rIdx = 0; rIdx < activeRotations.length; rIdx++) {
@@ -518,6 +519,10 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           if (resolvedComboId === "n") resolvedComboId = "sn";
           else if (resolvedComboId === "c") resolvedComboId = "sc";
         }
+      } else if (char.id === "tartaglia") {
+        if (resolvedComboId === "q" && currentTime <= tlState.tartagliaMeleeEndAt + 1e-6) {
+          resolvedComboId = "sq";
+        }
       }
 
       const baseCombo = combos.find((c) => c.id === resolvedComboId);
@@ -817,6 +822,10 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       } else if (char.id === "raiden") {
         if (resolvedComboId === "q") {
           tlState.raidenBurstEndAt = actionStart + 9.0;
+        }
+      } else if (char.id === "tartaglia") {
+        if (resolvedComboId === "e") {
+          tlState.tartagliaMeleeEndAt = actionStart + 10.0;
         }
       }
 
