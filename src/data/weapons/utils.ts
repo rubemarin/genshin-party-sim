@@ -204,7 +204,7 @@ export function getHealActionSpanSec(charId: string, combo: ComboActionDef): num
   return generalSpan[charId] ?? 0;
 }
 
-/** 自身または味方のHP増減を能動的に起こすキャラ（静水流転の輝き） */
+/** 自身の現在HPを能動的に増減できるキャラ（ファントムハンター4・久遠流転の大典・静水流転の輝き用） */
 export const HP_CHANGE_CHAR_IDS = new Set([
   "furina",
   "neuvillette",
@@ -218,24 +218,6 @@ export const HP_CHANGE_CHAR_IDS = new Set([
   "gaming",
   "kuki",
   "dehya",
-  "baizhu",
-  "escoffier",
-  "kokomi",
-  "bennett",
-  "xianyun",
-  "chevreuse",
-  "xilonen",
-  "charlotte",
-  "yaoyao",
-  "barbara",
-  "jean",
-  "qiqi",
-  "mika",
-  "sayu",
-  "diona",
-  "dori",
-  "vodyanitsa",
-  "linnea",
 ]);
 
 /** 命の契約を自前で獲得するキャラ（赦罪） */
@@ -322,8 +304,8 @@ export function analyzePartyWeaponFlags(
     partyCharIds.some((id) => HEALER_CHAR_IDS.has(id) && id !== "furina") ||
     partySlots.some((s) => s.weaponId === "prototypeamber" || s.weaponId === "prototype_amber");
   const hasHpChange =
-    partyCharIds.some((id) => HP_CHANGE_CHAR_IDS.has(id)) ||
-    partySlots.some((s) => s.weaponId === "finaleofthedeep" || s.weaponId === "prototypeamber");
+    partyCharIds.includes("furina") ||
+    Boolean(selfCharId && HP_CHANGE_CHAR_IDS.has(selfCharId));
   const hasBondOfLife = Boolean(selfCharId && BOND_OF_LIFE_CHAR_IDS.has(selfCharId));
   const hasSelfShield = Boolean(selfCharId && SELF_SHIELD_CHAR_IDS.has(selfCharId));
   const isLowHp =
