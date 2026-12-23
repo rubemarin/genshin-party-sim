@@ -122,6 +122,16 @@ export const mizuki: CharacterDef = {
       ],
     },
     {
+      id: "n1",
+      shortLabel: "N1",
+      name: "通常1段 (夢浮かみ終了後の繋ぎ用: 94.10% 風 / 0.30s)",
+      kind: "normal",
+      duration: 0.3,
+      hits: [
+        { offset: 0.117, label: "通常1段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.941, gauge: 1, icdGroup: "normal" },
+      ],
+    },
+    {
       id: "nx",
       shortLabel: "N(x)",
       name: "通常攻撃 N(x) (1〜3段・上限超過時は自動で3)",

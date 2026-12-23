@@ -137,6 +137,25 @@ export const mitya: CharacterDef = {
         ],
       },
     {
+        id: "n1",
+        shortLabel: "N1",
+        name: "通常1段 (CT調整用: 28F / 0.47s)",
+        kind: "normal",
+        duration: 28 / 60,
+        hits: [
+          {
+            offset: 19 / 60,
+            label: "通常1段",
+            category: "normal",
+            element: "electro",
+            scaleStat: "atk",
+            multiplier: 1.0584,
+            gauge: 1,
+            icdGroup: "normal",
+          },
+        ],
+      },
+    {
         id: "nx",
         shortLabel: "N(x)",
         name: "通常攻撃 N(x) (1〜3段、上限超過時は自動で3)",

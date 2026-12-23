@@ -107,6 +107,85 @@ export const skirk: CharacterDef = {
       ],
     },
     {
+      id: "222q",
+      shortLabel: "222q",
+      name: "七相 N2d→N2d→N2→Q(尽) (2.17s / 11F超高速ダッシュ + 裂け目吸収)",
+      kind: "normal",
+      duration: Number((130 / 60).toFixed(3)),
+      cooldown: 15,
+      cdGroup: "burst",
+      hits: [
+        // 1st N2d (0..34F): N1@12F, N2@23F
+        { offset: Number((12 / 60).toFixed(3)), label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0778, gauge: 0, icdGroup: "skirk-na" },
+        { offset: Number((23 / 60).toFixed(3)), label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9843, gauge: 0, icdGroup: "skirk-na" },
+        // 2nd N2d (34..68F): N1@46F, N2@57F
+        { offset: Number((46 / 60).toFixed(3)), label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0778, gauge: 0, icdGroup: "skirk-na" },
+        { offset: Number((57 / 60).toFixed(3)), label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9843, gauge: 0, icdGroup: "skirk-na" },
+        // 3rd N2 + Q(尽) (68..130F): N1@80F, N2@91F, Q尽@112F
+        { offset: Number((80 / 60).toFixed(3)), label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0778, gauge: 0, icdGroup: "skirk-na" },
+        { offset: Number((91 / 60).toFixed(3)), label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9843, gauge: 0, icdGroup: "skirk-na" },
+        { offset: Number((112 / 60).toFixed(3)), label: "極悪技・尽", category: "burst", element: "cryo", scaleStat: "atk", multiplier: 0, gauge: 0, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "223w",
+      shortLabel: "223w",
+      name: "七相 N2d→N2d→N3w (2.40s / ダッシュ温存用ウォークキャンセル)",
+      kind: "normal",
+      duration: Number((144 / 60).toFixed(3)),
+      hits: [
+        // 1st N2d (0..34F)
+        { offset: Number((12 / 60).toFixed(3)), label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0778, gauge: 0, icdGroup: "skirk-na" },
+        { offset: Number((23 / 60).toFixed(3)), label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9843, gauge: 0, icdGroup: "skirk-na" },
+        // 2nd N2d (34..68F)
+        { offset: Number((46 / 60).toFixed(3)), label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0778, gauge: 0, icdGroup: "skirk-na" },
+        { offset: Number((57 / 60).toFixed(3)), label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9843, gauge: 0, icdGroup: "skirk-na" },
+        // 3rd N3w (68..144F): N1@80F, N2@91F, N3-1@112F, N3-2@124F
+        { offset: Number((80 / 60).toFixed(3)), label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0778, gauge: 0, icdGroup: "skirk-na" },
+        { offset: Number((91 / 60).toFixed(3)), label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9843, gauge: 0, icdGroup: "skirk-na" },
+        { offset: Number((112 / 60).toFixed(3)), label: "通常3段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.6409, gauge: 0, icdGroup: "skirk-na" },
+        { offset: Number((124 / 60).toFixed(3)), label: "通常3段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.6409, gauge: 0, icdGroup: "skirk-na" },
+      ],
+    },
+    {
+      id: "222c",
+      shortLabel: "222c",
+      name: "七相 N2d→N2d→N2→C (2.43s / 重撃で裂け目再吸収)",
+      kind: "normal",
+      duration: Number((146 / 60).toFixed(3)),
+      hits: [
+        // 1st N2d (0..34F)
+        { offset: Number((12 / 60).toFixed(3)), label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0778, gauge: 0, icdGroup: "skirk-na" },
+        { offset: Number((23 / 60).toFixed(3)), label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9843, gauge: 0, icdGroup: "skirk-na" },
+        // 2nd N2d (34..68F)
+        { offset: Number((46 / 60).toFixed(3)), label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0778, gauge: 0, icdGroup: "skirk-na" },
+        { offset: Number((57 / 60).toFixed(3)), label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9843, gauge: 0, icdGroup: "skirk-na" },
+        // 3rd N2 + CA (68..146F): N1@80F, N2@91F, CA1@120F, CA2@129F (CA3 injected)
+        { offset: Number((80 / 60).toFixed(3)), label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0778, gauge: 0, icdGroup: "skirk-na" },
+        { offset: Number((91 / 60).toFixed(3)), label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9843, gauge: 0, icdGroup: "skirk-na" },
+        { offset: Number((120 / 60).toFixed(3)), label: "スカーク重撃-1", category: "charged", element: "physical", scaleStat: "atk", multiplier: 1.3209, gauge: 0, icdGroup: "skirk-ca" },
+        { offset: Number((129 / 60).toFixed(3)), label: "スカーク重撃-2", category: "charged", element: "physical", scaleStat: "atk", multiplier: 1.3209, gauge: 0, icdGroup: "skirk-ca" },
+      ],
+    },
+    {
+      id: "222",
+      shortLabel: "222",
+      name: "七相 N2d→N2d→N2 (1.52s / 締めコンボ)",
+      kind: "normal",
+      duration: Number((91 / 60).toFixed(3)),
+      hits: [
+        // 1st N2d (0..34F)
+        { offset: Number((12 / 60).toFixed(3)), label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0778, gauge: 0, icdGroup: "skirk-na" },
+        { offset: Number((23 / 60).toFixed(3)), label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9843, gauge: 0, icdGroup: "skirk-na" },
+        // 2nd N2d (34..68F)
+        { offset: Number((46 / 60).toFixed(3)), label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0778, gauge: 0, icdGroup: "skirk-na" },
+        { offset: Number((57 / 60).toFixed(3)), label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9843, gauge: 0, icdGroup: "skirk-na" },
+        // 3rd N2 (68..91F)
+        { offset: Number((80 / 60).toFixed(3)), label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.0778, gauge: 0, icdGroup: "skirk-na" },
+        { offset: Number((91 / 60).toFixed(3)), label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.9843, gauge: 0, icdGroup: "skirk-na" },
+      ],
+    },
+    {
       id: "n",
       shortLabel: "N(x)",
       name: "通常攻撃 N(x) (1〜5段・七相一閃中は氷強化倍率・上限超過時は自動で5)",

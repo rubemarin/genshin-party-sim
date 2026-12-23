@@ -517,8 +517,14 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       } else if (char.id === "cyno") {
         if (resolvedComboId === "q" && hasStellarConduct) {
           resolvedComboId = "q_stellar";
+        } else if (resolvedComboId === "se" && hasStellarConduct) {
+          resolvedComboId = "se_stellar";
+        } else if (resolvedComboId === "n5dn3se" && hasStellarConduct) {
+          resolvedComboId = "n5dn3se_stellar";
+        } else if (resolvedComboId === "n5dn2se" && hasStellarConduct) {
+          resolvedComboId = "n5dn2se_stellar";
         } else if (resolvedComboId === "e" && currentTime <= tlState.cynoBurstEndAt + 1e-6) {
-          resolvedComboId = hasStellarConduct ? "se_stellar" : "se";
+          resolvedComboId = "e_burst";
         } else if (resolvedComboId === "n" && currentTime <= tlState.cynoBurstEndAt + 1e-6) {
           resolvedComboId = "sn";
         }

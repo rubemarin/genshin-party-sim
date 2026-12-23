@@ -137,5 +137,16 @@ export const lohen: CharacterDef = {
           { offset: 0.3, label: "奇策重撃", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 1.9533, gauge: 1, icdGroup: "lohen-ca", hits: 2, hitInterval: 0.133 },
         ],
       },
+    {
+        id: "n1c",
+        shortLabel: "N1C",
+        name: "奇策 N1→重撃 (0.65s: 奇策N1 + 奇策重撃×2)",
+        kind: "charged",
+        duration: 0.65,
+        hits: [
+          { offset: 0.133, label: "奇策N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 1.6009, gauge: 1, icdGroup: "lohen-na" },
+          { offset: 0.5, label: "奇策重撃", category: "charged", element: "cryo", scaleStat: "atk", multiplier: 1.9533, gauge: 1, icdGroup: "lohen-ca", hits: 2, hitInterval: 0.133 },
+        ],
+      },
   ],
 };
