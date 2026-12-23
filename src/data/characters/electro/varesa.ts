@@ -78,7 +78,6 @@ export const varesa: CharacterDef = {
     {
       id: "sq",
       shortLabel: "sQ",
-      hidden: true,
       name: "大火山おろし (特殊爆発エネ30: 724.75% 落下扱い + C4与ダメ+100%)",
       kind: "burst",
       duration: 0.75,
@@ -86,6 +85,32 @@ export const varesa: CharacterDef = {
       cdGroup: "varesa-sq",
       hits: [
         { offset: 0.7, label: "特殊爆発・大火山おろし", category: "plunge", element: "electro", scaleStat: "atk", multiplier: 7.2475, gauge: 1, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "ecp",
+      shortLabel: "ECP",
+      name: "スキル→特殊重撃→落下 (1.53s / 突進+重撃+高空落下 + 雷粒子1.2)",
+      kind: "special",
+      duration: 1.534,
+      cooldown: 1.0,
+      cdGroup: "skill",
+      particles: [{ offset: 0.15, element: "electro", count: 1.2 }],
+      hits: [
+        { offset: 0.083, label: "突進スキル", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.3406, gauge: 1, icdGroup: "none" },
+        { offset: 0.55, label: "ヴァレサ重撃", category: "charged", element: "electro", scaleStat: "atk", multiplier: 1.607, gauge: 1, icdGroup: "varesa-ca" },
+        { offset: 1.484, label: "落下攻撃", category: "plunge", element: "electro", scaleStat: "atk", multiplier: 3.6825, gauge: 1, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "cp",
+      shortLabel: "CP",
+      name: "重撃→落下 (1.17s / E温存用の重撃+高空落下)",
+      kind: "special",
+      duration: 1.167,
+      hits: [
+        { offset: 0.183, label: "ヴァレサ重撃", category: "charged", element: "electro", scaleStat: "atk", multiplier: 1.607, gauge: 1, icdGroup: "varesa-ca" },
+        { offset: 1.117, label: "落下攻撃", category: "plunge", element: "electro", scaleStat: "atk", multiplier: 3.6825, gauge: 1, icdGroup: "none" },
       ],
     },
     {

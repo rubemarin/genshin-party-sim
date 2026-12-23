@@ -68,6 +68,16 @@ export const chasca: CharacterDef = {
       ],
     },
     {
+      id: "ca4",
+      shortLabel: "C(4弾)",
+      name: "マルチ照準・4弾発射 (1.45s / 締め用4発装填発射)",
+      kind: "charged",
+      duration: 1.45,
+      hits: [
+        { offset: 1.2, label: "マルチ照準・発射(4弾)", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 0, gauge: 0, icdGroup: "none" },
+      ],
+    },
+    {
       id: "q",
       shortLabel: "Q",
       name: "ソウルリーパーの猛襲 (裂風弾158.4% + 動的PHEC光溢弾372.24% / 風弾186.12% 計6発)",

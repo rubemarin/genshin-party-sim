@@ -67,13 +67,24 @@ export const kinich: CharacterDef = {
     },
     {
       id: "se",
-      shortLabel: "貫鱗砲",
-      hidden: true,
+      shortLabel: "sE",
       name: "廻狩貫鱗砲 (1237.39% + A4狩人の心得 + C1/C2/C6)",
       kind: "skill",
       duration: 0.983,
       hits: [
         { offset: 0.667, label: "廻狩貫鱗砲", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 12.3739, gauge: 1, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "n2se",
+      shortLabel: "N2sE",
+      name: "円軌道射撃×2→廻狩貫鱗砲 (1.65s: 103.1%×2 + 1237.4%)",
+      kind: "skill",
+      duration: 1.65,
+      hits: [
+        { offset: 0.5, label: "円軌道射撃", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 1.031, gauge: 1, icdGroup: "kinich-loop" },
+        { offset: 0.633, label: "円軌道射撃", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 1.031, gauge: 1, icdGroup: "kinich-loop" },
+        { offset: 1.334, label: "廻狩貫鱗砲", category: "skill", element: "dendro", scaleStat: "atk", multiplier: 12.3739, gauge: 1, icdGroup: "none" },
       ],
     },
     {

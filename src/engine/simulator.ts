@@ -785,7 +785,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       } else if (char.id === "varesa") {
         if (resolvedComboId === "q") {
           tlState.varesaPassionate = true;
-        } else if (resolvedComboId === "p") {
+        } else if (resolvedComboId === "p" || resolvedComboId === "ecp" || resolvedComboId === "cp") {
           if (tlState.varesaPassionate) {
             tlState.varesaApexEndAt = actionStart + 3;
             tlState.varesaPassionate = false;
@@ -4231,8 +4231,11 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       }
       chascaState.multiAimIdx += 1;
-      const convCount = Math.min(6, baseConv + extraConv);
-      const windCount = 6 - convCount;
+      const isFourBullet = sh.hit.label.includes("(4弾)");
+      const totalBullets = isFourBullet ? 4 : 6;
+      const effectiveBaseConv = isFourBullet ? Math.min(1, chascaState.phecAllies.length) : baseConv;
+      const convCount = Math.min(totalBullets, effectiveBaseConv + extraConv);
+      const windCount = totalBullets - convCount;
       const isC6Fatal =
         chascaState.cons >= 6 &&
         extraConv > 0 &&

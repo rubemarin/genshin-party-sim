@@ -99,7 +99,6 @@ export const varka: CharacterDef = {
     {
         id: "se",
         shortLabel: "sE",
-        hidden: true,
         name: "出づる四風 (316.4%対応元素 + 170.4%風)",
         kind: "skill",
         duration: 0.917,
@@ -117,6 +116,34 @@ export const varka: CharacterDef = {
         hits: [
           { offset: 0.683, label: "疾風重撃(変換)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.1161, gauge: 1, icdGroup: "varka-ca-p" },
           { offset: 0.683, label: "疾風重撃(風)", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 1.1394, gauge: 1, icdGroup: "varka-ca-a" },
+        ],
+      },
+    {
+        id: "n1c",
+        shortLabel: "N1C",
+        name: "疾風 N1→重撃 (1.20s: 疾風N1 + 疾風重撃)",
+        kind: "charged",
+        duration: 1.2,
+        hits: [
+          { offset: 0.317, label: "疾風N1(変換)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.6175, gauge: 1, icdGroup: "varka-na-p" },
+          { offset: 1.066, label: "疾風重撃(変換)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.1161, gauge: 1, icdGroup: "varka-ca-p" },
+          { offset: 1.066, label: "疾風重撃(風)", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 1.1394, gauge: 1, icdGroup: "varka-ca-a" },
+        ],
+      },
+    {
+        id: "n4",
+        shortLabel: "N4",
+        name: "疾風通常4段 (2.45s: N1〜N4)",
+        kind: "normal",
+        duration: 2.45,
+        hits: [
+          { offset: 0.317, label: "疾風N1(変換)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.6175, gauge: 1, icdGroup: "varka-na-p" },
+          { offset: 0.683, label: "疾風N2(風)", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.5927, gauge: 1, icdGroup: "varka-na-a" },
+          { offset: 0.85, label: "疾風N2(変換)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.1008, gauge: 1, icdGroup: "varka-na-p" },
+          { offset: 1.316, label: "疾風N3(風)", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.8015, gauge: 1, icdGroup: "varka-na-a" },
+          { offset: 1.583, label: "疾風N3(変換)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.4885, gauge: 1, icdGroup: "varka-na-p" },
+          { offset: 2.1, label: "疾風N4(変換)", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.3697, gauge: 1, icdGroup: "varka-na-p" },
+          { offset: 2.183, label: "疾風N4(風)", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.7375, gauge: 1, icdGroup: "varka-na-a" },
         ],
       },
     {

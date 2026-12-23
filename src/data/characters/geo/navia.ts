@@ -111,6 +111,17 @@ function buildNaviaCombos(cons: number): ComboActionDef[] {
       ],
     },
     {
+      id: "n2d",
+      shortLabel: "N2d",
+      name: "通常2段+ダッシュキャンセル (1.17s / E後4秒間はA1で岩付与＆ダメ+40%)",
+      kind: "normal",
+      duration: 1.167,
+      hits: [
+        { offset: 0.383, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.8487, gauge: 0, icdGroup: "normal" },
+        { offset: 0.834, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.7101, gauge: 0, icdGroup: "normal" },
+      ],
+    },
+    {
       id: "nx",
       shortLabel: "N(x)",
       name: "通常攻撃 N(x) (1〜4段・E後4秒間はA1で岩元素付与＆ダメ+40%)",
