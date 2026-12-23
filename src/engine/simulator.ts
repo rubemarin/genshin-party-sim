@@ -1,6 +1,11 @@
 import { AuraEngine } from "./aura";
 import { calcArrowFlightSec, CombatFieldEngine } from "./combatState";
-import { computeHitDamage } from "./damage";
+import {
+  computeHitDamage,
+  computeTeamReactionDamage,
+  type TeamReactionKind,
+  type TeamReactionParticipant,
+} from "./damage";
 import { computePartyEnergy, type EnergyTimelineEvent } from "./energy";
 import {
   createEmptyStatBlock,
@@ -2338,12 +2343,46 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     c.id === "flins" || c.id === "ineffa" || c.id === "columbina",
   ) && partyElements.includes("hydro") && partyElements.includes("electro");
 
+  const hasLunarCrystallize = chars.some((c) =>
+    c.id === "zibai" || c.id === "linnea" || c.id === "columbina",
+  ) && partyElements.includes("hydro") && partyElements.includes("geo");
+
   const auraEngine = new AuraEngine({
     hasStellarConduct,
     hasStellarSwirl,
     hasLunarCharged,
+    hasLunarCrystallize,
     bossMode: settings.bossMode,
   });
+
+  // 月感電・月結晶・星拡散の関与キャラ追跡 (element -> Map<slotIndex, lastApplyTime>) & 星の嵐3秒爆発管理
+  const recentElemAppliers = new Map<ElementType, Map<number, number>>();
+  const recordElemApplier = (el: ElementType, sIdx: number, t: number) => {
+    let m = recentElemAppliers.get(el);
+    if (!m) {
+      m = new Map<number, number>();
+      recentElemAppliers.set(el, m);
+    }
+    m.set(sIdx, t);
+  };
+  const getReactionParticipants = (els: ElementType[], atTime: number, triggerSlot: number): number[] => {
+    const set = new Set<number>([triggerSlot]);
+    for (const el of els) {
+      const m = recentElemAppliers.get(el);
+      if (m) {
+        for (const [sIdx, lastT] of m.entries()) {
+          if (atTime - lastT <= 10.0) set.add(sIdx);
+        }
+      }
+    }
+    // 万一履歴が少ない場合でもパーティ内の対応元素キャラをフォールバック候補に含めない（実付着ベース）
+    return [...set];
+  };
+  let stellarStormExplodeAt = -1;
+  let stellarStormSwirls = 0;
+  let stellarStormRotIdx = 0;
+  let stellarStormActiveSlot = 0;
+  let stellarStormTriggerSlot = 0;
 
   // 2D位置座標・設置物・敵HP・被弾/シールド/キャラHPをリアルタイム管理
   const combatEngine = new CombatFieldEngine(
@@ -9929,16 +9968,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         auraEngine.stellarConductStacks +
         (anastasiaState && auraEngine.isPolestarActive() ? 1 : 0),
       stellarSwirlStacks: auraEngine.stellarSwirlStacks,
-      lunarChargedCloudMult:
-        (columbinaState && sh.time <= columbinaState.burstEndAt + 1e-6
-          ? 1.33
-          : 1.0) *
-        (columbinaState ? 1 + columbinaState.elevationBonus : 1.0) *
-        (flinsState && flinsState.cons >= 6
-          ? 1 +
-            (slotIdx === flinsState.slotIndex ? 0.35 : 0) +
-            (flinsState.isAscendant ? 0.1 : 0)
-          : 1.0),
+      skipLunarChargedInline: true,
     });
 
     charTotalDpr[slotIdx] += out.expectedDmg;
@@ -10140,6 +10170,161 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           defMult: Number(triOut.defMult.toFixed(3)),
           formulaNote: triOut.formulaNote,
         });
+      }
+    }
+
+    // =========================================================================
+    // 原神 Wiki* 準拠: 月反応(月感電/月結晶)・星反応(星拡散風/星拡散氷) 関与キャラ合算
+    // =========================================================================
+    if (auraRes.applied && sh.hit.element !== "physical") {
+      recordElemApplier(sh.hit.element, slotIdx, sh.time);
+    }
+
+    const emitTeamReaction = (
+      kind: TeamReactionKind,
+      atTime: number,
+      rIdx: number,
+      actSlot: number,
+      participantIndices: number[],
+      coefOverride?: number,
+    ) => {
+      if (participantIndices.length === 0) return;
+      const participants: TeamReactionParticipant[] = participantIndices.map((pIdx) => {
+        const pBuff = createEmptyStatBlock();
+        const pApplied = new Set<string>();
+        for (let bi = allBuffs.length - 1; bi >= 0; bi--) {
+          const ob = allBuffs[bi];
+          if (atTime < ob.start || atTime > ob.end) continue;
+          if (ob.target === "self" && ob.sourceSlot !== pIdx) continue;
+          if (ob.target === "active" && actSlot !== pIdx) continue;
+          const isGlobalUnique = ob.spec.id.startsWith("art4:") || ob.spec.id.startsWith("vv-");
+          const dKey = isGlobalUnique ? ob.spec.id : `${ob.sourceSlot}:${ob.spec.id}`;
+          if (pApplied.has(dKey)) continue;
+          pApplied.add(dKey);
+          if (ob.spec.stats) mergeStatBlock(pBuff, ob.spec.stats);
+          if (ob.spec.dynamic) {
+            mergeStatBlock(
+              pBuff,
+              ob.spec.dynamic({
+                sourceChar: chars[ob.sourceSlot],
+                sourceSlot: slots[ob.sourceSlot],
+                sourceStats: getEffectiveSourceStats(ob.sourceSlot, ob.spec.id),
+                targetSlot: slots[pIdx],
+                partySlots: slots,
+                partyElements,
+                stellarConductStacks: auraEngine.stellarConductStacks,
+                stellarSwirlStacks: auraEngine.stellarSwirlStacks,
+              }),
+            );
+          }
+        }
+        let extraElevationPct = 0;
+        let extraMult = 1.0;
+        if (kind === "lunarCharged" || kind === "lunarCrystallize") {
+          if (columbinaState) {
+            extraElevationPct += columbinaState.elevationBonus * 100;
+            if (kind === "lunarCharged" && atTime <= columbinaState.burstEndAt + 1e-6) {
+              extraMult *= 1.33;
+            }
+          }
+          if (kind === "lunarCharged" && flinsState && flinsState.cons >= 6) {
+            extraElevationPct +=
+              (pIdx === flinsState.slotIndex ? 35 : 0) + (flinsState.isAscendant ? 10 : 0);
+          }
+        } else {
+          // 星拡散: アナスターシャ固有天賦「果たすべき追悼」(星拡散の基礎反応係数+10%)
+          if (anastasiaState) {
+            extraMult *= 1.1;
+          }
+        }
+        return {
+          slotIndex: pIdx,
+          stats: optimizedStats[pIdx],
+          activeBuff: pBuff,
+          extraElevationPct,
+          extraMult,
+        };
+      });
+
+      const teamRes = computeTeamReactionDamage({
+        kind,
+        coefOverride,
+        participants,
+        enemyBaseRes: settings.enemyBaseRes,
+      });
+
+      const catKey =
+        kind === "lunarCharged" || kind === "lunarCrystallize" ? "lunar" : "stellarSwirl";
+      for (const contrib of teamRes.contributions) {
+        if (contrib.expectedDmg <= 0) continue;
+        const cIdx = contrib.slotIndex;
+        charTotalDpr[cIdx] += contrib.expectedDmg;
+        combatEngine.applyDamageToEnemy(atTime, contrib.expectedDmg);
+        if (rIdx < charPerRotDpr[cIdx].length) {
+          charPerRotDpr[cIdx][rIdx] += contrib.expectedDmg;
+        }
+        charByCategory[cIdx][catKey] =
+          (charByCategory[cIdx][catKey] ?? 0) + contrib.expectedDmg;
+        elementalTotals[teamRes.element] =
+          (elementalTotals[teamRes.element] ?? 0) + contrib.expectedDmg;
+        damageLogs.push({
+          time: Number(atTime.toFixed(2)),
+          rotationIndex: rIdx,
+          slotIndex: cIdx,
+          charId: chars[cIdx].id,
+          charName: chars[cIdx].name,
+          actionLabel: teamRes.label,
+          hitLabel: teamRes.label,
+          element: teamRes.element,
+          category: catKey,
+          reaction: teamRes.reactionType,
+          expectedDmg: Math.round(contrib.expectedDmg),
+          minDmg: Math.round(contrib.minDmg),
+          maxDmg: Math.round(contrib.maxDmg),
+          critRate: Number(contrib.critRate.toFixed(1)),
+          critDmg: Number(contrib.critDmg.toFixed(1)),
+          atk: Math.round(optimizedStats[cIdx].atk),
+          hp: Math.round(optimizedStats[cIdx].hp),
+          def: Math.round(optimizedStats[cIdx].def),
+          em: Math.round(optimizedStats[cIdx].em),
+          dmgBonusPct: 0,
+          resMult: Number(contrib.resMult.toFixed(3)),
+          defMult: 1,
+          formulaNote: contrib.formulaNote,
+        });
+      }
+    };
+
+    // 星の嵐 3秒経過時の爆発チェック (星拡散・氷: 3秒内3回 or アナスターシャありで係数1.8、通常1.2)
+    if (stellarStormExplodeAt >= 0 && sh.time >= stellarStormExplodeAt - 1e-6) {
+      const stormCoef = stellarStormSwirls >= 3 || anastasiaState ? 1.8 : 1.2;
+      const pList = getReactionParticipants(["cryo", "anemo"], stellarStormExplodeAt, stellarStormTriggerSlot);
+      emitTeamReaction("stellarSwirlCryo", stellarStormExplodeAt, stellarStormRotIdx, stellarStormActiveSlot, pList, stormCoef);
+      stellarStormExplodeAt = -1;
+      stellarStormSwirls = 0;
+    }
+
+    if (auraRes.transformative === "lunarCharged") {
+      const pList = getReactionParticipants(["hydro", "electro"], sh.time, slotIdx);
+      emitTeamReaction("lunarCharged", sh.time, rotIdx, sh.activeSlot, pList);
+    }
+
+    if (auraRes.lunarCrystallizeCageTriggered) {
+      const pList = getReactionParticipants(["hydro", "geo"], sh.time, slotIdx);
+      emitTeamReaction("lunarCrystallize", sh.time, rotIdx, sh.activeSlot, pList);
+    }
+
+    if (auraRes.stellarSwirlTriggered) {
+      const pList = getReactionParticipants(["cryo", "anemo"], sh.time, slotIdx);
+      emitTeamReaction("stellarSwirlAnemo", sh.time, rotIdx, sh.activeSlot, pList);
+      if (stellarStormExplodeAt < 0) {
+        stellarStormExplodeAt = sh.time + 3.0;
+        stellarStormSwirls = 1;
+        stellarStormRotIdx = rotIdx;
+        stellarStormActiveSlot = sh.activeSlot;
+        stellarStormTriggerSlot = slotIdx;
+      } else {
+        stellarStormSwirls += 1;
       }
     }
   }

@@ -108,6 +108,7 @@ export interface StatBlock {
   stellarSwirlDmgBonus: number; // 星拡散ダメ+%
   stellarBaseDmgBonus: number; // 星反応 基礎ダメージボーナス+%
   stellarCdBonus: number; // 星反応 会心ダメ+%
+  elevation?: number; // 月反応・星反応 ダメージ向上+% (独立乗算枠: ×(1 + elevation/100))
   reactionDmgBonus: Partial<Record<ReactionType, number>>;
   defShred: number; // 防御ダウン%
   resShred: Partial<Record<ElementType | "all", number>>;
@@ -784,6 +785,7 @@ export interface ComputedCharStats {
   stellarSwirlDmgBonus: number;
   stellarBaseDmgBonus: number;
   stellarCdBonus: number;
+  elevation?: number;
   reactionDmgBonus: Partial<Record<ReactionType, number>>;
   defShred: number;
   resShred: Partial<Record<ElementType | "all", number>>;

@@ -25,6 +25,8 @@ export interface AuraApplicationResult {
   extraSwirlElement?: ElementType; // 感電共存時の二重拡散（水＋雷）
   stellarConductTriggered?: boolean;
   stellarSwirlTriggered?: boolean;
+  lunarCrystallizeTriggered?: boolean;
+  lunarCrystallizeCageTriggered?: boolean;
   consumedAura?: ElementType;
   detail?: string;
 }
@@ -43,10 +45,12 @@ export class AuraEngine {
   private icdMap = new Map<string, IcdTracker>();
   private currentTime = 0;
 
-  // 星電導 (Polestar Field) / 月感電
+  // 星電導 (Polestar Field) / 月感電 / 月結晶
   private hasStellarConduct: boolean;
   private hasStellarSwirl: boolean;
   private hasLunarCharged: boolean;
+  private hasLunarCrystallize: boolean;
+  private lunarCrystallizeCount = 0;
   private bossMode: boolean;
 
   // 燃焼 (Burning) オーラ状態
@@ -73,11 +77,13 @@ export class AuraEngine {
     hasStellarConduct: boolean;
     hasStellarSwirl: boolean;
     hasLunarCharged?: boolean;
+    hasLunarCrystallize?: boolean;
     bossMode: boolean;
   }) {
     this.hasStellarConduct = opts.hasStellarConduct;
     this.hasStellarSwirl = opts.hasStellarSwirl;
     this.hasLunarCharged = opts.hasLunarCharged ?? false;
+    this.hasLunarCrystallize = opts.hasLunarCrystallize ?? false;
     this.bossMode = opts.bossMode;
     this.recordSample(0);
   }
@@ -657,6 +663,7 @@ export class AuraEngine {
         this.setAura("pyro", 2.0);
         this.burningUntil = Math.max(this.burningUntil, this.currentTime + 2.5);
         res.reaction = "burning";
+        res.transformative = "burning";
         res.consumedAura = "pyro";
       } else {
         this.setAura("dendro", gauge);
@@ -720,22 +727,42 @@ export class AuraEngine {
       return res;
     }
 
-    // --- 8. 岩（結晶） ---
+    // --- 8. 岩（結晶 / 月結晶） ---
     if (element === "geo") {
       const crystalTargets: ElementType[] = ["pyro", "hydro", "electro", "cryo"];
       for (const t of crystalTargets) {
         if (this.hasAura(t)) {
           this.consumeAura(t, gauge * 0.5);
-          res.reaction = "crystallize";
-          res.consumedAura = t;
-          this.reactions.push({
-            time: Number(this.currentTime.toFixed(2)),
-            type: "crystallize",
-            triggerSlot: slotIndex,
-            triggerElement: "geo",
-            consumedAura: t,
-            detail: "結晶",
-          });
+          if (t === "hydro" && this.hasLunarCrystallize) {
+            this.lunarCrystallizeCount += 1;
+            const cageTriggered = this.lunarCrystallizeCount >= 3;
+            if (cageTriggered) {
+              this.lunarCrystallizeCount = 0;
+            }
+            res.reaction = "lunarCrystallize";
+            res.lunarCrystallizeTriggered = true;
+            res.lunarCrystallizeCageTriggered = cageTriggered;
+            res.consumedAura = "hydro";
+            this.reactions.push({
+              time: Number(this.currentTime.toFixed(2)),
+              type: "lunarCrystallize",
+              triggerSlot: slotIndex,
+              triggerElement: "geo",
+              consumedAura: "hydro",
+              detail: cageTriggered ? "月結晶・月籠攻撃" : `月結晶 (${this.lunarCrystallizeCount}/3)`,
+            });
+          } else {
+            res.reaction = "crystallize";
+            res.consumedAura = t;
+            this.reactions.push({
+              time: Number(this.currentTime.toFixed(2)),
+              type: "crystallize",
+              triggerSlot: slotIndex,
+              triggerElement: "geo",
+              consumedAura: t,
+              detail: "結晶",
+            });
+          }
           break;
         }
       }

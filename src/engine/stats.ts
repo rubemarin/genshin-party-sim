@@ -46,6 +46,7 @@ export function createEmptyStatBlock(): StatBlock {
     stellarSwirlDmgBonus: 0,
     stellarBaseDmgBonus: 0,
     stellarCdBonus: 0,
+    elevation: 0,
     reactionDmgBonus: {},
     defShred: 0,
     resShred: {},
@@ -69,6 +70,7 @@ export function mergeStatBlock(target: StatBlock, src?: Partial<StatBlock>): Sta
   target.stellarSwirlDmgBonus += src.stellarSwirlDmgBonus ?? 0;
   target.stellarBaseDmgBonus += src.stellarBaseDmgBonus ?? 0;
   target.stellarCdBonus += src.stellarCdBonus ?? 0;
+  target.elevation = (target.elevation ?? 0) + (src.elevation ?? 0);
   target.defShred += src.defShred ?? 0;
 
   if (src.categoryCr) {
@@ -390,6 +392,7 @@ export function buildCharStats(params: {
     stellarSwirlDmgBonus: block.stellarSwirlDmgBonus,
     stellarBaseDmgBonus: block.stellarBaseDmgBonus,
     stellarCdBonus: block.stellarCdBonus,
+    elevation: block.elevation ?? 0,
     reactionDmgBonus: { ...block.reactionDmgBonus },
     defShred: block.defShred,
     resShred: { ...block.resShred },
@@ -488,6 +491,7 @@ export function buildCharStats(params: {
     stellarSwirlDmgBonus: block.stellarSwirlDmgBonus,
     stellarBaseDmgBonus: block.stellarBaseDmgBonus,
     stellarCdBonus: block.stellarCdBonus,
+    elevation: block.elevation ?? 0,
     reactionDmgBonus: { ...block.reactionDmgBonus },
     defShred: block.defShred,
     resShred: { ...block.resShred },

@@ -58,6 +58,7 @@ export function computeHitDamage(params: {
   stellarConductStacks: number;
   stellarSwirlStacks: number;
   lunarChargedCloudMult?: number;
+  skipLunarChargedInline?: boolean;
 }): HitDamageOutput {
   const {
     hit,
@@ -72,6 +73,7 @@ export function computeHitDamage(params: {
     stellarConductStacks,
     stellarSwirlStacks,
     lunarChargedCloudMult = 1.0,
+    skipLunarChargedInline = false,
   } = params;
 
   // 実効ステータス（基礎ステータス + タイムライン動的バフ）
@@ -172,15 +174,19 @@ export function computeHitDamage(params: {
         (1 + emBonus + stellarDmgBonusPct / 100) +
       stellarFlat;
 
-    const minDmg = basePart * resMult;
-    const expectedDmg = basePart * critExp * resMult;
-    const maxDmg = basePart * critMax * resMult;
+    const elevationPct = (stats.elevation ?? 0) + (activeBuff.elevation ?? 0);
+    const elevMult = 1 + elevationPct / 100;
+
+    const minDmg = basePart * elevMult * resMult;
+    const expectedDmg = basePart * elevMult * critExp * resMult;
+    const maxDmg = basePart * elevMult * critMax * resMult;
 
     const label = isConduct ? `星電導(${stacks}層 係数${coef})` : `星拡散(${stacks}層)`;
     const flatStr = stellarFlat > 0 ? ` + 実数加算(${Math.round(stellarFlat)})` : "";
+    const elevStr = elevationPct !== 0 ? ` × 向上${elevMult.toFixed(2)}x` : "";
     const formulaNote = `${label} × ${Math.round(refVal)} × ${(hit.multiplier * 100).toFixed(1)}%${
       specialMult !== 1 ? ` × 特殊${specialMult}x` : ""
-    } × (1 + 基礎${baseDmgBonusPct.toFixed(1)}%) × (1 + 熟知${(emBonus * 100).toFixed(1)}% + 星+${stellarDmgBonusPct.toFixed(1)}%)${flatStr} × 会心${critExp.toFixed(3)} × 耐性${resMult.toFixed(3)}`;
+    } × (1 + 基礎${baseDmgBonusPct.toFixed(1)}%) × (1 + 熟知${(emBonus * 100).toFixed(1)}% + 星+${stellarDmgBonusPct.toFixed(1)}%)${flatStr}${elevStr} × 会心${critExp.toFixed(3)} × 耐性${resMult.toFixed(3)}`;
 
     return {
       expectedDmg,
@@ -243,9 +249,12 @@ export function computeHitDamage(params: {
         (1 + emBonus + lunarDmgBonusPct / 100) +
       lunarFlat;
 
-    const minDmg = basePart * resMult;
-    const expectedDmg = basePart * critExp * resMult;
-    const maxDmg = basePart * critMax * resMult;
+    const elevationPct = (stats.elevation ?? 0) + (activeBuff.elevation ?? 0);
+    const elevMult = 1 + elevationPct / 100;
+
+    const minDmg = basePart * elevMult * resMult;
+    const expectedDmg = basePart * elevMult * critExp * resMult;
+    const maxDmg = basePart * elevMult * critMax * resMult;
 
     const label =
       hit.lunarType === "bloom"
@@ -254,7 +263,8 @@ export function computeHitDamage(params: {
           ? "月感電"
           : "月結晶";
     const flatStr = lunarFlat > 0 ? ` + 実数加算(${Math.round(lunarFlat)})` : "";
-    const formulaNote = `${label}(係数${coef}) × ${Math.round(lunarBase)} × (1 + 基礎${baseDmgBonusPct.toFixed(1)}%) × (1 + 熟知${(emBonus * 100).toFixed(1)}% + 月+${lunarDmgBonusPct.toFixed(1)}%)${flatStr} × 会心${critExp.toFixed(3)} × 耐性${resMult.toFixed(3)}`;
+    const elevStr = elevationPct !== 0 ? ` × 向上${elevMult.toFixed(2)}x` : "";
+    const formulaNote = `${label}(係数${coef}) × ${Math.round(lunarBase)} × (1 + 基礎${baseDmgBonusPct.toFixed(1)}%) × (1 + 熟知${(emBonus * 100).toFixed(1)}% + 月+${lunarDmgBonusPct.toFixed(1)}%)${flatStr}${elevStr} × 会心${critExp.toFixed(3)} × 耐性${resMult.toFixed(3)}`;
 
     return {
       expectedDmg,
@@ -361,43 +371,53 @@ export function computeHitDamage(params: {
   let minDmg = nonCrit;
   let maxDmg = nonCrit * critMax;
 
-  // 付随する固定値反応（超開花・過負荷・感電・月感電雷雲・拡散・超電導・開花）
+  // 付随する固定値反応（超開花・過負荷・感電・月感電雷雲・拡散・超電導・開花・燃焼）
   let transNote = "";
   if (auraRes.transformative) {
     const tType = auraRes.transformative;
     if (tType === "lunarCharged") {
-      // KQMsim (lunarcharged.go / reaction.go): 月感電雷雲反応ダメージ (会心あり・防御無視・係数1.8x相当の個人+チーム寄与平均)
-      const emBonus = (6 * em) / (em + 2000);
-      const rBonus =
-        ((stats.reactionDmgBonus.lunarCharged ?? 0) +
-          (activeBuff.reactionDmgBonus.lunarCharged ?? 0) +
-          stats.stellarDmgBonus +
-          activeBuff.stellarDmgBonus) /
-        100;
-      const baseDmgB = (stats.stellarBaseDmgBonus + activeBuff.stellarBaseDmgBonus) / 100;
-      const lcRes = calcResistanceMult(
-        enemyBaseRes - (activeBuff.resShred.all ?? 0) - (activeBuff.resShred.electro ?? 0),
-      );
-      const lcCd = cdBase + stats.stellarCdBonus + activeBuff.stellarCdBonus;
-      const lcCrit = 1 + (cr / 100) * (lcCd / 100);
-      const transDmg =
-        LEVEL_MULTIPLIER_90 *
-        1.8 *
-        lunarChargedCloudMult *
-        (1 + baseDmgB) *
-        (1 + emBonus + rBonus) *
-        lcCrit *
-        lcRes;
-      expectedDmg += transDmg;
-      minDmg += transDmg / Math.max(1, lcCrit);
-      maxDmg += (transDmg / Math.max(1, lcCrit)) * (1 + lcCd / 100);
-      transNote = ` + 月感電雷雲(${Math.round(transDmg)})`;
+      if (!skipLunarChargedInline) {
+        // Pass 2 最適化用の月感電近似（Pass 3 本番タイムラインでは関与キャラ合算 1/1+1/2+1/12+1/12 で厳密計上）
+        const emBonus = (6 * em) / (em + 2000);
+        const rBonus =
+          ((stats.reactionDmgBonus.lunarCharged ?? 0) +
+            (activeBuff.reactionDmgBonus.lunarCharged ?? 0) +
+            stats.stellarDmgBonus +
+            activeBuff.stellarDmgBonus) /
+          100;
+        const baseDmgB = (stats.stellarBaseDmgBonus + activeBuff.stellarBaseDmgBonus) / 100;
+        const elevMult = 1 + ((stats.elevation ?? 0) + (activeBuff.elevation ?? 0)) / 100;
+        const lcRes = calcResistanceMult(
+          enemyBaseRes -
+            (stats.resShred?.all ?? 0) -
+            (activeBuff.resShred.all ?? 0) -
+            (stats.resShred?.electro ?? 0) -
+            (activeBuff.resShred.electro ?? 0),
+        );
+        const lcCd = cdBase + stats.stellarCdBonus + activeBuff.stellarCdBonus;
+        const lcCrit = 1 + (cr / 100) * (lcCd / 100);
+        const transDmg =
+          LEVEL_MULTIPLIER_90 *
+          1.8 *
+          lunarChargedCloudMult *
+          (1 + baseDmgB) *
+          (1 + emBonus + rBonus) *
+          elevMult *
+          lcCrit *
+          lcRes;
+        expectedDmg += transDmg;
+        minDmg += transDmg / Math.max(1, lcCrit);
+        maxDmg += (transDmg / Math.max(1, lcCrit)) * (1 + lcCd / 100);
+        transNote = ` + 月感電雷雲(${Math.round(transDmg)})`;
+      }
     } else {
+      // 原神 Ver.5.2以降 / 原神 Wiki* 準拠の最新反応係数
       const multMap: Partial<Record<ReactionType, number>> = {
-        superconduct: 0.5,
+        burning: 0.25,
+        superconduct: 1.5,
         swirl: 0.6,
-        electroCharged: 1.2,
-        overload: 2.0,
+        electroCharged: 2.0,
+        overload: 2.75,
         bloom: 2.0,
         hyperbloom: 3.0,
         burgeon: 3.0,
@@ -413,14 +433,16 @@ export function computeHitDamage(params: {
             ? auraRes.swirlElement ?? "anemo"
             : tType === "hyperbloom" || tType === "burgeon" || tType === "bloom"
               ? "dendro"
-              : tType === "overload"
+              : tType === "overload" || tType === "burning"
                 ? "pyro"
                 : tType === "superconduct"
                   ? "cryo"
                   : "electro";
         const transRes = calcResistanceMult(
           enemyBaseRes -
+            (stats.resShred?.all ?? 0) -
             (activeBuff.resShred.all ?? 0) -
+            (stats.resShred?.[transEl] ?? 0) -
             (activeBuff.resShred[transEl] ?? 0),
         );
         const transFlat =
@@ -454,5 +476,168 @@ export function computeHitDamage(params: {
     defMult,
     reactionType: auraRes.reaction,
     formulaNote,
+  };
+}
+
+export type TeamReactionKind =
+  | "lunarCharged"
+  | "lunarCrystallize"
+  | "stellarSwirlAnemo"
+  | "stellarSwirlCryo";
+
+export interface TeamReactionParticipant {
+  slotIndex: number;
+  stats: ComputedCharStats;
+  activeBuff: StatBlock;
+  extraElevationPct?: number; // コロンビーナ/フリンズ等の追加向上%
+  extraMult?: number; // コロンビーナ爆発(1.33x)やアナスターシャ固有(+10%)等
+}
+
+export interface TeamReactionContribution {
+  slotIndex: number;
+  weight: number;
+  expectedDmg: number;
+  minDmg: number;
+  maxDmg: number;
+  critRate: number;
+  critDmg: number;
+  resMult: number;
+  formulaNote: string;
+}
+
+const TEAM_REACTION_WEIGHTS = [1, 1 / 2, 1 / 12, 1 / 12];
+
+/**
+ * 原神 Wiki* 準拠の月反応・星反応ダメージ合算（関与キャラ全員分を降順で 1/1 + 1/2 + 1/12 + 1/12 合算）
+ * - 月感電: 係数 1.8 (雷)
+ * - 月結晶: 係数 0.96 (岩・実数加算あり)
+ * - 星拡散(風): 係数 0.45 (風)
+ * - 星拡散(氷): 係数 1.2 または 1.8 (氷)
+ */
+export function computeTeamReactionDamage(params: {
+  kind: TeamReactionKind;
+  coefOverride?: number;
+  participants: TeamReactionParticipant[];
+  enemyBaseRes: number;
+}): {
+  element: ElementType;
+  reactionType: ReactionType;
+  label: string;
+  totalExpected: number;
+  contributions: TeamReactionContribution[];
+} {
+  const { kind, coefOverride, participants, enemyBaseRes } = params;
+
+  const meta: Record<
+    TeamReactionKind,
+    { coef: number; element: ElementType; reactionType: ReactionType; label: string; allowFlat: boolean }
+  > = {
+    lunarCharged: { coef: 1.8, element: "electro", reactionType: "lunarCharged", label: "月感電(合算)", allowFlat: false },
+    lunarCrystallize: { coef: 0.96, element: "geo", reactionType: "lunarCrystallize", label: "月結晶・月籠(合算)", allowFlat: true },
+    stellarSwirlAnemo: { coef: 0.45, element: "anemo", reactionType: "stellarSwirl", label: "星拡散(風・合算)", allowFlat: false },
+    stellarSwirlCryo: { coef: 1.2, element: "cryo", reactionType: "stellarSwirl", label: "星拡散(氷・星の嵐)", allowFlat: false },
+  };
+  const m = meta[kind];
+  const coef = coefOverride ?? m.coef;
+  const isStellar = kind === "stellarSwirlAnemo" || kind === "stellarSwirlCryo";
+
+  const indiv = participants.map((p) => {
+    const em = p.stats.em + p.activeBuff.em;
+    const emBonus = (6 * em) / (em + 2000);
+    const cr = Math.max(0, Math.min(100, p.stats.cr + p.activeBuff.cr));
+    const cd = p.stats.cd + p.activeBuff.cd + p.stats.stellarCdBonus + p.activeBuff.stellarCdBonus;
+    const critExp = 1 + (cr / 100) * (cd / 100);
+    const critMax = 1 + cd / 100;
+
+    const baseDmgBonus = (p.stats.stellarBaseDmgBonus + p.activeBuff.stellarBaseDmgBonus) / 100;
+    const reactDmgBonus = isStellar
+      ? (p.stats.stellarDmgBonus +
+          p.activeBuff.stellarDmgBonus +
+          p.stats.stellarSwirlDmgBonus +
+          p.activeBuff.stellarSwirlDmgBonus) /
+        100
+      : ((p.stats.reactionDmgBonus[m.reactionType] ?? 0) +
+          (p.activeBuff.reactionDmgBonus[m.reactionType] ?? 0) +
+          p.stats.stellarDmgBonus +
+          p.activeBuff.stellarDmgBonus) /
+        100;
+
+    const flatDmg = m.allowFlat
+      ? (p.stats.flatDmg?.all ?? 0) +
+        (p.stats.flatDmg?.lunar ?? 0) +
+        (p.stats.flatDmg?.[m.reactionType] ?? 0) +
+        (p.activeBuff.flatDmg?.all ?? 0) +
+        (p.activeBuff.flatDmg?.lunar ?? 0) +
+        (p.activeBuff.flatDmg?.[m.reactionType] ?? 0)
+      : 0;
+
+    const elevPct = (p.stats.elevation ?? 0) + (p.activeBuff.elevation ?? 0) + (p.extraElevationPct ?? 0);
+    const elevMult = 1 + elevPct / 100;
+    const extraMult = p.extraMult ?? 1.0;
+
+    const resPct =
+      enemyBaseRes -
+      (p.stats.resShred?.all ?? 0) -
+      (p.activeBuff.resShred.all ?? 0) -
+      (p.stats.resShred?.[m.element] ?? 0) -
+      (p.activeBuff.resShred[m.element] ?? 0);
+    const resMult = calcResistanceMult(resPct);
+
+    const core =
+      LEVEL_MULTIPLIER_90 *
+        coef *
+        extraMult *
+        (1 + baseDmgBonus) *
+        (1 + emBonus + reactDmgBonus) +
+      flatDmg;
+    const minDmg = core * elevMult * resMult;
+    const expectedDmg = minDmg * critExp;
+    const maxDmg = minDmg * critMax;
+
+    return {
+      slotIndex: p.slotIndex,
+      expectedDmg,
+      minDmg,
+      maxDmg,
+      critRate: cr,
+      critDmg: cd,
+      resMult,
+      coef,
+      emBonus,
+      reactDmgBonus,
+      baseDmgBonus,
+      elevMult,
+    };
+  });
+
+  // 個人期待ダメージの降順で 1/1, 1/2, 1/12, 1/12 の重みを適用
+  indiv.sort((a, b) => b.expectedDmg - a.expectedDmg);
+
+  const contributions: TeamReactionContribution[] = [];
+  let totalExpected = 0;
+  for (let i = 0; i < Math.min(indiv.length, TEAM_REACTION_WEIGHTS.length); i++) {
+    const it = indiv[i];
+    const w = TEAM_REACTION_WEIGHTS[i];
+    const expW = it.expectedDmg * w;
+    totalExpected += expW;
+    contributions.push({
+      slotIndex: it.slotIndex,
+      weight: w,
+      expectedDmg: expW,
+      minDmg: it.minDmg * w,
+      maxDmg: it.maxDmg * w,
+      critRate: it.critRate,
+      critDmg: it.critDmg,
+      resMult: it.resMult,
+      formulaNote: `${m.label} 係数${coef.toFixed(2)} × 重み${w === 1 ? "1" : w === 0.5 ? "1/2" : "1/12"} × (1+基礎${(it.baseDmgBonus * 100).toFixed(1)}%) × (1+熟知${(it.emBonus * 100).toFixed(1)}%+反応${(it.reactDmgBonus * 100).toFixed(1)}%) × 向上${it.elevMult.toFixed(2)}x × 耐性${it.resMult.toFixed(3)}`,
+    });
+  }
+
+  return {
+    element: m.element,
+    reactionType: m.reactionType,
+    label: m.label,
+    totalExpected,
+    contributions,
   };
 }
