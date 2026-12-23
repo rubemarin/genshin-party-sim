@@ -1,4 +1,4 @@
-import type { CharacterDef, ComboActionDef } from "../../../types/sim";
+import type { CharacterDef, ComboActionDef, HitSpec } from "../../../types/sim";
 
 /**
  * リオセスリ (Wriothesley) ★5 氷 / 法器
@@ -7,11 +7,95 @@ import type { CharacterDef, ComboActionDef } from "../../../types/sim";
  * - Q (黒金狼の噛咬): 94F (Swap), CD15s, 60族, 228.96%×5 + ウーシア76.32%
  * - C (重撃 / 恩典の重撃): 52F (D/J 19F), 275.33% 氷 (星電導編成時は自動で星電導反応ダメージへ切替)
  * - N(x) (通常5段): 14/13/24/41/59F (星電導編成時はN4・N5が自動で星電導反応ダメージへ切替)
+ * - コンボボタン: N3, N5, N5C, N5Cd, N5N2C, N5N2Cd (星電導編成時は自動星電導変換)
  * - A1/C1: 恩典の重撃ダメ+50%(C1:+200%), A4: ATK+30%, C2: Qダメ+200%, C3: 通常Lv+3, C5: Q Lv+3, C6: 恩典重撃CR+10%/CD+80%
  */
 function buildWriothesleyCombos(cons: number): ComboActionDef[] {
   const naMult = cons >= 3 ? 1.1806 : 1.0;
   const qMult = cons >= 5 ? 1.1806 : 1.0;
+
+  const mkNaSteps = (stellar: boolean): { stepDuration: number; hits: HitSpec[] }[] => [
+    {
+      stepDuration: 0.233,
+      hits: [{ offset: 0.2, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: Number((1.05478 * naMult).toFixed(4)), gauge: 1, icdGroup: "wrio-na" }],
+    },
+    {
+      stepDuration: 0.217,
+      hits: [{ offset: 0.167, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: Number((1.02393 * naMult).toFixed(4)), gauge: 1, icdGroup: "wrio-na" }],
+    },
+    {
+      stepDuration: 0.4,
+      hits: [{ offset: 0.3, label: "氷N3", category: "normal", element: "cryo", scaleStat: "atk", multiplier: Number((1.32882 * naMult).toFixed(4)), gauge: 1, icdGroup: "wrio-na" }],
+    },
+    stellar
+      ? {
+          stepDuration: 0.683,
+          hits: [{ offset: 0.5, label: "N4 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: Number((1.358 * naMult).toFixed(4)), gauge: 0, icdGroup: "none", stellarType: "conduct", customBonus: { stellarDmgPct: 72 } }],
+        }
+      : {
+          stepDuration: 0.683,
+          hits: [
+            { offset: 0.417, label: "氷N4-1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: Number((0.74927 * naMult).toFixed(4)), gauge: 1, icdGroup: "wrio-na" },
+            { offset: 0.583, label: "氷N4-2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: Number((0.74927 * naMult).toFixed(4)), gauge: 1, icdGroup: "wrio-na" },
+          ],
+        },
+    stellar
+      ? {
+          stepDuration: 0.983,
+          hits: [{ offset: 0.65, label: "N5 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: Number((2.444 * naMult).toFixed(4)), gauge: 0, icdGroup: "none", stellarType: "conduct", customBonus: { stellarDmgPct: 110 } }],
+        }
+      : {
+          stepDuration: 0.983,
+          hits: [{ offset: 0.65, label: "氷N5", category: "normal", element: "cryo", scaleStat: "atk", multiplier: Number((1.79374 * naMult).toFixed(4)), gauge: 1, icdGroup: "wrio-na" }],
+        },
+  ];
+
+  const mkCaHit = (baseOffset: number, stellar: boolean): HitSpec =>
+    stellar
+      ? { offset: Number((baseOffset + 0.317).toFixed(3)), label: "強化重撃 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: Number((2.75328 * naMult).toFixed(4)), gauge: 0, icdGroup: "none", stellarType: "conduct", customBonus: { stellarDmgPct: 122 } }
+      : { offset: Number((baseOffset + 0.317).toFixed(3)), label: "恩典の重撃", category: "charged", element: "cryo", scaleStat: "atk", multiplier: Number((2.75328 * naMult).toFixed(4)), gauge: 1, icdGroup: "none" };
+
+  const flattenNa = (counts: number[], stellar: boolean): { duration: number; hits: HitSpec[] } => {
+    const seq = mkNaSteps(stellar);
+    let t = 0;
+    const hits: HitSpec[] = [];
+    for (const c of counts) {
+      for (let i = 0; i < c; i++) {
+        for (const h of seq[i].hits) {
+          hits.push({ ...h, offset: Number((t + h.offset).toFixed(3)) });
+        }
+        t += seq[i].stepDuration;
+      }
+    }
+    return { duration: Number(t.toFixed(3)), hits };
+  };
+
+  const mkCombo = (
+    id: string,
+    shortLabel: string,
+    name: string,
+    naCounts: number[],
+    withCa: boolean,
+    withDash: boolean,
+    stellar: boolean,
+  ): ComboActionDef => {
+    const flat = flattenNa(naCounts, stellar);
+    const hits = [...flat.hits];
+    let dur = flat.duration;
+    if (withCa) {
+      hits.push(mkCaHit(dur, stellar));
+      dur += withDash ? 0.317 + 0.333 : 0.867;
+    }
+    return {
+      id: stellar ? `${id}_stellar` : id,
+      hidden: stellar || undefined,
+      shortLabel: stellar ? `${shortLabel}(星電導)` : shortLabel,
+      name: stellar ? `${name} (星電導自動切替)` : name,
+      kind: withCa ? "charged" : "normal",
+      duration: Number(dur.toFixed(3)),
+      hits,
+    };
+  };
 
   return [
     {
@@ -53,9 +137,7 @@ function buildWriothesleyCombos(cons: number): ComboActionDef[] {
       kind: "charged",
       duration: 0.867,
       cancelDuration: { dash: 0.317, jump: 0.317, walk: 0.85 },
-      hits: [
-        { offset: 0.317, label: "恩典の重撃", category: "charged", element: "cryo", scaleStat: "atk", multiplier: Number((2.75328 * naMult).toFixed(4)), gauge: 1, icdGroup: "none" },
-      ],
+      hits: [mkCaHit(0, false)],
     },
     {
       id: "c_stellar",
@@ -65,9 +147,7 @@ function buildWriothesleyCombos(cons: number): ComboActionDef[] {
       kind: "charged",
       duration: 0.867,
       cancelDuration: { dash: 0.317, jump: 0.317, walk: 0.85 },
-      hits: [
-        { offset: 0.317, label: "強化重撃 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: Number((2.75328 * naMult).toFixed(4)), gauge: 0, icdGroup: "none", stellarType: "conduct", customBonus: { stellarDmgPct: 122 } },
-      ],
+      hits: [mkCaHit(0, true)],
     },
     {
       id: "n",
@@ -75,34 +155,8 @@ function buildWriothesleyCombos(cons: number): ComboActionDef[] {
       name: "通常攻撃 N(x) (1〜5段 / 星電導編成時はN4・N5が自動星電導変換)",
       kind: "normal",
       duration: 0.233,
-      hits: [
-        { offset: 0.2, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: Number((1.05478 * naMult).toFixed(4)), gauge: 1, icdGroup: "wrio-na" },
-      ],
-      normalSequence: [
-        {
-          stepDuration: 0.233,
-          hits: [{ offset: 0.2, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: Number((1.05478 * naMult).toFixed(4)), gauge: 1, icdGroup: "wrio-na" }],
-        },
-        {
-          stepDuration: 0.217,
-          hits: [{ offset: 0.167, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: Number((1.02393 * naMult).toFixed(4)), gauge: 1, icdGroup: "wrio-na" }],
-        },
-        {
-          stepDuration: 0.4,
-          hits: [{ offset: 0.3, label: "氷N3", category: "normal", element: "cryo", scaleStat: "atk", multiplier: Number((1.32882 * naMult).toFixed(4)), gauge: 1, icdGroup: "wrio-na" }],
-        },
-        {
-          stepDuration: 0.683,
-          hits: [
-            { offset: 0.417, label: "氷N4-1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: Number((0.74927 * naMult).toFixed(4)), gauge: 1, icdGroup: "wrio-na" },
-            { offset: 0.583, label: "氷N4-2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: Number((0.74927 * naMult).toFixed(4)), gauge: 1, icdGroup: "wrio-na" },
-          ],
-        },
-        {
-          stepDuration: 0.983,
-          hits: [{ offset: 0.65, label: "氷N5", category: "normal", element: "cryo", scaleStat: "atk", multiplier: Number((1.79374 * naMult).toFixed(4)), gauge: 1, icdGroup: "wrio-na" }],
-        },
-      ],
+      hits: [mkNaSteps(false)[0].hits[0]],
+      normalSequence: mkNaSteps(false),
     },
     {
       id: "n_stellar",
@@ -111,32 +165,21 @@ function buildWriothesleyCombos(cons: number): ComboActionDef[] {
       name: "通常攻撃 N(x)・星電導 (自動切替: N4・N5が星電導変換)",
       kind: "normal",
       duration: 0.233,
-      hits: [
-        { offset: 0.2, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: Number((1.05478 * naMult).toFixed(4)), gauge: 1, icdGroup: "wrio-na" },
-      ],
-      normalSequence: [
-        {
-          stepDuration: 0.233,
-          hits: [{ offset: 0.2, label: "氷N1", category: "normal", element: "cryo", scaleStat: "atk", multiplier: Number((1.05478 * naMult).toFixed(4)), gauge: 1, icdGroup: "wrio-na" }],
-        },
-        {
-          stepDuration: 0.217,
-          hits: [{ offset: 0.167, label: "氷N2", category: "normal", element: "cryo", scaleStat: "atk", multiplier: Number((1.02393 * naMult).toFixed(4)), gauge: 1, icdGroup: "wrio-na" }],
-        },
-        {
-          stepDuration: 0.4,
-          hits: [{ offset: 0.3, label: "氷N3", category: "normal", element: "cryo", scaleStat: "atk", multiplier: Number((1.32882 * naMult).toFixed(4)), gauge: 1, icdGroup: "wrio-na" }],
-        },
-        {
-          stepDuration: 0.683,
-          hits: [{ offset: 0.5, label: "N4 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: Number((1.358 * naMult).toFixed(4)), gauge: 0, icdGroup: "none", stellarType: "conduct", customBonus: { stellarDmgPct: 72 } }],
-        },
-        {
-          stepDuration: 0.983,
-          hits: [{ offset: 0.65, label: "N5 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: Number((2.444 * naMult).toFixed(4)), gauge: 0, icdGroup: "none", stellarType: "conduct", customBonus: { stellarDmgPct: 110 } }],
-        },
-      ],
+      hits: [mkNaSteps(true)[0].hits[0]],
+      normalSequence: mkNaSteps(true),
     },
+    // 単体ショートカット & 実戦コンボボタン
+    mkCombo("n3", "N3", "通常3段 (N1〜N3)", [3], false, false, false),
+    mkCombo("n5", "N5", "通常5段 (N1〜N5)", [5], false, false, false),
+    mkCombo("n5", "N5", "通常5段 (N1〜N5)", [5], false, false, true),
+    mkCombo("n5cd", "N5Cd", "N5Cd (N5 + 強化重撃 + Dキャンセル)", [5], true, true, false),
+    mkCombo("n5cd", "N5Cd", "N5Cd (N5 + 強化重撃 + Dキャンセル)", [5], true, true, true),
+    mkCombo("n5c", "N5C", "N5C (N5 + 強化重撃)", [5], true, false, false),
+    mkCombo("n5c", "N5C", "N5C (N5 + 強化重撃)", [5], true, false, true),
+    mkCombo("n5n2cd", "N5N2Cd", "N5N2Cd (N5 + N2 + 強化重撃 + Dキャンセル)", [5, 2], true, true, false),
+    mkCombo("n5n2cd", "N5N2Cd", "N5N2Cd (N5 + N2 + 強化重撃 + Dキャンセル)", [5, 2], true, true, true),
+    mkCombo("n5n2c", "N5N2C", "N5N2C (N5 + N2 + 強化重撃)", [5, 2], true, false, false),
+    mkCombo("n5n2c", "N5N2C", "N5N2C (N5 + N2 + 強化重撃)", [5, 2], true, false, true),
   ];
 }
 

@@ -165,6 +165,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     varesaApexEndAt: -99,
     vesnaModeEndAt: -99,
     vesnaSwordStage: 0,
+    vesnaSwordEssence: 0,
+    vesnaLv3Used: 0,
     lohenModeEndAt: -99,
     varkaModeEndAt: -99,
     zibaiModeEndAt: -99,
@@ -380,9 +382,10 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       if (char.id === "aethercryo" || char.id === "luminecryo") {
         if (resolvedComboId === "q") {
           resolvedComboId = isSwirlOnly ? "q_swirl" : "q";
-        } else if (resolvedComboId === "ca") {
+        } else if (resolvedComboId === "ca" || resolvedComboId === "n2cd") {
           if ((hasStellarConduct || hasStellarSwirl) && currentTime >= tlState.aethercryoStarCaReadyAt - 1e-6) {
-            resolvedComboId = isSwirlOnly ? "ca_swirl" : "ca_conduct";
+            const prefix = resolvedComboId === "n2cd" ? "n2cd" : "ca";
+            resolvedComboId = isSwirlOnly ? `${prefix}_swirl` : `${prefix}_conduct`;
             tlState.aethercryoStarCaReadyAt = currentTime + 15;
           }
         }
@@ -396,7 +399,10 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       } else if (char.id === "anastasia") {
         if (resolvedComboId === "q" && currentTime <= tlState.anastasiaHonorEndAt + 1e-6) {
           resolvedComboId = "q_honor";
-        } else if (resolvedComboId === "e" && currentTime <= tlState.anastasiaDoomEndAt + 1e-6) {
+        } else if (
+          (resolvedComboId === "e" || resolvedComboId === "se") &&
+          currentTime <= tlState.anastasiaDoomEndAt + 1e-6
+        ) {
           tlState.anastasiaDoomStage += 1;
           resolvedComboId =
             tlState.anastasiaDoomStage === 1
@@ -429,14 +435,24 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           resolvedComboId = "sq";
         }
       } else if (char.id === "vesna") {
-        if (resolvedComboId === "e" && currentTime <= tlState.vesnaModeEndAt + 1e-6) {
-          tlState.vesnaSwordStage = Math.min(3, tlState.vesnaSwordStage + 1);
-          resolvedComboId =
-            tlState.vesnaSwordStage === 1
-              ? "se1"
-              : tlState.vesnaSwordStage === 2
-                ? "se2"
-                : "se3";
+        if ((resolvedComboId === "e" || resolvedComboId === "se") && currentTime <= tlState.vesnaModeEndAt + 1e-6) {
+          const maxLv3 = slot.constellation >= 1 ? 4 : 3;
+          if (tlState.vesnaLv3Used < maxLv3 && tlState.vesnaSwordEssence >= 6) {
+            tlState.vesnaSwordEssence -= 6;
+            tlState.vesnaSwordStage = Math.min(3, tlState.vesnaSwordStage + 1);
+            if (tlState.vesnaSwordStage >= 3) {
+              tlState.vesnaLv3Used += 1;
+            }
+            resolvedComboId =
+              tlState.vesnaSwordStage === 1
+                ? "se1"
+                : tlState.vesnaSwordStage === 2
+                  ? "se2"
+                  : "se3";
+            if (tlState.vesnaLv3Used >= maxLv3) {
+              tlState.vesnaModeEndAt = -99;
+            }
+          }
         }
       } else if (char.id === "lohen") {
         if (resolvedComboId === "e" && currentTime <= tlState.lohenModeEndAt + 1e-6) {
@@ -490,8 +506,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       } else if (char.id === "wriothesley") {
         if (hasStellarConduct) {
-          if (resolvedComboId === "n") resolvedComboId = "n_stellar";
-          else if (resolvedComboId === "c") resolvedComboId = "c_stellar";
+          if (["n", "c", "n5", "n5cd", "n5c", "n5n2cd", "n5n2c"].includes(resolvedComboId)) {
+            resolvedComboId = `${resolvedComboId}_stellar`;
+          }
         }
       } else if (char.id === "nilou") {
         if (resolvedComboId === "e" && tlState.nilouStep > 0 && currentTime <= tlState.nilouEndAt + 1e-6) {
@@ -776,6 +793,24 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         if (resolvedComboId === "e") {
           tlState.vesnaModeEndAt = actionStart + 15;
           tlState.vesnaSwordStage = 0;
+          tlState.vesnaSwordEssence = 12; // 2層 × 6pt
+          tlState.vesnaLv3Used = 0;
+        } else if (currentTime <= tlState.vesnaModeEndAt + 1e-6) {
+          if (resolvedComboId === "n") {
+            const cnt = step.normalCount ?? 1;
+            // KQMsim vesna/attack.go: N1:+1, N2:+1, N3(2hit):+2, N4:+1, N5:+1, N6:+3
+            const naPts = [0, 1, 2, 4, 5, 6, 9];
+            const gain = naPts[Math.min(6, Math.max(1, cnt))] ?? 1;
+            tlState.vesnaSwordEssence = Math.min(18, tlState.vesnaSwordEssence + gain);
+          } else if (resolvedComboId === "ca") {
+            tlState.vesnaSwordEssence = Math.min(18, tlState.vesnaSwordEssence + 2);
+          } else if (resolvedComboId === "n1c") {
+            tlState.vesnaSwordEssence = Math.min(18, tlState.vesnaSwordEssence + 3);
+          } else if (resolvedComboId === "n3c") {
+            tlState.vesnaSwordEssence = Math.min(18, tlState.vesnaSwordEssence + 6);
+          } else if (resolvedComboId === "q") {
+            tlState.vesnaSwordEssence = Math.min(18, tlState.vesnaSwordEssence + 6);
+          }
         }
       } else if (char.id === "lohen") {
         if (resolvedComboId === "e") tlState.lohenModeEndAt = actionStart + 13;

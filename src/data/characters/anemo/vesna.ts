@@ -133,5 +133,40 @@ export const vesna: CharacterDef = {
           { offset: 0.517, label: "重撃", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 2.6299, gauge: 1, icdGroup: "vesna-ca" },
         ],
       },
+    {
+        id: "n1c",
+        shortLabel: "N1C",
+        name: "N1C (通常1段+重撃 / 臨戦中 剣気+3pt)",
+        kind: "charged",
+        duration: 0.75,
+        hits: [
+          { offset: 0.217, label: "通常1段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.799, gauge: 1, icdGroup: "vesna-na" },
+          { offset: 0.75, label: "重撃", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 2.6299, gauge: 1, icdGroup: "vesna-ca" },
+        ],
+      },
+    {
+        id: "n3c",
+        shortLabel: "N3C",
+        name: "N3C (通常1〜3段+重撃 / 臨戦中 剣気+6pt)",
+        kind: "charged",
+        duration: 1.7,
+        hits: [
+          { offset: 0.217, label: "通常1段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.799, gauge: 1, icdGroup: "vesna-na" },
+          { offset: 0.55, label: "通常2段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.9622, gauge: 1, icdGroup: "vesna-na" },
+          { offset: 0.95, label: "通常3段", category: "normal", element: "anemo", scaleStat: "atk", multiplier: 0.5551, gauge: 1, icdGroup: "vesna-na", hits: 2, hitInterval: 0.183 },
+          { offset: 1.7, label: "重撃", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 2.6299, gauge: 1, icdGroup: "vesna-ca" },
+        ],
+      },
+    {
+        id: "se",
+        shortLabel: "sE",
+        name: "風翔剣 (特殊スキル: sE1→sE2→sE3×3 自動切替 / 剣気6pt消費)",
+        kind: "special",
+        duration: 0.417,
+        particles: [{ offset: 0.15, element: "anemo", count: 1 }],
+        hits: [
+          { offset: 0.15, label: "羽根追撃", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 0.5616, gauge: 1, icdGroup: "vesna-pinion", hits: 2, hitInterval: 0.15 },
+        ],
+      },
   ],
 };

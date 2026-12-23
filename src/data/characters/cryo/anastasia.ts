@@ -251,6 +251,30 @@ export const anastasia: CharacterDef = {
         ],
       },
     {
+        id: "n3",
+        shortLabel: "N3",
+        name: "栄光 槍通常 N3 (1〜3段ショートカット / 1.13s)",
+        kind: "normal",
+        duration: 1.133,
+        hits: [
+          { offset: 0.133, label: "栄光N1 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.7801, gauge: 0, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 0.333, label: "栄光N2 (氷)", category: "normal", element: "cryo", scaleStat: "atk", multiplier: 0.5913, gauge: 1, icdGroup: "anastasia-na" },
+          { offset: 0.566, label: "栄光N2 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.8174, gauge: 0, icdGroup: "anastasia-na", stellarType: "conduct" },
+          { offset: 0.933, label: "栄光N3 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 0.9922, gauge: 0, icdGroup: "anastasia-na", stellarType: "conduct" },
+        ],
+      },
+    {
+        id: "se",
+        shortLabel: "sE",
+        name: "蒼星の聖勅・殲滅 (1段→2段→3段を自動で順番発動)",
+        kind: "special",
+        duration: 0.567,
+        hits: [
+          { offset: 0.083, label: "殲滅1段 (氷)", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 0.481, gauge: 1, icdGroup: "anastasia-se1", hits: 5, hitInterval: 0.083 },
+          { offset: 0.583, label: "殲滅1段 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 1.2024, gauge: 0, icdGroup: "none", stellarType: "conduct" },
+        ],
+      },
+    {
         id: "se1",
         shortLabel: "sE1",
         hidden: true,
