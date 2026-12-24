@@ -124,6 +124,29 @@ export const mavuika: CharacterDef = {
         ],
       },
     {
+        id: "cf",
+        shortLabel: "cF",
+        name: "双駆輪 重撃→終撃 (1.33s / 7回溶解コンボ用)",
+        kind: "charged",
+        duration: 1.333,
+        hits: [
+          { offset: 0.583, label: "双駆輪・重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 1.955, gauge: 1, icdGroup: "mavuika-flamestrider" },
+          { offset: 1.333, label: "双駆輪・終撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.72, gauge: 1, icdGroup: "mavuika-flamestrider" },
+        ],
+      },
+    {
+        id: "dcf",
+        shortLabel: "dCF",
+        name: "双駆輪 ダッシュ→重撃→終撃 (1.58s / 7回溶解コンボ用)",
+        kind: "charged",
+        duration: 1.583,
+        hits: [
+          { offset: 0.1, label: "双駆輪・ダッシュ", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.598, gauge: 1, icdGroup: "mavuika-flamestrider" },
+          { offset: 0.833, label: "双駆輪・重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 1.955, gauge: 1, icdGroup: "mavuika-flamestrider" },
+          { offset: 1.583, label: "双駆輪・終撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.72, gauge: 1, icdGroup: "mavuika-flamestrider" },
+        ],
+      },
+    {
         id: "n",
         shortLabel: "N(x)",
         name: "通常攻撃 N(x) (1〜4段・上限超過時は自動で4)",

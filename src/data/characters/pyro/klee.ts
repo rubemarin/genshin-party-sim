@@ -94,6 +94,18 @@ export const klee: CharacterDef = {
       ],
     },
     {
+      id: "n3",
+      shortLabel: "N3",
+      name: "通常3段 (1.60s: N1〜N3)",
+      kind: "normal",
+      duration: 1.6,
+      hits: [
+        { offset: 0.25, label: "通常1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.2989, gauge: 1, icdGroup: "klee-na" },
+        { offset: 0.73, label: "通常2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.1232, gauge: 1, icdGroup: "klee-na" },
+        { offset: 1.4, label: "通常3", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.6186, gauge: 1, icdGroup: "klee-na" },
+      ],
+    },
+    {
       id: "n",
       shortLabel: "N(x)",
       name: "通常攻撃 (N1〜N3 可変段数)",

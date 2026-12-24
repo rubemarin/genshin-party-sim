@@ -109,6 +109,21 @@ function buildKokomiCombos(cons: number): ComboActionDef[] {
       ],
     },
     {
+      id: "n3d",
+      shortLabel: "N3d",
+      name: "海人の羽衣 N3+ダッシュキャンセル (1.50s: 羽衣N1〜N3 + C1魚影)",
+      kind: "normal",
+      duration: 1.5,
+      hits: [
+        { offset: 0.033, label: "羽衣N1", category: "normal", element: "hydro", scaleStat: "hp", multiplier: Number((0.145 * qMult).toFixed(4)), gauge: 1, icdGroup: "kokomi-na" },
+        { offset: 0.383, label: "羽衣N2", category: "normal", element: "hydro", scaleStat: "hp", multiplier: Number((0.145 * qMult).toFixed(4)), gauge: 1, icdGroup: "kokomi-na" },
+        { offset: 1.166, label: "羽衣N3", category: "normal", element: "hydro", scaleStat: "hp", multiplier: Number((0.165 * qMult).toFixed(4)), gauge: 1, icdGroup: "kokomi-na" },
+        ...(cons >= 1
+          ? [{ offset: 1.183, label: "C1魚影 (水1U)", category: "normal" as const, element: "hydro" as const, scaleStat: "hp" as const, multiplier: 0.3, gauge: 1, icdGroup: "none" }]
+          : []),
+      ],
+    },
+    {
       id: "n",
       shortLabel: "N(x)",
       name: "通常攻撃 N(x) (1〜3段 / Q後10s間は自動で羽衣通常へ切替)",

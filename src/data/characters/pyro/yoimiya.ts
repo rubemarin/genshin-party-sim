@@ -86,6 +86,22 @@ function buildYoimiyaCombos(cons: number): ComboActionDef[] {
       ],
     },
     {
+      id: "n5d",
+      shortLabel: "N5d",
+      name: "通常5段+ダッシュキャンセル (3.02s: 7ヒット/セット)",
+      kind: "normal",
+      duration: 3.015,
+      hits: [
+        { offset: 0.25, label: "N1-1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.636 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "yoi-na" },
+        { offset: 0.4, label: "N1-2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.636 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "yoi-na" },
+        { offset: 0.866, label: "N2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.22 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "yoi-na" },
+        { offset: 1.433, label: "N3", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.586 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "yoi-na" },
+        { offset: 1.849, label: "N4-1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.828 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "yoi-na" },
+        { offset: 2.099, label: "N4-2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.828 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "yoi-na" },
+        { offset: 2.682, label: "N5", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.889 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "yoi-na" },
+      ],
+    },
+    {
       id: "n",
       shortLabel: "N(x)",
       name: "通常攻撃 N(x) (1〜5段・7ヒット/セット)",
