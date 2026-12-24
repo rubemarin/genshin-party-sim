@@ -65,6 +65,55 @@ function buildArlecchinoCombos(cons: number): ComboActionDef[] {
       ],
     },
     {
+      id: "ca_1w3w2w3",
+      shortLabel: "CA 1w3w2w3",
+      name: "溶解9回 前半 (4.20s: C→N1w→N3w→12F→N2w→2F→N3 / E CT-7.2s)",
+      kind: "normal",
+      duration: 4.2,
+      reducesCd: { cdGroup: "skill", amount: 7.2 },
+      hits: [
+        // C (0..0.7s)
+        { offset: 0.617, label: "重撃(契約回収)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: Number((1.7952 * naMult).toFixed(4)), gauge: 1, icdGroup: "none" },
+        // N1w (0.7..1.033s)
+        { offset: 0.883, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        // N3w (1.033..2.233s)
+        { offset: 1.216, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 1.483, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 1.849, label: "通常3段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.29251 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        // wait(12F=0.2s) -> N2w (2.433..3.116s)
+        { offset: 2.616, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 2.883, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        // wait(2F=0.033s) -> N3 (3.15..4.20s)
+        { offset: 3.333, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 3.6, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 3.966, label: "通常3段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.29251 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+      ],
+    },
+    {
+      id: "n2w2w5",
+      shortLabel: "2w2w5",
+      name: "溶解9回 後半 (3.77s: N2w→N2w→N4→21F→N1 / E CT-7.2s)",
+      kind: "normal",
+      duration: 3.766,
+      reducesCd: { cdGroup: "skill", amount: 7.2 },
+      hits: [
+        // N2w (0..0.683s)
+        { offset: 0.183, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 0.45, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        // N2w (0.683..1.366s)
+        { offset: 0.866, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 1.133, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        // N4 (1.366..3.233s)
+        { offset: 1.549, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 1.816, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 2.182, label: "通常3段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.29251 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 2.816, label: "通常4段-1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.73426 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 2.999, label: "通常4段-2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.73426 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        // wait(21F=0.35s) -> N1 (3.583..3.766s)
+        { offset: 3.766, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+      ],
+    },
+    {
       id: "n",
       shortLabel: "N(x)",
       name: "通常攻撃 N(x) (1〜6段・契約30%以上で赤死の宴・1段毎E CT-0.8s)",
@@ -72,35 +121,35 @@ function buildArlecchinoCombos(cons: number): ComboActionDef[] {
       duration: 0.183,
       reducesCd: { cdGroup: "skill", amount: 0.8 },
       hits: [
-        { offset: 0.183, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 0.183, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
       ],
       normalSequence: [
         {
           stepDuration: 0.183,
-          hits: [{ offset: 0.183, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" }],
+          hits: [{ offset: 0.183, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" }],
         },
         {
           stepDuration: 0.35,
-          hits: [{ offset: 0.267, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" }],
+          hits: [{ offset: 0.267, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" }],
         },
         {
           stepDuration: 0.517,
-          hits: [{ offset: 0.283, label: "通常3段", category: "normal", element: "physical", scaleStat: "atk", multiplier: Number((1.29251 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" }],
+          hits: [{ offset: 0.283, label: "通常3段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.29251 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" }],
         },
         {
           stepDuration: 0.817,
           hits: [
-            { offset: 0.4, label: "通常4段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: Number((0.73426 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-            { offset: 0.583, label: "通常4段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: Number((0.73426 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+            { offset: 0.4, label: "通常4段-1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.73426 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+            { offset: 0.583, label: "通常4段-2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.73426 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
           ],
         },
         {
           stepDuration: 0.5,
-          hits: [{ offset: 0.35, label: "通常5段", category: "normal", element: "physical", scaleStat: "atk", multiplier: Number((1.38336 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" }],
+          hits: [{ offset: 0.35, label: "通常5段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.38336 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" }],
         },
         {
           stepDuration: 0.967,
-          hits: [{ offset: 0.733, label: "通常6段", category: "normal", element: "physical", scaleStat: "atk", multiplier: Number((1.68771 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" }],
+          hits: [{ offset: 0.733, label: "通常6段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.68771 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" }],
         },
       ],
     },

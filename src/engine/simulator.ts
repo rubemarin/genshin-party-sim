@@ -833,7 +833,6 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         if (resolvedComboId === "e") tlState.kinichLinkEndAt = actionStart + 10;
       } else if (char.id === "mualani") {
         if (resolvedComboId === "e") tlState.mualaniSurfEndAt = actionStart + 10;
-        if (resolvedComboId === "q") tlState.mualaniSurfEndAt = -99;
       } else if (char.id === "mavuika") {
         if (resolvedComboId === "q" || resolvedComboId === "c" || resolvedComboId === "f") {
           tlState.mavuikaBikeEndAt = actionStart + 9;
