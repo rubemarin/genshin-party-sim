@@ -75,6 +75,23 @@ function buildClorindeCombos(cons: number): ComboActionDef[] {
       ],
     },
     {
+      id: "n3se",
+      shortLabel: "N3sE",
+      name: "夜巡り 馳狩銃撃3発→貫通の契り (1.32s / 契約消費+雷粒子)",
+      kind: "normal",
+      duration: 1.316,
+      particles: [{ offset: 1.116, element: "electro", count: 0.85 }],
+      hits: [
+        { offset: 0.133, label: "馳狩銃撃1", category: "normal", element: "electro", scaleStat: "atk", multiplier: Number((0.7667 * eMult).toFixed(4)), gauge: 1, icdGroup: "clorinde-na" },
+        ...(cons >= 1
+          ? [{ offset: 0.16, label: "C1 夜燭の影(×2)", category: "normal" as const, element: "electro" as const, scaleStat: "atk" as const, multiplier: 0.6, gauge: 1, icdGroup: "clorinde-c1" }]
+          : []),
+        { offset: 0.433, label: "馳狩銃撃2", category: "normal", element: "electro", scaleStat: "atk", multiplier: Number((0.7667 * eMult).toFixed(4)), gauge: 1, icdGroup: "clorinde-na" },
+        { offset: 0.733, label: "馳狩銃撃3", category: "normal", element: "electro", scaleStat: "atk", multiplier: Number((0.7667 * eMult).toFixed(4)), gauge: 1, icdGroup: "clorinde-na" },
+        { offset: 1.099, label: "貫通・契り", category: "normal", element: "electro", scaleStat: "atk", multiplier: Number((0.4964 * eMult).toFixed(4)), gauge: 1, icdGroup: "clorinde-na", hits: 3, hitInterval: 0.05 },
+      ],
+    },
+    {
       id: "q",
       shortLabel: "Q",
       name: "消えゆく残光 (228.4%×5ヒット + 契約120%)",

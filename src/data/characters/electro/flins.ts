@@ -65,7 +65,6 @@ export const flins: CharacterDef = {
     {
       id: "se",
       shortLabel: "sE",
-      hidden: true,
       name: "北国の嵐槍 (321.12% 雷スキル / CT6s・C1:4s / 6s間sQ解放)",
       kind: "skill",
       duration: 0.467,
@@ -79,7 +78,6 @@ export const flins: CharacterDef = {
     {
       id: "sq",
       shortLabel: "sQ",
-      hidden: true,
       name: "雷霆のシンフォニー (特殊爆発エネ30: 128.62% + 満照追加187.08% 月感電)",
       kind: "burst",
       duration: 0.883,
@@ -87,6 +85,20 @@ export const flins: CharacterDef = {
       cdGroup: "flins-sq",
       hits: [
         { offset: 0.733, label: "雷霆のシンフォニー", category: "lunar", element: "electro", scaleStat: "atk", multiplier: 1.2862, gauge: 0, icdGroup: "none", lunarType: "charged" },
+      ],
+    },
+    {
+      id: "n4d",
+      shortLabel: "N4d",
+      name: "幽炎 通常4段+ダッシュキャンセル (1.70s / 幽炎中は自動で雷強化)",
+      kind: "normal",
+      duration: 1.7,
+      hits: [
+        { offset: 0.183, label: "通常1段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.8841, gauge: 0, icdGroup: "normal" },
+        { offset: 0.416, label: "通常2段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.8925, gauge: 0, icdGroup: "normal" },
+        { offset: 0.767, label: "通常3段", category: "normal", element: "physical", scaleStat: "atk", multiplier: 1.1054, gauge: 0, icdGroup: "normal" },
+        { offset: 1.216, label: "通常4段-1", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.6333, gauge: 0, icdGroup: "normal" },
+        { offset: 1.366, label: "通常4段-2", category: "normal", element: "physical", scaleStat: "atk", multiplier: 0.6333, gauge: 0, icdGroup: "normal" },
       ],
     },
     {

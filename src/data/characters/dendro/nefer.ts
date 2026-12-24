@@ -61,6 +61,18 @@ export const nefer: CharacterDef = {
         ],
       },
     {
+        id: "ca3",
+        shortLabel: "3Cd",
+        name: "幻の戯 3連ダッシュキャンセル (2.85s / 草露3消費・本体2段＋残影月開花3段×3)",
+        kind: "charged",
+        duration: 2.85,
+        hits: [
+          { offset: 0.45, label: "ネフェル重撃", category: "lunar", element: "dendro", scaleStat: "em", multiplier: 2.304, gauge: 1, icdGroup: "nefer-ca", lunarType: "bloom" },
+          { offset: 1.4, label: "ネフェル重撃", category: "lunar", element: "dendro", scaleStat: "em", multiplier: 2.304, gauge: 1, icdGroup: "nefer-ca", lunarType: "bloom" },
+          { offset: 2.35, label: "ネフェル重撃", category: "lunar", element: "dendro", scaleStat: "em", multiplier: 2.304, gauge: 1, icdGroup: "nefer-ca", lunarType: "bloom" },
+        ],
+      },
+    {
         id: "q",
         shortLabel: "Q",
         name: "聖約・真眼の幻戯 (2段草爆発・偽りの帳を全消費し+40%/層)",

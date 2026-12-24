@@ -76,7 +76,6 @@ export const zibai: CharacterDef = {
     {
         id: "se",
         shortLabel: "sE",
-        hidden: true,
         name: "翔ける霊駒 (1段310.6%DEF岩 + 2段253.7%DEF月結晶 + A1:+60%DEF + 岩粒子1)",
         kind: "skill",
         duration: 0.75,
@@ -84,6 +83,23 @@ export const zibai: CharacterDef = {
         hits: [
           { offset: 0.5, label: "翔ける霊駒 1段", category: "skill", element: "geo", scaleStat: "def", multiplier: 3.1055, gauge: 1, icdGroup: "none" },
           { offset: 0.567, label: "翔ける霊駒 2段 (月結晶)", category: "lunar", element: "geo", scaleStat: "def", multiplier: 2.5374, gauge: 0, icdGroup: "none", lunarType: "crystallize" },
+        ],
+      },
+    {
+        id: "n4se",
+        shortLabel: "N4sE",
+        name: "隙を過ぐる月 N4→翔ける霊駒 (2.97s: N1〜N4 + 月結晶追加 + sE + 岩粒子1)",
+        kind: "normal",
+        duration: 2.967,
+        particles: [{ offset: 2.717, element: "geo", count: 1 }],
+        hits: [
+          { offset: 0.183, label: "隙を過ぐる月 N1", category: "normal", element: "geo", scaleStat: "def", multiplier: 1.0184, gauge: 1, icdGroup: "zibai-na" },
+          { offset: 0.5, label: "隙を過ぐる月 N2", category: "normal", element: "geo", scaleStat: "def", multiplier: 0.9378, gauge: 1, icdGroup: "zibai-na" },
+          { offset: 0.883, label: "隙を過ぐる月 N3", category: "normal", element: "geo", scaleStat: "def", multiplier: 0.6222, gauge: 1, icdGroup: "zibai-na", hits: 2, hitInterval: 0.167 },
+          { offset: 1.717, label: "隙を過ぐる月 N4", category: "normal", element: "geo", scaleStat: "def", multiplier: 1.5692, gauge: 1, icdGroup: "zibai-na" },
+          { offset: 1.767, label: "隙を過ぐる月 N4追加 (月結晶)", category: "lunar", element: "geo", scaleStat: "def", multiplier: 0.5302, gauge: 0, icdGroup: "none", lunarType: "crystallize" },
+          { offset: 2.717, label: "翔ける霊駒 1段", category: "skill", element: "geo", scaleStat: "def", multiplier: 3.1055, gauge: 1, icdGroup: "none" },
+          { offset: 2.784, label: "翔ける霊駒 2段 (月結晶)", category: "lunar", element: "geo", scaleStat: "def", multiplier: 2.5374, gauge: 0, icdGroup: "none", lunarType: "crystallize" },
         ],
       },
     {
