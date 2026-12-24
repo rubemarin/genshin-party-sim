@@ -60,6 +60,32 @@ function buildWandererCombos(cons: number): ComboActionDef[] {
       ],
     },
     {
+      id: "n3d",
+      shortLabel: "N3d",
+      name: "空居 N3+A4ダッシュキャンセル (1.42s: N1〜N3 + A4風矢×4)",
+      kind: "normal",
+      duration: cons >= 1 ? 1.38 : 1.48,
+      hits: [
+        { offset: 0.23, label: "空居N1", category: "normal", element: "anemo", scaleStat: "atk", multiplier: Number((1.3583 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "wand-na" },
+        { offset: 0.65, label: "空居N2", category: "normal", element: "anemo", scaleStat: "atk", multiplier: Number((1.2852 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "wand-na" },
+        { offset: 1.0, label: "空居N3-1", category: "normal", element: "anemo", scaleStat: "atk", multiplier: Number((0.9418 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "wand-na" },
+        { offset: 1.13, label: "空居N3-2", category: "normal", element: "anemo", scaleStat: "atk", multiplier: Number((0.9418 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "wand-na" },
+        { offset: 1.3, label: "A4 風矢×4", category: "skill", element: "anemo", scaleStat: "atk", multiplier: Number((a4Mult * 4).toFixed(4)), gauge: 0, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "n2c",
+      shortLabel: "N2C",
+      name: "空居 N2→重撃 (1.48s: N1〜N2 + 空居重撃)",
+      kind: "charged",
+      duration: cons >= 1 ? 1.42 : 1.5,
+      hits: [
+        { offset: 0.23, label: "空居N1", category: "normal", element: "anemo", scaleStat: "atk", multiplier: Number((1.3583 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "wand-na" },
+        { offset: 0.65, label: "空居N2", category: "normal", element: "anemo", scaleStat: "atk", multiplier: Number((1.2852 * c6Mult).toFixed(4)), gauge: 1, icdGroup: "wand-na" },
+        { offset: 1.25, label: "重撃", category: "charged", element: "anemo", scaleStat: "atk", multiplier: 2.3774, gauge: 1, icdGroup: "none" },
+      ],
+    },
+    {
       id: "n",
       shortLabel: "N(x)",
       name: "通常攻撃 N(x) (1〜3段 + A4風矢)",

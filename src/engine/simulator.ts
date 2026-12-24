@@ -6196,7 +6196,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           multiplier: effectiveHit.multiplier + consumed * 0.07,
           label: `夢想の一太刀 [願力${consumed}]`,
         };
-      } else if (sh.hit.label.startsWith("夢想の一心") && sh.time <= raidenState.burstEndAt + 1e-6) {
+      } else if ((sh.hit.label.startsWith("夢想の一心") || sh.hit.label.startsWith("一心")) && sh.time <= raidenState.burstEndAt + 1e-6) {
         effectiveHit = {
           ...effectiveHit,
           multiplier: effectiveHit.multiplier + raidenState.burstResolve * 0.0131,

@@ -141,6 +141,32 @@ function buildRaidenCombos(cons: number): ComboActionDef[] {
       ],
     },
     {
+      id: "n1cd",
+      shortLabel: "N1Cd",
+      name: "夢想の一心 N1→重撃→ダッシュ (1.18s / 爆発ダメ扱い)",
+      kind: "charged",
+      duration: 1.183,
+      hits: [
+        { offset: 0.2, label: "一心N1", category: "burst", element: "electro", scaleStat: "atk", multiplier: Number((1.42 * qMult).toFixed(4)), gauge: 1, icdGroup: "raiden-qna" },
+        { offset: 0.717, label: "一心重撃-1", category: "burst", element: "electro", scaleStat: "atk", multiplier: Number((1.72 * qMult).toFixed(4)), gauge: 1, icdGroup: "raiden-qca" },
+        { offset: 0.85, label: "一心重撃-2", category: "burst", element: "electro", scaleStat: "atk", multiplier: Number((1.95 * qMult).toFixed(4)), gauge: 1, icdGroup: "raiden-qca" },
+      ],
+    },
+    {
+      id: "n4",
+      shortLabel: "N4",
+      name: "夢想の一心 通常4段 (1.58s / 爆発ダメ扱い)",
+      kind: "normal",
+      duration: 1.584,
+      hits: [
+        { offset: 0.2, label: "一心N1", category: "burst", element: "electro", scaleStat: "atk", multiplier: Number((1.42 * qMult).toFixed(4)), gauge: 1, icdGroup: "raiden-qna" },
+        { offset: 0.534, label: "一心N2", category: "burst", element: "electro", scaleStat: "atk", multiplier: Number((1.4 * qMult).toFixed(4)), gauge: 1, icdGroup: "raiden-qna" },
+        { offset: 0.767, label: "一心N3", category: "burst", element: "electro", scaleStat: "atk", multiplier: Number((1.65 * qMult).toFixed(4)), gauge: 1, icdGroup: "raiden-qna" },
+        { offset: 1.218, label: "一心N4-1", category: "burst", element: "electro", scaleStat: "atk", multiplier: Number((1.15 * qMult).toFixed(4)), gauge: 1, icdGroup: "raiden-qna" },
+        { offset: 1.401, label: "一心N4-2", category: "burst", element: "electro", scaleStat: "atk", multiplier: Number((1.15 * qMult).toFixed(4)), gauge: 1, icdGroup: "raiden-qna" },
+      ],
+    },
+    {
       id: "c",
       shortLabel: "C",
       name: "重撃 (196.9% / Q中は自動で一心重撃へ切替)",
