@@ -2411,7 +2411,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         char.id === "sucrose" ||
         char.id === "kazuha" ||
         char.id === "lauma" ||
-        char.id === "illuga";
+        char.id === "illuga" ||
+        char.id === "zhongli_new";
       const optFn =
         settings.autoOptimizeMains !== false && (partyStatsRef !== null || isStatScaleSupport)
           ? optimizeMainsAndSubstats
@@ -2434,6 +2435,11 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           }
           if (char.id === "nilou") {
             return Math.min(74444, stats.hp) * 12 + stats.hp * 0.5;
+          }
+          if (char.id === "zhongli_new") {
+            // 鍾離(new): 小合儀(天極共鳴 全耐性-10%)の上限 HP 40,000 を最優先し、達成後は会心系で個人火力を最大化
+            const crit = 1 + (Math.min(100, stats.cr) / 100) * (stats.cd / 100);
+            return Math.min(40000, stats.hp) * 100 + stats.hp * crit * 0.5;
           }
           if (
             char.id === "xianyun" ||
