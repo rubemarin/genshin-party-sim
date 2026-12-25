@@ -88,7 +88,7 @@ export const mavuika: CharacterDef = {
         shortLabel: "C",
         name: "双駆輪・重撃 (死生の炉中は戦意×1.02%加算)",
         kind: "charged",
-        duration: 0.583,
+        duration: 0.42,
         offFields: [
           {
             id: "mavuika-ring",
@@ -100,7 +100,7 @@ export const mavuika: CharacterDef = {
           },
         ],
         hits: [
-          { offset: 0.583, label: "双駆輪・重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 1.955, gauge: 1, icdGroup: "mavuika-flamestrider" },
+          { offset: 0.42, label: "双駆輪・重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 1.955, gauge: 1, icdGroup: "mavuika-flamestrider" },
         ],
       },
     {
@@ -126,24 +126,24 @@ export const mavuika: CharacterDef = {
     {
         id: "cf",
         shortLabel: "cF",
-        name: "双駆輪 重撃→終撃 (1.33s / 7回溶解コンボ用)",
+        name: "双駆輪 重撃→終撃 (1.57s / 本家KQMsim 7回溶解コンボ用)",
         kind: "charged",
-        duration: 1.333,
+        duration: 1.567,
         hits: [
-          { offset: 0.48, label: "双駆輪・重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 1.955, gauge: 1, icdGroup: "mavuika-flamestrider" },
-          { offset: 1.333, label: "双駆輪・終撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.72, gauge: 1, icdGroup: "mavuika-flamestrider" },
+          { offset: 0.5, label: "双駆輪・重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 1.955, gauge: 1, icdGroup: "mavuika-flamestrider" },
+          { offset: 1.567, label: "双駆輪・終撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.72, gauge: 1, icdGroup: "mavuika-flamestrider" },
         ],
       },
     {
         id: "dcf",
         shortLabel: "dCF",
-        name: "双駆輪 ダッシュ→重撃→終撃 (1.80s / 7回溶解コンボ用)",
+        name: "双駆輪 ダッシュ→重撃→終撃 (1.65s / 本家KQMsim 7回溶解コンボ用)",
         kind: "charged",
-        duration: 1.8,
+        duration: 1.65,
         hits: [
           { offset: 0.1, label: "双駆輪・ダッシュ", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.598, gauge: 1, icdGroup: "mavuika-flamestrider" },
-          { offset: 0.6, label: "双駆輪・重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 1.955, gauge: 1, icdGroup: "mavuika-flamestrider" },
-          { offset: 1.8, label: "双駆輪・終撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.72, gauge: 1, icdGroup: "mavuika-flamestrider" },
+          { offset: 0.58, label: "双駆輪・重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 1.955, gauge: 1, icdGroup: "mavuika-flamestrider" },
+          { offset: 1.65, label: "双駆輪・終撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.72, gauge: 1, icdGroup: "mavuika-flamestrider" },
         ],
       },
     {

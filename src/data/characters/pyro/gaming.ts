@@ -32,10 +32,10 @@ function buildGamingCombos(cons: number): ComboActionDef[] {
       name: "踏雲献瑞 (Qウェンツァイ回収・氷付着待ち連続E落下 / 自動切替)",
       kind: "skill",
       hidden: true,
-      duration: 1.98,
-      particles: [{ offset: 1.05, element: "pyro", count: 1.15 }],
+      duration: 1.7,
+      particles: [{ offset: 1.0, element: "pyro", count: 1.15 }],
       hits: [
-        { offset: 1.05, label: "踏雲献瑞", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: eMult, gauge: 1, icdGroup: "none" },
+        { offset: 1.0, label: "踏雲献瑞", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: eMult, gauge: 1, icdGroup: "none" },
       ],
     },
     {

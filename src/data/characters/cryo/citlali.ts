@@ -53,12 +53,12 @@ export const citlali: CharacterDef = {
         { offset: 0.333, label: "黒曜のツィツィミトル", category: "skill", element: "cryo", scaleStat: "atk", multiplier: 1.3133, gauge: 1, icdGroup: "none" },
       ],
       offFields: [
-        // イツパパ: Qで夜魂50到達後に白焔起動 (E発動から約2.50s後に1発目、以降1.97s毎1U氷付着)
+        // イツパパ: 本家KQMsim実測 (Q氷嵐の+0.93s後 = E開始から3.58s後に1発目、以降1.967s毎1U氷付着)
         {
           id: "citlali-itzpapa-cryo",
           label: "イツパパ霜落 (氷付着)",
-          startOffset: 2.5,
-          interval: 1.97,
+          startOffset: 3.58,
+          interval: 1.967,
           count: 8,
           hit: {
             label: "イツパパ霜落",
@@ -74,8 +74,8 @@ export const citlali: CharacterDef = {
         {
           id: "citlali-itzpapa-sub",
           label: "イツパパ霜落 (追撃)",
-          startOffset: 3.48,
-          interval: 1.97,
+          startOffset: 4.563,
+          interval: 1.967,
           count: 7,
           hit: {
             label: "イツパパ霜落",
