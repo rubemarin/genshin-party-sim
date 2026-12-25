@@ -242,7 +242,9 @@ export default function App() {
                 <option value="" disabled>
                   無凸餅 ({PRESET_TEAMS.filter((t) => t.category === "mutotsu-mochi").length}編成) を選択...
                 </option>
-                {PRESET_TEAMS.filter((t) => t.category === "mutotsu-mochi").map((t) => (
+                {PRESET_TEAMS.filter((t) => t.category === "mutotsu-mochi")
+                  .sort((a, b) => compareTeamsByYoungest(a.slots, b.slots, "youngest"))
+                  .map((t) => (
                   <option key={t.id} value={t.id}>
                     {t.name} [{getTeamReleaseInfo(t.slots).date}]
                   </option>
@@ -262,7 +264,9 @@ export default function App() {
                 <option value="" disabled>
                   無凸餅なし ({PRESET_TEAMS.filter((t) => t.category === "mutotsu-nonmochi").length}編成) を選択...
                 </option>
-                {PRESET_TEAMS.filter((t) => t.category === "mutotsu-nonmochi").map((t) => (
+                {PRESET_TEAMS.filter((t) => t.category === "mutotsu-nonmochi")
+                  .sort((a, b) => compareTeamsByYoungest(a.slots, b.slots, "youngest"))
+                  .map((t) => (
                   <option key={t.id} value={t.id}>
                     {t.name} [{getTeamReleaseInfo(t.slots).date}]
                   </option>
