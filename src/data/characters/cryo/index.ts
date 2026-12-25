@@ -25,6 +25,8 @@ import { mika } from "./mika";
 import { layla } from "./layla";
 import { rosaria } from "./rosaria";
 import { chongyun } from "./chongyun";
+import { chongyun_new } from "./chongyun_new";
+import { qingping } from "./qingping";
 
 export const CRYO_CHARACTERS: CharacterDef[] = [
   sandrone,
@@ -53,4 +55,6 @@ export const CRYO_CHARACTERS: CharacterDef[] = [
   layla,
   rosaria,
   chongyun,
+  chongyun_new,
+  qingping,
 ];

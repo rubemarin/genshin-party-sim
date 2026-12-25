@@ -23,11 +23,15 @@ const ALL_BY_ELEMENT: CharacterDef[] = [
  */
 const CHAR_RELEASE_ORDER: Record<string, number> = {
   // === ★5 (新しい順) ===
+  pingmo: 736,
   hutao_new: 735,
   keqing_new: 734,
   ganyu_new: 733,
   xiao_new: 732,
   shenhe_new: 731,
+  yelan_new: 730,
+  zhongli_new: 729,
+  xianyun_new: 728,
   anastasia: 732,
   danika: 731,
   mitya: 720,
@@ -116,6 +120,9 @@ const CHAR_RELEASE_ORDER: Record<string, number> = {
   lumineanemo: 101,
 
   // === ★4 (新しい順) ===
+  qingping: 736,
+  yanfei_new: 735,
+  chongyun_new: 734,
   valeriy: 720,
   alyosha: 700,
   prune: 660,

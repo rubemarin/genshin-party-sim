@@ -30,6 +30,7 @@ import {
   isTravelerId,
   KEIDOU_YANG_CHAR_IDS,
   KEIDOU_YIN_CHAR_IDS,
+  LIYUE_CHAR_IDS,
   rPick,
   rScale,
   SELF_SHIELD_CHAR_IDS,
@@ -126,7 +127,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     | { time: number; kind: "drain"; slotIndex: number; targetSlot: number; pctOfMax: number; minHpPct: number; label: string };
   const daigogiWindows: Array<[number, number]> = [];
   let lastYangEQ = -999;
+  let lastYangSlot = -1;
   let lastYinEQ = -999;
+  let lastYinSlot = -1;
   let nextDaigogiReadyAt = -999;
   const partyHasShogogi = hasShogogi(slots);
   const xiaoNewBurstStarts: number[] = [];
@@ -508,7 +511,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         } else if (resolvedComboId === "n" && currentTime <= tlState.clorindeVigilEndAt + 1e-6) {
           resolvedComboId = "sn";
         }
-      } else if (char.id === "xianyun") {
+      } else if (char.id === "xianyun" || char.id === "xianyun_new") {
         if (resolvedComboId === "e" && tlState.xianyunLeapCount > 0 && tlState.xianyunLeapCount < 3 && currentTime <= tlState.xianyunLeapEndAt + 1e-6) {
           resolvedComboId = "se_leap";
         } else if (resolvedComboId === "p" && tlState.xianyunLeapCount > 0 && currentTime <= tlState.xianyunLeapEndAt + 1e-6) {
@@ -871,7 +874,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         if (resolvedComboId === "e") {
           tlState.clorindeVigilEndAt = actionStart + 8.5;
         }
-      } else if (char.id === "xianyun") {
+      } else if (char.id === "xianyun" || char.id === "xianyun_new") {
         if (resolvedComboId === "e") {
           tlState.xianyunLeapCount = 1;
           tlState.xianyunLeapEndAt = actionStart + 4.0;
@@ -1272,19 +1275,34 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         const isYin = KEIDOU_YIN_CHAR_IDS.has(char.id);
         let triggeredDaigogi = false;
         if (isYang) {
-          if (actionStart - lastYinEQ <= 8.0 + 1e-6 && actionStart >= nextDaigogiReadyAt - 1e-6) {
+          if (
+            lastYinSlot !== slotIdx &&
+            actionStart - lastYinEQ <= 8.0 + 1e-6 &&
+            actionStart >= nextDaigogiReadyAt - 1e-6
+          ) {
             daigogiWindows.push([actionStart, actionStart + 30.0]);
             nextDaigogiReadyAt = actionStart + 18.0;
             triggeredDaigogi = true;
           }
+        }
+        if (isYin) {
+          if (
+            lastYangSlot !== slotIdx &&
+            actionStart - lastYangEQ <= 8.0 + 1e-6 &&
+            actionStart >= nextDaigogiReadyAt - 1e-6
+          ) {
+            daigogiWindows.push([actionStart, actionStart + 30.0]);
+            nextDaigogiReadyAt = actionStart + 18.0;
+            triggeredDaigogi = true;
+          }
+        }
+        if (isYang) {
           lastYangEQ = actionStart;
-        } else if (isYin) {
-          if (actionStart - lastYangEQ <= 8.0 + 1e-6 && actionStart >= nextDaigogiReadyAt - 1e-6) {
-            daigogiWindows.push([actionStart, actionStart + 30.0]);
-            nextDaigogiReadyAt = actionStart + 18.0;
-            triggeredDaigogi = true;
-          }
+          lastYangSlot = slotIdx;
+        }
+        if (isYin) {
           lastYinEQ = actionStart;
+          lastYinSlot = slotIdx;
         }
         if (triggeredDaigogi && !xiaoNewDaigogiEnergyGranted) {
           const xnIdx = chars.findIndex((c) => c.id === "xiao_new");
@@ -2339,7 +2357,10 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         char.id === "vodyanitsa" ||
         char.id === "nilou" ||
         char.id === "xianyun" ||
+        char.id === "xianyun_new" ||
         char.id === "shenhe" ||
+        char.id === "shenhe_new" ||
+        char.id === "pingmo" ||
         char.id === "prune" ||
         char.id === "valeriy" ||
         char.id === "danika" ||
@@ -2372,7 +2393,15 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           if (char.id === "nilou") {
             return Math.min(74444, stats.hp) * 12 + stats.hp * 0.5;
           }
-          if (char.id === "xianyun" || char.id === "shenhe" || char.id === "prune" || char.id === "valeriy") {
+          if (
+            char.id === "xianyun" ||
+            char.id === "xianyun_new" ||
+            char.id === "shenhe" ||
+            char.id === "shenhe_new" ||
+            char.id === "pingmo" ||
+            char.id === "prune" ||
+            char.id === "valeriy"
+          ) {
             return Math.min(4500, stats.atk) * 15 + stats.atk * 0.5;
           }
           if (char.id === "danika" || char.id === "nicole") {
@@ -2823,8 +2852,140 @@ export function runSimulation(input: SimulationInput): SimulationResult {
   const ganyuNewSlotIdx = chars.findIndex((c) => c.id === "ganyu_new");
   const xiaoNewSlotIdx = chars.findIndex((c) => c.id === "xiao_new");
   const shenheNewSlotIdx = chars.findIndex((c) => c.id === "shenhe_new");
+  const yelanNewSlotIdx = chars.findIndex((c) => c.id === "yelan_new");
+  const yanfeiNewSlotIdx = chars.findIndex((c) => c.id === "yanfei_new");
+  const zhongliNewSlotIdx = chars.findIndex((c) => c.id === "zhongli_new");
+  const chongyunNewSlotIdx = chars.findIndex((c) => c.id === "chongyun_new");
+  const xianyunNewSlotIdx = chars.findIndex((c) => c.id === "xianyun_new");
+  const pingmoSlotIdx = chars.findIndex((c) => c.id === "pingmo");
+  const qingpingSlotIdx = chars.findIndex((c) => c.id === "qingping");
   const isDaigogiActive = (t: number): boolean =>
     daigogiWindows.some(([s, e]) => t >= s - 1e-6 && t <= e + 1e-6);
+
+  const pingmoState =
+    pingmoSlotIdx >= 0
+      ? {
+          slotIndex: pingmoSlotIdx,
+          cons: slots[pingmoSlotIdx].constellation,
+          cdReduce:
+            Math.min(
+              2,
+              chars.filter((c, i) => i !== pingmoSlotIdx && LIYUE_CHAR_IDS.has(c.id)).length,
+            ) * 0.4,
+          domainEndAt: -99,
+          domainUpgraded: false,
+          nextGenkyoAt: 999999,
+          genkyoPool: 0,
+          nextLotusAt: -99,
+          nextPavilionAt: -99,
+          nextZitherAt: 999999,
+          lastLotusAt: -99,
+          lastPavilionAt: -99,
+          lastZitherAt: -99,
+          shinkeiEndAt: -99,
+          c1LotusEndAt: -99,
+          c1PavilionEndAt: -99,
+          c1ZitherEndAt: -99,
+          c4DefEndAt: -99,
+          c6NaEndAt: -99,
+          c6NaLeft: 0,
+          dejinBySlot: slots.map(() => [] as number[]),
+          c6CdEndBySlot: slots.map(() => -99),
+        }
+      : null;
+
+  const qingpingState =
+    qingpingSlotIdx >= 0
+      ? {
+          slotIndex: qingpingSlotIdx,
+          cons: slots[qingpingSlotIdx].constellation,
+          boardEndAt: -99,
+          whiteStones: 0,
+          hasBlackStone: false,
+          nextOnFieldStoneAt: -99,
+          nextOffFieldStoneAt: -99,
+          nextC1StoneAt: 999999,
+          chikiDmg: 0,
+          chikiCr: 0,
+          chikiEr: 0,
+          chikiCursor: 0,
+          a4Ready: false,
+          c2Stacks: 0,
+        }
+      : null;
+
+  const xianyunNewState =
+    xianyunNewSlotIdx >= 0
+      ? {
+          slotIndex: xianyunNewSlotIdx,
+          cons: slots[xianyunNewSlotIdx].constellation,
+          qEndAt: -99,
+          stacks: 0, // 補助仙力 (最大8, C4衝撃波で最大+2回復)
+          c4Recovered: 0,
+          featherExpiries: [] as number[], // A1 風翎 (20s, 最大4層)
+          c6DefEndAt: -99, // C6 小合儀 防御-30% (16s)
+          daigogiShredUntil: {} as Partial<Record<string, number>>, // 大合儀 竹星命中 対応元素耐性-40% (4.5s)
+          plungeWinStart: slots.map(() => -99),
+          plungeWinCount: slots.map(() => 0),
+        }
+      : null;
+
+  const chongyunNewState =
+    chongyunNewSlotIdx >= 0
+      ? {
+          slotIndex: chongyunNewSlotIdx,
+          cons: slots[chongyunNewSlotIdx].constellation,
+          fieldEndAt: -99, // 重華積霜エリア (10s)
+          nextBladeAt: -99, // 小合儀 霊刃連携 (CT 3s)
+          c6CdEndAt: -99, // C6 小合儀 E/Q発動でCD+60% (12s)
+        }
+      : null;
+
+  const zhongliNewState =
+    zhongliNewSlotIdx >= 0
+      ? {
+          slotIndex: zhongliNewSlotIdx,
+          cons: slots[zhongliNewSlotIdx].constellation,
+          shieldEndAt: -99,
+          pillarExpiries: [] as number[], // 岩脊 (30s, C1最大2本)
+          nextTenkyokuAt: -99, // 天極共鳴 CT 1.8s
+          tenkyokuShredEndAt: -99, // 天極共鳴 耐性ダウン6s
+          tenkyokuShredPct: 0, // 最大10% (HP1000毎0.25%)
+          c4HpEndAt: -99, // C4 Q後15s HP+50%
+          c6Ready: false, // C6 天遒煌煌
+          c6NextGainAt: -99, // CT 3.8s
+        }
+      : null;
+
+  const yanfeiNewState =
+    yanfeiNewSlotIdx >= 0
+      ? {
+          slotIndex: yanfeiNewSlotIdx,
+          cons: slots[yanfeiNewSlotIdx].constellation,
+          seals: 0,
+          qEndAt: -99,
+          nextSealTickAt: 999999,
+          a1Bonus: 0,
+          a1EndAt: -99,
+          hasGaiin: false, // 小合儀 蓋印論定 (印上限到達→次重撃炎ダメ+20%)
+          gaiinForCurrentCa: false,
+          lastUsedSeals: 0,
+        }
+      : null;
+
+  const yelanNewState =
+    yelanNewSlotIdx >= 0
+      ? {
+          slotIndex: yelanNewSlotIdx,
+          cons: slots[yelanNewSlotIdx].constellation,
+          burstStartAt: -99,
+          burstEndAt: -99,
+          hasBreakthrough: true, // 非打破4s経過で自動獲得
+          nextBreakthroughAt: 0,
+          c2Bonus: 0, // C2小合儀: 打破/玲瓏打破命中毎+4% (最大+40%)
+          c4Expiries: [] as number[], // C4: E命中毎+15%HP (25s, 最大4層=+60%)
+        }
+      : null;
 
   const xiaoNewState =
     xiaoNewSlotIdx >= 0
@@ -6903,6 +7064,738 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           }
           shenheNewState.frostStacks = Math.min(50, shenheNewState.frostStacks + 1);
           shenheNewState.frostEndAt = sh.time + 60.0;
+        }
+      }
+    }
+    // 夜蘭(new) 啓導・洞陰 (v7.3.51): 非打破4s自動獲得 / 小合儀 玲瓏打破の矢8%HP(爆発扱い) & A4待機60% / 大合儀+60% / C2・C4・C6
+    if (yelanNewState) {
+      const yc = yelanNewState.cons;
+      if (!yelanNewState.hasBreakthrough && sh.time >= yelanNewState.nextBreakthroughAt - 1e-6) {
+        yelanNewState.hasBreakthrough = true;
+      }
+      if (slotIdx === yelanNewState.slotIndex) {
+        if (sh.hit.label === "爆発初撃") {
+          yelanNewState.burstStartAt = sh.time;
+          yelanNewState.burstEndAt = sh.time + 15.0;
+          yelanNewState.c2Bonus = 0;
+        } else if (sh.hit.label === "命の糸") {
+          if (yc >= 4) {
+            yelanNewState.c4Expiries = yelanNewState.c4Expiries
+              .filter((exp) => exp >= sh.time - 1e-6)
+              .slice(-3);
+            yelanNewState.c4Expiries.push(sh.time + 25.0);
+          }
+        } else if (sh.hit.label === "玲瓏一擲") {
+          if (partyHasShogogi && yelanNewState.hasBreakthrough) {
+            yelanNewState.hasBreakthrough = false;
+            yelanNewState.nextBreakthroughAt = sh.time + 4.0;
+            enqueueInjectedHit({
+              time: sh.time + 0.05,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: slotIdx,
+              activeSlot: getActiveSlotAt(sh.time + 0.05),
+              actionLabel: "玲瓏打破の矢",
+              hit: {
+                offset: 0,
+                label: "玲瓏打破の矢",
+                category: "burst",
+                element: "hydro",
+                scaleStat: "hp",
+                multiplier: 0.08,
+                gauge: 1,
+                icdGroup: "none",
+              },
+            });
+          }
+        } else if (sh.hit.label === "打破の矢") {
+          yelanNewState.hasBreakthrough = false;
+          yelanNewState.nextBreakthroughAt = sh.time + 4.0;
+        }
+        const isBreakthroughArrow =
+          sh.hit.label.includes("打破の矢") ||
+          (yc >= 2 && partyHasShogogi && sh.hit.label === "C2 追加水矢");
+        if (isBreakthroughArrow) {
+          if (isDaigogiActive(sh.time)) {
+            activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + 60;
+          }
+          if (yc >= 6 && partyHasShogogi) {
+            activeBuff.cd += 100;
+          }
+          if (yc >= 2 && partyHasShogogi) {
+            yelanNewState.c2Bonus = Math.min(40, yelanNewState.c2Bonus + 4);
+          }
+        }
+      }
+      // C4 チームHP上限 (+15%/層, 最大+60%)
+      if (yc >= 4 && yelanNewState.c4Expiries.length > 0) {
+        yelanNewState.c4Expiries = yelanNewState.c4Expiries.filter(
+          (exp) => exp >= sh.time - 1e-6,
+        );
+        const c4HpPct = Math.min(60, yelanNewState.c4Expiries.length * 15);
+        if (c4HpPct > 0) {
+          activeBuff.hpPct += c4HpPct;
+        }
+      }
+      // A4 気随気儘: 出場キャラ100% / 小合儀時は待機キャラにも60%
+      if (
+        sh.time >= yelanNewState.burstStartAt - 1e-6 &&
+        sh.time <= yelanNewState.burstEndAt + 1e-6
+      ) {
+        const elapsed = Math.max(0, sh.time - yelanNewState.burstStartAt);
+        const rawA4 = Math.min(
+          50 + yelanNewState.c2Bonus,
+          1 + Math.floor(elapsed) * 3.5 + yelanNewState.c2Bonus,
+        );
+        if (slotIdx === sh.activeSlot) {
+          activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + rawA4;
+        } else if (partyHasShogogi) {
+          activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + rawA4 * 0.6;
+        }
+      }
+    }
+    // 煙緋(new) 啓導・顕陽 (v7.3.51): 丹火の印 / 小合儀重撃240% & 蓋印論定+20% / 大合儀炎+30% / C6印0時+2枚 & 消費毎CR+5%
+    if (yanfeiNewState && slotIdx === yanfeiNewState.slotIndex) {
+      const yc = yanfeiNewState.cons;
+      const maxSeals = yc >= 6 ? 4 : 3;
+      // 灼灼による毎秒の丹火の印獲得
+      while (
+        yanfeiNewState.nextSealTickAt <= sh.time + 1e-6 &&
+        yanfeiNewState.nextSealTickAt <= yanfeiNewState.qEndAt + 1e-6
+      ) {
+        const gain = yanfeiNewState.seals === 0 && yc >= 6 ? 2 : 1;
+        yanfeiNewState.seals = Math.min(maxSeals, yanfeiNewState.seals + gain);
+        if (partyHasShogogi && yanfeiNewState.seals >= maxSeals) {
+          yanfeiNewState.hasGaiin = true;
+        }
+        yanfeiNewState.nextSealTickAt += 1.0;
+      }
+      if (sh.hit.category === "normal") {
+        const gain = yanfeiNewState.seals === 0 && yc >= 6 ? 2 : 1;
+        yanfeiNewState.seals = Math.min(maxSeals, yanfeiNewState.seals + gain);
+        if (partyHasShogogi && yanfeiNewState.seals >= maxSeals) {
+          yanfeiNewState.hasGaiin = true;
+        }
+      } else if (sh.hit.label === "丹書契約" || sh.hit.label === "契約成立") {
+        yanfeiNewState.seals = maxSeals;
+        if (partyHasShogogi) {
+          yanfeiNewState.hasGaiin = true;
+        }
+        if (sh.hit.label === "契約成立") {
+          yanfeiNewState.qEndAt = sh.time + 15.0;
+          yanfeiNewState.nextSealTickAt = sh.time + 1.0;
+        }
+      } else if (sh.hit.label === "丹火重撃") {
+        const used = yanfeiNewState.seals;
+        yanfeiNewState.seals = 0;
+        yanfeiNewState.lastUsedSeals = used;
+        const caMultTable = [1.6, 1.882, 2.165, 2.447, 2.729];
+        const baseCaMult = caMultTable[Math.min(4, used)] ?? 2.447;
+        effectiveHit = {
+          ...effectiveHit,
+          multiplier: partyHasShogogi ? baseCaMult * 2.4 : baseCaMult,
+        };
+        if (used > 0) {
+          yanfeiNewState.a1Bonus = used * 5;
+          yanfeiNewState.a1EndAt = sh.time + 6.0;
+        } else {
+          yanfeiNewState.a1Bonus = 0;
+        }
+        if (partyHasShogogi && yanfeiNewState.hasGaiin) {
+          yanfeiNewState.hasGaiin = false;
+          yanfeiNewState.gaiinForCurrentCa = true;
+          activeBuff.dmgBonus.pyro = (activeBuff.dmgBonus.pyro ?? 0) + 20;
+        } else {
+          yanfeiNewState.gaiinForCurrentCa = false;
+        }
+        if (yc >= 6 && used > 0) {
+          activeBuff.cr += used * 5;
+        }
+      } else if (sh.hit.label === "A4 法獣の灼眼") {
+        if (partyHasShogogi) {
+          effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 2.4 };
+        }
+        if (yanfeiNewState.gaiinForCurrentCa) {
+          activeBuff.dmgBonus.pyro = (activeBuff.dmgBonus.pyro ?? 0) + 20;
+        }
+        if (yc >= 6 && yanfeiNewState.lastUsedSeals > 0) {
+          activeBuff.cr += yanfeiNewState.lastUsedSeals * 5;
+        }
+      }
+      if (yanfeiNewState.a1Bonus > 0 && sh.time <= yanfeiNewState.a1EndAt + 1e-6) {
+        activeBuff.dmgBonus.pyro = (activeBuff.dmgBonus.pyro ?? 0) + yanfeiNewState.a1Bonus;
+      }
+      if (isDaigogiActive(sh.time)) {
+        activeBuff.dmgBonus.pyro = (activeBuff.dmgBonus.pyro ?? 0) + 30;
+      }
+    }
+    // 鍾離(new) 啓導・顕陽＆洞陰 (v7.3.51): 天極共鳴25.9%HP(C1×1.3)&全耐性最大-10% / C2シールド中与ダメ+50% / C4天星+200%&HP+50% / C6岩槍59%HP
+    if (zhongliNewState) {
+      const zc = zhongliNewState.cons;
+      if (slotIdx === zhongliNewState.slotIndex) {
+        if (zc >= 4 && sh.time <= zhongliNewState.c4HpEndAt + 1e-6) {
+          activeBuff.hpPct += 50;
+        }
+        if (sh.hit.label === "地心(一回)" || sh.hit.label === "地心(長押し)") {
+          const maxPillars = zc >= 1 ? 2 : 1;
+          zhongliNewState.pillarExpiries = zhongliNewState.pillarExpiries
+            .filter((exp) => exp >= sh.time - 1e-6)
+            .slice(-(maxPillars - 1));
+          zhongliNewState.pillarExpiries.push(sh.time + 30.0);
+          if (sh.hit.label === "地心(長押し)") {
+            zhongliNewState.shieldEndAt = sh.time + 20.0;
+          }
+        } else if (sh.hit.label === "天星") {
+          if (zc >= 2) {
+            zhongliNewState.shieldEndAt = sh.time + 20.0;
+          }
+          if (zc >= 4) {
+            activeBuff.dmgBonus.burst = (activeBuff.dmgBonus.burst ?? 0) + 200;
+            zhongliNewState.c4HpEndAt = sh.time + 15.0;
+          }
+        } else if (sh.hit.label === "岩脊共鳴" && partyHasShogogi) {
+          zhongliNewState.pillarExpiries = zhongliNewState.pillarExpiries.filter(
+            (exp) => exp >= sh.time - 1e-6,
+          );
+          if (sh.time >= zhongliNewState.nextTenkyokuAt - 1e-6) {
+            zhongliNewState.nextTenkyokuAt = sh.time + 1.8;
+            const hasTwoPillars = zc >= 1 && zhongliNewState.pillarExpiries.length >= 2;
+            const tkMult = hasTwoPillars ? 0.259 * 1.3 : 0.259;
+            const zIdx = zhongliNewState.slotIndex;
+            const c4ExtraHp =
+              zc >= 4 && sh.time <= zhongliNewState.c4HpEndAt + 1e-6
+                ? optimizedStats[zIdx].baseHp * 0.5
+                : 0;
+            const zHp = optimizedStats[zIdx].hp + c4ExtraHp;
+            zhongliNewState.tenkyokuShredPct = Math.min(10, Math.floor(zHp / 1000) * 0.25);
+            zhongliNewState.tenkyokuShredEndAt = sh.time + 6.0;
+            enqueueInjectedHit({
+              time: sh.time + 0.05,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: zIdx,
+              activeSlot: getActiveSlotAt(sh.time + 0.05),
+              actionLabel: hasTwoPillars ? "天極共鳴(C1×1.3)" : "天極共鳴",
+              hit: {
+                offset: 0,
+                label: hasTwoPillars ? "天極共鳴(C1×1.3)" : "天極共鳴",
+                category: "skill",
+                element: "geo",
+                scaleStat: "hp",
+                multiplier: Number(tkMult.toFixed(5)),
+                gauge: 1,
+                icdGroup: "none",
+              },
+            });
+          }
+          if (zc >= 6 && sh.time >= zhongliNewState.c6NextGainAt - 1e-6) {
+            zhongliNewState.c6Ready = true;
+            zhongliNewState.c6NextGainAt = sh.time + 3.8;
+          }
+        }
+      }
+      // チーム全体恩恵
+      if (
+        zhongliNewState.tenkyokuShredPct > 0 &&
+        sh.time <= zhongliNewState.tenkyokuShredEndAt + 1e-6
+      ) {
+        activeBuff.resShred.all =
+          (activeBuff.resShred.all ?? 0) + zhongliNewState.tenkyokuShredPct;
+      }
+      if (
+        zc >= 2 &&
+        partyHasShogogi &&
+        sh.time <= zhongliNewState.shieldEndAt + 1e-6
+      ) {
+        activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + 50;
+      }
+      if (
+        zc >= 6 &&
+        partyHasShogogi &&
+        zhongliNewState.c6Ready &&
+        sh.hit.label !== "天遒煌煌・岩槍"
+      ) {
+        zhongliNewState.c6Ready = false;
+        enqueueInjectedHit({
+          time: sh.time + 0.05,
+          rotationIndex: sh.rotationIndex,
+          slotIndex: zhongliNewState.slotIndex,
+          activeSlot: getActiveSlotAt(sh.time + 0.05),
+          actionLabel: "天遒煌煌・岩槍",
+          hit: {
+            offset: 0,
+            label: "天遒煌煌・岩槍",
+            category: "skill",
+            element: "geo",
+            scaleStat: "hp",
+            multiplier: 0.59,
+            gauge: 1,
+            icdGroup: "none",
+          },
+        });
+      }
+    }
+    // 重雲(new) 啓導・顕陽 (v7.3.51): 小合儀 E領域中通常/重撃で3s毎霊刃連携(E40%) / 大合儀 E領域中スキル+100% / C6 E・QでCD+60%(12s)
+    if (chongyunNewState && slotIdx === chongyunNewState.slotIndex) {
+      const cc = chongyunNewState.cons;
+      if (sh.hit.label === "重華積霜") {
+        chongyunNewState.fieldEndAt = sh.time + 10.0;
+        if (cc >= 6 && partyHasShogogi) {
+          chongyunNewState.c6CdEndAt = sh.time + 12.0;
+        }
+      } else if (sh.hit.label === "雲開星落") {
+        if (cc >= 6 && partyHasShogogi) {
+          chongyunNewState.c6CdEndAt = sh.time + 12.0;
+        }
+      } else if (
+        partyHasShogogi &&
+        (sh.hit.category === "normal" || sh.hit.category === "charged") &&
+        sh.time <= chongyunNewState.fieldEndAt + 1e-6 &&
+        sh.time >= chongyunNewState.nextBladeAt - 1e-6
+      ) {
+        chongyunNewState.nextBladeAt = sh.time + 3.0;
+        const eMult = cc >= 5 ? 1.1806 : 1.0;
+        enqueueInjectedHit({
+          time: sh.time + 0.05,
+          rotationIndex: sh.rotationIndex,
+          slotIndex: slotIdx,
+          activeSlot: getActiveSlotAt(sh.time + 0.05),
+          actionLabel: "霊刃連携(小合儀)",
+          hit: {
+            offset: 0,
+            label: "霊刃連携(小合儀)",
+            category: "skill",
+            element: "cryo",
+            scaleStat: "atk",
+            multiplier: Number((3.0967 * eMult * 0.4).toFixed(4)),
+            gauge: 1,
+            icdGroup: "none",
+          },
+        });
+      }
+      if (
+        isDaigogiActive(sh.time) &&
+        sh.time <= chongyunNewState.fieldEndAt + 0.8
+      ) {
+        activeBuff.dmgBonus.skill = (activeBuff.dmgBonus.skill ?? 0) + 100;
+      }
+      if (cc >= 6 && partyHasShogogi && sh.time <= chongyunNewState.c6CdEndAt + 1e-6) {
+        activeBuff.cd += 60;
+      }
+    }
+    // 閑雲(new) 啓導・洞陰 (v7.3.51): A1風翎CR+CD / A4落下加算0.4s毎最大2回&竹星追撃 / 小合儀Q20s / 大合儀対応耐性-40% / C1・C4・C6
+    if (xianyunNewState) {
+      const xc = xianyunNewState.cons;
+      const xIdx = xianyunNewState.slotIndex;
+      if (slotIdx === xIdx) {
+        if (sh.hit.label === "夕集の竹星") {
+          xianyunNewState.qEndAt = sh.time + (partyHasShogogi ? 20.0 : 16.0);
+          xianyunNewState.stacks = 8;
+          xianyunNewState.c4Recovered = 0;
+        } else if (sh.hit.label.startsWith("閑雲衝撃波")) {
+          const addFeathers = xc >= 1 ? 2 : 1;
+          xianyunNewState.featherExpiries = xianyunNewState.featherExpiries.filter(
+            (exp) => exp >= sh.time - 1e-6,
+          );
+          for (let f = 0; f < addFeathers; f++) {
+            xianyunNewState.featherExpiries.push(sh.time + 20.0);
+          }
+          if (xianyunNewState.featherExpiries.length > 4) {
+            xianyunNewState.featherExpiries = xianyunNewState.featherExpiries.slice(-4);
+          }
+          if (
+            xc >= 4 &&
+            sh.time <= xianyunNewState.qEndAt + 1e-6 &&
+            xianyunNewState.c4Recovered < 2
+          ) {
+            xianyunNewState.stacks = Math.min(8, xianyunNewState.stacks + 1);
+            xianyunNewState.c4Recovered += 1;
+          }
+          if (xc >= 6 && partyHasShogogi) {
+            xianyunNewState.c6DefEndAt = sh.time + 16.0;
+          }
+        } else if (sh.hit.label === "竹星(追撃)") {
+          if (isDaigogiActive(sh.time)) {
+            const actElem = chars[sh.activeSlot]?.element;
+            if (actElem) {
+              xianyunNewState.daigogiShredUntil[actElem] = sh.time + 4.5;
+            }
+          }
+        }
+      }
+      // A1 風翎 (全チーム落下CR+4/6/8/10% & 落下CD+28/32/36/40%)
+      xianyunNewState.featherExpiries = xianyunNewState.featherExpiries.filter(
+        (exp) => exp >= sh.time - 1e-6,
+      );
+      const fCount = Math.min(4, xianyunNewState.featherExpiries.length);
+      if (fCount > 0) {
+        const crTable = [0, 4, 6, 8, 10];
+        const cdTable = [0, 28, 32, 36, 40];
+        activeBuff.categoryCr = activeBuff.categoryCr ?? {};
+        activeBuff.categoryCd = activeBuff.categoryCd ?? {};
+        activeBuff.categoryCr.plunge = (activeBuff.categoryCr.plunge ?? 0) + crTable[fCount];
+        activeBuff.categoryCd.plunge = (activeBuff.categoryCd.plunge ?? 0) + cdTable[fCount];
+      }
+      // C6 小合儀 敵防御力-30% (16s)
+      if (xc >= 6 && partyHasShogogi && sh.time <= xianyunNewState.c6DefEndAt + 1e-6) {
+        activeBuff.defShred += 30;
+      }
+      // 大合儀 竹星命中 対応元素耐性-40% (4.5s)
+      for (const [elemKey, exp] of Object.entries(xianyunNewState.daigogiShredUntil)) {
+        if (exp !== undefined && sh.time <= exp + 1e-6) {
+          const eKey = elemKey as keyof typeof activeBuff.resShred;
+          activeBuff.resShred[eKey] = (activeBuff.resShred[eKey] ?? 0) + 40;
+        }
+      }
+      // A4 補助仙力消費: 着地落下攻撃(衝突ダメ除外)に0.4s毎最大2回 実数加算 + 竹星追撃
+      if (
+        effectiveHit.category === "plunge" &&
+        !sh.hit.label.includes("衝突") &&
+        sh.time <= xianyunNewState.qEndAt + 1e-6 &&
+        xianyunNewState.stacks > 0
+      ) {
+        if (sh.time - xianyunNewState.plungeWinStart[slotIdx] > 0.4 + 1e-6) {
+          xianyunNewState.plungeWinStart[slotIdx] = sh.time;
+          xianyunNewState.plungeWinCount[slotIdx] = 0;
+        }
+        if (xianyunNewState.plungeWinCount[slotIdx] < 2) {
+          xianyunNewState.plungeWinCount[slotIdx] += 1;
+          xianyunNewState.stacks -= 1;
+          const cap = xc >= 2 ? 18000 : 9000;
+          const ratio = xc >= 2 ? 4.0 : 2.0;
+          const flat = Math.min(cap, optimizedStats[xIdx].atk * ratio);
+          activeBuff.flatDmg = activeBuff.flatDmg ?? {};
+          activeBuff.flatDmg.plunge = (activeBuff.flatDmg.plunge ?? 0) + flat;
+          const qMult = xc >= 3 ? 1.1806 : 1.0;
+          enqueueInjectedHit({
+            time: sh.time + 0.05,
+            rotationIndex: sh.rotationIndex,
+            slotIndex: xIdx,
+            activeSlot: getActiveSlotAt(sh.time + 0.05),
+            actionLabel: "竹星(追撃)",
+            hit: {
+              offset: 0,
+              label: "竹星(追撃)",
+              category: "burst",
+              element: "anemo",
+              scaleStat: "atk",
+              multiplier: Number((0.706 * qMult).toFixed(4)),
+              gauge: 0,
+              icdGroup: "none",
+            },
+          });
+        }
+      }
+    }
+    // 萍末 (v7.3.51 新規 ★5 水/長柄 啓導・顕陽＆洞陰): 外景/外景縁覚 / 元虚顕現(池中荷・山中亭・樹下琴) / 滌塵加算 / 存服真景+40% / 大合儀ATK+30% / C1〜C6
+    if (pingmoState) {
+      const pc = pingmoState.cons;
+      const pIdx = pingmoState.slotIndex;
+      const qMult = pc >= 5 ? 1.1806 : 1.0;
+      const eMult = pc >= 3 ? 1.1806 : 1.0;
+      const grantDejin = (count: number, now: number) => {
+        for (let s = 0; s < slots.length; s++) {
+          const eligible =
+            s === pIdx ||
+            (partyHasShogogi && (pc >= 2 || isKeidouCharId(chars[s].id)));
+          if (!eligible) continue;
+          const arr = pingmoState.dejinBySlot[s].filter((exp) => exp >= now - 1e-6);
+          for (let k = 0; k < count; k++) arr.push(now + 20.0);
+          pingmoState.dejinBySlot[s] = arr.slice(-5);
+          if (pc >= 6) {
+            pingmoState.c6CdEndBySlot[s] = now + 3.0;
+          }
+        }
+      };
+      const manifestScene = (kind: "lotus" | "pavilion" | "zither", now: number) => {
+        if (kind === "lotus") {
+          pingmoState.lastLotusAt = now;
+          if (pc >= 1) pingmoState.c1LotusEndAt = now + 6.0;
+        } else if (kind === "pavilion") {
+          pingmoState.lastPavilionAt = now;
+          if (pc >= 1) pingmoState.c1PavilionEndAt = now + 6.0;
+        } else {
+          pingmoState.lastZitherAt = now;
+          if (pc >= 1) pingmoState.c1ZitherEndAt = now + 6.0;
+        }
+        if (
+          now - pingmoState.lastLotusAt <= 6.0 + 1e-6 &&
+          now - pingmoState.lastPavilionAt <= 6.0 + 1e-6 &&
+          now - pingmoState.lastZitherAt <= 6.0 + 1e-6
+        ) {
+          pingmoState.shinkeiEndAt = now + 10.0;
+        }
+        grantDejin(1, now);
+        if (pc >= 4) {
+          pingmoState.c4DefEndAt = now + 6.0;
+        }
+        if (pingmoState.domainUpgraded) {
+          const mult = kind === "zither" ? 2.772 * qMult : 2.268 * qMult;
+          const lbl =
+            kind === "lotus" ? "池中荷(顕現)" : kind === "pavilion" ? "山中亭(顕現)" : "樹下琴(顕現)";
+          enqueueInjectedHit({
+            time: now + 0.05,
+            rotationIndex: sh.rotationIndex,
+            slotIndex: pIdx,
+            activeSlot: getActiveSlotAt(now + 0.05),
+            actionLabel: lbl,
+            hit: {
+              offset: 0,
+              label: lbl,
+              category: "burst",
+              element: "hydro",
+              scaleStat: "atk",
+              multiplier: Number(mult.toFixed(4)),
+              gauge: 1,
+              icdGroup: "none",
+            },
+          });
+        }
+      };
+      const genkyoInterval = Math.max(0.5, 3.2 - pingmoState.cdReduce);
+      while (
+        pingmoState.nextGenkyoAt <= sh.time + 1e-6 &&
+        pingmoState.nextGenkyoAt <= pingmoState.domainEndAt + 1e-6
+      ) {
+        pingmoState.genkyoPool = Math.min(3, pingmoState.genkyoPool + 1);
+        pingmoState.nextGenkyoAt += genkyoInterval;
+      }
+      const zitherInterval = Math.max(0.5, 3.4 - pingmoState.cdReduce);
+      while (
+        pingmoState.domainUpgraded &&
+        pingmoState.nextZitherAt <= sh.time + 1e-6 &&
+        pingmoState.nextZitherAt <= pingmoState.domainEndAt + 1e-6
+      ) {
+        const zt = pingmoState.nextZitherAt;
+        pingmoState.nextZitherAt += zitherInterval;
+        manifestScene("zither", zt);
+      }
+      if (slotIdx === pIdx) {
+        if (sh.hit.label === "筝を奏で、穢れを祓う") {
+          pingmoState.domainEndAt = sh.time + 20.0;
+          pingmoState.genkyoPool = Math.min(3, pingmoState.genkyoPool + 1);
+          pingmoState.nextGenkyoAt = sh.time + genkyoInterval;
+        } else if (sh.hit.label === "琴心三畳") {
+          pingmoState.domainEndAt = sh.time + 20.0;
+          pingmoState.domainUpgraded = true;
+          pingmoState.genkyoPool = Math.min(3, pingmoState.genkyoPool + 1);
+          pingmoState.nextGenkyoAt = sh.time + genkyoInterval;
+          pingmoState.nextZitherAt = sh.time + zitherInterval;
+          pingmoState.shinkeiEndAt = sh.time + 10.0;
+          grantDejin(3, sh.time);
+          if (pc >= 6) {
+            pingmoState.c6NaEndAt = sh.time + 8.0;
+            pingmoState.c6NaLeft = 7;
+          }
+        }
+        if (pc >= 1) {
+          let c1Atk = 0;
+          if (sh.time <= pingmoState.c1LotusEndAt + 1e-6) c1Atk += 10;
+          if (sh.time <= pingmoState.c1PavilionEndAt + 1e-6) c1Atk += 10;
+          if (sh.time <= pingmoState.c1ZitherEndAt + 1e-6) c1Atk += 10;
+          if (sh.time <= pingmoState.shinkeiEndAt + 1e-6) c1Atk += 20;
+          if (c1Atk > 0) activeBuff.atkPct += c1Atk;
+        }
+        if (
+          pc >= 6 &&
+          effectiveHit.category === "normal" &&
+          pingmoState.c6NaLeft > 0 &&
+          sh.time <= pingmoState.c6NaEndAt + 1e-6
+        ) {
+          pingmoState.c6NaLeft -= 1;
+          effectiveHit = { ...effectiveHit, element: "hydro", gauge: 1 };
+          const pAtk = optimizedStats[pIdx].atk;
+          activeBuff.flatDmg = activeBuff.flatDmg ?? {};
+          activeBuff.flatDmg.normal = (activeBuff.flatDmg.normal ?? 0) + pAtk * 3.6;
+        }
+      }
+      const isNotPingmoManifest = !sh.hit.label.endsWith("(顕現)");
+      if (isNotPingmoManifest && sh.time <= pingmoState.domainEndAt + 1e-6 && pingmoState.genkyoPool > 0) {
+        const lotusCd = Math.max(0.5, 3.0 - pingmoState.cdReduce);
+        const pavCd = Math.max(0.5, 4.0 - pingmoState.cdReduce);
+        if (
+          slotIdx === sh.activeSlot &&
+          (effectiveHit.category === "normal" ||
+            effectiveHit.category === "charged" ||
+            effectiveHit.category === "plunge") &&
+          sh.time >= pingmoState.nextLotusAt - 1e-6
+        ) {
+          pingmoState.genkyoPool -= 1;
+          pingmoState.nextLotusAt = sh.time + lotusCd;
+          manifestScene("lotus", sh.time);
+        } else if (
+          (effectiveHit.category === "skill" || effectiveHit.category === "burst") &&
+          sh.time >= pingmoState.nextPavilionAt - 1e-6
+        ) {
+          pingmoState.genkyoPool -= 1;
+          pingmoState.nextPavilionAt = sh.time + pavCd;
+          manifestScene("pavilion", sh.time);
+        }
+      }
+      let pingmoExtraAtkPct = 0;
+      if (isDaigogiActive(sh.time)) pingmoExtraAtkPct += 30;
+      if (pc >= 1) {
+        if (sh.time <= pingmoState.c1LotusEndAt + 1e-6) pingmoExtraAtkPct += 10;
+        if (sh.time <= pingmoState.c1PavilionEndAt + 1e-6) pingmoExtraAtkPct += 10;
+        if (sh.time <= pingmoState.c1ZitherEndAt + 1e-6) pingmoExtraAtkPct += 10;
+        if (sh.time <= pingmoState.shinkeiEndAt + 1e-6) pingmoExtraAtkPct += 20;
+      }
+      const pingmoCurAtk =
+        optimizedStats[pIdx].atk + optimizedStats[pIdx].baseAtk * (pingmoExtraAtkPct / 100);
+      if (sh.time <= pingmoState.shinkeiEndAt + 1e-6) {
+        const shinkeiDmg = Math.min(40, Math.floor(pingmoCurAtk / 100) * 1.6);
+        if (shinkeiDmg > 0) {
+          activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + shinkeiDmg;
+        }
+      }
+      if (isDaigogiActive(sh.time) && (slotIdx === pIdx || isKeidouCharId(char.id))) {
+        activeBuff.atkPct += 30;
+      }
+      if (pc >= 4 && sh.time <= pingmoState.c4DefEndAt + 1e-6) {
+        activeBuff.defShred += 30;
+      }
+      if (pc >= 6 && sh.time <= pingmoState.c6CdEndBySlot[slotIdx] + 1e-6) {
+        activeBuff.cd += 100;
+      }
+      pingmoState.dejinBySlot[slotIdx] = pingmoState.dejinBySlot[slotIdx].filter(
+        (exp) => exp >= sh.time - 1e-6,
+      );
+      if (pingmoState.dejinBySlot[slotIdx].length > 0) {
+        const isOnFieldBasic =
+          slotIdx === sh.activeSlot &&
+          (effectiveHit.category === "normal" ||
+            effectiveHit.category === "charged" ||
+            effectiveHit.category === "plunge");
+        const isOffFieldEq =
+          slotIdx !== sh.activeSlot &&
+          (effectiveHit.category === "skill" || effectiveHit.category === "burst");
+        if (isOnFieldBasic || isOffFieldEq) {
+          pingmoState.dejinBySlot[slotIdx].shift();
+          const atkCap = pc >= 1 ? 3000 : 2500;
+          const refAtk = Math.min(atkCap, pingmoCurAtk);
+          const c2Mult = pc >= 2 ? 1.5 : 1.0;
+          const baseRatio = isOnFieldBasic ? 1.313 : 0.583;
+          const addDmg = refAtk * baseRatio * eMult * c2Mult;
+          activeBuff.flatDmg = activeBuff.flatDmg ?? {};
+          activeBuff.flatDmg[effectiveHit.category] =
+            (activeBuff.flatDmg[effectiveHit.category] ?? 0) + addDmg;
+        }
+      }
+    }
+    // 青枰 (v7.3.51 新規 ★4 氷/法器 啓導・洞陰): 楸枰 / 白子4枚毎提子(黒子+403.2%) / A1知幾(小合儀6層,大合儀他啓導75%) / A4撃蒙+444%ATK / C1〜C6
+    if (qingpingState) {
+      const qc = qingpingState.cons;
+      const qIdx = qingpingState.slotIndex;
+      const eMult = qc >= 3 ? 1.1806 : 1.0;
+      const maxChiki = partyHasShogogi ? 6 : 4;
+      const dropWhiteStones = (count: number, now: number) => {
+        for (let k = 0; k < count; k++) {
+          for (let tries = 0; tries < 3; tries++) {
+            const pick = (qingpingState.chikiCursor + tries) % 3;
+            if (pick === 0 && qingpingState.chikiDmg < maxChiki) {
+              qingpingState.chikiDmg += 1;
+              qingpingState.chikiCursor = 1;
+              break;
+            } else if (pick === 1 && qingpingState.chikiCr < maxChiki) {
+              qingpingState.chikiCr += 1;
+              qingpingState.chikiCursor = 2;
+              break;
+            } else if (pick === 2 && qingpingState.chikiEr < maxChiki) {
+              qingpingState.chikiEr += 1;
+              qingpingState.chikiCursor = 0;
+              break;
+            }
+          }
+          qingpingState.whiteStones += 1;
+          if (qingpingState.whiteStones >= 4) {
+            qingpingState.whiteStones -= 4;
+            const blackBonus = qingpingState.hasBlackStone ? 4.032 : 0;
+            qingpingState.hasBlackStone = false;
+            const mult = (2.16 + blackBonus) * eMult;
+            if (qc >= 2) {
+              qingpingState.c2Stacks = Math.min(3, qingpingState.c2Stacks + 1);
+            }
+            enqueueInjectedHit({
+              time: now + 0.05,
+              rotationIndex: sh.rotationIndex,
+              slotIndex: qIdx,
+              activeSlot: getActiveSlotAt(now + 0.05),
+              actionLabel: blackBonus > 0 ? "提子(黒子強化)" : "提子",
+              hit: {
+                offset: 0,
+                label: blackBonus > 0 ? "提子(黒子強化)" : "提子",
+                category: "skill",
+                element: "cryo",
+                scaleStat: "atk",
+                multiplier: Number(mult.toFixed(4)),
+                gauge: 1,
+                icdGroup: "none",
+              },
+            });
+          }
+        }
+      };
+      while (
+        qc >= 1 &&
+        qingpingState.nextC1StoneAt <= sh.time + 1e-6 &&
+        qingpingState.nextC1StoneAt <= qingpingState.boardEndAt + 1e-6
+      ) {
+        const ct = qingpingState.nextC1StoneAt;
+        qingpingState.nextC1StoneAt += 3.0;
+        dropWhiteStones(1, ct);
+      }
+      if (slotIdx === qIdx) {
+        if (sh.hit.label === "逐鹿合戦") {
+          qingpingState.boardEndAt = sh.time + (qc >= 1 ? 21.0 : 15.0);
+          qingpingState.whiteStones = 0;
+          qingpingState.hasBlackStone = true;
+          qingpingState.chikiDmg = 0;
+          qingpingState.chikiCr = 0;
+          qingpingState.chikiEr = 0;
+          qingpingState.c2Stacks = 0;
+          qingpingState.nextOnFieldStoneAt = sh.time;
+          qingpingState.nextOffFieldStoneAt = sh.time;
+          qingpingState.nextC1StoneAt = sh.time + 3.0;
+        } else if (sh.hit.label === "鳳翼の勢") {
+          qingpingState.a4Ready = true;
+          if (sh.time <= qingpingState.boardEndAt + 1e-6) {
+            dropWhiteStones(4, sh.time);
+          }
+        } else if (sh.hit.label.startsWith("提子")) {
+          if (qingpingState.a4Ready) {
+            qingpingState.a4Ready = false;
+            activeBuff.flatDmg = activeBuff.flatDmg ?? {};
+            activeBuff.flatDmg.skill =
+              (activeBuff.flatDmg.skill ?? 0) + optimizedStats[qIdx].atk * 4.44;
+          }
+        }
+      }
+      if (
+        sh.time <= qingpingState.boardEndAt + 1e-6 &&
+        !sh.hit.label.startsWith("提子") &&
+        sh.hit.label !== "逐鹿合戦" &&
+        sh.hit.label !== "鳳翼の勢"
+      ) {
+        if (slotIdx === sh.activeSlot && sh.time >= qingpingState.nextOnFieldStoneAt - 1e-6) {
+          qingpingState.nextOnFieldStoneAt = sh.time + 1.5;
+          dropWhiteStones(1, sh.time);
+        } else if (slotIdx !== sh.activeSlot && sh.time >= qingpingState.nextOffFieldStoneAt - 1e-6) {
+          qingpingState.nextOffFieldStoneAt = sh.time + 1.0;
+          dropWhiteStones(1, sh.time);
+        }
+      }
+      if (sh.time <= qingpingState.boardEndAt + 1e-6) {
+        const perStack = qc >= 6 ? 6 : 4;
+        const dmgVal = qingpingState.chikiDmg * perStack;
+        const crVal = qingpingState.chikiCr * perStack;
+        const erVal = qingpingState.chikiEr * perStack;
+        if (slotIdx === qIdx) {
+          activeBuff.dmgBonus.all =
+            (activeBuff.dmgBonus.all ?? 0) + dmgVal + qingpingState.c2Stacks * 25;
+          activeBuff.cr += crVal;
+          activeBuff.er += erVal;
+        } else if (isDaigogiActive(sh.time) && isKeidouCharId(char.id)) {
+          activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + dmgVal * 0.75;
+          activeBuff.cr += crVal * 0.75;
+          activeBuff.er += erVal * 0.75;
         }
       }
     }

@@ -18,6 +18,7 @@ import { luminepyro } from "./luminepyro";
 import { amber } from "./amber";
 import { thoma } from "./thoma";
 import { yanfei } from "./yanfei";
+import { yanfei_new } from "./yanfei_new";
 import { xiangling } from "./xiangling";
 import { xinyan } from "./xinyan";
 
@@ -41,6 +42,7 @@ export const PYRO_CHARACTERS: CharacterDef[] = [
   amber,
   thoma,
   yanfei,
+  yanfei_new,
   xiangling,
   xinyan,
 ];

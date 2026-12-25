@@ -95,11 +95,36 @@ export const KEIDOU_YANG_CHAR_IDS = new Set<string>([
   "keqing_new",
   "ganyu_new",
   "xiao_new",
+  "yanfei_new",
+  "zhongli_new",
+  "chongyun_new",
+  "pingmo",
 ]);
 
 /** 啓導（璃月強化 v7.3.51）洞陰キャラクター */
 export const KEIDOU_YIN_CHAR_IDS = new Set<string>([
   "shenhe_new",
+  "yelan_new",
+  "zhongli_new",
+  "xianyun_new",
+  "pingmo",
+  "qingping",
+]);
+
+/** 璃月キャラクターID（萍末A1の元虚短縮判定用） */
+export const LIYUE_CHAR_IDS = new Set<string>([
+  "hutao", "hutao_new",
+  "keqing", "keqing_new",
+  "ganyu", "ganyu_new",
+  "xiao", "xiao_new",
+  "shenhe", "shenhe_new",
+  "yelan", "yelan_new",
+  "yanfei", "yanfei_new",
+  "zhongli", "zhongli_new",
+  "chongyun", "chongyun_new",
+  "xianyun", "xianyun_new",
+  "pingmo", "qingping",
+  "xiangling", "xingqiu", "beidou", "ningguang", "qiqi", "xinyan", "yunjin", "yaoyao", "baizhu", "gaming", "lanyan", "zibai",
 ]);
 
 export function isKeidouCharId(charId?: string): boolean {
@@ -107,13 +132,18 @@ export function isKeidouCharId(charId?: string): boolean {
   return KEIDOU_YANG_CHAR_IDS.has(charId) || KEIDOU_YIN_CHAR_IDS.has(charId);
 }
 
-/** 小合儀（チームに顕陽1名以上かつ洞陰1名以上） */
+/** 小合儀（チームに顕陽1名以上かつ洞陰1名以上、鍾離など両立キャラ単独は不可で2名以上必須） */
 export function hasShogogi(partySlots?: PartySlotConfig[]): boolean {
-  if (!partySlots) return false;
-  return (
-    partySlots.some((s) => KEIDOU_YANG_CHAR_IDS.has(s.charId)) &&
-    partySlots.some((s) => KEIDOU_YIN_CHAR_IDS.has(s.charId))
-  );
+  if (!partySlots || partySlots.length < 2) return false;
+  for (let i = 0; i < partySlots.length; i++) {
+    if (!KEIDOU_YANG_CHAR_IDS.has(partySlots[i].charId)) continue;
+    for (let j = 0; j < partySlots.length; j++) {
+      if (i !== j && KEIDOU_YIN_CHAR_IDS.has(partySlots[j].charId)) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 /** 回復スキル・爆発を持つヒーラー（海淵のフィナーレ契約解除・船渠剣の強靭マーク・黎明の神剣HP維持等） */
@@ -132,6 +162,7 @@ export const HEALER_CHAR_IDS = new Set([
   "charlotte",
   "chevreuse",
   "xianyun",
+  "xianyun_new",
   "sigewinne",
   "xilonen",
   "escoffier",
@@ -184,6 +215,7 @@ export function getHealActionSpanSec(charId: string, combo: ComboActionDef): num
     bennett: 12,
     diona: 12,
     xianyun: 16,
+    xianyun_new: 16,
     xilonen: 12,
     mika: 15,
     iansan: 12,
@@ -313,8 +345,10 @@ export const SELF_SHIELD_CHAR_IDS = new Set([
   "valeriy",
   "xinyan",
   "yanfei",
+  "yanfei_new",
   "yunjin",
   "zhongli",
+  "zhongli_new",
 ]);
 
 export function analyzePartyWeaponFlags(

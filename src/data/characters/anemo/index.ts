@@ -9,6 +9,7 @@ import { prune } from "./prune";
 import { mizuki } from "./mizuki";
 import { wanderer } from "./wanderer";
 import { xianyun } from "./xianyun";
+import { xianyun_new } from "./xianyun_new";
 import { xiao } from "./xiao";
 import { xiao_new } from "./xiao_new";
 import { venti } from "./venti";
@@ -33,6 +34,7 @@ export const ANEMO_CHARACTERS: CharacterDef[] = [
   mizuki,
   wanderer,
   xianyun,
+  xianyun_new,
   xiao,
   xiao_new,
   venti,

@@ -1,6 +1,8 @@
 import type { CharacterDef } from "../../../types/sim";
 import { xingqiu } from "./xingqiu";
 import { yelan } from "./yelan";
+import { yelan_new } from "./yelan_new";
+import { pingmo } from "./pingmo";
 import { columbina } from "./columbina";
 import { nilou } from "./nilou";
 import { neuvillette } from "./neuvillette";
@@ -22,6 +24,8 @@ import { barbara } from "./barbara";
 export const HYDRO_CHARACTERS: CharacterDef[] = [
   xingqiu,
   yelan,
+  yelan_new,
+  pingmo,
   columbina,
   nilou,
   neuvillette,
