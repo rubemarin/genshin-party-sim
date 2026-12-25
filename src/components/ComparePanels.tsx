@@ -1,5 +1,5 @@
 import { ArrowDownWideNarrow, Download, Play, Trash2, Upload } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { getArtifactById } from "../data/artifacts";
 import {
   compareTeamsByYoungest,
@@ -14,7 +14,37 @@ import type {
   RotationStep,
   SavedTeam,
   SimSettings,
+  WeaponDef,
 } from "../types/sim";
+
+interface WeaponCompareRow {
+  weapon: WeaponDef;
+  refinement: number;
+  teamDps: number;
+  personalDps: number;
+  requiredEr: number;
+}
+
+// モジュールレベルキャッシュ（タブ切替後の再表示を0ms化）
+const weaponCompareCache = new Map<string, WeaponCompareRow[]>();
+const teamDpsCache = new Map<string, number>();
+
+function makeSettingsKey(settings: SimSettings): string {
+  return JSON.stringify({
+    s: settings.standard,
+    f: settings.freeRolls,
+    el: settings.enemyLevel,
+    er: settings.enemyBaseRes,
+    ep: settings.enemyParticlesEnabled,
+    bm: settings.bossMode,
+    sh: settings.compareSecondHalfOnly,
+    ao: settings.autoOptimizeMains,
+  });
+}
+
+function makeTeamCacheKey(team: SavedTeam, settingsKey: string): string {
+  return `${team.id}|${team.updatedAt}|${team.mode}|${team.rotations.length}|${settingsKey}`;
+}
 
 function extractCompareDps(
   perRotDps: number[],
@@ -50,42 +80,103 @@ export function WeaponComparePanel({
     [targetChar.weaponType],
   );
 
-  const results = useMemo(() => {
-    const rows = candidateWeapons.map((w) => {
-      const ref = w.id === "exaiphanesblade" ? 5 : w.rarity === 5 ? 1 : 5;
-      const modSlots = slots.map((s, idx) =>
-        idx === targetSlotIdx ? { ...s, weaponId: w.id, refinement: ref } : s,
-      );
-      const sim = runSimulation({
-        slots: modSlots,
+  const cacheKey = useMemo(
+    () =>
+      JSON.stringify({
+        idx: targetSlotIdx,
+        slots,
         rotations,
         settings,
-        getChar: getCharacterById,
-        getWeapon: getWeaponById,
-        getArtifact: getArtifactById,
-      });
-      const teamDps = extractCompareDps(
-        sim.perRotationDps,
-        sim.teamDps,
-        settings.compareSecondHalfOnly,
-      );
-      const charSum = sim.charSummaries[targetSlotIdx];
-      const personalDps = extractCompareDps(
-        charSum.perRotationDps,
-        charSum.dps,
-        settings.compareSecondHalfOnly,
-      );
-      return {
-        weapon: w,
-        refinement: ref,
-        teamDps,
-        personalDps,
-        requiredEr: charSum.requiredEr,
-      };
-    });
-    rows.sort((a, b) => b.personalDps - a.personalDps);
-    return rows;
-  }, [candidateWeapons, slots, targetSlotIdx, rotations, settings]);
+      }),
+    [targetSlotIdx, slots, rotations, settings],
+  );
+
+  const [results, setResults] = useState<WeaponCompareRow[]>(
+    () => weaponCompareCache.get(cacheKey) ?? [],
+  );
+  const [progress, setProgress] = useState<{ done: number; total: number }>(() => {
+    const cached = weaponCompareCache.get(cacheKey);
+    return {
+      done: cached ? candidateWeapons.length : 0,
+      total: candidateWeapons.length,
+    };
+  });
+
+  useEffect(() => {
+    const cached = weaponCompareCache.get(cacheKey);
+    if (cached) {
+      setResults(cached);
+      setProgress({ done: candidateWeapons.length, total: candidateWeapons.length });
+      return;
+    }
+
+    let cancelled = false;
+    const total = candidateWeapons.length;
+    const acc: WeaponCompareRow[] = [];
+    let cursor = 0;
+    const CHUNK_SIZE = 4;
+
+    setResults([]);
+    setProgress({ done: 0, total });
+
+    const runChunk = () => {
+      if (cancelled) return;
+      const end = Math.min(total, cursor + CHUNK_SIZE);
+      for (let i = cursor; i < end; i++) {
+        const w = candidateWeapons[i];
+        const ref = w.id === "exaiphanesblade" ? 5 : w.rarity === 5 ? 1 : 5;
+        const modSlots = slots.map((s, idx) =>
+          idx === targetSlotIdx ? { ...s, weaponId: w.id, refinement: ref } : s,
+        );
+        const sim = runSimulation({
+          slots: modSlots,
+          rotations,
+          settings,
+          getChar: getCharacterById,
+          getWeapon: getWeaponById,
+          getArtifact: getArtifactById,
+        });
+        const teamDps = extractCompareDps(
+          sim.perRotationDps,
+          sim.teamDps,
+          settings.compareSecondHalfOnly,
+        );
+        const charSum = sim.charSummaries[targetSlotIdx];
+        const personalDps = extractCompareDps(
+          charSum.perRotationDps,
+          charSum.dps,
+          settings.compareSecondHalfOnly,
+        );
+        acc.push({
+          weapon: w,
+          refinement: ref,
+          teamDps,
+          personalDps,
+          requiredEr: charSum.requiredEr,
+        });
+      }
+      cursor = end;
+      const sorted = [...acc].sort((a, b) => b.personalDps - a.personalDps);
+      setResults(sorted);
+      setProgress({ done: cursor, total });
+
+      if (cursor < total) {
+        setTimeout(runChunk, 0);
+      } else {
+        if (weaponCompareCache.size >= 30) {
+          const oldestKey = weaponCompareCache.keys().next().value;
+          if (oldestKey !== undefined) weaponCompareCache.delete(oldestKey);
+        }
+        weaponCompareCache.set(cacheKey, sorted);
+      }
+    };
+
+    const timer = setTimeout(runChunk, 0);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [cacheKey, candidateWeapons, slots, targetSlotIdx, rotations, settings]);
 
   const effectiveBaseId =
     baselineWeaponId && results.some((r) => r.weapon.id === baselineWeaponId)
@@ -140,6 +231,25 @@ export function WeaponComparePanel({
           </label>
         </div>
       </div>
+
+      {progress.done < progress.total && (
+        <div className="space-y-1.5 rounded-lg border border-sky-500/30 bg-sky-950/20 px-3 py-2">
+          <div className="flex items-center justify-between text-xs text-sky-300">
+            <span>武器比較を計算中...</span>
+            <span className="font-mono tabular-nums">
+              {progress.done} / {progress.total} 本
+            </span>
+          </div>
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+            <div
+              className="h-full bg-sky-400 transition-all duration-150"
+              style={{
+                width: `${Math.round((progress.done / Math.max(1, progress.total)) * 100)}%`,
+              }}
+            />
+          </div>
+        </div>
+      )}
 
       <div className="space-y-2">
         {results.map((r) => {
@@ -697,30 +807,97 @@ export function TeamDatabasePanel({
   >("dps-desc");
   const [dbQuery, setDbQuery] = useState("");
 
-  const teamDpsMap = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const team of [...savedTeams, ...presetTeams]) {
-      const sim = runSimulation({
-        slots: team.slots,
-        rotations: team.rotations,
-        settings: {
-          ...settings,
-          rotationMode: team.mode,
-          rotationCount: Math.max(1, team.rotations.length),
-        },
-        getChar: getCharacterById,
-        getWeapon: getWeaponById,
-        getArtifact: getArtifactById,
-      });
-      const dps = extractCompareDps(
-        sim.perRotationDps,
-        sim.teamDps,
-        settings.compareSecondHalfOnly,
-      );
-      map.set(team.id, dps);
+  const settingsKey = useMemo(() => makeSettingsKey(settings), [settings]);
+  const allTeams = useMemo(
+    () => [...savedTeams, ...presetTeams],
+    [savedTeams, presetTeams],
+  );
+
+  const [teamDpsMap, setTeamDpsMap] = useState<Map<string, number>>(() => {
+    const initial = new Map<string, number>();
+    for (const t of allTeams) {
+      const val = teamDpsCache.get(makeTeamCacheKey(t, settingsKey));
+      if (val !== undefined) initial.set(t.id, val);
     }
-    return map;
-  }, [savedTeams, presetTeams, settings]);
+    return initial;
+  });
+  const [calcProgress, setCalcProgress] = useState<{ done: number; total: number }>({
+    done: 0,
+    total: allTeams.length,
+  });
+
+  useEffect(() => {
+    // 1. キャッシュ済みの値を即座に反映
+    const currentMap = new Map<string, number>();
+    const pendingPriority: SavedTeam[] = [];
+    const pendingRest: SavedTeam[] = [];
+
+    for (const team of allTeams) {
+      const key = makeTeamCacheKey(team, settingsKey);
+      const cached = teamDpsCache.get(key);
+      if (cached !== undefined) {
+        currentMap.set(team.id, cached);
+      } else {
+        const isVisibleGroup =
+          dbFilter === "all" ||
+          (dbFilter === "custom" && !team.category) ||
+          team.category === dbFilter;
+        if (isVisibleGroup) pendingPriority.push(team);
+        else pendingRest.push(team);
+      }
+    }
+
+    const pending = [...pendingPriority, ...pendingRest];
+    const total = allTeams.length;
+    setTeamDpsMap(new Map(currentMap));
+    setCalcProgress({ done: total - pending.length, total });
+
+    if (pending.length === 0) return;
+
+    let cancelled = false;
+    let cursor = 0;
+    const CHUNK_SIZE = 5;
+
+    const runChunk = () => {
+      if (cancelled) return;
+      const end = Math.min(pending.length, cursor + CHUNK_SIZE);
+      for (let i = cursor; i < end; i++) {
+        const team = pending[i];
+        const sim = runSimulation({
+          slots: team.slots,
+          rotations: team.rotations,
+          settings: {
+            ...settings,
+            rotationMode: team.mode,
+            rotationCount: Math.max(1, team.rotations.length),
+          },
+          getChar: getCharacterById,
+          getWeapon: getWeaponById,
+          getArtifact: getArtifactById,
+        });
+        const dps = extractCompareDps(
+          sim.perRotationDps,
+          sim.teamDps,
+          settings.compareSecondHalfOnly,
+        );
+        teamDpsCache.set(makeTeamCacheKey(team, settingsKey), dps);
+        currentMap.set(team.id, dps);
+      }
+      cursor = end;
+      setTeamDpsMap(new Map(currentMap));
+      setCalcProgress({ done: total - (pending.length - cursor), total });
+
+      if (cursor < pending.length) {
+        setTimeout(runChunk, 0);
+      }
+    };
+
+    const timer = setTimeout(runChunk, 0);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [allTeams, settings, settingsKey, dbFilter]);
 
   const mochiTeams = useMemo(
     () => presetTeams.filter((t) => t.category === "mutotsu-mochi"),
@@ -823,7 +1000,9 @@ export function TeamDatabasePanel({
         <div className="flex items-center gap-3">
           <div className="text-right">
             <div className="text-sm font-black tabular-nums text-sky-400">
-              {Math.round(teamDpsMap.get(team.id) ?? 0).toLocaleString()}
+              {teamDpsMap.has(team.id)
+                ? Math.round(teamDpsMap.get(team.id) ?? 0).toLocaleString()
+                : "..."}
             </div>
             <div className="text-[10px] text-slate-500">DPS</div>
           </div>
@@ -859,6 +1038,14 @@ export function TeamDatabasePanel({
             ブラウザに保存した編成とプリセットを管理できます（JSON 書き出し/読み込み対応）
           </p>
         </div>
+        {calcProgress.done < calcProgress.total && (
+          <div className="flex items-center gap-2 rounded-lg border border-sky-500/30 bg-sky-950/25 px-3 py-1 text-xs text-sky-300">
+            <span>DPS計算中</span>
+            <span className="font-mono tabular-nums">
+              {calcProgress.done} / {calcProgress.total}
+            </span>
+          </div>
+        )}
 
         <div className="flex items-center gap-2 text-xs">
           <button
