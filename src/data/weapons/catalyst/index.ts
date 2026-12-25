@@ -30,6 +30,8 @@ import { tulaytullahsremembrance } from "./tulaytullahsremembrance";
 import { vividnotions } from "./vividnotions";
 import { wanderingevenstar } from "./wanderingevenstar";
 import { wintersheavyheart } from "./wintersheavyheart";
+import { EXTRA_CATALYSTS_5 } from "./extra5";
+import { EXTRA_CATALYSTS_4 } from "./extra4";
 
 export const CATALYSTS: WeaponDef[] = [
   surfsup,
@@ -63,4 +65,6 @@ export const CATALYSTS: WeaponDef[] = [
   wintersheavyheart,
   cranesechoingcall,
   thrillingtalesofdragonslayers,
+  ...EXTRA_CATALYSTS_5,
+  ...EXTRA_CATALYSTS_4,
 ];

@@ -20,6 +20,8 @@ import { splendoroftranquilwaters } from "./splendoroftranquilwaters";
 import { thedockhandsassistant } from "./thedockhandsassistant";
 import { whitelakefrostfeather } from "./whitelakefrostfeather";
 import { wolffang } from "./wolffang";
+import { EXTRA_SWORDS_5 } from "./extra5";
+import { EXTRA_SWORDS_4 } from "./extra4";
 
 export const SWORDS: WeaponDef[] = [
   lightbearingmoonshard,
@@ -43,4 +45,6 @@ export const SWORDS: WeaponDef[] = [
   splendoroftranquilwaters,
   harbingerofdawn,
   athameartis,
+  ...EXTRA_SWORDS_5,
+  ...EXTRA_SWORDS_4,
 ];

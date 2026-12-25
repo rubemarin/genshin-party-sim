@@ -17,6 +17,8 @@ import { tamayurateinoohanashi } from "./tamayurateinoohanashi";
 import { thecatch } from "./thecatch";
 import { pingmo_sig } from "./pingmo_sig";
 import { zhongli_new_sig } from "./zhongli_new_sig";
+import { EXTRA_POLEARMS_5 } from "./extra5";
+import { EXTRA_POLEARMS_4 } from "./extra4";
 
 export const POLEARMS: WeaponDef[] = [
   pingmo_sig,
@@ -37,4 +39,6 @@ export const POLEARMS: WeaponDef[] = [
   staffofthescarletsands,
   prospectorsshovel,
   symphonistofscents,
+  ...EXTRA_POLEARMS_5,
+  ...EXTRA_POLEARMS_4,
 ];

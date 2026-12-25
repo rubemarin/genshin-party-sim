@@ -15,6 +15,8 @@ import { silverdawn } from "./silverdawn";
 import { slingshot } from "./slingshot";
 import { thefirstgreatmagic } from "./thefirstgreatmagic";
 import { thunderingpulse } from "./thunderingpulse";
+import { EXTRA_BOWS_5 } from "./extra5";
+import { EXTRA_BOWS_4 } from "./extra4";
 
 export const BOWS: WeaponDef[] = [
   amosbow,
@@ -33,4 +35,6 @@ export const BOWS: WeaponDef[] = [
   goldenfrostboundoath,
   breezebornerefrain,
   thunderingpulse,
+  ...EXTRA_BOWS_5,
+  ...EXTRA_BOWS_4,
 ];

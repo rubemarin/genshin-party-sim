@@ -34,6 +34,22 @@ import { adaycarvedfromrisingwinds } from "./adaycarvedfromrisingwinds";
 import { goldentroupe } from "./goldentroupe";
 import { obsidiancodex } from "./obsidiancodex";
 import { yaoten_hosei } from "./yaoten_hosei";
+import { gildeddreams } from "./gildeddreams";
+import { huskofopulentdreams } from "./huskofopulentdreams";
+import { vermillionhereafter } from "./vermillionhereafter";
+import { songofdayspast } from "./songofdayspast";
+import { oceanhuedclam } from "./oceanhuedclam";
+import { gladiatorsfinale } from "./gladiatorsfinale";
+import { nymphsdream } from "./nymphsdream";
+import { heartofdepth } from "./heartofdepth";
+import { echoesofanoffering } from "./echoesofanoffering";
+import { vourukashasglow } from "./vourukashasglow";
+import { paleflame } from "./paleflame";
+import { bloodstainedchivalry } from "./bloodstainedchivalry";
+import { retracingbolide } from "./retracingbolide";
+import { maidenbeloved } from "./maidenbeloved";
+import { lavawalker } from "./lavawalker";
+import { thundersoother } from "./thundersoother";
 
 export const ARTIFACT_SETS: ArtifactSetDef[] = [
   yaoten_hosei,
@@ -71,6 +87,22 @@ export const ARTIFACT_SETS: ArtifactSetDef[] = [
   adaycarvedfromrisingwinds,
   goldentroupe,
   obsidiancodex,
+  gildeddreams,
+  huskofopulentdreams,
+  vermillionhereafter,
+  songofdayspast,
+  oceanhuedclam,
+  gladiatorsfinale,
+  nymphsdream,
+  heartofdepth,
+  echoesofanoffering,
+  vourukashasglow,
+  paleflame,
+  bloodstainedchivalry,
+  retracingbolide,
+  maidenbeloved,
+  lavawalker,
+  thundersoother,
 ];
 
 export const ARTIFACT_MAP = new Map<string, ArtifactSetDef>(

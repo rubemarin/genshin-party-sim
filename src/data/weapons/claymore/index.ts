@@ -9,6 +9,8 @@ import { serpentspine } from "./serpentspine";
 import { tidalshadow } from "./tidalshadow";
 import { verdict } from "./verdict";
 import { vernaltide } from "./vernaltide";
+import { EXTRA_CLAYMORES_5 } from "./extra5";
+import { EXTRA_CLAYMORES_4 } from "./extra4";
 
 export const CLAYMORES: WeaponDef[] = [
   tidalshadow,
@@ -21,4 +23,6 @@ export const CLAYMORES: WeaponDef[] = [
   verdict,
   ateaspoonoftranscendence,
   mailedflower,
+  ...EXTRA_CLAYMORES_5,
+  ...EXTRA_CLAYMORES_4,
 ];
