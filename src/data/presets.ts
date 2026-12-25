@@ -27539,6 +27539,11 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "preset-mochi-hutao-new-pingmo-zhongli-r1-s14",
           "slotIndex": 0,
           "comboId": "n2cd"
+        },
+        {
+          "uid": "preset-mochi-hutao-new-pingmo-zhongli-r1-s15",
+          "slotIndex": 0,
+          "comboId": "n2cd"
         }
       ],
       [
@@ -27609,6 +27614,11 @@ export const PRESET_TEAMS: SavedTeam[] = [
         },
         {
           "uid": "preset-mochi-hutao-new-pingmo-zhongli-r2-s14",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "preset-mochi-hutao-new-pingmo-zhongli-r2-s15",
           "slotIndex": 0,
           "comboId": "n2cd"
         }
@@ -27683,6 +27693,11 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "preset-mochi-hutao-new-pingmo-zhongli-r3-s14",
           "slotIndex": 0,
           "comboId": "n2cd"
+        },
+        {
+          "uid": "preset-mochi-hutao-new-pingmo-zhongli-r3-s15",
+          "slotIndex": 0,
+          "comboId": "n2cd"
         }
       ],
       [
@@ -27753,6 +27768,11 @@ export const PRESET_TEAMS: SavedTeam[] = [
         },
         {
           "uid": "preset-mochi-hutao-new-pingmo-zhongli-r4-s14",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "preset-mochi-hutao-new-pingmo-zhongli-r4-s15",
           "slotIndex": 0,
           "comboId": "n2cd"
         }
@@ -27890,6 +27910,11 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "preset-nonmochi-hutao-new-pingmo-zhongli-r1-s14",
           "slotIndex": 0,
           "comboId": "n2cd"
+        },
+        {
+          "uid": "preset-nonmochi-hutao-new-pingmo-zhongli-r1-s15",
+          "slotIndex": 0,
+          "comboId": "n2cd"
         }
       ],
       [
@@ -27960,6 +27985,11 @@ export const PRESET_TEAMS: SavedTeam[] = [
         },
         {
           "uid": "preset-nonmochi-hutao-new-pingmo-zhongli-r2-s14",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "preset-nonmochi-hutao-new-pingmo-zhongli-r2-s15",
           "slotIndex": 0,
           "comboId": "n2cd"
         }
@@ -28034,6 +28064,11 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "preset-nonmochi-hutao-new-pingmo-zhongli-r3-s14",
           "slotIndex": 0,
           "comboId": "n2cd"
+        },
+        {
+          "uid": "preset-nonmochi-hutao-new-pingmo-zhongli-r3-s15",
+          "slotIndex": 0,
+          "comboId": "n2cd"
         }
       ],
       [
@@ -28104,6 +28139,11 @@ export const PRESET_TEAMS: SavedTeam[] = [
         },
         {
           "uid": "preset-nonmochi-hutao-new-pingmo-zhongli-r4-s14",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "preset-nonmochi-hutao-new-pingmo-zhongli-r4-s15",
           "slotIndex": 0,
           "comboId": "n2cd"
         }
