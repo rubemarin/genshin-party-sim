@@ -10,6 +10,7 @@ import { lyney } from "./lyney";
 import { gaming } from "./gaming";
 import { yoimiya } from "./yoimiya";
 import { hutao } from "./hutao";
+import { hutao_new } from "./hutao_new";
 import { dehya } from "./dehya";
 import { diluc } from "./diluc";
 import { aetherpyro } from "./aetherpyro";
@@ -32,6 +33,7 @@ export const PYRO_CHARACTERS: CharacterDef[] = [
   gaming,
   yoimiya,
   hutao,
+  hutao_new,
   dehya,
   diluc,
   aetherpyro,

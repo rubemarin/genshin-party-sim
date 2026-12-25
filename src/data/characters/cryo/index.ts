@@ -10,7 +10,9 @@ import { lohen } from "./lohen";
 import { aethercryo } from "./aethercryo";
 import { luminecryo } from "./luminecryo";
 import { ganyu } from "./ganyu";
+import { ganyu_new } from "./ganyu_new";
 import { shenhe } from "./shenhe";
+import { shenhe_new } from "./shenhe_new";
 import { ayaka } from "./ayaka";
 import { aloy } from "./aloy";
 import { eula } from "./eula";
@@ -36,7 +38,9 @@ export const CRYO_CHARACTERS: CharacterDef[] = [
   aethercryo,
   luminecryo,
   ganyu,
+  ganyu_new,
   shenhe,
+  shenhe_new,
   ayaka,
   aloy,
   eula,

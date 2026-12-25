@@ -89,6 +89,33 @@ export const HEXEREI_CHAR_IDS = new Set([
   "razor",
 ]);
 
+/** 啓導（璃月強化 v7.3.51）顕陽キャラクター */
+export const KEIDOU_YANG_CHAR_IDS = new Set<string>([
+  "hutao_new",
+  "keqing_new",
+  "ganyu_new",
+  "xiao_new",
+]);
+
+/** 啓導（璃月強化 v7.3.51）洞陰キャラクター */
+export const KEIDOU_YIN_CHAR_IDS = new Set<string>([
+  "shenhe_new",
+]);
+
+export function isKeidouCharId(charId?: string): boolean {
+  if (!charId) return false;
+  return KEIDOU_YANG_CHAR_IDS.has(charId) || KEIDOU_YIN_CHAR_IDS.has(charId);
+}
+
+/** 小合儀（チームに顕陽1名以上かつ洞陰1名以上） */
+export function hasShogogi(partySlots?: PartySlotConfig[]): boolean {
+  if (!partySlots) return false;
+  return (
+    partySlots.some((s) => KEIDOU_YANG_CHAR_IDS.has(s.charId)) &&
+    partySlots.some((s) => KEIDOU_YIN_CHAR_IDS.has(s.charId))
+  );
+}
+
 /** 回復スキル・爆発を持つヒーラー（海淵のフィナーレ契約解除・船渠剣の強靭マーク・黎明の神剣HP維持等） */
 export const HEALER_CHAR_IDS = new Set([
   "bennett",
@@ -214,7 +241,9 @@ export const HP_CHANGE_CHAR_IDS = new Set([
   "lyney",
   "sigewinne",
   "xiao",
+  "xiao_new",
   "hutao",
+  "hutao_new",
   "gaming",
   "kuki",
   "dehya",
@@ -231,14 +260,18 @@ export const BOND_OF_LIFE_CHAR_IDS = new Set([
 export const SELF_HP_DRAIN_CHAR_IDS = new Set([
   "furina",
   "hutao",
+  "hutao_new",
   "xiao",
+  "xiao_new",
   "kuki",
 ]);
 
 /** 自傷により能動的にHP50%以下へ到達できるキャラ（護摩の杖のHP50%未満追加効果用） */
 export const LOW_HP_SELF_DRAIN_IDS = new Set([
   "hutao",
+  "hutao_new",
   "xiao",
+  "xiao_new",
   "kuki",
 ]);
 

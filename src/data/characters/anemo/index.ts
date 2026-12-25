@@ -10,6 +10,7 @@ import { mizuki } from "./mizuki";
 import { wanderer } from "./wanderer";
 import { xianyun } from "./xianyun";
 import { xiao } from "./xiao";
+import { xiao_new } from "./xiao_new";
 import { venti } from "./venti";
 import { jean } from "./jean";
 import { aetheranemo } from "./aetheranemo";
@@ -33,6 +34,7 @@ export const ANEMO_CHARACTERS: CharacterDef[] = [
   wanderer,
   xianyun,
   xiao,
+  xiao_new,
   venti,
   jean,
   aetheranemo,

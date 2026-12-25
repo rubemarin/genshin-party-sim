@@ -21,11 +21,15 @@ import {
 import {
   analyzePartyWeaponFlags,
   getHealActionSpanSec,
+  hasShogogi,
   HEXEREI_CHAR_IDS,
   isBurstAction,
+  isKeidouCharId,
   isNatlanCharId,
   isSkillAction,
   isTravelerId,
+  KEIDOU_YANG_CHAR_IDS,
+  KEIDOU_YIN_CHAR_IDS,
   rPick,
   rScale,
   SELF_SHIELD_CHAR_IDS,
@@ -120,6 +124,13 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     | { time: number; kind: "shield"; slotIndex: number; duration: number; label: string }
     | { time: number; kind: "heal"; slotIndex: number; targetSlot: number; pctOfMax: number; label: string }
     | { time: number; kind: "drain"; slotIndex: number; targetSlot: number; pctOfMax: number; minHpPct: number; label: string };
+  const daigogiWindows: Array<[number, number]> = [];
+  let lastYangEQ = -999;
+  let lastYinEQ = -999;
+  let nextDaigogiReadyAt = -999;
+  const partyHasShogogi = hasShogogi(slots);
+  const xiaoNewBurstStarts: number[] = [];
+  let xiaoNewDaigogiEnergyGranted = false;
   const scheduledCombatEvents: ScheduledCombatEvent[] = [];
 
   const cdReadyAt = new Map<string, number>(); // `${slotIndex}:${cdGroup}` -> readyTime
@@ -193,6 +204,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     dilucEStep: 0,
     dilucEEndAt: -99,
     keqingStilettoEndAt: -99,
+    ganyuNewC6InstantUntil: -99,
     sethosBurstEndAt: -99,
     gamingBurstEndAt: -99,
     chevreuseC4Shots: 0,
@@ -562,9 +574,21 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         if (resolvedComboId === "e" && tlState.dilucEStep > 0 && currentTime <= tlState.dilucEEndAt + 1e-6) {
           resolvedComboId = tlState.dilucEStep === 1 ? "se2" : "se3";
         }
-      } else if (char.id === "keqing") {
+      } else if (char.id === "keqing" || char.id === "keqing_new") {
         if (resolvedComboId === "e" && currentTime <= tlState.keqingStilettoEndAt + 1e-6) {
           resolvedComboId = "se";
+        }
+      } else if (char.id === "ganyu_new") {
+        if (resolvedComboId === "q") {
+          const cryoCount = chars.filter((c) => c.element === "cryo").length;
+          if (cryoCount === 1) resolvedComboId = "q_solo";
+        } else if (
+          resolvedComboId === "c" &&
+          slot.constellation >= 6 &&
+          currentTime <= tlState.ganyuNewC6InstantUntil + 1e-6
+        ) {
+          resolvedComboId = "c_instant";
+          tlState.ganyuNewC6InstantUntil = -99;
         }
       } else if (char.id === "sethos") {
         if (resolvedComboId === "n" && currentTime <= tlState.sethosBurstEndAt + 1e-6) {
@@ -911,11 +935,15 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           tlState.dilucEStep = 0;
           tlState.dilucEEndAt = -99;
         }
-      } else if (char.id === "keqing") {
+      } else if (char.id === "keqing" || char.id === "keqing_new") {
         if (resolvedComboId === "e") {
           tlState.keqingStilettoEndAt = actionStart + 5.0;
         } else if (resolvedComboId === "se") {
           tlState.keqingStilettoEndAt = -99;
+        }
+      } else if (char.id === "ganyu_new") {
+        if (resolvedComboId === "e" && slot.constellation >= 6) {
+          tlState.ganyuNewC6InstantUntil = actionStart + 30.0;
         }
       } else if (char.id === "sethos") {
         if (resolvedComboId === "q") {
@@ -1239,6 +1267,41 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           });
         }
       }
+      if (partyHasShogogi && (isSkillAction(combo) || isBurstAction(combo))) {
+        const isYang = KEIDOU_YANG_CHAR_IDS.has(char.id);
+        const isYin = KEIDOU_YIN_CHAR_IDS.has(char.id);
+        let triggeredDaigogi = false;
+        if (isYang) {
+          if (actionStart - lastYinEQ <= 8.0 + 1e-6 && actionStart >= nextDaigogiReadyAt - 1e-6) {
+            daigogiWindows.push([actionStart, actionStart + 30.0]);
+            nextDaigogiReadyAt = actionStart + 18.0;
+            triggeredDaigogi = true;
+          }
+          lastYangEQ = actionStart;
+        } else if (isYin) {
+          if (actionStart - lastYangEQ <= 8.0 + 1e-6 && actionStart >= nextDaigogiReadyAt - 1e-6) {
+            daigogiWindows.push([actionStart, actionStart + 30.0]);
+            nextDaigogiReadyAt = actionStart + 18.0;
+            triggeredDaigogi = true;
+          }
+          lastYinEQ = actionStart;
+        }
+        if (triggeredDaigogi && !xiaoNewDaigogiEnergyGranted) {
+          const xnIdx = chars.findIndex((c) => c.id === "xiao_new");
+          if (xnIdx >= 0) {
+            xiaoNewDaigogiEnergyGranted = true;
+            energyEvents.push({
+              time: actionStart,
+              kind: "flat",
+              slotIndex: xnIdx,
+              activeSlot: slotIdx,
+              flatAmount: 50,
+              target: "self",
+              label: "魈(new) 大合儀エネ+50",
+            });
+          }
+        }
+      }
       if (char.id === "furina" && isSkillAction(combo)) {
         // 本家サロン3体合計: 毎秒約2.4%HP消費 × 4人 (21s持続・下限50%)
         for (let t = 0; t < 14; t++) {
@@ -1265,7 +1328,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             label: "ヌヴィレット重撃自傷",
           });
         }
-      } else if (char.id === "hutao" && isSkillAction(combo)) {
+      } else if ((char.id === "hutao" || char.id === "hutao_new") && isSkillAction(combo)) {
         scheduledCombatEvents.push({
           time: actionStart + 0.1,
           kind: "drain",
@@ -1285,7 +1348,10 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           minHpPct: 20,
           label: "久岐忍自傷",
         });
-      } else if (char.id === "xiao" && isBurstAction(combo)) {
+      } else if ((char.id === "xiao" || char.id === "xiao_new") && isBurstAction(combo)) {
+        if (char.id === "xiao_new") {
+          xiaoNewBurstStarts.push(actionStart);
+        }
         for (let t = 0; t < 15; t++) {
           scheduledCombatEvents.push({
             time: actionStart + 1.0 + t * 1.0,
@@ -2752,6 +2818,81 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       : null;
 
   const hutaoSlotIdx = chars.findIndex((c) => c.id === "hutao");
+  const hutaoNewSlotIdx = chars.findIndex((c) => c.id === "hutao_new");
+  const keqingNewSlotIdx = chars.findIndex((c) => c.id === "keqing_new");
+  const ganyuNewSlotIdx = chars.findIndex((c) => c.id === "ganyu_new");
+  const xiaoNewSlotIdx = chars.findIndex((c) => c.id === "xiao_new");
+  const shenheNewSlotIdx = chars.findIndex((c) => c.id === "shenhe_new");
+  const isDaigogiActive = (t: number): boolean =>
+    daigogiWindows.some(([s, e]) => t >= s - 1e-6 && t <= e + 1e-6);
+
+  const xiaoNewState =
+    xiaoNewSlotIdx >= 0
+      ? {
+          slotIndex: xiaoNewSlotIdx,
+          cons: slots[xiaoNewSlotIdx].constellation,
+          burstIdx: 0,
+          burstStartAt: -99,
+          burstEndAt: -99,
+          a1HitStacks: 0,
+          a1LastHitAt: -99,
+          eStackCount: 0,
+          eStackEndAt: -99,
+          featherExpiries: [] as number[], // 奮羽 (12s, 最大3層)
+        }
+      : null;
+
+  const shenheNewState =
+    shenheNewSlotIdx >= 0
+      ? {
+          slotIndex: shenheNewSlotIdx,
+          cons: slots[shenheNewSlotIdx].constellation,
+          quillEndAt: -99,
+          quillsBySlot: slots.map(() => 0),
+          frostStacks: 0, // C4 霜霄訣 (最大50層, 60s)
+          frostEndAt: -99,
+        }
+      : null;
+
+  const ganyuNewState =
+    ganyuNewSlotIdx >= 0
+      ? {
+          slotIndex: ganyuNewSlotIdx,
+          cons: slots[ganyuNewSlotIdx].constellation,
+          cryoCount: chars.filter((c) => c.element === "cryo").length,
+          qStartAt: -99,
+          qEndAt: -99,
+          lotusExpiries: [] as number[], // 氷蓮(6s)
+          xuanShuangStacks: 0, // 玄霜章典 (最大2層, C2最大3層)
+          c1ShredEndAt: -99, // C1 氷耐性-15% (6s)
+          c2AtkEndAt: -99, // C2 策明 攻撃力+50% (10s)
+          nextBloomTriple: false, // 氷1名・小合儀: 氷蓮消費による霜華開花300%
+        }
+      : null;
+
+  const keqingNewState =
+    keqingNewSlotIdx >= 0
+      ? {
+          slotIndex: keqingNewSlotIdx,
+          cons: slots[keqingNewSlotIdx].constellation,
+          markEndAt: -99, // 雷痕 (10s)
+          c1EndAt: -99, // C1 雷痕付与後10s 雷ダメ+15%
+          c4OffFieldEndAt: -99, // C4 控え攻撃が雷痕敵へ命中で刻晴通常・重撃+20% (10s)
+        }
+      : null;
+
+  const hutaoNewState =
+    hutaoNewSlotIdx >= 0
+      ? {
+          slotIndex: hutaoNewSlotIdx,
+          cons: slots[hutaoNewSlotIdx].constellation,
+          eEndAt: -99,
+          butterflyStacks: 0, // C1「蝶影」0..4
+          caCountInE: 0, // E中の重撃回数 (3回まで蝶影獲得可)
+          c6EndAt: -99,
+          c6NextReadyAt: -99,
+        }
+      : null;
   const gamingSlotIdx = chars.findIndex((c) => c.id === "gaming");
 
   // バッチ2: ヴァレサ(夜魂/猛烈パッション/マキシマムドライブ/A1/A4/C1〜C6)・宵宮(A1積層)・魈(A1時間漸増)・アルハイゼン(琢光鏡)・エウルア(光臨の剣)・綾人(浪閃)・煙緋(丹火の印)
@@ -6339,6 +6480,430 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       }
       if (slots[slotIdx].constellation >= 6 && hpPct <= 25.01) {
         activeBuff.cr += 100;
+      }
+    }
+    // 胡桃(new) 啓導・顕陽 (v7.3.51): 大合儀CD+40% / C1蝶影 / C4爆発+450%ATK / C6小合儀(HP50%以下CR+100%&超過CR→CD)
+    if (hutaoNewState && slotIdx === hutaoNewState.slotIndex) {
+      const hc = hutaoNewState.cons;
+      if (isDaigogiActive(sh.time)) {
+        activeBuff.cd += 40;
+      }
+      if (sh.hit.label === "冥蝶の舞 起動") {
+        hutaoNewState.eEndAt = sh.time + 9.0;
+        hutaoNewState.butterflyStacks = 0;
+        hutaoNewState.caCountInE = 0;
+      }
+      const inDance = sh.time <= hutaoNewState.eEndAt + 1e-6;
+      const realAtk =
+        optimizedStats[slotIdx].atk +
+        optimizedStats[slotIdx].baseAtk * (activeBuff.atkPct / 100) +
+        activeBuff.atkFlat;
+      if (!activeBuff.flatDmg) activeBuff.flatDmg = {};
+      if (partyHasShogogi && hc >= 1 && inDance) {
+        if (sh.hit.category === "normal") {
+          if (hutaoNewState.caCountInE < 3) {
+            hutaoNewState.butterflyStacks = Math.min(4, hutaoNewState.butterflyStacks + 1);
+          }
+        } else if (sh.hit.category === "charged") {
+          const stacks = hutaoNewState.butterflyStacks;
+          hutaoNewState.butterflyStacks = 0;
+          hutaoNewState.caCountInE += 1;
+          if (stacks > 0) {
+            const addMult = stacks * 0.3 + (stacks >= 4 ? 3.8 : 0);
+            activeBuff.flatDmg.charged =
+              (activeBuff.flatDmg.charged ?? 0) + realAtk * addMult;
+          }
+        }
+      }
+      if (hc >= 4 && sh.hit.category === "burst") {
+        activeBuff.flatDmg.burst = (activeBuff.flatDmg.burst ?? 0) + realAtk * 4.5;
+      }
+      if (hc >= 6) {
+        const hpPct = combatEngine.getCharHpPct(slotIdx);
+        const thresh = partyHasShogogi ? 50.01 : 25.01;
+        const cd = partyHasShogogi ? 30 : 60;
+        if (hpPct <= thresh && sh.time >= hutaoNewState.c6NextReadyAt - 1e-6) {
+          hutaoNewState.c6EndAt = sh.time + 10.0;
+          hutaoNewState.c6NextReadyAt = sh.time + cd;
+        }
+        if (sh.time <= hutaoNewState.c6EndAt + 1e-6) {
+          activeBuff.cr += 100;
+          if (partyHasShogogi) {
+            const totalCr = optimizedStats[slotIdx].cr + activeBuff.cr;
+            const excessCr = Math.max(0, totalCr - 100);
+            activeBuff.cd += Math.min(150, excessCr * 1.5);
+          }
+        }
+      }
+    }
+    // 刻晴(new) 啓導・顕陽 (v7.3.51): 雷痕10s / 玄恩星斬280% / C1雷ダメ+15% / C2 Q初撃 / C4控えトリガー / 大合儀独立乗算
+    if (keqingNewState) {
+      if (
+        slotIdx !== keqingNewState.slotIndex &&
+        sh.activeSlot !== slotIdx &&
+        keqingNewState.cons >= 4 &&
+        sh.time <= keqingNewState.markEndAt + 1e-6
+      ) {
+        keqingNewState.c4OffFieldEndAt = sh.time + 10.0;
+      }
+      if (slotIdx === keqingNewState.slotIndex) {
+        const kc = keqingNewState.cons;
+        const applyMark = () => {
+          keqingNewState.markEndAt = sh.time + 10.0;
+          if (kc >= 1) keqingNewState.c1EndAt = sh.time + 10.0;
+        };
+        const triggerStarSlash = (srcTag: string) => {
+          enqueueInjectedHit({
+            time: sh.time + 0.05,
+            rotationIndex: sh.rotationIndex,
+            slotIndex: slotIdx,
+            activeSlot: getActiveSlotAt(sh.time + 0.05),
+            actionLabel: `玄恩星斬(${srcTag})`,
+            hit: {
+              offset: 0,
+              label: `玄恩星斬(${srcTag})`,
+              category: "skill",
+              element: "electro",
+              scaleStat: "atk",
+              multiplier: 2.8,
+              gauge: 1,
+              icdGroup: "none",
+            },
+          });
+        };
+        if (partyHasShogogi) {
+          if (sh.hit.label === "星辰帰位 雷楔") {
+            applyMark();
+          } else if (sh.hit.label === "重撃 1" && sh.time <= keqingNewState.markEndAt + 1e-6) {
+            keqingNewState.markEndAt = -99;
+            triggerStarSlash("重撃");
+          } else if (sh.hit.label === "天街巡遊 最終撃") {
+            if (sh.time <= keqingNewState.markEndAt + 1e-6) {
+              triggerStarSlash("Q最終");
+            } else {
+              applyMark();
+            }
+          } else if (kc >= 2 && sh.hit.label === "天街巡遊 初撃") {
+            if (sh.time <= keqingNewState.markEndAt + 1e-6) {
+              triggerStarSlash("C2 Q初撃");
+            } else {
+              applyMark();
+            }
+          }
+        }
+        if (kc >= 1 && sh.time <= keqingNewState.c1EndAt + 1e-6) {
+          activeBuff.dmgBonus.electro = (activeBuff.dmgBonus.electro ?? 0) + 15;
+        }
+        if (kc >= 4 && sh.time <= keqingNewState.c4OffFieldEndAt + 1e-6) {
+          activeBuff.dmgBonus.normal = (activeBuff.dmgBonus.normal ?? 0) + 20;
+          activeBuff.dmgBonus.charged = (activeBuff.dmgBonus.charged ?? 0) + 20;
+        }
+        if (isDaigogiActive(sh.time)) {
+          if (sh.hit.category === "normal" || sh.hit.category === "charged") {
+            effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.15 };
+          } else if (sh.hit.category === "skill" || sh.hit.category === "burst") {
+            effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.25 };
+          }
+        }
+      }
+    }
+    // 甘雨(new) 啓導・顕陽 (v7.3.51): Q氷1/2+分岐 / A4啓導全元素+20% / 氷蓮消費300% / 玄霜章典200%追加開花 / C1〜C6 / 大合儀CD+40%
+    if (ganyuNewState) {
+      const gc = ganyuNewState.cons;
+      // C1 氷耐性-15% (6s, チーム全体恩恵)
+      if (gc >= 1 && sh.time <= ganyuNewState.c1ShredEndAt + 1e-6) {
+        activeBuff.resShred.cryo = (activeBuff.resShred.cryo ?? 0) + 15;
+      }
+      // 甘雨自身の状態更新
+      if (slotIdx === ganyuNewState.slotIndex) {
+        if (sh.hit.label === "山沢麟跡") {
+          ganyuNewState.lotusExpiries = ganyuNewState.lotusExpiries
+            .filter((exp) => exp >= sh.time - 1e-6)
+            .slice(-2);
+          ganyuNewState.lotusExpiries.push(sh.time + 6.0);
+          if (partyHasShogogi) {
+            if (ganyuNewState.cryoCount >= 2) {
+              const maxStacks = gc >= 2 ? 3 : 2;
+              ganyuNewState.xuanShuangStacks = Math.min(maxStacks, ganyuNewState.xuanShuangStacks + 1);
+            }
+            if (gc >= 2) {
+              ganyuNewState.c2AtkEndAt = sh.time + 10.0;
+            }
+          }
+        } else if (sh.hit.label === "降衆天華 氷柱(初撃)") {
+          ganyuNewState.qStartAt = sh.time;
+          ganyuNewState.qEndAt = sh.time + 15.0;
+        } else if (sh.hit.label.startsWith("霜華の矢・直撃")) {
+          if (gc >= 1) {
+            ganyuNewState.c1ShredEndAt = sh.time + 6.0;
+          }
+          const isC6Shot = sh.hit.label.includes("(C6)");
+          if (isC6Shot && partyHasShogogi) {
+            activeBuff.cd += 60;
+          }
+          if (partyHasShogogi) {
+            if (ganyuNewState.cryoCount === 1) {
+              ganyuNewState.lotusExpiries = ganyuNewState.lotusExpiries.filter(
+                (exp) => exp >= sh.time - 1e-6,
+              );
+              if (ganyuNewState.lotusExpiries.length > 0) {
+                ganyuNewState.lotusExpiries.shift();
+                ganyuNewState.nextBloomTriple = true;
+              }
+            } else if (ganyuNewState.cryoCount >= 2 && ganyuNewState.xuanShuangStacks > 0) {
+              ganyuNewState.xuanShuangStacks -= 1;
+              enqueueInjectedHit({
+                time: sh.time + 0.35,
+                rotationIndex: sh.rotationIndex,
+                slotIndex: slotIdx,
+                activeSlot: getActiveSlotAt(sh.time + 0.35),
+                actionLabel: isC6Shot ? "玄霜章典・追加開花(C6)" : "玄霜章典・追加開花",
+                hit: {
+                  offset: 0,
+                  label: isC6Shot ? "玄霜章典・追加開花(C6)" : "玄霜章典・追加開花",
+                  category: "charged",
+                  element: "cryo",
+                  scaleStat: "atk",
+                  multiplier: Number((3.9168 * 2.0).toFixed(4)),
+                  gauge: 1,
+                  icdGroup: "none",
+                },
+              });
+            }
+          }
+        } else if (sh.hit.label.includes("開花")) {
+          if (gc >= 1) {
+            ganyuNewState.c1ShredEndAt = sh.time + 6.0;
+          }
+          if (sh.hit.label.includes("(C6)") && partyHasShogogi) {
+            activeBuff.cd += 60;
+          }
+          if (
+            sh.hit.label.startsWith("霜華の矢・開花") &&
+            ganyuNewState.nextBloomTriple
+          ) {
+            ganyuNewState.nextBloomTriple = false;
+            effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 3.0 };
+          }
+          if (
+            gc >= 1 &&
+            sh.time >= ganyuNewState.qStartAt - 1e-6 &&
+            sh.time <= ganyuNewState.qEndAt + 1e-6
+          ) {
+            activeBuff.dmgBonus.charged = (activeBuff.dmgBonus.charged ?? 0) + 60;
+          }
+        }
+        // 氷2名以上: Q氷柱は3秒毎にダメージ+10%
+        if (
+          ganyuNewState.cryoCount >= 2 &&
+          sh.hit.label.startsWith("降衆天華") &&
+          sh.time >= ganyuNewState.qStartAt - 1e-6 &&
+          sh.time <= ganyuNewState.qEndAt + 1e-6
+        ) {
+          const steps = Math.floor(Math.max(0, sh.time - ganyuNewState.qStartAt) / 3.0);
+          if (steps > 0) {
+            activeBuff.dmgBonus.burst = (activeBuff.dmgBonus.burst ?? 0) + steps * 10;
+          }
+        }
+        // C2 小合儀 策明 攻撃力+50% (10s)
+        if (gc >= 2 && sh.time <= ganyuNewState.c2AtkEndAt + 1e-6) {
+          activeBuff.atkPct += 50;
+        }
+        // 大合儀: 会心ダメージ+40%
+        if (isDaigogiActive(sh.time)) {
+          activeBuff.cd += 40;
+        }
+      }
+      // Q領域内バフ (A4: 全キャラ氷ダメ+20% & 全啓導キャラ全元素ダメ+20% / C4: 被ダメ+5%〜最大+50%)
+      if (
+        sh.time >= ganyuNewState.qStartAt - 1e-6 &&
+        sh.time <= ganyuNewState.qEndAt + 1e-6
+      ) {
+        activeBuff.dmgBonus.cryo = (activeBuff.dmgBonus.cryo ?? 0) + 20;
+        if (isKeidouCharId(char.id)) {
+          activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + 20;
+        }
+        if (gc >= 4) {
+          const c4Bonus = Math.min(
+            50,
+            5 + Math.floor(Math.max(0, sh.time - ganyuNewState.qStartAt) / 3.0) * 15,
+          );
+          activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + c4Bonus;
+        }
+      }
+    }
+    // 魈(new) 啓導・顕陽 (v7.3.51): A1即時積層 / A4スキル150% / 小合儀落下120% & 奮羽450%(C6全消費+180%/層) / C2被弾CD
+    if (xiaoNewState) {
+      while (
+        xiaoNewState.burstIdx < xiaoNewBurstStarts.length &&
+        xiaoNewBurstStarts[xiaoNewState.burstIdx] <= sh.time + 1e-6
+      ) {
+        const qt = xiaoNewBurstStarts[xiaoNewState.burstIdx++];
+        xiaoNewState.burstStartAt = qt;
+        xiaoNewState.burstEndAt = qt + 15.0;
+        xiaoNewState.a1HitStacks = 0;
+        if (partyHasShogogi) {
+          xiaoNewState.featherExpiries = xiaoNewState.featherExpiries
+            .filter((exp) => exp >= qt - 1e-6)
+            .slice(-2);
+          xiaoNewState.featherExpiries.push(qt + 12.0);
+        }
+      }
+      if (slotIdx === xiaoNewState.slotIndex) {
+        const xc = xiaoNewState.cons;
+        const inBurst =
+          sh.time >= xiaoNewState.burstStartAt - 1e-6 &&
+          sh.time <= xiaoNewState.burstEndAt + 1e-6;
+        if (sh.hit.label === "風輪両立") {
+          // A4: Eは本来の150% + E後7s Eダメ+15%(最大3層)
+          effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.5 };
+          if (sh.time <= xiaoNewState.eStackEndAt + 1e-6 && xiaoNewState.eStackCount > 0) {
+            activeBuff.dmgBonus.skill =
+              (activeBuff.dmgBonus.skill ?? 0) + xiaoNewState.eStackCount * 15;
+          } else {
+            xiaoNewState.eStackCount = 0;
+          }
+          xiaoNewState.eStackCount = Math.min(3, xiaoNewState.eStackCount + 1);
+          xiaoNewState.eStackEndAt = sh.time + 7.0;
+          if (inBurst && sh.time - xiaoNewState.a1LastHitAt >= 0.1 - 1e-6) {
+            xiaoNewState.a1HitStacks += 1;
+            xiaoNewState.a1LastHitAt = sh.time;
+          }
+          if (partyHasShogogi) {
+            xiaoNewState.featherExpiries = xiaoNewState.featherExpiries
+              .filter((exp) => exp >= sh.time - 1e-6)
+              .slice(-2);
+            xiaoNewState.featherExpiries.push(sh.time + 12.0);
+          }
+        } else if (sh.hit.label === "靖妖高空落下") {
+          if (inBurst && sh.time - xiaoNewState.a1LastHitAt >= 0.1 - 1e-6) {
+            xiaoNewState.a1HitStacks += 1;
+            xiaoNewState.a1LastHitAt = sh.time;
+          }
+          if (partyHasShogogi) {
+            // 小合儀: 着地時落下攻撃が本来の120%
+            effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.2 };
+            xiaoNewState.featherExpiries = xiaoNewState.featherExpiries.filter(
+              (exp) => exp >= sh.time - 1e-6,
+            );
+            if (xiaoNewState.featherExpiries.length > 0) {
+              const consumed = xc >= 6 ? xiaoNewState.featherExpiries.length : 1;
+              if (xc >= 6) {
+                xiaoNewState.featherExpiries = [];
+              } else {
+                xiaoNewState.featherExpiries.shift();
+              }
+              const bonusMult = xc >= 6 ? 4.5 + 1.8 * consumed : 4.5;
+              enqueueInjectedHit({
+                time: sh.time + 0.05,
+                rotationIndex: sh.rotationIndex,
+                slotIndex: slotIdx,
+                activeSlot: getActiveSlotAt(sh.time + 0.05),
+                actionLabel:
+                  xc >= 6
+                    ? `奮羽・追撃(C6 ${consumed}層消費)`
+                    : "奮羽・追撃(450%)",
+                hit: {
+                  offset: 0,
+                  label:
+                    xc >= 6
+                      ? `奮羽・追撃(C6 ${consumed}層消費)`
+                      : "奮羽・追撃(450%)",
+                  category: "plunge",
+                  element: "anemo",
+                  scaleStat: "atk",
+                  multiplier: Number(bonusMult.toFixed(4)),
+                  gauge: 1,
+                  icdGroup: "none",
+                },
+              });
+            }
+          }
+        }
+        if (inBurst) {
+          const elapsed = Math.max(0, sh.time - xiaoNewState.burstStartAt);
+          const xiaoA1 = Math.min(
+            25,
+            5 + Math.floor(elapsed / 3.0) * 5 + xiaoNewState.a1HitStacks * 5,
+          );
+          activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + xiaoA1;
+        }
+        // C2: 爆発中の毎秒自傷(HP下限0ダメ判定含む)で1秒毎に1層、最大3層(CD+75%)・最終自傷から15s継続
+        if (
+          xc >= 2 &&
+          xiaoNewState.burstStartAt > -50 &&
+          sh.time >= xiaoNewState.burstStartAt + 1.0 - 1e-6 &&
+          sh.time <= xiaoNewState.burstEndAt + 15.0 + 1e-6
+        ) {
+          const c2Stacks = Math.min(3, Math.floor(sh.time - xiaoNewState.burstStartAt + 1e-6));
+          activeBuff.cd += c2Stacks * 25;
+        }
+      }
+    }
+    // 申鶴(new) 啓導・洞陰 (v7.3.51): 氷翎回数管理(C1+2/+3, C6通常重撃非消費) / 小合儀啓導水ダメ対応 / 大合儀ATK+30% / C4霜霄訣
+    if (shenheNewState) {
+      const sc = shenheNewState.cons;
+      if (slotIdx === shenheNewState.slotIndex) {
+        if (isDaigogiActive(sh.time)) {
+          activeBuff.atkPct += 30;
+        }
+        const isTapE = sh.hit.label === "仰霊威召将役呪(一回)";
+        const isHoldE = sh.hit.label === "仰霊威召将役呪(長押し)";
+        if (isTapE || isHoldE) {
+          if (sc >= 4 && sh.time <= shenheNewState.frostEndAt + 1e-6 && shenheNewState.frostStacks > 0) {
+            activeBuff.dmgBonus.skill =
+              (activeBuff.dmgBonus.skill ?? 0) + shenheNewState.frostStacks * 5;
+            if (shenheNewState.frostStacks >= 10) {
+              activeBuff.cr += 100;
+            }
+            shenheNewState.frostStacks = 0;
+          }
+          const quota = isTapE ? (sc >= 1 ? 7 : 5) : (sc >= 1 ? 10 : 7);
+          const dur = isTapE ? 10.0 : 15.0;
+          shenheNewState.quillEndAt = sh.time + dur;
+          shenheNewState.quillsBySlot = slots.map(() => quota);
+        }
+      }
+      // 氷翎の加算＆回数消費（氷ダメージ、または小合儀時の啓導キャラ水ダメージ）
+      const quillElem = effectiveHit.element;
+      const isValidCat =
+        effectiveHit.category === "normal" ||
+        effectiveHit.category === "charged" ||
+        effectiveHit.category === "plunge" ||
+        effectiveHit.category === "skill" ||
+        effectiveHit.category === "burst";
+      const isQuillEligible =
+        isValidCat &&
+        sh.time <= shenheNewState.quillEndAt + 1e-6 &&
+        shenheNewState.quillsBySlot[slotIdx] > 0 &&
+        (quillElem === "cryo" ||
+          (partyHasShogogi && isKeidouCharId(char.id) && quillElem === "hydro"));
+      if (isQuillEligible) {
+        const sIdx = shenheNewState.slotIndex;
+        const daigogiAtk = isDaigogiActive(sh.time)
+          ? optimizedStats[sIdx].baseAtk * 0.3
+          : 0;
+        const shenheAtk = optimizedStats[sIdx].atk + daigogiAtk;
+        const quillRatio = sc >= 3 ? 0.9702 : 0.8218;
+        activeBuff.flatDmg = activeBuff.flatDmg ?? {};
+        activeBuff.flatDmg[quillElem] =
+          (activeBuff.flatDmg[quillElem] ?? 0) + shenheAtk * quillRatio;
+        const isFreeC6 =
+          sc >= 6 &&
+          (effectiveHit.category === "normal" || effectiveHit.category === "charged");
+        if (!isFreeC6) {
+          shenheNewState.quillsBySlot[slotIdx] = Math.max(
+            0,
+            shenheNewState.quillsBySlot[slotIdx] - 1,
+          );
+        }
+        if (sc >= 4) {
+          if (sh.time > shenheNewState.frostEndAt + 1e-6) {
+            shenheNewState.frostStacks = 0;
+          }
+          shenheNewState.frostStacks = Math.min(50, shenheNewState.frostStacks + 1);
+          shenheNewState.frostEndAt = sh.time + 60.0;
+        }
       }
     }
     // 嘉明 A4(実HP50%以上で落下ダメ+20%)
