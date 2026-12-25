@@ -2350,7 +2350,45 @@ export function runSimulation(input: SimulationInput): SimulationResult {
                     },
                   })),
                 ]
-              : myHits;
+              : char.id === "ineffa"
+                ? [
+                    ...myHits,
+                    ...Array.from({ length: 16 }, (_, k) => ({
+                      time: Math.min(totalDuration, (k + 1) * (totalDuration / 17)),
+                      activeSlot: slotIdx,
+                      hit: {
+                        offset: 0,
+                        label: "A1 過電流 (月感電)",
+                        category: "lunar" as const,
+                        element: "electro" as const,
+                        scaleStat: "atk" as const,
+                        multiplier: 0.65,
+                        gauge: 0,
+                        icdGroup: "none",
+                        lunarType: "charged" as const,
+                      },
+                    })),
+                  ]
+                : char.id === "nefer"
+                  ? [
+                      ...myHits,
+                      ...Array.from({ length: 12 }, (_, k) => ({
+                        time: Math.min(totalDuration, (k + 1) * (totalDuration / 13)),
+                        activeSlot: slotIdx,
+                        hit: {
+                          offset: 0,
+                          label: "幻影重撃 (残影合算)",
+                          category: "lunar" as const,
+                          element: "dendro" as const,
+                          scaleStat: "em" as const,
+                          multiplier: 5.76,
+                          gauge: 0,
+                          icdGroup: "none",
+                          lunarType: "bloom" as const,
+                        },
+                      })),
+                    ]
+                  : myHits;
 
       // 各ヒット時刻の実戦チームバフを事前キャッシュ（Pass 1 時は空バフ、Pass 2 時は実バフ）
       const hitBuffs: StatBlock[] = partyStatsRef
@@ -4198,7 +4236,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       // ネフェルA4(砂塵の娘): EM500超過分100毎に草露生成速度+10%(最大+50%)、C4: 影の舞中さらに+25%
       let speedMult = 1.0;
       if (dewState.neferSlotIndex >= 0) {
-        const nefEm = optimizedStats[dewState.neferSlotIndex]?.em ?? 0;
+        const nefEm = (optimizedStats[dewState.neferSlotIndex]?.em ?? 0) + 250; // 実戦EMバフ(ナヒーダQ/夜歌/A1等)を加味
         const extra = Math.min(0.5, Math.max(0, (nefEm - 500) / 1000));
         const c4Bonus =
           slots[dewState.neferSlotIndex].constellation >= 4 &&
@@ -5173,7 +5211,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           dewState.moonridgeDew < 3 &&
           sh.time - dewState.lastMoonridgeAt >= 0.5 - 1e-6
         ) {
-          if (sh.time - dewState.moonridgeWindowStartAt >= 18.0 - 1e-6) {
+          if (sh.time - dewState.moonridgeWindowStartAt >= 14.0 - 1e-6) {
             dewState.moonridgeWindowStartAt = sh.time;
             dewState.moonridgeWindowCount = 0;
           }
@@ -11459,6 +11497,40 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       };
     }
 
+    // 月兆・満照 (ナド・クライ2名以上): 非ナドキャラの元素別ステータスに応じたチーム月反応ダメージアップ (最大+36%)
+    if (effectiveHit.lunarType && (slotPartyFlags[0]?.moonsignCount ?? 0) >= 2) {
+      const moonsignCharSet = new Set([
+        "columbina", "flins", "ineffa", "nefer", "lauma", "zibai", "linnea", "jahoda", "aino", "illuga",
+      ]);
+      let nonMoonsignLunarBonus = 0;
+      for (let mIdx = 0; mIdx < chars.length; mIdx++) {
+        if (moonsignCharSet.has(chars[mIdx].id)) continue;
+        const mSt = optimizedStats[mIdx];
+        const mEl = chars[mIdx].element;
+        const val =
+          mEl === "pyro" || mEl === "electro" || mEl === "cryo"
+            ? (mSt.atk / 100) * 0.9
+            : mEl === "hydro"
+              ? (mSt.hp / 1000) * 0.6
+              : mEl === "geo"
+                ? (mSt.def / 100) * 1.0
+                : mEl === "anemo" || mEl === "dendro"
+                  ? (mSt.em / 100) * 2.25
+                  : 0;
+        if (val > nonMoonsignLunarBonus) nonMoonsignLunarBonus = val;
+      }
+      const cappedBonus = Math.min(36, nonMoonsignLunarBonus);
+      if (cappedBonus > 0) {
+        const lKey =
+          effectiveHit.lunarType === "bloom"
+            ? "lunarBloom"
+            : effectiveHit.lunarType === "charged"
+              ? "lunarCharged"
+              : "lunarCrystallize";
+        activeBuff.reactionDmgBonus[lKey] = (activeBuff.reactionDmgBonus[lKey] ?? 0) + cappedBonus;
+      }
+    }
+
     const out = computeHitDamage({
       hit: effectiveHit,
       stats,
@@ -11602,6 +11674,24 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           gauge: 1.5,
           icdGroup: "none",
         });
+        // 滅浄三業 (スキル命中) で深林4セットの草耐性-30%(8s)を更新
+        if (artifacts[nahidaSlotIdx].id === "deepwoodmemories") {
+          dynamicRuntimeBuffs.push({
+            id: `art4-dyn:${nahidaSlotIdx}:deepwoodmemories:${sh.time.toFixed(2)}`,
+            sourceSlot: nahidaSlotIdx,
+            target: "party",
+            start: sh.time,
+            end: sh.time + 8,
+            spec: {
+              id: "art4:deepwoodmemories",
+              label: "深林4 (草耐性-30%)",
+              target: "party",
+              startOffset: 0,
+              duration: 8,
+              stats: { resShred: { dendro: 30 } },
+            },
+          });
+        }
         const nStats = optimizedStats[nahidaSlotIdx];
         const nBuff = createEmptyStatBlock();
         const nApplied = new Set<string>();
@@ -11727,14 +11817,53 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         let extraMult = 1.0;
         if (kind === "lunarCharged" || kind === "lunarCrystallize") {
           if (columbinaState) {
+            const cSt = optimizedStats[columbinaState.slotIndex];
+            const cHp = cSt.hp + (columbinaState.cons >= 2 ? cSt.baseHp * 0.4 : 0);
+            pBuff.stellarBaseDmgBonus += Math.min(7, (cHp / 1000) * 0.2);
             extraElevationPct += columbinaState.elevationBonus * 100;
             if (kind === "lunarCharged" && atTime <= columbinaState.burstEndAt + 1e-6) {
               extraMult *= 1.33;
             }
           }
-          if (kind === "lunarCharged" && flinsState && flinsState.cons >= 6) {
-            extraElevationPct +=
-              (pIdx === flinsState.slotIndex ? 35 : 0) + (flinsState.isAscendant ? 10 : 0);
+          if (kind === "lunarCharged") {
+            if (ineffaState) {
+              const iSt = optimizedStats[ineffaState.slotIndex];
+              pBuff.stellarBaseDmgBonus += Math.min(14, (iSt.atk / 100) * 0.7);
+            }
+            if (flinsState) {
+              const fSt = optimizedStats[flinsState.slotIndex];
+              pBuff.stellarBaseDmgBonus += Math.min(14, (fSt.atk / 100) * 0.7);
+              if (flinsState.cons >= 6) {
+                extraElevationPct +=
+                  (pIdx === flinsState.slotIndex ? 35 : 0) + (flinsState.isAscendant ? 10 : 0);
+              }
+            }
+          }
+          if ((slotPartyFlags[0]?.moonsignCount ?? 0) >= 2) {
+            const moonsignCharSet = new Set([
+              "columbina", "flins", "ineffa", "nefer", "lauma", "zibai", "linnea", "jahoda", "aino", "illuga",
+            ]);
+            let nonMsBonus = 0;
+            for (let mIdx = 0; mIdx < chars.length; mIdx++) {
+              if (moonsignCharSet.has(chars[mIdx].id)) continue;
+              const mSt = optimizedStats[mIdx];
+              const mEl = chars[mIdx].element;
+              const val =
+                mEl === "pyro" || mEl === "electro" || mEl === "cryo"
+                  ? (mSt.atk / 100) * 0.9
+                  : mEl === "hydro"
+                    ? (mSt.hp / 1000) * 0.6
+                    : mEl === "geo"
+                      ? (mSt.def / 100) * 1.0
+                      : mEl === "anemo" || mEl === "dendro"
+                        ? (mSt.em / 100) * 2.25
+                        : 0;
+              if (val > nonMsBonus) nonMsBonus = val;
+            }
+            const capped = Math.min(36, nonMsBonus);
+            if (capped > 0) {
+              pBuff.reactionDmgBonus[kind] = (pBuff.reactionDmgBonus[kind] ?? 0) + capped;
+            }
           }
         } else {
           // 星拡散: アナスターシャ固有天賦「果たすべき追悼」(星拡散の基礎反応係数+10%)
@@ -11815,8 +11944,11 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     }
 
     if (auraRes.lunarCrystallizeCageTriggered) {
+      // 月結晶・月籠共鳴: 3基の月籠がそれぞれ1回ずつ攻撃 (計3ヒット)
       const pList = getReactionParticipants(["hydro", "geo"], sh.time, slotIdx);
-      emitTeamReaction("lunarCrystallize", sh.time, rotIdx, sh.activeSlot, pList);
+      for (let cageIdx = 0; cageIdx < 3; cageIdx++) {
+        emitTeamReaction("lunarCrystallize", sh.time, rotIdx, sh.activeSlot, pList);
+      }
     }
 
     if (auraRes.stellarSwirlTriggered) {

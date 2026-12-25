@@ -61,7 +61,7 @@ export const ineffa: CharacterDef = {
         {
           id: "ineffa-dot",
           label: "ビルギッタ放電",
-          startOffset: 2.0,
+          startOffset: 0.6,
           interval: 2.0,
           count: 10,
           hit: { label: "ビルギッタ雷撃", category: "skill", element: "electro", scaleStat: "atk", multiplier: 1.728, gauge: 1, icdGroup: "ineffa-e" },

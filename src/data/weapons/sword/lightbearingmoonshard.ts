@@ -14,14 +14,15 @@ export const lightbearingmoonshard: WeaponDef = {
     defPct: rScale(r, 20, 40),
   }),
   onAction: ({ time, refinement, combo, addBuff }) => {
-    // 琅玕演義: 元素スキル発動後の5秒間、月結晶反応によるダメージ+64%〜128%
-    if (isSkillAction(combo)) {
+    // 琅玕演義: 元素スキル発動後の5秒間、月結晶反応によるダメージ+64%〜128% (茲白 N4sE 内の sE も含む)
+    if (isSkillAction(combo) || combo.id === "n4se") {
       const lunarBonus = rScale(refinement, 64, 128);
+      const startAt = combo.id === "n4se" ? time + 2.5 : time;
       addBuff({
         id: "lightbearingmoonshard-lunar",
         label: `三日月の含光 (月結晶+${lunarBonus}%)`,
         target: "self",
-        start: time,
+        start: startAt,
         duration: 5,
         stats: { reactionDmgBonus: { lunarCrystallize: lunarBonus } },
       });
