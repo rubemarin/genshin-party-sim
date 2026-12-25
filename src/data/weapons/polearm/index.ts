@@ -15,8 +15,12 @@ import { staffofthescarletsands } from "./staffofthescarletsands";
 import { symphonistofscents } from "./symphonistofscents";
 import { tamayurateinoohanashi } from "./tamayurateinoohanashi";
 import { thecatch } from "./thecatch";
+import { pingmo_sig } from "./pingmo_sig";
+import { zhongli_new_sig } from "./zhongli_new_sig";
 
 export const POLEARMS: WeaponDef[] = [
+  pingmo_sig,
+  zhongli_new_sig,
   tamayurateinoohanashi,
   thecatch,
   balladofthefjords,

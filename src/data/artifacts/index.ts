@@ -33,8 +33,10 @@ import { thunderingfury } from "./thunderingfury";
 import { adaycarvedfromrisingwinds } from "./adaycarvedfromrisingwinds";
 import { goldentroupe } from "./goldentroupe";
 import { obsidiancodex } from "./obsidiancodex";
+import { yaoten_hosei } from "./yaoten_hosei";
 
 export const ARTIFACT_SETS: ArtifactSetDef[] = [
+  yaoten_hosei,
   hp_2_2,
   marechausseehunter,
   tenacityofthemillelith,

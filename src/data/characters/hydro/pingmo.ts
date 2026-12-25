@@ -142,8 +142,8 @@ export const pingmo: CharacterDef = {
   ascension: {
     cd: 38.4,
   },
-  defaultWeaponId: "primordialjadewingedspear",
-  defaultArtifactId: "noblesseoblige",
+  defaultWeaponId: "pingmo_sig",
+  defaultArtifactId: "yaoten_hosei",
   defaultMains: {
     sands: "atkPct",
     goblet: "atkPct",
