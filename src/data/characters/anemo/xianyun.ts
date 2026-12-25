@@ -94,7 +94,7 @@ function buildXianyunCombos(cons: number): ComboActionDef[] {
           id: "xianyun-a4-plunge",
           label: "閑雲A4 仙力助推 (落下実数ダメ加算)",
           target: "party",
-          startOffset: 0.4,
+          startOffset: 1.25,
           duration: 16,
           dynamic: ({ sourceStats, sourceSlot }) => {
             const isC2 = sourceSlot.constellation >= 2;

@@ -1,48 +1,29 @@
-import type { CharacterDef } from "../../../types/sim";
+import type { CharacterDef, ComboActionDef } from "../../../types/sim";
 
 /**
  * 嘉明 (Gaming) ★4 炎 / 両手剣
- * 公式仕様 (kqmsim gaming, Lv10):
- * - E (瑞獣登楼→踏雲献瑞): 23F+52F(1.25s), CD6s (414.72%落下 + 炎粒子2)
+ * 公式仕様 (kqmsim gaming, Lv10 / C3 E Lv13 / C5 Q Lv13):
+ * - E (瑞獣登楼→踏雲献瑞): 23F+52F(1.25s), CD6s (Lv10: 414.72% / C3 Lv13: 489.6% 落下 + 炎粒子2)
  *   - Q後13.5秒間はウェンツァイ回収で E が自動的に `se` (CTなし連続E落下) へ切替！
- * - Q (璨焔金猊の舞): 77F(1.28s), CD15s (666.72%)
+ * - Q (璨焔金猊の舞): 77F(1.28s), CD15s (Lv10: 666.72% / C5 Lv13: 787.1%)
  * - N1〜N4: 30/32/79/87F
- * - C2: 超過回復ATK+20% / C4: 踏雲献瑞エネ回復 / C6: 落下CR+20%/CD+40%
+ * - C2: 超過回復ATK+20% / C3: E Lv+3 / C4: 踏雲献瑞エネ回復 / C5: Q Lv+3 / C6: 落下CR+20%/CD+40%
  */
-export const gaming: CharacterDef = {
-  id: "gaming",
-  name: "嘉明",
-  enName: "Gaming",
-  element: "pyro",
-  weaponType: "claymore",
-  rarity: 4,
-  icon: "assets/characters/gaming.png",
-  energyCost: 60,
-  base: { hp: 11418.66, atk: 301.6, def: 703, em: 0 },
-  ascension: { atkPct: 24 },
-  defaultWeaponId: "fruitfulhook",
-  defaultArtifactId: "crimsonwitchofflames",
-  defaultMains: { sands: "em", goblet: "pyroDmg", circlet: "cd" },
-  subStatPriority: ["cr", "cd", "em", "atkPct"],
-  passive: ({ slot }) => ({
-    atkPct: slot.constellation >= 2 ? 20 : 0,
-    ...(slot.constellation >= 6
-      ? { categoryCr: { plunge: 20 }, categoryCd: { plunge: 40 } }
-      : {}),
-  }),
-  constellationEnergy: (cons) => (cons >= 4 ? 14 : 0),
-  combos: [
+function buildGamingCombos(cons: number): ComboActionDef[] {
+  const eMult = cons >= 3 ? 4.896 : 4.1472;
+  const qMult = cons >= 5 ? 7.871 : 6.6672;
+  return [
     {
       id: "e",
       shortLabel: "E落下",
-      name: "瑞獣登楼・踏雲献瑞 (414.7%落下 + 炎粒子2 / Q中は自動CTリセット)",
+      name: `瑞獣登楼・踏雲献瑞 (${(eMult * 100).toFixed(1)}%落下 + 炎粒子2 / Q中は自動CTリセット)`,
       kind: "skill",
       duration: 1.45,
       cooldown: 6,
       cdGroup: "skill",
       particles: [{ offset: 0.9, element: "pyro", count: 2 }],
       hits: [
-        { offset: 0.9, label: "踏雲献瑞", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
+        { offset: 0.9, label: "踏雲献瑞", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: eMult, gauge: 1, icdGroup: "none" },
       ],
     },
     {
@@ -54,20 +35,20 @@ export const gaming: CharacterDef = {
       duration: 1.98,
       particles: [{ offset: 1.05, element: "pyro", count: 1.15 }],
       hits: [
-        { offset: 1.05, label: "踏雲献瑞", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: 4.1472, gauge: 1, icdGroup: "none" },
+        { offset: 1.05, label: "踏雲献瑞", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: eMult, gauge: 1, icdGroup: "none" },
       ],
     },
     {
       id: "q",
       shortLabel: "Q",
-      name: "璨焔金猊の舞 (666.7% + 13.5s間 E 自動CTリセット)",
+      name: `璨焔金猊の舞 (${(qMult * 100).toFixed(1)}% + 13.5s間 E 自動CTリセット)`,
       kind: "burst",
       duration: 1.28,
       cooldown: 15,
       cdGroup: "burst",
       usesBurstEnergy: true,
       hits: [
-        { offset: 0.85, label: "ウェンツァイ激突", category: "burst", element: "pyro", scaleStat: "atk", multiplier: 6.6672, gauge: 1, icdGroup: "none" },
+        { offset: 0.85, label: "ウェンツァイ激突", category: "burst", element: "pyro", scaleStat: "atk", multiplier: qMult, gauge: 1, icdGroup: "none" },
       ],
     },
     {
@@ -107,5 +88,31 @@ export const gaming: CharacterDef = {
         },
       ],
     },
-  ],
+  ];
+}
+
+export const gaming: CharacterDef = {
+  id: "gaming",
+  name: "嘉明",
+  enName: "Gaming",
+  element: "pyro",
+  weaponType: "claymore",
+  rarity: 4,
+  icon: "assets/characters/gaming.png",
+  energyCost: 60,
+  base: { hp: 11418.66, atk: 301.6, def: 703, em: 0 },
+  ascension: { atkPct: 24 },
+  defaultWeaponId: "fruitfulhook",
+  defaultArtifactId: "crimsonwitchofflames",
+  defaultMains: { sands: "em", goblet: "pyroDmg", circlet: "cd" },
+  subStatPriority: ["cr", "cd", "em", "atkPct"],
+  passive: ({ slot }) => ({
+    atkPct: slot.constellation >= 2 ? 20 : 0,
+    ...(slot.constellation >= 6
+      ? { categoryCr: { plunge: 20 }, categoryCd: { plunge: 40 } }
+      : {}),
+  }),
+  constellationEnergy: (cons) => (cons >= 4 ? 14 : 0),
+  combos: buildGamingCombos(0),
+  getCombos: buildGamingCombos,
 };
