@@ -6,6 +6,18 @@ import { getCharacterById } from "./characters";
  * PT登録日は「PT内4人のうち最も実装日が新しい（一番若い）キャラの実装日」として算出する
  */
 export const CHARACTER_RELEASE_DATES: Record<string, string> = {
+  "pingmo": "2027-01-27", // 萍末
+  "qingping": "2027-01-27", // 青枰
+  "hutao_new": "2027-01-27", // 胡桃(new)
+  "keqing_new": "2027-01-27", // 刻晴(new)
+  "ganyu_new": "2027-01-27", // 甘雨(new)
+  "xiao_new": "2027-01-27", // 魈(new)
+  "shenhe_new": "2027-01-27", // 申鶴(new)
+  "yelan_new": "2027-01-27", // 夜蘭(new)
+  "yanfei_new": "2027-01-27", // 煙緋(new)
+  "zhongli_new": "2027-01-27", // 鍾離(new)
+  "chongyun_new": "2027-01-27", // 重雲(new)
+  "xianyun_new": "2027-01-27", // 閑雲(new)
   "anastasia": "2026-12-16", // アナスターシャ
   "danika": "2026-12-16", // ダニカ
   "mitya": "2026-11-04", // ミティヤ

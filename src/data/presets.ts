@@ -22943,5 +22943,4469 @@ export const PRESET_TEAMS: SavedTeam[] = [
         }
       ]
     ]
+  },
+  {
+    "id": "mutotsu-mochi-10-liyue-new",
+    "name": "[無凸餅] 甘雨(new)(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
+    "category": "mutotsu-mochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "ganyu_new",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "amosbow",
+        "refinement": 1,
+        "artifactSetId": "unfinishedreverie",
+        "mains": {
+          "sands": "em",
+          "goblet": "cryoDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "durin",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "athameartis",
+        "refinement": 1,
+        "artifactSetId": "adaycarvedfromrisingwinds",
+        "mains": {
+          "sands": "er",
+          "goblet": "pyroDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "nicole",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "angelosheptades",
+        "refinement": 1,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "emilie",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "lumidouceelegy",
+        "refinement": 1,
+        "artifactSetId": "unfinishedreverie",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "dendroDmg",
+          "circlet": "cd"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r1-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r1-s2",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r1-s3",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r1-s4",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r1-s5",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r1-s6",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r1-s7",
+          "slotIndex": 1,
+          "comboId": "nx",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r1-s9",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r1-s10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r1-s11",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r1-s12",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r1-s13",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r1-s15",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r1-s16",
+          "slotIndex": 0,
+          "comboId": "q"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r2-s1",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r2-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r2-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r2-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r2-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r2-s6",
+          "slotIndex": 1,
+          "comboId": "nx",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r2-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r2-s8",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r2-s9",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r2-s10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r2-s11",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r2-s12",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r2-s13",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r2-s14",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r2-s15",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r2-s16",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r2-s17",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r3-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r3-s2",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r3-s3",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r3-s4",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r3-s5",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r3-s6",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r3-s7",
+          "slotIndex": 1,
+          "comboId": "nx",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r3-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r3-s9",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r3-s10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r3-s11",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r3-s12",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r3-s13",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r3-s14",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r3-s15",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r3-s16",
+          "slotIndex": 0,
+          "comboId": "q"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r4-s1",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r4-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r4-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r4-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r4-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r4-s6",
+          "slotIndex": 1,
+          "comboId": "nx",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r4-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r4-s8",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r4-s9",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r4-s10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r4-s11",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r4-s12",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r4-s13",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r4-s14",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r4-s15",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r4-s16",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-r4-s17",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-mochi-32-liyue-new",
+    "name": "[無凸餅] 魈(new)(1凸) / ファルザン / ドゥリン / ニコ",
+    "category": "mutotsu-mochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "xiao_new",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "primordialjadewingedspear",
+        "refinement": 1,
+        "artifactSetId": "longnightsoath",
+        "mains": {
+          "sands": "er",
+          "goblet": "anemoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "faruzan",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "favoniuswarbow",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "er",
+          "goblet": "anemoDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "durin",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "athameartis",
+        "refinement": 1,
+        "artifactSetId": "adaycarvedfromrisingwinds",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "pyroDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "nicole",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "angelosheptades",
+        "refinement": 1,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s2",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s4",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s5",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s6",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s9",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s10",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s11",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s12",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s13",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s14",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s15",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s16",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s17",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s18",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s19",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s20",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s21",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r1-s22",
+          "slotIndex": 0,
+          "comboId": "p"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s2",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s4",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s5",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s6",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s9",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s10",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s11",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s12",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s13",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s14",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s15",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s16",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s17",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s18",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s19",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s20",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r2-s21",
+          "slotIndex": 0,
+          "comboId": "p"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s2",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s4",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s5",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s6",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s9",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s10",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s11",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s12",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s13",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s14",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s15",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s16",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s17",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s18",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s19",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s20",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r3-s21",
+          "slotIndex": 0,
+          "comboId": "p"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s2",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s4",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s5",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s6",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s9",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s10",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s11",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s12",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s13",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s14",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s15",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s16",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s17",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s18",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s19",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s20",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-r4-s21",
+          "slotIndex": 0,
+          "comboId": "p"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-mochi-1-liyue-new",
+    "name": "[無凸餅] 嘉明 / ニコ / 閑雲(new)(1凸) / シトラリ",
+    "category": "mutotsu-mochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "gaming",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "fruitfulhook",
+        "refinement": 5,
+        "artifactSetId": "crimsonwitchofflames",
+        "mains": {
+          "sands": "em",
+          "goblet": "pyroDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "nicole",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "angelosheptades",
+        "refinement": 1,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "xianyun_new",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "cranesechoingcall",
+        "refinement": 1,
+        "artifactSetId": "viridescentvenerer",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "citlali",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "starcallerswatch",
+        "refinement": 1,
+        "artifactSetId": "scrolloftheheroofcindercity",
+        "mains": {
+          "sands": "er",
+          "goblet": "em",
+          "circlet": "em"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r1-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r1-s2",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r1-s3",
+          "slotIndex": 2,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r1-s4",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r1-s5",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r1-s6",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r1-s7",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r1-s9",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r1-s10",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r1-s11",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r1-s12",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r1-s13",
+          "slotIndex": 0,
+          "comboId": "e"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r2-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r2-s2",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r2-s3",
+          "slotIndex": 2,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r2-s4",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r2-s5",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r2-s6",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r2-s7",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r2-s9",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r2-s10",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r2-s11",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r2-s12",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-1-liyue-new-r2-s13",
+          "slotIndex": 0,
+          "comboId": "e"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-mochi-4-liyue-new",
+    "name": "[無凸餅] 宵宮(1凸) / 夜蘭(new) / ドゥリン / フィッシュル",
+    "category": "mutotsu-mochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "yoimiya",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "thunderingpulse",
+        "refinement": 1,
+        "artifactSetId": "shimenawasreminiscence",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "pyroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "yelan_new",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniuswarbow",
+        "refinement": 5,
+        "artifactSetId": "emblemofseveredfate",
+        "mains": {
+          "sands": "er",
+          "goblet": "hydroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "durin",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "athameartis",
+        "refinement": 1,
+        "artifactSetId": "adaycarvedfromrisingwinds",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "pyroDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "fischl",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "sacrificialbow",
+        "refinement": 5,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "em",
+          "goblet": "electroDmg",
+          "circlet": "cr"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r1-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r1-s2",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r1-s3",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r1-s4",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r1-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r1-s6",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r1-s7",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r1-s8",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r1-s9",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r1-s10",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r1-s11",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r1-s12",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r1-s13",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r1-s15",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r1-s16",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r2-s1",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r2-s2",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r2-s3",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r2-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r2-s5",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r2-s6",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r2-s7",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r2-s8",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r2-s9",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r2-s10",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r2-s11",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r2-s12",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r2-s13",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r2-s14",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r2-s15",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r2-s16",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r2-s17",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r3-s1",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r3-s2",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r3-s3",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r3-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r3-s5",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r3-s6",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r3-s7",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r3-s8",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r3-s9",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r3-s10",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r3-s11",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r3-s12",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r3-s13",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r3-s14",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r3-s15",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r3-s16",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r3-s17",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r4-s1",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r4-s2",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r4-s3",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r4-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r4-s5",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r4-s6",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r4-s7",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r4-s8",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r4-s9",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r4-s10",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r4-s11",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r4-s12",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r4-s13",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r4-s14",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r4-s15",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r4-s16",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-mochi-4-liyue-new-r4-s17",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-mochi-11-liyue-new",
+    "name": "[無凸餅] 神里綾華(1凸) / エスコフィエ / 申鶴(new)(1凸) / フリーナ",
+    "category": "mutotsu-mochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "ayaka",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "mistsplitterreforged",
+        "refinement": 1,
+        "artifactSetId": "blizzardstrayer",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "cryoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "escoffier",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "symphonistofscents",
+        "refinement": 1,
+        "artifactSetId": "goldentroupe",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "cryoDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "shenhe_new",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "favoniuslance",
+        "refinement": 5,
+        "artifactSetId": "noblesseoblige",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "furina",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniussword",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "er",
+          "goblet": "hpPct",
+          "circlet": "cr"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s2",
+          "slotIndex": 3,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s3",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s7",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s9",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s10",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s11",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s15",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s16",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s17",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s18",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r1-s19",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s2",
+          "slotIndex": 3,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s3",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s7",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s9",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s10",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s11",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s15",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s16",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s17",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s18",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r2-s19",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s2",
+          "slotIndex": 3,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s3",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s7",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s9",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s10",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s11",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s15",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s16",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s17",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s18",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r3-s19",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s2",
+          "slotIndex": 3,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s3",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s7",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s9",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s10",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s11",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s15",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s16",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s17",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s18",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-r4-s19",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-mochi-3-liyue-new",
+    "name": "[無凸餅] 胡桃(new)(1凸) / 夜蘭(new) / モナ(6凸) / フィッシュル",
+    "category": "mutotsu-mochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "hutao_new",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "staffofhoma",
+        "refinement": 1,
+        "artifactSetId": "shimenawasreminiscence",
+        "mains": {
+          "sands": "hpPct",
+          "goblet": "pyroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "yelan_new",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniuswarbow",
+        "refinement": 5,
+        "artifactSetId": "emblemofseveredfate",
+        "mains": {
+          "sands": "er",
+          "goblet": "hydroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "mona",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "favoniuscodex",
+        "refinement": 5,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "er",
+          "goblet": "hydroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "fischl",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "chainbreaker",
+        "refinement": 5,
+        "artifactSetId": "adaycarvedfromrisingwinds",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "electroDmg",
+          "circlet": "cd"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r1-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r1-s2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r1-s3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r1-s4",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r1-s5",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r1-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r1-s7",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r1-s9",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r1-s10",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r1-s11",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r1-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r1-s13",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r1-s15",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r1-s16",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r2-s1",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r2-s2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r2-s3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r2-s4",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r2-s5",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r2-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r2-s7",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r2-s9",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r2-s10",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r2-s11",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r2-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r2-s13",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r2-s14",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r2-s15",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-r2-s16",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-55-liyue-new",
+    "name": "[無凸餅なし] 甘雨(new)(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "ganyu_new",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "jadevista",
+        "refinement": 1,
+        "artifactSetId": "unfinishedreverie",
+        "mains": {
+          "sands": "em",
+          "goblet": "cryoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "durin",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "sapwoodblade",
+        "refinement": 5,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "er",
+          "goblet": "pyroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "nicole",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "flowingpurity",
+        "refinement": 5,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "emilie",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "deathmatch",
+        "refinement": 1,
+        "artifactSetId": "unfinishedreverie",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "dendroDmg",
+          "circlet": "cd"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r1-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r1-s2",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r1-s3",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r1-s4",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r1-s5",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r1-s6",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r1-s7",
+          "slotIndex": 1,
+          "comboId": "nx",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r1-s9",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r1-s10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r1-s11",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r1-s12",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r1-s13",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r1-s15",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r1-s16",
+          "slotIndex": 0,
+          "comboId": "q"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r2-s1",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r2-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r2-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r2-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r2-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r2-s6",
+          "slotIndex": 1,
+          "comboId": "nx",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r2-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r2-s8",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r2-s9",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r2-s10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r2-s11",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r2-s12",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r2-s13",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r2-s14",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r2-s15",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r2-s16",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r2-s17",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r3-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r3-s2",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r3-s3",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r3-s4",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r3-s5",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r3-s6",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r3-s7",
+          "slotIndex": 1,
+          "comboId": "nx",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r3-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r3-s9",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r3-s10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r3-s11",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r3-s12",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r3-s13",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r3-s14",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r3-s15",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r3-s16",
+          "slotIndex": 0,
+          "comboId": "q"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r4-s1",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r4-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r4-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r4-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r4-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r4-s6",
+          "slotIndex": 1,
+          "comboId": "nx",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r4-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r4-s8",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r4-s9",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r4-s10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r4-s11",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r4-s12",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r4-s13",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r4-s14",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r4-s15",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r4-s16",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-r4-s17",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-68-liyue-new",
+    "name": "[無凸餅なし] 魈(new)(1凸) / ファルザン / ドゥリン / ニコ",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "xiao_new",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "deathmatch",
+        "refinement": 1,
+        "artifactSetId": "longnightsoath",
+        "mains": {
+          "sands": "er",
+          "goblet": "anemoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "faruzan",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "jadevista",
+        "refinement": 1,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "er",
+          "goblet": "anemoDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "durin",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "wolffang",
+        "refinement": 1,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "pyroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "nicole",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "thrillingtalesofdragonslayers",
+        "refinement": 5,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s2",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s4",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s5",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s6",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s9",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s10",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s11",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s12",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s13",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s14",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s15",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s16",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s17",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s18",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s19",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s20",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s21",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r1-s22",
+          "slotIndex": 0,
+          "comboId": "p"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s2",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s4",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s5",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s6",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s9",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s10",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s11",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s12",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s13",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s14",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s15",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s16",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s17",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s18",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s19",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s20",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r2-s21",
+          "slotIndex": 0,
+          "comboId": "p"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s2",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s4",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s5",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s6",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s9",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s10",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s11",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s12",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s13",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s14",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s15",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s16",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s17",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s18",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s19",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s20",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r3-s21",
+          "slotIndex": 0,
+          "comboId": "p"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s2",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s4",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s5",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s6",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s9",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s10",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s11",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s12",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s13",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s14",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s15",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s16",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s17",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s18",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s19",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s20",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-r4-s21",
+          "slotIndex": 0,
+          "comboId": "p"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-49-liyue-new",
+    "name": "[無凸餅なし] 宵宮(1凸) / 夜蘭(new) / ドゥリン / フィッシュル",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "yoimiya",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "jadevista",
+        "refinement": 1,
+        "artifactSetId": "shimenawasreminiscence",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "pyroDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "yelan_new",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniuswarbow",
+        "refinement": 5,
+        "artifactSetId": "noblesseoblige",
+        "mains": {
+          "sands": "er",
+          "goblet": "hydroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "durin",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "wolffang",
+        "refinement": 1,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "pyroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "fischl",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "jadevista",
+        "refinement": 1,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "em",
+          "goblet": "electroDmg",
+          "circlet": "cr"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r1-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r1-s2",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r1-s3",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r1-s4",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r1-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r1-s6",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r1-s7",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r1-s8",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r1-s9",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r1-s10",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r1-s11",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r1-s12",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r1-s13",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r1-s15",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r1-s16",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r2-s1",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r2-s2",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r2-s3",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r2-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r2-s5",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r2-s6",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r2-s7",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r2-s8",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r2-s9",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r2-s10",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r2-s11",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r2-s12",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r2-s13",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r2-s14",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r2-s15",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r2-s16",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r2-s17",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r3-s1",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r3-s2",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r3-s3",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r3-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r3-s5",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r3-s6",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r3-s7",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r3-s8",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r3-s9",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r3-s10",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r3-s11",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r3-s12",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r3-s13",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r3-s14",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r3-s15",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r3-s16",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r3-s17",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r4-s1",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r4-s2",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r4-s3",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r4-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r4-s5",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r4-s6",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r4-s7",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r4-s8",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r4-s9",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r4-s10",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r4-s11",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r4-s12",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r4-s13",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r4-s14",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r4-s15",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r4-s16",
+          "slotIndex": 0,
+          "comboId": "n5d"
+        },
+        {
+          "uid": "mutotsu-nonmochi-49-liyue-new-r4-s17",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-56-liyue-new",
+    "name": "[無凸餅なし] 神里綾華(1凸) / エスコフィエ / 申鶴(new)(1凸) / フリーナ",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "ayaka",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "finaleofthedeep",
+        "refinement": 5,
+        "artifactSetId": "blizzardstrayer",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "cryoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "escoffier",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "deathmatch",
+        "refinement": 1,
+        "artifactSetId": "goldentroupe",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "cryoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "shenhe_new",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "favoniuslance",
+        "refinement": 5,
+        "artifactSetId": "noblesseoblige",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "furina",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniussword",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "er",
+          "goblet": "hpPct",
+          "circlet": "cd"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s2",
+          "slotIndex": 3,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s3",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s7",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s9",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s10",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s11",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s15",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s16",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s17",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s18",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r1-s19",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s2",
+          "slotIndex": 3,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s3",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s7",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s9",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s10",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s11",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s15",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s16",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s17",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s18",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r2-s19",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s2",
+          "slotIndex": 3,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s3",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s7",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s9",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s10",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s11",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s15",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s16",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s17",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s18",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r3-s19",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s2",
+          "slotIndex": 3,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s3",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s7",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s9",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s10",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s11",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s15",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s16",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s17",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s18",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-r4-s19",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-46-liyue-new",
+    "name": "[無凸餅なし] 嘉明 / ニコ / 閑雲(new) / シトラリ",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "gaming",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "serpentspine",
+        "refinement": 1,
+        "artifactSetId": "crimsonwitchofflames",
+        "mains": {
+          "sands": "em",
+          "goblet": "pyroDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "nicole",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "flowingpurity",
+        "refinement": 5,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "xianyun_new",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "oathsworneye",
+        "refinement": 5,
+        "artifactSetId": "viridescentvenerer",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "citlali",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "thrillingtalesofdragonslayers",
+        "refinement": 5,
+        "artifactSetId": "scrolloftheheroofcindercity",
+        "mains": {
+          "sands": "er",
+          "goblet": "em",
+          "circlet": "em"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r1-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r1-s2",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r1-s3",
+          "slotIndex": 2,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r1-s4",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r1-s5",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r1-s6",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r1-s7",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r1-s9",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r1-s10",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r1-s11",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r1-s12",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r1-s13",
+          "slotIndex": 0,
+          "comboId": "e"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r2-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r2-s2",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r2-s3",
+          "slotIndex": 2,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r2-s4",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r2-s5",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r2-s6",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r2-s7",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r2-s9",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r2-s10",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r2-s11",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r2-s12",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-46-liyue-new-r2-s13",
+          "slotIndex": 0,
+          "comboId": "e"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-48-liyue-new",
+    "name": "[無凸餅なし] 胡桃(new)(1凸) / 夜蘭(new) / モナ(6凸) / フィッシュル",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "hutao_new",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "deathmatch",
+        "refinement": 1,
+        "artifactSetId": "shimenawasreminiscence",
+        "mains": {
+          "sands": "hpPct",
+          "goblet": "pyroDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "yelan_new",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "breezebornerefrain",
+        "refinement": 1,
+        "artifactSetId": "emblemofseveredfate",
+        "mains": {
+          "sands": "er",
+          "goblet": "hydroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "mona",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "sacrificialjade",
+        "refinement": 1,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "er",
+          "goblet": "hydroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "fischl",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "jadevista",
+        "refinement": 1,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "electroDmg",
+          "circlet": "cd"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r1-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r1-s2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r1-s3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r1-s4",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r1-s5",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r1-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r1-s7",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r1-s9",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r1-s10",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r1-s11",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r1-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r1-s13",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r1-s15",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r1-s16",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r2-s1",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r2-s2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r2-s3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r2-s4",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r2-s5",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r2-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r2-s7",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r2-s9",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r2-s10",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r2-s11",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r2-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r2-s13",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r2-s14",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r2-s15",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-r2-s16",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        }
+      ]
+    ]
   }
 ];
