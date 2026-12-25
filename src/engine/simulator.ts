@@ -2042,7 +2042,11 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     const optFlags = slotPartyFlags[slotIdx];
     if (optArtId === "nightoftheskysunveiling") {
       activeBuff.cr += optFlags.moonsignCount >= 2 ? 30 : optFlags.moonsignCount >= 1 ? 15 : 0;
-    } else if (optArtId === "obsidiancodex" && isNatlanCharId(chars[slotIdx].id)) {
+    } else if (
+      optArtId === "obsidiancodex" &&
+      isNatlanCharId(chars[slotIdx].id) &&
+      !appliedBuffKeys.has(`${slotIdx}:art4-self:obsidiancodex`)
+    ) {
       activeBuff.cr += 40;
     } else if (optArtId === "marechausseehunter" && optFlags.hasHpChange) {
       activeBuff.cr += 36;
