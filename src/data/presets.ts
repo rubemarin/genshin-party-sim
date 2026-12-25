@@ -28121,13 +28121,13 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "yanfei_new",
         "constellation": 6,
         "level": 90,
-        "weaponId": "thewidsith",
-        "refinement": 5,
+        "weaponId": "lostprayertothesacredwinds",
+        "refinement": 1,
         "artifactSetId": "crimsonwitchofflames",
         "mains": {
           "sands": "em",
           "goblet": "pyroDmg",
-          "circlet": "cr"
+          "circlet": "cd"
         }
       },
       {
