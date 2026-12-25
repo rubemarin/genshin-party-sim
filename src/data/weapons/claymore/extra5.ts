@@ -8,7 +8,7 @@ export const EXTRA_CLAYMORES_5: WeaponDef[] = [
     enName: "Redhorn Stonethresher",
     category: "claymore",
     rarity: 5,
-    icon: "assets/weapons/verdict.png",
+    icon: "assets/weapons/redhornstonethresher.webp",
     baseAtk: 542,
     subStat: { type: "cd", value: 88.2 },
     passiveStats: (r) => ({
@@ -34,7 +34,7 @@ export const EXTRA_CLAYMORES_5: WeaponDef[] = [
     enName: "Beacon of the Reed Sea",
     category: "claymore",
     rarity: 5,
-    icon: "assets/weapons/verdict.png",
+    icon: "assets/weapons/beaconoftheReedSea.webp",
     baseAtk: 608,
     subStat: { type: "cr", value: 33.1 },
     passiveStats: (r, ctx) => ({
@@ -60,7 +60,7 @@ export const EXTRA_CLAYMORES_5: WeaponDef[] = [
     enName: "Wolf's Gravestone",
     category: "claymore",
     rarity: 5,
-    icon: "assets/weapons/verdict.png",
+    icon: "assets/weapons/wolfsgravestone.webp",
     baseAtk: 608,
     subStat: { type: "atkPct", value: 49.6 },
     passiveStats: (r) => ({
@@ -75,7 +75,7 @@ export const EXTRA_CLAYMORES_5: WeaponDef[] = [
     enName: "The Unforged",
     category: "claymore",
     rarity: 5,
-    icon: "assets/weapons/verdict.png",
+    icon: "assets/weapons/theunforged.webp",
     baseAtk: 608,
     subStat: { type: "atkPct", value: 49.6 },
     onHit: ({ refinement, hasSelfShield, partyChars }) => {
@@ -92,7 +92,7 @@ export const EXTRA_CLAYMORES_5: WeaponDef[] = [
     enName: "Song of Broken Pines",
     category: "claymore",
     rarity: 5,
-    icon: "assets/weapons/verdict.png",
+    icon: "assets/weapons/songofbrokenpines.webp",
     baseAtk: 741,
     subStat: { type: "physDmg", value: 20.7 },
     passiveStats: (r) => ({
@@ -118,7 +118,7 @@ export const EXTRA_CLAYMORES_5: WeaponDef[] = [
     enName: "Skyward Pride",
     category: "claymore",
     rarity: 5,
-    icon: "assets/weapons/verdict.png",
+    icon: "assets/weapons/skywardpride.webp",
     baseAtk: 674,
     subStat: { type: "er", value: 36.8 },
     passiveStats: (r) => ({

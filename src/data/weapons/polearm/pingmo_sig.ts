@@ -20,7 +20,7 @@ export const pingmo_sig: WeaponDef = {
   enName: "Pingmo Signature Polearm (v7.3.51)",
   category: "polearm",
   rarity: 5,
-  icon: "assets/weapons/primordialjadewingedspear.png",
+  icon: "assets/weapons/pingmo_sig.webp",
   baseAtk: 674,
   subStat: { type: "cr", value: 22.1 },
   onAction: ({ time, refinement, char, combo, addBuff, addFlatEnergy }) => {

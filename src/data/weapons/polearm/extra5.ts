@@ -8,7 +8,7 @@ export const EXTRA_POLEARMS_5: WeaponDef[] = [
     enName: "Calamity Queller",
     category: "polearm",
     rarity: 5,
-    icon: "assets/weapons/primordialjadewingedspear.png",
+    icon: "assets/weapons/calamityqueller.webp",
     baseAtk: 741,
     subStat: { type: "atkPct", value: 16.5 },
     passiveStats: (r) => ({
@@ -44,7 +44,7 @@ export const EXTRA_POLEARMS_5: WeaponDef[] = [
     enName: "Vortex Vanquisher",
     category: "polearm",
     rarity: 5,
-    icon: "assets/weapons/primordialjadewingedspear.png",
+    icon: "assets/weapons/vortexvanquisher.webp",
     baseAtk: 608,
     subStat: { type: "atkPct", value: 49.6 },
     onHit: ({ refinement, hasSelfShield, partyChars }) => {
@@ -61,7 +61,7 @@ export const EXTRA_POLEARMS_5: WeaponDef[] = [
     enName: "Skyward Spine",
     category: "polearm",
     rarity: 5,
-    icon: "assets/weapons/primordialjadewingedspear.png",
+    icon: "assets/weapons/skywardspine.webp",
     baseAtk: 674,
     subStat: { type: "er", value: 36.8 },
     passiveStats: (r) => ({

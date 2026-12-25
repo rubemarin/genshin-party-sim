@@ -8,7 +8,7 @@ export const EXTRA_BOWS_5: WeaponDef[] = [
     enName: "Aqua Simulacra",
     category: "bow",
     rarity: 5,
-    icon: "assets/weapons/thunderingpulse.png",
+    icon: "assets/weapons/aquasimulacra.webp",
     baseAtk: 542,
     subStat: { type: "cd", value: 88.2 },
     passiveStats: (r) => ({
@@ -24,7 +24,7 @@ export const EXTRA_BOWS_5: WeaponDef[] = [
     enName: "Elegy for the End",
     category: "bow",
     rarity: 5,
-    icon: "assets/weapons/favoniuswarbow.png",
+    icon: "assets/weapons/elegyfortheend.webp",
     baseAtk: 608,
     subStat: { type: "er", value: 55.1 },
     passiveStats: (r) => ({
@@ -52,7 +52,7 @@ export const EXTRA_BOWS_5: WeaponDef[] = [
     enName: "Polar Star",
     category: "bow",
     rarity: 5,
-    icon: "assets/weapons/thunderingpulse.png",
+    icon: "assets/weapons/polarstar.webp",
     baseAtk: 608,
     subStat: { type: "cr", value: 33.1 },
     passiveStats: (r) => ({
@@ -83,7 +83,7 @@ export const EXTRA_BOWS_5: WeaponDef[] = [
     enName: "The Daybreak Chronicles",
     category: "bow",
     rarity: 5,
-    icon: "assets/weapons/thefirstgreatmagic.png",
+    icon: "assets/weapons/thedaybreakchronicles.webp",
     baseAtk: 674,
     subStat: { type: "cd", value: 44.1 },
     onHit: ({ refinement, hit, hasHexerei }) => {
@@ -107,7 +107,7 @@ export const EXTRA_BOWS_5: WeaponDef[] = [
     enName: "Silvershower Heartstrings",
     category: "bow",
     rarity: 5,
-    icon: "assets/weapons/favoniuswarbow.png",
+    icon: "assets/weapons/silvershowerheartstrings.webp",
     baseAtk: 542,
     subStat: { type: "hpPct", value: 66.2 },
     passiveStats: (r) => ({
@@ -124,7 +124,7 @@ export const EXTRA_BOWS_5: WeaponDef[] = [
     enName: "Skyward Harp",
     category: "bow",
     rarity: 5,
-    icon: "assets/weapons/amosbow.png",
+    icon: "assets/weapons/skywardharp.webp",
     baseAtk: 674,
     subStat: { type: "cr", value: 22.1 },
     passiveStats: (r) => ({

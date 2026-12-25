@@ -8,7 +8,7 @@ export const EXTRA_SWORDS_5: WeaponDef[] = [
     enName: "Uraku Misugiri",
     category: "sword",
     rarity: 5,
-    icon: "assets/weapons/mistsplitterreforged.png",
+    icon: "assets/weapons/urakumisugiri.webp",
     baseAtk: 542,
     subStat: { type: "cd", value: 88.2 },
     passiveStats: (r, ctx) => {
@@ -31,7 +31,7 @@ export const EXTRA_SWORDS_5: WeaponDef[] = [
     enName: "Freedom-Sworn",
     category: "sword",
     rarity: 5,
-    icon: "assets/weapons/skywardblade.png",
+    icon: "assets/weapons/freedomsworn.webp",
     baseAtk: 608,
     subStat: { type: "em", value: 198 },
     passiveStats: (r) => ({
@@ -62,7 +62,7 @@ export const EXTRA_SWORDS_5: WeaponDef[] = [
     enName: "Primordial Jade Cutter",
     category: "sword",
     rarity: 5,
-    icon: "assets/weapons/mistsplitterreforged.png",
+    icon: "assets/weapons/primordialjadecutter.webp",
     baseAtk: 542,
     subStat: { type: "cr", value: 44.1 },
     passiveStats: (r) => ({
@@ -82,7 +82,7 @@ export const EXTRA_SWORDS_5: WeaponDef[] = [
     enName: "Light of Foliar Incision",
     category: "sword",
     rarity: 5,
-    icon: "assets/weapons/mistsplitterreforged.png",
+    icon: "assets/weapons/lightoffoliarincision.webp",
     baseAtk: 542,
     subStat: { type: "cd", value: 88.2 },
     passiveStats: (r) => ({
@@ -108,7 +108,7 @@ export const EXTRA_SWORDS_5: WeaponDef[] = [
     enName: "Haran Geppaku Futsu",
     category: "sword",
     rarity: 5,
-    icon: "assets/weapons/mistsplitterreforged.png",
+    icon: "assets/weapons/harangeppaku.webp",
     baseAtk: 608,
     subStat: { type: "cr", value: 33.1 },
     passiveStats: (r) => ({
@@ -143,7 +143,7 @@ export const EXTRA_SWORDS_5: WeaponDef[] = [
     enName: "Summit Shaper",
     category: "sword",
     rarity: 5,
-    icon: "assets/weapons/skywardblade.png",
+    icon: "assets/weapons/summitshaper.webp",
     baseAtk: 608,
     subStat: { type: "atkPct", value: 49.6 },
     onHit: ({ refinement, hasSelfShield, partyChars }) => {
@@ -160,7 +160,7 @@ export const EXTRA_SWORDS_5: WeaponDef[] = [
     enName: "Aquila Favonia",
     category: "sword",
     rarity: 5,
-    icon: "assets/weapons/skywardblade.png",
+    icon: "assets/weapons/aquilafavonia.webp",
     baseAtk: 674,
     subStat: { type: "physDmg", value: 41.3 },
     passiveStats: (r) => ({

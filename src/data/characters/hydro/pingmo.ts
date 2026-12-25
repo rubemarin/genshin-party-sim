@@ -131,7 +131,7 @@ export const pingmo: CharacterDef = {
   element: "hydro",
   weaponType: "polearm",
   rarity: 5,
-  icon: "assets/characters/yelan.webp",
+  icon: "assets/characters/pingmo.webp",
   energyCost: 55,
   base: {
     hp: 12368,

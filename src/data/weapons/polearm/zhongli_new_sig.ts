@@ -22,7 +22,7 @@ export const zhongli_new_sig: WeaponDef = {
   enName: "Zhongli New Signature Polearm (v7.3.51)",
   category: "polearm",
   rarity: 5,
-  icon: "assets/weapons/staffofhoma.png",
+  icon: "assets/weapons/zhongli_new_sig.webp",
   baseAtk: 476,
   subStat: { type: "cd", value: 110.3 },
   passiveStats: (r) => ({

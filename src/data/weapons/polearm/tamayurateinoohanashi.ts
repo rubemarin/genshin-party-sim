@@ -7,7 +7,7 @@ export const tamayurateinoohanashi: WeaponDef = {
   enName: "Tamayuratei no Ohanashi",
   category: "polearm",
   rarity: 4,
-  icon: "assets/weapons/favoniuslance.png",
+  icon: "assets/weapons/tamayurateinoohanashi.webp",
   baseAtk: 565,
   subStat: { type: "er", value: 30.63 },
   onAction: ({ time, refinement, combo, addBuff }) => {

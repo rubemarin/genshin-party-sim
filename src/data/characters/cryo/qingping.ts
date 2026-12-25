@@ -115,7 +115,7 @@ export const qingping: CharacterDef = {
   element: "cryo",
   weaponType: "catalyst",
   rarity: 4,
-  icon: "assets/characters/charlotte.png",
+  icon: "assets/characters/qingping.webp",
   energyCost: 60,
   base: {
     hp: 9081,

@@ -11,7 +11,7 @@ export const yaoten_hosei: ArtifactSetDef = {
   id: "yaoten_hosei",
   name: "遥天奉翠華引",
   enName: "Yaoten Hosei (v7.3.51)",
-  icon: "assets/artifacts/emblemofseveredfate.webp",
+  icon: "assets/artifacts/yaoten_hosei.webp",
   twoPiece: {
     er: 20,
   },

@@ -8,7 +8,7 @@ export const EXTRA_CATALYSTS_5: WeaponDef[] = [
     enName: "Jadefall's Splendor",
     category: "catalyst",
     rarity: 5,
-    icon: "assets/weapons/prototypeamber.png",
+    icon: "assets/weapons/jadefallssplendor.webp",
     baseAtk: 608,
     subStat: { type: "hpPct", value: 49.6 },
     onAction: ({ time, refinement, combo, addBuff, addFlatEnergy }) => {
@@ -37,7 +37,7 @@ export const EXTRA_CATALYSTS_5: WeaponDef[] = [
     enName: "Everlasting Moonglow",
     category: "catalyst",
     rarity: 5,
-    icon: "assets/weapons/prototypeamber.png",
+    icon: "assets/weapons/everlastingmoonglow.webp",
     baseAtk: 608,
     subStat: { type: "hpPct", value: 49.6 },
     onHit: ({ refinement, hit, stats }) => {
@@ -63,7 +63,7 @@ export const EXTRA_CATALYSTS_5: WeaponDef[] = [
     enName: "Memory of Dust",
     category: "catalyst",
     rarity: 5,
-    icon: "assets/weapons/lostprayertothesacredwinds.png",
+    icon: "assets/weapons/memoryofdust.webp",
     baseAtk: 608,
     subStat: { type: "atkPct", value: 49.6 },
     onHit: ({ refinement, hasSelfShield, partyChars }) => {
@@ -80,7 +80,7 @@ export const EXTRA_CATALYSTS_5: WeaponDef[] = [
     enName: "Skyward Atlas",
     category: "catalyst",
     rarity: 5,
-    icon: "assets/weapons/lostprayertothesacredwinds.png",
+    icon: "assets/weapons/skywardatlas.webp",
     baseAtk: 674,
     subStat: { type: "atkPct", value: 33.1 },
     passiveStats: (r) => ({
