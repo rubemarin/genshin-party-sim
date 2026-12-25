@@ -105,6 +105,31 @@ function buildYanfeiNewCombos(cons: number): ComboActionDef[] {
       ],
     },
     {
+      id: "n1c",
+      shortLabel: "N1C",
+      name: "通常1→丹火重撃 (1.41s / 爆発中ループ用)",
+      kind: "charged",
+      duration: 1.41,
+      hits: [
+        { offset: 0.2, label: "通常1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.05, gauge: 1, icdGroup: "yanfei-n" },
+        { offset: 1.25, label: "丹火重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.447, gauge: 1, icdGroup: "none" },
+        { offset: 1.33, label: "A4 法獣の灼眼", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 0.8, gauge: 1, icdGroup: "none" },
+      ],
+    },
+    {
+      id: "n2c",
+      shortLabel: "N2C",
+      name: "通常2→丹火重撃 (1.88s / 非爆発ループ用)",
+      kind: "charged",
+      duration: 1.88,
+      hits: [
+        { offset: 0.2, label: "通常1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 1.05, gauge: 1, icdGroup: "yanfei-n" },
+        { offset: 0.7, label: "通常2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: 0.938, gauge: 1, icdGroup: "yanfei-n" },
+        { offset: 1.72, label: "丹火重撃", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 2.447, gauge: 1, icdGroup: "none" },
+        { offset: 1.8, label: "A4 法獣の灼眼", category: "charged", element: "pyro", scaleStat: "atk", multiplier: 0.8, gauge: 1, icdGroup: "none" },
+      ],
+    },
+    {
       id: "n",
       shortLabel: "N(x)",
       name: "通常攻撃 (N1〜N3 可変段数)",

@@ -28109,5 +28109,867 @@ export const PRESET_TEAMS: SavedTeam[] = [
         }
       ]
     ]
+  },
+  {
+    "id": "preset-mochi-yanfei-new-yelan-pingmo-nicole",
+    "name": "[無凸餅] 煙緋(new) / 夜蘭(new) / 萍末 / ニコ",
+    "category": "mutotsu-mochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "yanfei_new",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "thewidsith",
+        "refinement": 5,
+        "artifactSetId": "crimsonwitchofflames",
+        "mains": {
+          "sands": "em",
+          "goblet": "pyroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "yelan_new",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "aquasimulacra",
+        "refinement": 1,
+        "artifactSetId": "emblemofseveredfate",
+        "mains": {
+          "sands": "er",
+          "goblet": "hydroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "pingmo",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "pingmo_sig",
+        "refinement": 1,
+        "artifactSetId": "yaoten_hosei",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "nicole",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "angelosheptades",
+        "refinement": 1,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s1",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s3",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s4",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s5",
+          "slotIndex": 1,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s7",
+          "slotIndex": 3,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s8",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s9",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s10",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s11",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s12",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s13",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s15",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s16",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s17",
+          "slotIndex": 0,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s18",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r1-s19",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        }
+      ],
+      [
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r2-s1",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r2-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r2-s3",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r2-s4",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r2-s5",
+          "slotIndex": 1,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r2-s6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r2-s7",
+          "slotIndex": 3,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r2-s8",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r2-s9",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r2-s10",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r2-s11",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r2-s12",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r2-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r2-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r2-s15",
+          "slotIndex": 0,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r2-s16",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r2-s17",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        }
+      ],
+      [
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s1",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s3",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s4",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s5",
+          "slotIndex": 1,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s7",
+          "slotIndex": 3,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s8",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s9",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s10",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s11",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s12",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s13",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s14",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s15",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s16",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s17",
+          "slotIndex": 0,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s18",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r3-s19",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        }
+      ],
+      [
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r4-s1",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r4-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r4-s3",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r4-s4",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r4-s5",
+          "slotIndex": 1,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r4-s6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r4-s7",
+          "slotIndex": 3,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r4-s8",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r4-s9",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r4-s10",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r4-s11",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r4-s12",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r4-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r4-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r4-s15",
+          "slotIndex": 0,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r4-s16",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-r4-s17",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole",
+    "name": "[無凸餅なし] 煙緋(new) / 夜蘭(new) / 萍末 / ニコ",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "yanfei_new",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "thewidsith",
+        "refinement": 5,
+        "artifactSetId": "crimsonwitchofflames",
+        "mains": {
+          "sands": "em",
+          "goblet": "pyroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "yelan_new",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniuswarbow",
+        "refinement": 5,
+        "artifactSetId": "emblemofseveredfate",
+        "mains": {
+          "sands": "er",
+          "goblet": "hydroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "pingmo",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniuslance",
+        "refinement": 5,
+        "artifactSetId": "yaoten_hosei",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "nicole",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "flowingpurity",
+        "refinement": 5,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s1",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s3",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s4",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s5",
+          "slotIndex": 1,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s7",
+          "slotIndex": 3,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s8",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s9",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s10",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s11",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s12",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s13",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s15",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s16",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s17",
+          "slotIndex": 0,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s18",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r1-s19",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        }
+      ],
+      [
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r2-s1",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r2-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r2-s3",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r2-s4",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r2-s5",
+          "slotIndex": 1,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r2-s6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r2-s7",
+          "slotIndex": 3,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r2-s8",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r2-s9",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r2-s10",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r2-s11",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r2-s12",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r2-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r2-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r2-s15",
+          "slotIndex": 0,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r2-s16",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r2-s17",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        }
+      ],
+      [
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s1",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s3",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s4",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s5",
+          "slotIndex": 1,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s7",
+          "slotIndex": 3,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s8",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s9",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s10",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s11",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s12",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s13",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s14",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s15",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s16",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s17",
+          "slotIndex": 0,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s18",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r3-s19",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        }
+      ],
+      [
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r4-s1",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r4-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r4-s3",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r4-s4",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r4-s5",
+          "slotIndex": 1,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r4-s6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r4-s7",
+          "slotIndex": 3,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r4-s8",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r4-s9",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r4-s10",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r4-s11",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r4-s12",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r4-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r4-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r4-s15",
+          "slotIndex": 0,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r4-s16",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-r4-s17",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        }
+      ]
+    ]
   }
 ];
