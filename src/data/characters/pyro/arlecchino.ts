@@ -67,50 +67,50 @@ function buildArlecchinoCombos(cons: number): ComboActionDef[] {
     {
       id: "ca_1w3w2w3",
       shortLabel: "CA 1w3w2w3",
-      name: "溶解9回 前半 (4.20s: C→N1w→N3w→12F→N2w→2F→N3 / E CT-7.2s)",
+      name: "溶解9回 前半 (4.95s: C→N1w→N3w→N2w→N3 / 氷付着合わせ・E CT-7.2s)",
       kind: "normal",
-      duration: 4.2,
+      duration: 4.95,
       reducesCd: { cdGroup: "skill", amount: 7.2 },
       hits: [
-        // C (0..0.7s)
+        // C (0..0.7s): シトラリQ氷嵐(2U)を溶解 #1
         { offset: 0.617, label: "重撃(契約回収)", category: "charged", element: "pyro", scaleStat: "atk", multiplier: Number((1.7952 * naMult).toFixed(4)), gauge: 1, icdGroup: "none" },
-        // N1w (0.7..1.033s)
-        { offset: 0.883, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-        // N3w (1.033..2.233s)
-        { offset: 1.216, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-        { offset: 1.483, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-        { offset: 1.849, label: "通常3段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.29251 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-        // wait(12F=0.2s) -> N2w (2.433..3.116s)
-        { offset: 2.616, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-        { offset: 2.883, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-        // wait(2F=0.033s) -> N3 (3.15..4.20s)
-        { offset: 3.333, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-        { offset: 3.6, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-        { offset: 3.966, label: "通常3段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.29251 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        // N1w (霊骸の頭蓋着弾後にヒット → 溶解 #2, 1ヒット目・2.5sタイマー開始)
+        { offset: 1.66, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        // N3w (イツパパ霜落後に3段目がヒット → 溶解 #3, 4ヒット目)
+        { offset: 1.92, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 2.2, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 2.6, label: "通常3段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.29251 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        // N2w (5, 6ヒット目: 非付着)
+        { offset: 3.2, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 3.5, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        // N3 (7ヒット目で2.5sタイマー同時リセット＆溶解 #4 → 8・9ヒット目は安全に非付着)
+        { offset: 4.17, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 4.47, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 4.85, label: "通常3段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.29251 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
       ],
     },
     {
       id: "n2w2w5",
       shortLabel: "2w2w5",
-      name: "溶解9回 後半 (3.77s: N2w→N2w→N4→21F→N1 / E CT-7.2s)",
+      name: "溶解9回 後半 (4.70s: N2w→N2w→N4→N1 / 氷付着合わせ・E CT-7.2s)",
       kind: "normal",
-      duration: 3.766,
+      duration: 4.7,
       reducesCd: { cdGroup: "skill", amount: 7.2 },
       hits: [
-        // N2w (0..0.683s)
-        { offset: 0.183, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-        { offset: 0.45, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-        // N2w (0.683..1.366s)
-        { offset: 0.866, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-        { offset: 1.133, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-        // N4 (1.366..3.233s)
-        { offset: 1.549, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-        { offset: 1.816, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-        { offset: 2.182, label: "通常3段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.29251 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-        { offset: 2.816, label: "通常4段-1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.73426 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-        { offset: 2.999, label: "通常4段-2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.73426 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
-        // wait(21F=0.35s) -> N1 (3.583..3.766s)
-        { offset: 3.766, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        // N2w (シトラリN1後＆2.5sタイマー同時リセットで1段目が溶解 #5, 10ヒット目)
+        { offset: 0.35, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 0.65, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        // N2w (12ヒット目非付着 → イツパパ霜落後に13ヒット目(2段目)が溶解 #6)
+        { offset: 1.15, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 1.75, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        // N4 (14,15ヒット目非付着 → イツパパ霜落後に16ヒット目(3段目)が溶解 #7)
+        { offset: 2.15, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 2.55, label: "通常2段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.03 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 3.55, label: "通常3段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((1.29251 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 4.05, label: "通常4段-1", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.73426 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        { offset: 4.25, label: "通常4段-2", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.73426 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
+        // N1 (19ヒット目)
+        { offset: 4.65, label: "通常1段", category: "normal", element: "pyro", scaleStat: "atk", multiplier: Number((0.93896 * naMult).toFixed(4)), gauge: 1, icdGroup: "arle-na" },
       ],
     },
     {
