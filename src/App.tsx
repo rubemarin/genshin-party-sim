@@ -390,6 +390,7 @@ export default function App() {
           <TeamDatabasePanel
             savedTeams={savedTeams}
             presetTeams={PRESET_TEAMS}
+            settings={settings}
             onLoadTeam={handleLoadTeam}
             onDeleteTeam={(id) =>
               setSavedTeams((prev) => prev.filter((t) => t.id !== id))

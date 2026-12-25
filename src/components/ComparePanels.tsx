@@ -376,6 +376,7 @@ export function TeamComparePanel({
     "all" | "mutotsu-mochi" | "mutotsu-nonmochi" | "custom"
   >("mutotsu-mochi");
   const [sortOrder, setSortOrder] = useState<"youngest" | "oldest">("youngest");
+  const [dpsSortOrder, setDpsSortOrder] = useState<"desc" | "asc">("desc");
   const [search, setSearch] = useState("");
   const [selectedIds, setSelectedIds] = useState<string[]>(() =>
     teams.slice(0, 6).map((t) => t.id),
@@ -429,8 +430,8 @@ export function TeamComparePanel({
         );
         return { team, sim, dps };
       })
-      .sort((a, b) => b.dps - a.dps);
-  }, [teams, selectedIds, settings]);
+      .sort((a, b) => (dpsSortOrder === "desc" ? b.dps - a.dps : a.dps - b.dps));
+  }, [teams, selectedIds, settings, dpsSortOrder]);
 
   const maxDps = Math.max(1, ...compared.map((c) => c.dps));
 
@@ -487,6 +488,15 @@ export function TeamComparePanel({
         >
           <ArrowDownWideNarrow className="h-3.5 w-3.5 text-sky-400" />
           <span>{sortOrder === "youngest" ? "登録日: 若い順(新→古)" : "登録日: 古い順(古→新)"}</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setDpsSortOrder((o) => (o === "desc" ? "asc" : "desc"))}
+          className="flex items-center gap-1 rounded-lg border border-sky-500/40 bg-sky-950/40 px-2.5 py-1.5 font-semibold text-sky-300 hover:bg-sky-900/50"
+          title="比較結果のDPS並び順を切り替え"
+        >
+          <ArrowDownWideNarrow className="h-3.5 w-3.5 text-sky-400" />
+          <span>{dpsSortOrder === "desc" ? "DPS: 高い順(高→低)" : "DPS: 低い順(低→高)"}</span>
         </button>
         <button
           type="button"
@@ -667,12 +677,14 @@ export function TeamComparePanel({
 export function TeamDatabasePanel({
   savedTeams,
   presetTeams,
+  settings,
   onLoadTeam,
   onDeleteTeam,
   onImportTeams,
 }: {
   savedTeams: SavedTeam[];
   presetTeams: SavedTeam[];
+  settings: SimSettings;
   onLoadTeam: (team: SavedTeam) => void;
   onDeleteTeam: (id: string) => void;
   onImportTeams: (teams: SavedTeam[]) => void;
@@ -680,8 +692,35 @@ export function TeamDatabasePanel({
   const [dbFilter, setDbFilter] = useState<
     "mutotsu-mochi" | "mutotsu-nonmochi" | "custom" | "all"
   >("mutotsu-mochi");
-  const [sortOrder, setSortOrder] = useState<"youngest" | "oldest">("youngest");
+  const [sortOrder, setSortOrder] = useState<
+    "youngest" | "oldest" | "dps-desc" | "dps-asc"
+  >("dps-desc");
   const [dbQuery, setDbQuery] = useState("");
+
+  const teamDpsMap = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const team of [...savedTeams, ...presetTeams]) {
+      const sim = runSimulation({
+        slots: team.slots,
+        rotations: team.rotations,
+        settings: {
+          ...settings,
+          rotationMode: team.mode,
+          rotationCount: Math.max(1, team.rotations.length),
+        },
+        getChar: getCharacterById,
+        getWeapon: getWeaponById,
+        getArtifact: getArtifactById,
+      });
+      const dps = extractCompareDps(
+        sim.perRotationDps,
+        sim.teamDps,
+        settings.compareSecondHalfOnly,
+      );
+      map.set(team.id, dps);
+    }
+    return map;
+  }, [savedTeams, presetTeams, settings]);
 
   const mochiTeams = useMemo(
     () => presetTeams.filter((t) => t.category === "mutotsu-mochi"),
@@ -703,6 +742,12 @@ export function TeamDatabasePanel({
             .toLowerCase();
           return t.name.toLowerCase().includes(q) || chars.includes(q);
         });
+    if (sortOrder === "dps-desc") {
+      return filtered.sort((a, b) => (teamDpsMap.get(b.id) ?? 0) - (teamDpsMap.get(a.id) ?? 0));
+    }
+    if (sortOrder === "dps-asc") {
+      return filtered.sort((a, b) => (teamDpsMap.get(a.id) ?? 0) - (teamDpsMap.get(b.id) ?? 0));
+    }
     return filtered.sort((a, b) => compareTeamsByYoungest(a.slots, b.slots, sortOrder));
   };
   const handleExportAll = () => {
@@ -775,7 +820,13 @@ export function TeamDatabasePanel({
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          <div className="text-right">
+            <div className="text-sm font-black tabular-nums text-sky-400">
+              {Math.round(teamDpsMap.get(team.id) ?? 0).toLocaleString()}
+            </div>
+            <div className="text-[10px] text-slate-500">DPS</div>
+          </div>
           <button
             type="button"
             onClick={() => onLoadTeam(team)}
@@ -860,15 +911,29 @@ export function TeamDatabasePanel({
           placeholder="キャラ名で検索..."
           className="min-w-44 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:outline-none"
         />
-        <button
-          type="button"
-          onClick={() => setSortOrder((o) => (o === "youngest" ? "oldest" : "youngest"))}
-          className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-slate-200 hover:bg-slate-800"
-          title="PT内4人のうち一番若い（新しい）キャラの実装日で並び替え"
-        >
-          <ArrowDownWideNarrow className="h-3.5 w-3.5 text-sky-400" />
-          <span>{sortOrder === "youngest" ? "登録日: 若い順(新→古)" : "登録日: 古い順(古→新)"}</span>
-        </button>
+        <div className="flex items-center gap-1">
+          {(
+            [
+              ["dps-desc", "DPS高い順"],
+              ["dps-asc", "DPS低い順"],
+              ["youngest", "新しい順"],
+              ["oldest", "古い順"],
+            ] as const
+          ).map(([k, label]) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setSortOrder(k)}
+              className={`rounded-lg border px-2 py-1.5 font-semibold transition ${
+                sortOrder === k
+                  ? "border-sky-500 bg-sky-500/20 text-sky-300"
+                  : "border-slate-700 bg-slate-900 text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {(dbFilter === "custom" || dbFilter === "all") && (
