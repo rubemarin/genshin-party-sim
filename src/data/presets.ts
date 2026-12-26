@@ -29011,5 +29011,267 @@ export const PRESET_TEAMS: SavedTeam[] = [
         }
       ]
     ]
+  },
+  {
+    "id": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa",
+    "name": "[無凸餅] 甘雨(new)(1凸) / エスコフィエ / 萍末 / ヴォジャニーツァ",
+    "category": "mutotsu-mochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "ganyu_new",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "amosbow",
+        "refinement": 1,
+        "artifactSetId": "blizzardstrayer",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "cryoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "escoffier",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "symphonistofscents",
+        "refinement": 1,
+        "artifactSetId": "goldentroupe",
+        "mains": {
+          "sands": "er",
+          "goblet": "cryoDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "pingmo",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "pingmo_sig",
+        "refinement": 1,
+        "artifactSetId": "yaoten_hosei",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "vodyanitsa",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "hymnofthemaelstrom",
+        "refinement": 1,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "hpPct",
+          "goblet": "hpPct",
+          "circlet": "hpPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s1", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s2", "slotIndex": 1, "comboId": "nx", "normalCount": 1 },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s3", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s4", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s5", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s6", "slotIndex": 3, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s7", "slotIndex": 0, "comboId": "q" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s9", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s10", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s11", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s12", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s13", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s14", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s15", "slotIndex": 0, "comboId": "c" }
+      ],
+      [
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s1", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s2", "slotIndex": 1, "comboId": "nx", "normalCount": 1 },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s3", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s4", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s5", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s6", "slotIndex": 3, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s7", "slotIndex": 0, "comboId": "q" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s9", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s10", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s11", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s12", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s13", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s14", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s15", "slotIndex": 0, "comboId": "c" }
+      ],
+      [
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s1", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s2", "slotIndex": 1, "comboId": "nx", "normalCount": 1 },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s3", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s4", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s5", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s6", "slotIndex": 3, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s7", "slotIndex": 0, "comboId": "q" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s9", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s10", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s11", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s12", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s13", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s14", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s15", "slotIndex": 0, "comboId": "c" }
+      ],
+      [
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s1", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s2", "slotIndex": 1, "comboId": "nx", "normalCount": 1 },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s3", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s4", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s5", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s6", "slotIndex": 3, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s7", "slotIndex": 0, "comboId": "q" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s9", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s10", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s11", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s12", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s13", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s14", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s15", "slotIndex": 0, "comboId": "c" }
+      ]
+    ]
+  },
+  {
+    "id": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa",
+    "name": "[無凸餅なし] 甘雨(new)(1凸) / エスコフィエ / 萍末 / ヴォジャニーツァ",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "ganyu_new",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "songofstillness",
+        "refinement": 5,
+        "artifactSetId": "blizzardstrayer",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "cryoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "escoffier",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniuslance",
+        "refinement": 5,
+        "artifactSetId": "goldentroupe",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "cryoDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "pingmo",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniuslance",
+        "refinement": 5,
+        "artifactSetId": "yaoten_hosei",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "vodyanitsa",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "thrillingtalesofdragonslayers",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "hpPct",
+          "goblet": "hpPct",
+          "circlet": "hpPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s1", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s2", "slotIndex": 1, "comboId": "nx", "normalCount": 1 },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s3", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s4", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s5", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s6", "slotIndex": 3, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s7", "slotIndex": 0, "comboId": "q" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s9", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s10", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s11", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s12", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s13", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s14", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r1-s15", "slotIndex": 0, "comboId": "c" }
+      ],
+      [
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s1", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s2", "slotIndex": 1, "comboId": "nx", "normalCount": 1 },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s3", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s4", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s5", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s6", "slotIndex": 3, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s7", "slotIndex": 0, "comboId": "q" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s9", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s10", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s11", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s12", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s13", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s14", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r2-s15", "slotIndex": 0, "comboId": "c" }
+      ],
+      [
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s1", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s2", "slotIndex": 1, "comboId": "nx", "normalCount": 1 },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s3", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s4", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s5", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s6", "slotIndex": 3, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s7", "slotIndex": 0, "comboId": "q" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s9", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s10", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s11", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s12", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s13", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s14", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r3-s15", "slotIndex": 0, "comboId": "c" }
+      ],
+      [
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s1", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s2", "slotIndex": 1, "comboId": "nx", "normalCount": 1 },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s3", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s4", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s5", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s6", "slotIndex": 3, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s7", "slotIndex": 0, "comboId": "q" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s9", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s10", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s11", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s12", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s13", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s14", "slotIndex": 0, "comboId": "c" },
+        { "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-r4-s15", "slotIndex": 0, "comboId": "c" }
+      ]
+    ]
   }
 ];
