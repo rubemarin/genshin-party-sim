@@ -29559,5 +29559,299 @@ export const PRESET_TEAMS: SavedTeam[] = [
         { "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-r4-s18", "slotIndex": 0, "comboId": "n1c" }
       ]
     ]
+  },
+  {
+    "id": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan",
+    "name": "[無凸餅] 魈(new)(1凸) / 閑雲(new)(1凸) / 萍末 / ファルザン",
+    "category": "mutotsu-mochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "xiao_new",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "primordialjadewingedspear",
+        "refinement": 1,
+        "artifactSetId": "longnightsoath",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "anemoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "xianyun_new",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "cranesechoingcall",
+        "refinement": 1,
+        "artifactSetId": "songofdayspast",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "pingmo",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "pingmo_sig",
+        "refinement": 1,
+        "artifactSetId": "yaoten_hosei",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "faruzan",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "favoniuswarbow",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "er",
+          "goblet": "anemoDmg",
+          "circlet": "cr"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s1", "slotIndex": 3, "comboId": "q" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s2", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s3", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s4", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s5", "slotIndex": 1, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s6", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s7", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s9", "slotIndex": 0, "comboId": "q" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s10", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s11", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s12", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s13", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s14", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s15", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s16", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s17", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s18", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s19", "slotIndex": 0, "comboId": "p" }
+      ],
+      [
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s1", "slotIndex": 3, "comboId": "q" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s2", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s3", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s4", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s5", "slotIndex": 1, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s6", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s7", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s9", "slotIndex": 0, "comboId": "q" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s10", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s11", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s12", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s13", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s14", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s15", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s16", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s17", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s18", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s19", "slotIndex": 0, "comboId": "p" }
+      ],
+      [
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s1", "slotIndex": 3, "comboId": "q" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s2", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s3", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s4", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s5", "slotIndex": 1, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s6", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s7", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s9", "slotIndex": 0, "comboId": "q" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s10", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s11", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s12", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s13", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s14", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s15", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s16", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s17", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s18", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s19", "slotIndex": 0, "comboId": "p" }
+      ],
+      [
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s1", "slotIndex": 3, "comboId": "q" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s2", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s3", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s4", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s5", "slotIndex": 1, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s6", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s7", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s9", "slotIndex": 0, "comboId": "q" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s10", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s11", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s12", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s13", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s14", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s15", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s16", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s17", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s18", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s19", "slotIndex": 0, "comboId": "p" }
+      ]
+    ]
+  },
+  {
+    "id": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan",
+    "name": "[無凸餅なし] 魈(new)(1凸) / 閑雲(new)(1凸) / 萍末 / ファルザン",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "xiao_new",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "deathmatch",
+        "refinement": 1,
+        "artifactSetId": "longnightsoath",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "anemoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "xianyun_new",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "thrillingtalesofdragonslayers",
+        "refinement": 5,
+        "artifactSetId": "songofdayspast",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "pingmo",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniuslance",
+        "refinement": 5,
+        "artifactSetId": "yaoten_hosei",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "faruzan",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "favoniuswarbow",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "er",
+          "goblet": "anemoDmg",
+          "circlet": "cr"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s1", "slotIndex": 3, "comboId": "q" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s2", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s3", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s4", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s5", "slotIndex": 1, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s6", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s7", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s9", "slotIndex": 0, "comboId": "q" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s10", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s11", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s12", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s13", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s14", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s15", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s16", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s17", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s18", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r1-s19", "slotIndex": 0, "comboId": "p" }
+      ],
+      [
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s1", "slotIndex": 3, "comboId": "q" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s2", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s3", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s4", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s5", "slotIndex": 1, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s6", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s7", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s9", "slotIndex": 0, "comboId": "q" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s10", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s11", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s12", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s13", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s14", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s15", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s16", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s17", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s18", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r2-s19", "slotIndex": 0, "comboId": "p" }
+      ],
+      [
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s1", "slotIndex": 3, "comboId": "q" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s2", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s3", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s4", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s5", "slotIndex": 1, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s6", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s7", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s9", "slotIndex": 0, "comboId": "q" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s10", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s11", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s12", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s13", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s14", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s15", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s16", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s17", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s18", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r3-s19", "slotIndex": 0, "comboId": "p" }
+      ],
+      [
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s1", "slotIndex": 3, "comboId": "q" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s2", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s3", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s4", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s5", "slotIndex": 1, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s6", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s7", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s9", "slotIndex": 0, "comboId": "q" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s10", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s11", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s12", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s13", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s14", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s15", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s16", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s17", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s18", "slotIndex": 0, "comboId": "p" },
+        { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s19", "slotIndex": 0, "comboId": "p" }
+      ]
+    ]
   }
 ];
