@@ -103,6 +103,19 @@ function buildKeqingNewCombos(cons: number): ComboActionDef[] {
       ],
     },
     {
+      id: "n1c",
+      shortLabel: "N1C",
+      name: "通常1段→重撃 (N1 81.1% + 重撃 151.8%+170.0% / 小合儀:雷痕消費→玄恩星斬280%)",
+      kind: "charged",
+      duration: 0.83,
+      cancelDuration: { dash: 0.65, jump: 0.65 },
+      hits: [
+        { offset: 0.17, label: "通常1", category: "normal", element: "electro", scaleStat: "atk", multiplier: 0.8109, gauge: 1, icdGroup: "keqing-n" },
+        { offset: 0.6, label: "重撃 1", category: "charged", element: "electro", scaleStat: "atk", multiplier: 1.5181, gauge: 1, icdGroup: "keqing-ca" },
+        { offset: 0.65, label: "重撃 2", category: "charged", element: "electro", scaleStat: "atk", multiplier: 1.7, gauge: 1, icdGroup: "keqing-ca" },
+      ],
+    },
+    {
       id: "n",
       shortLabel: "N(x)",
       name: "通常攻撃 (N1〜N5 可変段数 / 雷付与)",
