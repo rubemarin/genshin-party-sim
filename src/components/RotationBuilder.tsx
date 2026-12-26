@@ -64,7 +64,8 @@ export function RotationBuilder({
   const addCombo = (slotIndex: number, comboId: string) => {
     const slot = slots[slotIndex];
     const char = slot ? getCharacterById(slot.charId) : undefined;
-    const combo = char?.combos.find((c) => c.id === comboId);
+    const charCombos = char ? (char.getCombos ? char.getCombos(slot.constellation) : char.combos) : [];
+    const combo = charCombos.find((c) => c.id === comboId);
     const step: RotationStep = {
       uid: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       slotIndex,
@@ -323,7 +324,7 @@ export function RotationBuilder({
                 </span>
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {char.combos
+                {(char.getCombos ? char.getCombos(slot.constellation) : char.combos)
                   .filter((combo) => !combo.hidden)
                   .map((combo) => (
                     <button
@@ -655,7 +656,8 @@ export function RotationBuilder({
               const slot = slots[step.slotIndex];
               if (!slot) return null;
               const char = getCharacterById(slot.charId);
-              const combo = char.combos.find((c) => c.id === step.comboId);
+              const charCombos = char.getCombos ? char.getCombos(slot.constellation) : char.combos;
+              const combo = charCombos.find((c) => c.id === step.comboId);
               const slotColor = CHAR_SLOT_COLORS[step.slotIndex];
               const isSwap = prevActiveSlot >= 0 && prevActiveSlot !== step.slotIndex;
               const normalSeq = combo?.normalSequence;
