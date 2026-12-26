@@ -1,15 +1,21 @@
 import type { CharacterDef, ComboActionDef, HitSpec } from "../../../types/sim";
 
 function buildSandroneMultiCa(count: 3 | 6): ComboActionDef {
-  const stepDur = 1.217;
+  // kqmsim charge.go 準拠:
+  // chargeFirstTick = 18F (0.30s) 後に掃射・ヒート開始、以後 60F (1.00s) 毎に冷却ビーム発射、
+  // 最終ビーム(count発目)で最大ヒート到達後 +19F (0.317s) で終了。
+  // → 3CA = 0.30 + 3.00 + 0.317 = 3.617s (217F) / 6CA = 0.30 + 6.00 + 0.317 = 6.617s (397F)
+  const firstTick = 0.3;
+  const beamInterval = 1.0;
+  const endDelay = 0.317;
   const hits: HitSpec[] = [];
   const particles: { offset: number; element: "cryo"; count: number }[] = [];
   for (let i = 0; i < count; i++) {
-    const base = Number((i * stepDur).toFixed(3));
+    const base = Number((firstTick + i * beamInterval).toFixed(3));
     particles.push({ offset: Number((base + 0.9).toFixed(3)), element: "cryo", count: 0.35 });
     hits.push(
       {
-        offset: Number((base + 0.3).toFixed(3)),
+        offset: base,
         label: "重撃掃射",
         category: "charged",
         element: "cryo",
@@ -21,7 +27,7 @@ function buildSandroneMultiCa(count: 3 | 6): ComboActionDef {
         hitInterval: 0.25,
       },
       {
-        offset: Number((base + 1.0).toFixed(3)),
+        offset: Number((base + beamInterval).toFixed(3)),
         label: "冷却ビーム (星電導)",
         category: "stellarConduct",
         element: "cryo",
@@ -38,7 +44,7 @@ function buildSandroneMultiCa(count: 3 | 6): ComboActionDef {
     shortLabel: `${count}CA`,
     name: `${count}CA (重撃掃射×${count * 4} + 冷却ビーム×${count}${count === 6 ? " / 1凸以上" : ""})`,
     kind: "charged",
-    duration: Number((count * stepDur).toFixed(3)),
+    duration: Number((firstTick + count * beamInterval + endDelay).toFixed(3)),
     particles,
     buffs: [
       {
