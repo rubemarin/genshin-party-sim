@@ -5,6 +5,7 @@
 🔗 **公開ページ**：https://rubemarin.github.io/genshin-party-sim/
 
 ---
+## 注意！
 
 ## 主な機能
 
