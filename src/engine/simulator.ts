@@ -8465,15 +8465,15 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         if (anastasiaState.cons >= 6 && lbl.startsWith("殲滅3段 (C6")) {
           const c4 = 1.3;
           const hasSealCd = sh.time <= anastasiaState.honorSealCdEndAt + 1e-6;
-          for (let oi = 0; oi < chars.length; oi++) {
-            if (oi === anastasiaState.slotIndex) continue;
-            if (!hasSealCd) {
+          if (!hasSealCd) {
+            for (let oi = 0; oi < chars.length; oi++) {
+              if (oi === anastasiaState.slotIndex) continue;
               activeBuff.cd += 12 * c4;
-            }
-            if (chars[oi].element === "cryo") {
-              activeBuff.atkPct += 15 * c4;
-            } else {
-              activeBuff.em += 60 * c4;
+              if (chars[oi].element === "cryo") {
+                activeBuff.atkPct += 15 * c4;
+              } else {
+                activeBuff.em += 60 * c4;
+              }
             }
           }
         }

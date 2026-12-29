@@ -145,13 +145,29 @@ const BASE_ANASTASIA_COMBOS: ComboActionDef[] = [
         buffs: [
           {
             id: "anastasia-seal-cd",
-            label: "アナスターシャ封印分配: 本人会心ダメ追加+36% (A1と計+48% / C4×1.3)",
+            label: "アナスターシャ封印分配: 本人会心ダメ追加+36% (C1: 他3名分の氷ATK+15%/非氷EM+60合算 / C4×1.3)",
             target: "self",
             startOffset: 0.4,
             duration: 16,
-            dynamic: ({ sourceSlot }) => {
+            dynamic: ({ sourceSlot, partySlots, partyElements }) => {
               const c4 = sourceSlot.constellation >= 4 ? 1.3 : 1.0;
-              return { cd: 36 * c4 };
+              let atkPct = 0;
+              let em = 0;
+              if (sourceSlot.constellation >= 1 && partySlots && partyElements) {
+                for (let i = 0; i < partySlots.length; i++) {
+                  if (partySlots[i].charId === "anastasia") continue;
+                  if (partyElements[i] === "cryo") {
+                    atkPct += 15 * c4;
+                  } else {
+                    em += 60 * c4;
+                  }
+                }
+              }
+              return {
+                cd: 36 * c4,
+                ...(atkPct > 0 ? { atkPct } : {}),
+                ...(em > 0 ? { em } : {}),
+              };
             },
           },
         ],
