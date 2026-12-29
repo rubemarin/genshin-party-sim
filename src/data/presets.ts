@@ -29853,5 +29853,279 @@ export const PRESET_TEAMS: SavedTeam[] = [
         { "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-r4-s19", "slotIndex": 0, "comboId": "p" }
       ]
     ]
+  },
+  {
+    "id": "preset-mochi-hutao-v3-yelan-pingmo-v3-zhongli-v3",
+    "name": "[無凸餅] 胡桃(v3)(1凸) / 夜蘭(v2) / 萍末(v3) / 鍾離(v3)",
+    "category": "mutotsu-mochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "hutao_v3",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "staffofhoma",
+        "refinement": 1,
+        "artifactSetId": "shimenawasreminiscence",
+        "mains": {
+          "sands": "hpPct",
+          "goblet": "pyroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "yelan_new",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "aquasimulacra",
+        "refinement": 1,
+        "artifactSetId": "emblemofseveredfate",
+        "mains": {
+          "sands": "er",
+          "goblet": "hydroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "pingmo_v3",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "pingmo_sig",
+        "refinement": 1,
+        "artifactSetId": "yaoten_hosei",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "zhongli_v3",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "zhongli_new_sig",
+        "refinement": 1,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "hpPct",
+          "goblet": "hpPct",
+          "circlet": "hpPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        { "uid": "preset-mochi-hutao-v3-r1-s1", "slotIndex": 3, "comboId": "he" },
+        { "uid": "preset-mochi-hutao-v3-r1-s2", "slotIndex": 3, "comboId": "q" },
+        { "uid": "preset-mochi-hutao-v3-r1-s3", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-mochi-hutao-v3-r1-s4", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-mochi-hutao-v3-r1-s5", "slotIndex": 1, "comboId": "n" },
+        { "uid": "preset-mochi-hutao-v3-r1-s6", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-mochi-hutao-v3-r1-s7", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-mochi-hutao-v3-r1-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-hutao-v3-r1-s9", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-mochi-hutao-v3-r1-s10", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-mochi-hutao-v3-r1-s11", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-mochi-hutao-v3-r1-s12", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r1-s13", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r1-s14", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r1-s15", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r1-s16", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r1-s17", "slotIndex": 0, "comboId": "n2cd" }
+      ],
+      [
+        { "uid": "preset-mochi-hutao-v3-r2-s1", "slotIndex": 3, "comboId": "he" },
+        { "uid": "preset-mochi-hutao-v3-r2-s2", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-mochi-hutao-v3-r2-s3", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-mochi-hutao-v3-r2-s4", "slotIndex": 1, "comboId": "n" },
+        { "uid": "preset-mochi-hutao-v3-r2-s5", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-mochi-hutao-v3-r2-s6", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-mochi-hutao-v3-r2-s7", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-hutao-v3-r2-s8", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-mochi-hutao-v3-r2-s9", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-mochi-hutao-v3-r2-s10", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-mochi-hutao-v3-r2-s11", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r2-s12", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r2-s13", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r2-s14", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r2-s15", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r2-s16", "slotIndex": 0, "comboId": "n2cd" }
+      ],
+      [
+        { "uid": "preset-mochi-hutao-v3-r3-s1", "slotIndex": 3, "comboId": "he" },
+        { "uid": "preset-mochi-hutao-v3-r3-s2", "slotIndex": 3, "comboId": "q" },
+        { "uid": "preset-mochi-hutao-v3-r3-s3", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-mochi-hutao-v3-r3-s4", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-mochi-hutao-v3-r3-s5", "slotIndex": 1, "comboId": "n" },
+        { "uid": "preset-mochi-hutao-v3-r3-s6", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-mochi-hutao-v3-r3-s7", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-mochi-hutao-v3-r3-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-hutao-v3-r3-s9", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-mochi-hutao-v3-r3-s10", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-mochi-hutao-v3-r3-s11", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-mochi-hutao-v3-r3-s12", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r3-s13", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r3-s14", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r3-s15", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r3-s16", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r3-s17", "slotIndex": 0, "comboId": "n2cd" }
+      ],
+      [
+        { "uid": "preset-mochi-hutao-v3-r4-s1", "slotIndex": 3, "comboId": "he" },
+        { "uid": "preset-mochi-hutao-v3-r4-s2", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-mochi-hutao-v3-r4-s3", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-mochi-hutao-v3-r4-s4", "slotIndex": 1, "comboId": "n" },
+        { "uid": "preset-mochi-hutao-v3-r4-s5", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-mochi-hutao-v3-r4-s6", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-mochi-hutao-v3-r4-s7", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-mochi-hutao-v3-r4-s8", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-mochi-hutao-v3-r4-s9", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-mochi-hutao-v3-r4-s10", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-mochi-hutao-v3-r4-s11", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r4-s12", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r4-s13", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r4-s14", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r4-s15", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-mochi-hutao-v3-r4-s16", "slotIndex": 0, "comboId": "n2cd" }
+      ]
+    ]
+  },
+  {
+    "id": "preset-nonmochi-hutao-v3-yelan-pingmo-v3-zhongli-v3",
+    "name": "[無凸餅なし] 胡桃(v3)(1凸) / 夜蘭(v2) / 萍末(v3) / 鍾離(v3)",
+    "category": "mutotsu-nonmochi",
+    "updatedAt": "2027-01-27",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "hutao_v3",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "dragonsbane",
+        "refinement": 5,
+        "artifactSetId": "shimenawasreminiscence",
+        "mains": {
+          "sands": "hpPct",
+          "goblet": "pyroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "yelan_new",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniuswarbow",
+        "refinement": 5,
+        "artifactSetId": "emblemofseveredfate",
+        "mains": {
+          "sands": "er",
+          "goblet": "hydroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "pingmo_v3",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniuslance",
+        "refinement": 5,
+        "artifactSetId": "yaoten_hosei",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "zhongli_v3",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "blacktassel",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "hpPct",
+          "goblet": "hpPct",
+          "circlet": "hpPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        { "uid": "preset-nonmochi-hutao-v3-r1-s1", "slotIndex": 3, "comboId": "he" },
+        { "uid": "preset-nonmochi-hutao-v3-r1-s2", "slotIndex": 3, "comboId": "q" },
+        { "uid": "preset-nonmochi-hutao-v3-r1-s3", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-nonmochi-hutao-v3-r1-s4", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-nonmochi-hutao-v3-r1-s5", "slotIndex": 1, "comboId": "n" },
+        { "uid": "preset-nonmochi-hutao-v3-r1-s6", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-nonmochi-hutao-v3-r1-s7", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-nonmochi-hutao-v3-r1-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-hutao-v3-r1-s9", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r1-s10", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r1-s11", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r1-s12", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r1-s13", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r1-s14", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r1-s15", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r1-s16", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r1-s17", "slotIndex": 0, "comboId": "n2cd" }
+      ],
+      [
+        { "uid": "preset-nonmochi-hutao-v3-r2-s1", "slotIndex": 3, "comboId": "he" },
+        { "uid": "preset-nonmochi-hutao-v3-r2-s2", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-nonmochi-hutao-v3-r2-s3", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-nonmochi-hutao-v3-r2-s4", "slotIndex": 1, "comboId": "n" },
+        { "uid": "preset-nonmochi-hutao-v3-r2-s5", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-nonmochi-hutao-v3-r2-s6", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-nonmochi-hutao-v3-r2-s7", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-hutao-v3-r2-s8", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r2-s9", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r2-s10", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r2-s11", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r2-s12", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r2-s13", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r2-s14", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r2-s15", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r2-s16", "slotIndex": 0, "comboId": "n2cd" }
+      ],
+      [
+        { "uid": "preset-nonmochi-hutao-v3-r3-s1", "slotIndex": 3, "comboId": "he" },
+        { "uid": "preset-nonmochi-hutao-v3-r3-s2", "slotIndex": 3, "comboId": "q" },
+        { "uid": "preset-nonmochi-hutao-v3-r3-s3", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-nonmochi-hutao-v3-r3-s4", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-nonmochi-hutao-v3-r3-s5", "slotIndex": 1, "comboId": "n" },
+        { "uid": "preset-nonmochi-hutao-v3-r3-s6", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-nonmochi-hutao-v3-r3-s7", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-nonmochi-hutao-v3-r3-s8", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-hutao-v3-r3-s9", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r3-s10", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r3-s11", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r3-s12", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r3-s13", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r3-s14", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r3-s15", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r3-s16", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r3-s17", "slotIndex": 0, "comboId": "n2cd" }
+      ],
+      [
+        { "uid": "preset-nonmochi-hutao-v3-r4-s1", "slotIndex": 3, "comboId": "he" },
+        { "uid": "preset-nonmochi-hutao-v3-r4-s2", "slotIndex": 1, "comboId": "e" },
+        { "uid": "preset-nonmochi-hutao-v3-r4-s3", "slotIndex": 1, "comboId": "q" },
+        { "uid": "preset-nonmochi-hutao-v3-r4-s4", "slotIndex": 1, "comboId": "n" },
+        { "uid": "preset-nonmochi-hutao-v3-r4-s5", "slotIndex": 2, "comboId": "e" },
+        { "uid": "preset-nonmochi-hutao-v3-r4-s6", "slotIndex": 2, "comboId": "q" },
+        { "uid": "preset-nonmochi-hutao-v3-r4-s7", "slotIndex": 0, "comboId": "e" },
+        { "uid": "preset-nonmochi-hutao-v3-r4-s8", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r4-s9", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r4-s10", "slotIndex": 0, "comboId": "n3cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r4-s11", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r4-s12", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r4-s13", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r4-s14", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r4-s15", "slotIndex": 0, "comboId": "n2cd" },
+        { "uid": "preset-nonmochi-hutao-v3-r4-s16", "slotIndex": 0, "comboId": "n2cd" }
+      ]
+    ]
   }
 ];
