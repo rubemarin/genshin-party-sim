@@ -169,6 +169,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     anastasiaHonorEndAt: -99,
     anastasiaDoomEndAt: -99,
     anastasiaDoomStage: 0,
+    anastasiaC6HonorReady: false,
     danikaAnchorEndAt: -99,
     odetteRecastEndAt: -99,
     aethercryoStarCaReadyAt: -99,
@@ -418,6 +419,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           (resolvedComboId === "e" || resolvedComboId === "se") &&
           currentTime <= tlState.anastasiaDoomEndAt + 1e-6
         ) {
+          tlState.anastasiaC6HonorReady = false;
           tlState.anastasiaDoomStage += 1;
           resolvedComboId =
             tlState.anastasiaDoomStage === 1
@@ -430,6 +432,15 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             tlState.anastasiaHonorEndAt = -99;
             tlState.anastasiaDoomStage = 0;
           }
+        } else if (
+          (resolvedComboId === "e" || resolvedComboId === "se") &&
+          slot.constellation >= 6 &&
+          tlState.anastasiaC6HonorReady
+        ) {
+          resolvedComboId = "se_c6";
+          tlState.anastasiaC6HonorReady = false;
+        } else if (resolvedComboId === "se_c6") {
+          tlState.anastasiaC6HonorReady = false;
         }
       } else if (char.id === "danika") {
         if (resolvedComboId === "e" && currentTime <= tlState.danikaAnchorEndAt + 1e-6) {
@@ -785,10 +796,14 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           tlState.anastasiaHonorEndAt = actionStart + 15;
           tlState.anastasiaDoomEndAt = -99;
           tlState.anastasiaDoomStage = 0;
+          if (slot.constellation >= 6) {
+            tlState.anastasiaC6HonorReady = true;
+          }
         } else if (resolvedComboId === "e") {
           tlState.anastasiaHonorEndAt = -99;
           tlState.anastasiaDoomEndAt = -99;
           tlState.anastasiaDoomStage = 0;
+          tlState.anastasiaC6HonorReady = false;
         } else if (resolvedComboId === "q_honor") {
           tlState.anastasiaHonorEndAt = actionStart + 14;
           tlState.anastasiaDoomEndAt = actionStart + 14;
@@ -3321,6 +3336,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     blessing: "love" | "honor";
     burstLoveEndAt: number;
     c2HonorEndAt: number;
+    honorSealCdEndAt: number;
     burstLoveToSeal: boolean;
     sealed: boolean;
     unsealPoints: number;
@@ -3338,6 +3354,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           blessing: "love",
           burstLoveEndAt: -99,
           c2HonorEndAt: -99,
+          honorSealCdEndAt: -99,
           burstLoveToSeal: false,
           sealed: false,
           unsealPoints: 0,
@@ -8413,6 +8430,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           if (anastasiaState.cons >= 2) {
             anastasiaState.c2HonorEndAt = sh.time + 15.0;
           }
+        } else if (lbl.startsWith("明けゆく極夜")) {
+          anastasiaState.blessing = "honor";
+          anastasiaState.honorSealCdEndAt = sh.time + 16.0;
         } else if (lbl === "新世界へ 初撃") {
           anastasiaState.blessing = "love";
           anastasiaState.burstLoveEndAt = sh.time + 20.0;
@@ -8427,6 +8447,23 @@ export function runSimulation(input: SimulationInput): SimulationResult {
               multiplier: effectiveHit.multiplier + extra * c3Mult,
               label: `${lbl}+Q追撃`,
             };
+          }
+        }
+
+        // C6(栄光): 殲滅3段(C6)発動時は味方全員4名分のA1/C1/C4バフ(CD/氷ATK%/非氷EM)を本人に全合算
+        if (anastasiaState.cons >= 6 && lbl.startsWith("殲滅3段 (C6")) {
+          const c4 = 1.3;
+          const hasSealCd = sh.time <= anastasiaState.honorSealCdEndAt + 1e-6;
+          for (let oi = 0; oi < chars.length; oi++) {
+            if (oi === anastasiaState.slotIndex) continue;
+            if (!hasSealCd) {
+              activeBuff.cd += 12 * c4;
+            }
+            if (chars[oi].element === "cryo") {
+              activeBuff.atkPct += 15 * c4;
+            } else {
+              activeBuff.em += 60 * c4;
+            }
           }
         }
 

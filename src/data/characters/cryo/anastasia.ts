@@ -1,42 +1,6 @@
-import type { CharacterDef } from "../../../types/sim";
+import type { CharacterDef, ComboActionDef } from "../../../types/sim";
 
-export const anastasia: CharacterDef = {
-  id: "anastasia",
-  name: "アナスターシャ",
-  enName: "anastasia",
-  element: "cryo",
-  weaponType: "bow",
-  rarity: 5,
-  icon: "assets/characters/anastasia.webp",
-  energyCost: 50,
-  base: {
-      "hp": 12735.75,
-      "atk": 356.38,
-      "def": 778.55,
-      "em": 0
-    },
-  ascension: {
-      "cd": 38.4
-    },
-  enablesStellarConduct: true,
-  enablesStellarSwirl: true,
-  defaultWeaponId: "silverdawn",
-  defaultArtifactId: "heartofthefurnace",
-  defaultMains: {
-      "sands": "atkPct",
-      "goblet": "atkPct",
-      "circlet": "cd"
-    },
-  subStatPriority: [
-      "cr",
-      "cd",
-      "atkPct",
-      "em"
-    ],
-  passive: () => ({
-      // 星基礎ダメ+14%とA1偉勲(会心ダメ+12%/封印分配)は E/hE/Q(栄光) のバフ側で適用
-    }),
-  combos: [
+const BASE_ANASTASIA_COMBOS: ComboActionDef[] = [
     {
         id: "e",
         shortLabel: "E",
@@ -297,7 +261,7 @@ export const anastasia: CharacterDef = {
           { offset: 0.317, label: "殲滅2段 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.004, gauge: 0, icdGroup: "none", stellarType: "conduct" },
         ],
       },
-    {
+      {
         id: "se3",
         shortLabel: "sE3",
         hidden: true,
@@ -308,5 +272,66 @@ export const anastasia: CharacterDef = {
           { offset: 1.233, label: "殲滅3段 (星電導)", category: "stellarConduct", element: "cryo", scaleStat: "atk", multiplier: 2.8056, gauge: 0, icdGroup: "none", stellarType: "conduct" },
         ],
       },
+];
+
+const ANASTASIA_C6_DOOM_COMBO: ComboActionDef = {
+  id: "se_c6",
+  shortLabel: "sE(C6)",
+  name: "蒼星の聖勅・殲滅3段 (C6栄光: 250%倍率701.4% + 全員4名分A1/C1/C4バフ合算 / CT15s)",
+  kind: "special",
+  duration: 1.667,
+  cooldown: 15,
+  cdGroup: "anastasia-c6",
+  hits: [
+    {
+      offset: 1.233,
+      label: "殲滅3段 (C6/星電導)",
+      category: "stellarConduct",
+      element: "cryo",
+      scaleStat: "atk",
+      multiplier: 7.014,
+      gauge: 0,
+      icdGroup: "none",
+      stellarType: "conduct",
+    },
   ],
+};
+
+function buildAnastasiaCombos(cons: number): ComboActionDef[] {
+  return cons >= 6 ? [...BASE_ANASTASIA_COMBOS, ANASTASIA_C6_DOOM_COMBO] : BASE_ANASTASIA_COMBOS;
+}
+
+export const anastasia: CharacterDef = {
+  id: "anastasia",
+  name: "アナスターシャ",
+  enName: "anastasia",
+  element: "cryo",
+  weaponType: "bow",
+  rarity: 5,
+  icon: "assets/characters/anastasia.webp",
+  energyCost: 50,
+  base: {
+    hp: 12735.75,
+    atk: 356.38,
+    def: 778.55,
+    em: 0,
+  },
+  ascension: {
+    cd: 38.4,
+  },
+  enablesStellarConduct: true,
+  enablesStellarSwirl: true,
+  defaultWeaponId: "silverdawn",
+  defaultArtifactId: "heartofthefurnace",
+  defaultMains: {
+    sands: "atkPct",
+    goblet: "atkPct",
+    circlet: "cd",
+  },
+  subStatPriority: ["cr", "cd", "atkPct", "em"],
+  passive: () => ({
+    // 星基礎ダメ+14%とA1偉勲(会心ダメ+12%/封印分配)は E/hE/Q(栄光) のバフ側で適用
+  }),
+  combos: buildAnastasiaCombos(0),
+  getCombos: buildAnastasiaCombos,
 };
