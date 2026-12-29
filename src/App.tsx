@@ -273,6 +273,50 @@ export default function App() {
                 ))}
               </select>
 
+              {/* 新ver.8金 プリセット選択 */}
+              <select
+                aria-label="新ver.8金プリセット編成"
+                value=""
+                onChange={(e) => {
+                  const found = allTeams.find((t) => t.id === e.target.value);
+                  if (found) handleLoadTeam(found);
+                }}
+                className="max-w-xs rounded-lg border border-violet-700/70 bg-slate-950 px-2.5 py-1.5 text-xs text-violet-100 focus:border-violet-400 focus:outline-none sm:max-w-sm"
+              >
+                <option value="" disabled>
+                  新ver.8金 ({PRESET_TEAMS.filter((t) => t.category === "newver-8gold").length}編成) を選択...
+                </option>
+                {PRESET_TEAMS.filter((t) => t.category === "newver-8gold")
+                  .sort((a, b) => compareTeamsByYoungest(a.slots, b.slots, "youngest"))
+                  .map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name} [{getTeamReleaseInfo(t.slots).date}]
+                  </option>
+                ))}
+              </select>
+
+              {/* 新ver.4金 プリセット選択 */}
+              <select
+                aria-label="新ver.4金プリセット編成"
+                value=""
+                onChange={(e) => {
+                  const found = allTeams.find((t) => t.id === e.target.value);
+                  if (found) handleLoadTeam(found);
+                }}
+                className="max-w-xs rounded-lg border border-rose-700/70 bg-slate-950 px-2.5 py-1.5 text-xs text-rose-100 focus:border-rose-400 focus:outline-none sm:max-w-sm"
+              >
+                <option value="" disabled>
+                  新ver.4金 ({PRESET_TEAMS.filter((t) => t.category === "newver-4gold").length}編成) を選択...
+                </option>
+                {PRESET_TEAMS.filter((t) => t.category === "newver-4gold")
+                  .sort((a, b) => compareTeamsByYoungest(a.slots, b.slots, "youngest"))
+                  .map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name} [{getTeamReleaseInfo(t.slots).date}]
+                  </option>
+                ))}
+              </select>
+
               {/* 独自に保存した編成（常時表示） */}
               <select
                 aria-label="保存済み編成"
