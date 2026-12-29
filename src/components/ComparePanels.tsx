@@ -1,4 +1,14 @@
-import { ArrowDownWideNarrow, Download, ImageDown, Play, Trash2, Upload } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowDownWideNarrow,
+  ArrowUp,
+  Download,
+  GripVertical,
+  ImageDown,
+  Play,
+  Trash2,
+  Upload,
+} from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { getArtifactById } from "../data/artifacts";
 import {
@@ -489,7 +499,9 @@ export function TeamComparePanel({
   const [sortOrder, setSortOrder] = useState<
     "youngest" | "oldest" | "dps-desc" | "dps-asc"
   >("dps-desc");
-  const [dpsSortOrder, setDpsSortOrder] = useState<"desc" | "asc">("desc");
+  const [dpsSortOrder, setDpsSortOrder] = useState<"desc" | "asc" | "manual">("desc");
+  const [dragIdx, setDragIdx] = useState<number | null>(null);
+  const [dragOverIdx, setDragOverIdx] = useState<number | null>(null);
   const [search, setSearch] = useState("");
   const [exportingPng, setExportingPng] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>(() =>
@@ -611,30 +623,50 @@ export function TeamComparePanel({
   };
 
   const compared = useMemo(() => {
-    return teams
-      .filter((t) => selectedIds.includes(t.id))
-      .map((team) => {
-        const sim = runSimulation({
-          slots: team.slots,
-          rotations: team.rotations,
-          settings: {
-            ...settings,
-            rotationMode: team.mode,
-            rotationCount: Math.max(1, team.rotations.length),
-          },
-          getChar: getCharacterById,
-          getWeapon: getWeaponById,
-          getArtifact: getArtifactById,
-        });
-        const dps = extractCompareDps(
-          sim.perRotationDps,
-          sim.teamDps,
-          settings.compareSecondHalfOnly,
-        );
-        return { team, sim, dps };
-      })
-      .sort((a, b) => (dpsSortOrder === "desc" ? b.dps - a.dps : a.dps - b.dps));
+    const teamById = new Map(teams.map((t) => [t.id, t]));
+    const orderedTeams = selectedIds
+      .map((id) => teamById.get(id))
+      .filter((t): t is SavedTeam => Boolean(t));
+    const rows = orderedTeams.map((team) => {
+      const sim = runSimulation({
+        slots: team.slots,
+        rotations: team.rotations,
+        settings: {
+          ...settings,
+          rotationMode: team.mode,
+          rotationCount: Math.max(1, team.rotations.length),
+        },
+        getChar: getCharacterById,
+        getWeapon: getWeaponById,
+        getArtifact: getArtifactById,
+      });
+      const dps = extractCompareDps(
+        sim.perRotationDps,
+        sim.teamDps,
+        settings.compareSecondHalfOnly,
+      );
+      return { team, sim, dps };
+    });
+    if (dpsSortOrder === "manual") return rows;
+    return rows.sort((a, b) => (dpsSortOrder === "desc" ? b.dps - a.dps : a.dps - b.dps));
   }, [teams, selectedIds, settings, dpsSortOrder]);
+
+  const moveCompared = (fromIdx: number, toIdx: number) => {
+    if (
+      fromIdx === toIdx ||
+      fromIdx < 0 ||
+      toIdx < 0 ||
+      fromIdx >= compared.length ||
+      toIdx >= compared.length
+    ) {
+      return;
+    }
+    const nextIds = compared.map((c) => c.team.id);
+    const [moved] = nextIds.splice(fromIdx, 1);
+    nextIds.splice(toIdx, 0, moved);
+    setSelectedIds(nextIds);
+    setDpsSortOrder("manual");
+  };
 
   const maxDps = Math.max(1, ...compared.map((c) => c.dps));
 
@@ -727,12 +759,26 @@ export function TeamComparePanel({
         </div>
         <button
           type="button"
-          onClick={() => setDpsSortOrder((o) => (o === "desc" ? "asc" : "desc"))}
-          className="flex items-center gap-1 rounded-lg border border-sky-500/40 bg-sky-950/40 px-2.5 py-1.5 font-semibold text-sky-300 hover:bg-sky-900/50"
-          title="比較結果カードのDPS並び順を切り替え"
+          onClick={() =>
+            setDpsSortOrder((o) =>
+              o === "desc" ? "asc" : o === "asc" ? "manual" : "desc",
+            )
+          }
+          className={`flex items-center gap-1 rounded-lg border px-2.5 py-1.5 font-semibold transition ${
+            dpsSortOrder === "manual"
+              ? "border-amber-500/50 bg-amber-950/40 text-amber-300 hover:bg-amber-900/50"
+              : "border-sky-500/40 bg-sky-950/40 text-sky-300 hover:bg-sky-900/50"
+          }`}
+          title="比較結果カードの並び順を切り替え（ドラッグまたは↑↓で自動的に自由順へ切替）"
         >
-          <ArrowDownWideNarrow className="h-3.5 w-3.5 text-sky-400" />
-          <span>{dpsSortOrder === "desc" ? "結果: DPS高い順" : "結果: DPS低い順"}</span>
+          <ArrowDownWideNarrow className="h-3.5 w-3.5" />
+          <span>
+            {dpsSortOrder === "desc"
+              ? "結果: DPS高い順"
+              : dpsSortOrder === "asc"
+                ? "結果: DPS低い順"
+                : "結果: 自由順(手動)"}
+          </span>
         </button>
         <button
           type="button"
@@ -854,15 +900,69 @@ export function TeamComparePanel({
       </div>
 
       <div className="space-y-3">
-        {compared.map(({ team, sim, dps }) => {
+        {compared.map(({ team, sim, dps }, rowIdx) => {
           const totalPct = (dps / maxDps) * 100;
+          const isDragging = dragIdx === rowIdx;
+          const isDragOver = dragOverIdx === rowIdx && dragIdx !== null && dragIdx !== rowIdx;
           return (
             <div
               key={team.id}
-              className="rounded-xl border border-slate-800 bg-slate-950/75 p-3.5"
+              draggable
+              onDragStart={(e) => {
+                setDragIdx(rowIdx);
+                e.dataTransfer.effectAllowed = "move";
+              }}
+              onDragOver={(e) => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = "move";
+                if (dragOverIdx !== rowIdx) setDragOverIdx(rowIdx);
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                if (dragIdx !== null) moveCompared(dragIdx, rowIdx);
+                setDragIdx(null);
+                setDragOverIdx(null);
+              }}
+              onDragEnd={() => {
+                setDragIdx(null);
+                setDragOverIdx(null);
+              }}
+              className={`rounded-xl border bg-slate-950/75 p-3.5 transition ${
+                isDragOver
+                  ? "border-sky-400 ring-1 ring-sky-400/50"
+                  : "border-slate-800"
+              } ${isDragging ? "opacity-50" : ""}`}
             >
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-1">
+                    <span
+                      className="cursor-grab text-slate-500 hover:text-slate-300 active:cursor-grabbing"
+                      title="ドラッグして順番を入れ替え"
+                    >
+                      <GripVertical className="h-4 w-4" />
+                    </span>
+                    <div className="flex flex-col gap-0.5">
+                      <button
+                        type="button"
+                        disabled={rowIdx === 0}
+                        onClick={() => moveCompared(rowIdx, rowIdx - 1)}
+                        className="rounded border border-slate-800 bg-slate-900 p-0.5 text-slate-400 hover:border-slate-600 hover:text-slate-100 disabled:cursor-not-allowed disabled:opacity-30"
+                        title="上へ移動"
+                      >
+                        <ArrowUp className="h-3 w-3" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={rowIdx === compared.length - 1}
+                        onClick={() => moveCompared(rowIdx, rowIdx + 1)}
+                        className="rounded border border-slate-800 bg-slate-900 p-0.5 text-slate-400 hover:border-slate-600 hover:text-slate-100 disabled:cursor-not-allowed disabled:opacity-30"
+                        title="下へ移動"
+                      >
+                        <ArrowDown className="h-3 w-3" />
+                      </button>
+                    </div>
+                  </div>
                   <div className="flex -space-x-1.5">
                     {team.slots.map((s, i) => (
                       <img
