@@ -126,8 +126,8 @@ function buildPingmoCombos(cons: number): ComboActionDef[] {
 
 export const pingmo: CharacterDef = {
   id: "pingmo",
-  name: "萍末",
-  enName: "Pingmo",
+  name: "萍末(v2)",
+  enName: "Pingmo (v2)",
   element: "hydro",
   weaponType: "polearm",
   rarity: 5,

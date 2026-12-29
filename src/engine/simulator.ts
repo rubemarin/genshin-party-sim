@@ -599,11 +599,11 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         if (resolvedComboId === "e" && tlState.dilucEStep > 0 && currentTime <= tlState.dilucEEndAt + 1e-6) {
           resolvedComboId = tlState.dilucEStep === 1 ? "se2" : "se3";
         }
-      } else if (char.id === "keqing" || char.id === "keqing_new") {
+      } else if (char.id === "keqing" || char.id === "keqing_new" || char.id === "keqing_v3") {
         if (resolvedComboId === "e" && currentTime <= tlState.keqingStilettoEndAt + 1e-6) {
           resolvedComboId = "se";
         }
-      } else if (char.id === "ganyu_new") {
+      } else if (char.id === "ganyu_new" || char.id === "ganyu_v3") {
         if (resolvedComboId === "q") {
           const cryoCount = chars.filter((c) => c.element === "cryo").length;
           if (cryoCount === 1) resolvedComboId = "q_solo";
@@ -964,13 +964,13 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           tlState.dilucEStep = 0;
           tlState.dilucEEndAt = -99;
         }
-      } else if (char.id === "keqing" || char.id === "keqing_new") {
+      } else if (char.id === "keqing" || char.id === "keqing_new" || char.id === "keqing_v3") {
         if (resolvedComboId === "e") {
           tlState.keqingStilettoEndAt = actionStart + 5.0;
         } else if (resolvedComboId === "se") {
           tlState.keqingStilettoEndAt = -99;
         }
-      } else if (char.id === "ganyu_new") {
+      } else if (char.id === "ganyu_new" || char.id === "ganyu_v3") {
         if (resolvedComboId === "e" && slot.constellation >= 6) {
           tlState.ganyuNewC6InstantUntil = actionStart + 30.0;
         }
@@ -1331,7 +1331,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           lastYinSlot = slotIdx;
         }
         if (triggeredDaigogi && !xiaoNewDaigogiEnergyGranted) {
-          const xnIdx = chars.findIndex((c) => c.id === "xiao_new");
+          const xnIdx = chars.findIndex((c) => c.id === "xiao_new" || c.id === "xiao_v3");
           if (xnIdx >= 0) {
             xiaoNewDaigogiEnergyGranted = true;
             energyEvents.push({
@@ -1372,7 +1372,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             label: "ヌヴィレット重撃自傷",
           });
         }
-      } else if ((char.id === "hutao" || char.id === "hutao_new") && isSkillAction(combo)) {
+      } else if ((char.id === "hutao" || char.id === "hutao_new" || char.id === "hutao_v3") && isSkillAction(combo)) {
         scheduledCombatEvents.push({
           time: actionStart + 0.1,
           kind: "drain",
@@ -1392,8 +1392,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           minHpPct: 20,
           label: "久岐忍自傷",
         });
-      } else if ((char.id === "xiao" || char.id === "xiao_new") && isBurstAction(combo)) {
-        if (char.id === "xiao_new") {
+      } else if ((char.id === "xiao" || char.id === "xiao_new" || char.id === "xiao_v3") && isBurstAction(combo)) {
+        if (char.id === "xiao_new" || char.id === "xiao_v3") {
           xiaoNewBurstStarts.push(actionStart);
         }
         for (let t = 0; t < 15; t++) {
@@ -2428,7 +2428,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         char.id === "xianyun_new" ||
         char.id === "shenhe" ||
         char.id === "shenhe_new" ||
+        char.id === "shenhe_v3" ||
         char.id === "pingmo" ||
+        char.id === "pingmo_v3" ||
         char.id === "prune" ||
         char.id === "valeriy" ||
         char.id === "danika" ||
@@ -2438,7 +2440,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         char.id === "kazuha" ||
         char.id === "lauma" ||
         char.id === "illuga" ||
-        char.id === "zhongli_new";
+        char.id === "zhongli_new" ||
+        char.id === "zhongli_v3";
       const optFn =
         settings.autoOptimizeMains !== false && (partyStatsRef !== null || isStatScaleSupport)
           ? optimizeMainsAndSubstats
@@ -2462,17 +2465,21 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           if (char.id === "nilou") {
             return Math.min(74444, stats.hp) * 12 + stats.hp * 0.5;
           }
-          if (char.id === "zhongli_new") {
-            // 鍾離(new): 小合儀(天極共鳴 全耐性-10%)の上限 HP 40,000 を最優先し、達成後は会心系で個人火力を最大化
+          if (char.id === "zhongli_new" || char.id === "zhongli_v3") {
+            // 鍾離(v2): 小合儀上限HP 40,000 / 鍾離(v3): 小合儀上限HP 35,000 (金縢の鎧装備時は40,000) を最優先
+            const hpTarget =
+              char.id === "zhongli_v3" && weapons[slotIdx].id !== "zhongli_new_sig" ? 35000 : 40000;
             const crit = 1 + (Math.min(100, stats.cr) / 100) * (stats.cd / 100);
-            return Math.min(40000, stats.hp) * 100 + stats.hp * crit * 0.5;
+            return Math.min(hpTarget, stats.hp) * 100 + stats.hp * crit * 0.5;
           }
           if (
             char.id === "xianyun" ||
             char.id === "xianyun_new" ||
             char.id === "shenhe" ||
             char.id === "shenhe_new" ||
+            char.id === "shenhe_v3" ||
             char.id === "pingmo" ||
+            char.id === "pingmo_v3" ||
             char.id === "prune" ||
             char.id === "valeriy"
           ) {
@@ -2921,18 +2928,18 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       : null;
 
   const hutaoSlotIdx = chars.findIndex((c) => c.id === "hutao");
-  const hutaoNewSlotIdx = chars.findIndex((c) => c.id === "hutao_new");
-  const keqingNewSlotIdx = chars.findIndex((c) => c.id === "keqing_new");
-  const ganyuNewSlotIdx = chars.findIndex((c) => c.id === "ganyu_new");
-  const xiaoNewSlotIdx = chars.findIndex((c) => c.id === "xiao_new");
-  const shenheNewSlotIdx = chars.findIndex((c) => c.id === "shenhe_new");
+  const hutaoNewSlotIdx = chars.findIndex((c) => c.id === "hutao_new" || c.id === "hutao_v3");
+  const keqingNewSlotIdx = chars.findIndex((c) => c.id === "keqing_new" || c.id === "keqing_v3");
+  const ganyuNewSlotIdx = chars.findIndex((c) => c.id === "ganyu_new" || c.id === "ganyu_v3");
+  const xiaoNewSlotIdx = chars.findIndex((c) => c.id === "xiao_new" || c.id === "xiao_v3");
+  const shenheNewSlotIdx = chars.findIndex((c) => c.id === "shenhe_new" || c.id === "shenhe_v3");
   const yelanNewSlotIdx = chars.findIndex((c) => c.id === "yelan_new");
   const yanfeiNewSlotIdx = chars.findIndex((c) => c.id === "yanfei_new");
-  const zhongliNewSlotIdx = chars.findIndex((c) => c.id === "zhongli_new");
+  const zhongliNewSlotIdx = chars.findIndex((c) => c.id === "zhongli_new" || c.id === "zhongli_v3");
   const chongyunNewSlotIdx = chars.findIndex((c) => c.id === "chongyun_new");
   const xianyunNewSlotIdx = chars.findIndex((c) => c.id === "xianyun_new");
-  const pingmoSlotIdx = chars.findIndex((c) => c.id === "pingmo");
-  const qingpingSlotIdx = chars.findIndex((c) => c.id === "qingping");
+  const pingmoSlotIdx = chars.findIndex((c) => c.id === "pingmo" || c.id === "pingmo_v3");
+  const qingpingSlotIdx = chars.findIndex((c) => c.id === "qingping" || c.id === "qingping_v3");
   const isDaigogiActive = (t: number): boolean =>
     daigogiWindows.some(([s, e]) => t >= s - 1e-6 && t <= e + 1e-6);
 
@@ -2941,6 +2948,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       ? {
           slotIndex: pingmoSlotIdx,
           cons: slots[pingmoSlotIdx].constellation,
+          isV3: chars[pingmoSlotIdx].id === "pingmo_v3",
           cdReduce:
             Math.min(
               2,
@@ -2973,6 +2981,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       ? {
           slotIndex: qingpingSlotIdx,
           cons: slots[qingpingSlotIdx].constellation,
+          isV3: chars[qingpingSlotIdx].id === "qingping_v3",
           boardEndAt: -99,
           whiteStones: 0,
           hasBlackStone: false,
@@ -3020,6 +3029,10 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       ? {
           slotIndex: zhongliNewSlotIdx,
           cons: slots[zhongliNewSlotIdx].constellation,
+          isV3: chars[zhongliNewSlotIdx].id === "zhongli_v3",
+          otherLiyueCount: chars.filter(
+            (c, i) => i !== zhongliNewSlotIdx && LIYUE_CHAR_IDS.has(c.id),
+          ).length,
           shieldEndAt: -99,
           pillarExpiries: [] as number[], // 岩脊 (30s, C1最大2本)
           nextTenkyokuAt: -99, // 天極共鳴 CT 1.8s
@@ -3066,6 +3079,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       ? {
           slotIndex: xiaoNewSlotIdx,
           cons: slots[xiaoNewSlotIdx].constellation,
+          isV3: chars[xiaoNewSlotIdx].id === "xiao_v3",
+          c1AtkEndAt: -99, // V3 C1: 奮羽獲得でATK+50%(10s)
           burstIdx: 0,
           burstStartAt: -99,
           burstEndAt: -99,
@@ -3082,6 +3097,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       ? {
           slotIndex: shenheNewSlotIdx,
           cons: slots[shenheNewSlotIdx].constellation,
+          isV3: chars[shenheNewSlotIdx].id === "shenhe_v3",
           quillEndAt: -99,
           quillsBySlot: slots.map(() => 0),
           frostStacks: 0, // C4 霜霄訣 (最大50層, 60s)
@@ -3094,6 +3110,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       ? {
           slotIndex: ganyuNewSlotIdx,
           cons: slots[ganyuNewSlotIdx].constellation,
+          isV3: chars[ganyuNewSlotIdx].id === "ganyu_v3",
           cryoCount: chars.filter((c) => c.element === "cryo").length,
           qStartAt: -99,
           qEndAt: -99,
@@ -3110,6 +3127,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       ? {
           slotIndex: keqingNewSlotIdx,
           cons: slots[keqingNewSlotIdx].constellation,
+          isV3: chars[keqingNewSlotIdx].id === "keqing_v3",
           markEndAt: -99, // 雷痕 (10s)
           c1EndAt: -99, // C1 雷痕付与後10s 雷ダメ+15%
           c4OffFieldEndAt: -99, // C4 控え攻撃が雷痕敵へ命中で刻晴通常・重撃+20% (10s)
@@ -3121,6 +3139,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       ? {
           slotIndex: hutaoNewSlotIdx,
           cons: slots[hutaoNewSlotIdx].constellation,
+          isV3: chars[hutaoNewSlotIdx].id === "hutao_v3",
           eEndAt: -99,
           butterflyStacks: 0, // C1「蝶影」0..4
           caCountInE: 0, // E中の重撃回数 (3回まで蝶影獲得可)
@@ -6737,16 +6756,18 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         activeBuff.atkFlat;
       if (!activeBuff.flatDmg) activeBuff.flatDmg = {};
       if (partyHasShogogi && hc >= 1 && inDance) {
+        const maxStacks = hutaoNewState.isV3 ? 3 : 4;
+        const maxBonus = hutaoNewState.isV3 ? 3.1 : 3.8;
         if (sh.hit.category === "normal") {
           if (hutaoNewState.caCountInE < 3) {
-            hutaoNewState.butterflyStacks = Math.min(4, hutaoNewState.butterflyStacks + 1);
+            hutaoNewState.butterflyStacks = Math.min(maxStacks, hutaoNewState.butterflyStacks + 1);
           }
         } else if (sh.hit.category === "charged") {
           const stacks = hutaoNewState.butterflyStacks;
           hutaoNewState.butterflyStacks = 0;
           hutaoNewState.caCountInE += 1;
           if (stacks > 0) {
-            const addMult = stacks * 0.3 + (stacks >= 4 ? 3.8 : 0);
+            const addMult = stacks * 0.3 + (stacks >= maxStacks ? maxBonus : 0);
             activeBuff.flatDmg.charged =
               (activeBuff.flatDmg.charged ?? 0) + realAtk * addMult;
           }
@@ -6829,7 +6850,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           }
         }
         if (kc >= 1 && sh.time <= keqingNewState.c1EndAt + 1e-6) {
-          activeBuff.dmgBonus.electro = (activeBuff.dmgBonus.electro ?? 0) + 15;
+          activeBuff.dmgBonus.electro =
+            (activeBuff.dmgBonus.electro ?? 0) + (keqingNewState.isV3 ? 30 : 15);
         }
         if (kc >= 4 && sh.time <= keqingNewState.c4OffFieldEndAt + 1e-6) {
           activeBuff.dmgBonus.normal = (activeBuff.dmgBonus.normal ?? 0) + 20;
@@ -6837,7 +6859,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
         if (isDaigogiActive(sh.time)) {
           if (sh.hit.category === "normal" || sh.hit.category === "charged") {
-            effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.15 };
+            const naMult = keqingNewState.isV3 ? 1.5 : 1.15;
+            effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * naMult };
           } else if (sh.hit.category === "skill" || sh.hit.category === "burst") {
             effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.25 };
           }
@@ -6876,7 +6899,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           }
           const isC6Shot = sh.hit.label.includes("(C6)");
           if (isC6Shot && partyHasShogogi) {
-            activeBuff.cd += 60;
+            activeBuff.cd += ganyuNewState.isV3 ? 100 : 60;
           }
           if (partyHasShogogi) {
             if (ganyuNewState.cryoCount === 1) {
@@ -6889,6 +6912,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
               }
             } else if (ganyuNewState.cryoCount >= 2 && ganyuNewState.xuanShuangStacks > 0) {
               ganyuNewState.xuanShuangStacks -= 1;
+              const extraMult = ganyuNewState.isV3 ? 3.0 : 2.0;
               enqueueInjectedHit({
                 time: sh.time + 0.35,
                 rotationIndex: sh.rotationIndex,
@@ -6901,7 +6925,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
                   category: "charged",
                   element: "cryo",
                   scaleStat: "atk",
-                  multiplier: Number((3.9168 * 2.0).toFixed(4)),
+                  multiplier: Number((3.9168 * extraMult).toFixed(4)),
                   gauge: 1,
                   icdGroup: "none",
                 },
@@ -6913,14 +6937,15 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             ganyuNewState.c1ShredEndAt = sh.time + 6.0;
           }
           if (sh.hit.label.includes("(C6)") && partyHasShogogi) {
-            activeBuff.cd += 60;
+            activeBuff.cd += ganyuNewState.isV3 ? 100 : 60;
           }
           if (
             sh.hit.label.startsWith("霜華の矢・開花") &&
             ganyuNewState.nextBloomTriple
           ) {
             ganyuNewState.nextBloomTriple = false;
-            effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 3.0 };
+            const soloBloomMult = ganyuNewState.isV3 ? 4.0 : 3.0;
+            effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * soloBloomMult };
           }
           if (
             gc >= 1 &&
@@ -6984,6 +7009,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             .filter((exp) => exp >= qt - 1e-6)
             .slice(-2);
           xiaoNewState.featherExpiries.push(qt + 12.0);
+          if (xiaoNewState.isV3 && xiaoNewState.cons >= 1) {
+            xiaoNewState.c1AtkEndAt = qt + 10.0;
+          }
         }
       }
       if (slotIdx === xiaoNewState.slotIndex) {
@@ -6992,8 +7020,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           sh.time >= xiaoNewState.burstStartAt - 1e-6 &&
           sh.time <= xiaoNewState.burstEndAt + 1e-6;
         if (sh.hit.label === "風輪両立") {
-          // A4: Eは本来の150% + E後7s Eダメ+15%(最大3層)
-          effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * 1.5 };
+          // A4: Eは本来の150%(V3:180%) + E後7s Eダメ+15%(最大3層)
+          const a4SkillMult = xiaoNewState.isV3 ? 1.8 : 1.5;
+          effectiveHit = { ...effectiveHit, multiplier: effectiveHit.multiplier * a4SkillMult };
           if (sh.time <= xiaoNewState.eStackEndAt + 1e-6 && xiaoNewState.eStackCount > 0) {
             activeBuff.dmgBonus.skill =
               (activeBuff.dmgBonus.skill ?? 0) + xiaoNewState.eStackCount * 15;
@@ -7011,6 +7040,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
               .filter((exp) => exp >= sh.time - 1e-6)
               .slice(-2);
             xiaoNewState.featherExpiries.push(sh.time + 12.0);
+            if (xiaoNewState.isV3 && xc >= 1) {
+              xiaoNewState.c1AtkEndAt = sh.time + 10.0;
+            }
           }
         } else if (sh.hit.label === "靖妖高空落下") {
           if (inBurst && sh.time - xiaoNewState.a1LastHitAt >= 0.1 - 1e-6) {
@@ -7030,7 +7062,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
               } else {
                 xiaoNewState.featherExpiries.shift();
               }
-              const bonusMult = xc >= 6 ? 4.5 + 1.8 * consumed : 4.5;
+              const c6PerLayer = xiaoNewState.isV3 ? 2.5 : 1.8;
+              const bonusMult = xc >= 6 ? 4.5 + c6PerLayer * consumed : 4.5;
               enqueueInjectedHit({
                 time: sh.time + 0.05,
                 rotationIndex: sh.rotationIndex,
@@ -7065,7 +7098,11 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           );
           activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + xiaoA1;
         }
-        // C2: 爆発中の毎秒自傷(HP下限0ダメ判定含む)で1秒毎に1層、最大3層(CD+75%)・最終自傷から15s継続
+        // V3 C1: 奮羽獲得で10s攻撃力+50%
+        if (xiaoNewState.isV3 && xc >= 1 && sh.time <= xiaoNewState.c1AtkEndAt + 1e-6) {
+          activeBuff.atkPct += 50;
+        }
+        // C2: 爆発中の毎秒自傷(HP下限0ダメ判定含む)で1秒毎に1層、最大3層(V2:CD+75% / V3:CD+120%)・最終自傷から15s継続
         if (
           xc >= 2 &&
           xiaoNewState.burstStartAt > -50 &&
@@ -7073,7 +7110,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           sh.time <= xiaoNewState.burstEndAt + 15.0 + 1e-6
         ) {
           const c2Stacks = Math.min(3, Math.floor(sh.time - xiaoNewState.burstStartAt + 1e-6));
-          activeBuff.cd += c2Stacks * 25;
+          activeBuff.cd += c2Stacks * (xiaoNewState.isV3 ? 40 : 25);
         }
       }
     }
@@ -7082,7 +7119,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       const sc = shenheNewState.cons;
       if (slotIdx === shenheNewState.slotIndex) {
         if (isDaigogiActive(sh.time)) {
-          activeBuff.atkPct += 30;
+          activeBuff.atkPct += shenheNewState.isV3 ? 50 : 30;
         }
         const isTapE = sh.hit.label === "仰霊威召将役呪(一回)";
         const isHoldE = sh.hit.label === "仰霊威召将役呪(長押し)";
@@ -7117,14 +7154,18 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           (partyHasShogogi && isKeidouCharId(char.id) && quillElem === "hydro"));
       if (isQuillEligible) {
         const sIdx = shenheNewState.slotIndex;
+        const daigogiAtkPct = shenheNewState.isV3 ? 0.5 : 0.3;
         const daigogiAtk = isDaigogiActive(sh.time)
-          ? optimizedStats[sIdx].baseAtk * 0.3
+          ? optimizedStats[sIdx].baseAtk * daigogiAtkPct
           : 0;
         const shenheAtk = optimizedStats[sIdx].atk + daigogiAtk;
         const quillRatio = sc >= 3 ? 0.9702 : 0.8218;
         activeBuff.flatDmg = activeBuff.flatDmg ?? {};
         activeBuff.flatDmg[quillElem] =
           (activeBuff.flatDmg[quillElem] ?? 0) + shenheAtk * quillRatio;
+        if (sc >= 6 && partyHasShogogi) {
+          activeBuff.cd += shenheNewState.isV3 ? 80 : 70;
+        }
         const isFreeC6 =
           sc >= 6 &&
           (effectiveHit.category === "normal" || effectiveHit.category === "charged");
@@ -7321,6 +7362,29 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             zhongliNewState.shieldEndAt = sh.time + 20.0;
           }
         } else if (sh.hit.label === "天星") {
+          if (zhongliNewState.isV3 && partyHasShogogi) {
+            const maxPillars = zc >= 1 ? 2 : 1;
+            const addPillars = zc >= 2 ? 2 : 1;
+            for (let p = 0; p < addPillars; p++) {
+              zhongliNewState.pillarExpiries = zhongliNewState.pillarExpiries
+                .filter((exp) => exp >= sh.time - 1e-6)
+                .slice(-(maxPillars - 1));
+              zhongliNewState.pillarExpiries.push(sh.time + 30.0);
+            }
+            const liyueRates = [0, 0.49, 0.59, 0.69];
+            const extraHpRatio = liyueRates[Math.min(3, zhongliNewState.otherLiyueCount)] ?? 0;
+            if (extraHpRatio > 0) {
+              const zIdx = zhongliNewState.slotIndex;
+              const daigogiHp = isDaigogiActive(sh.time) ? optimizedStats[zIdx].baseHp * 0.25 : 0;
+              const c4ExtraHp =
+                zc >= 4 && sh.time <= zhongliNewState.c4HpEndAt + 1e-6
+                  ? optimizedStats[zIdx].baseHp * 0.5
+                  : 0;
+              const zHp = optimizedStats[zIdx].hp + daigogiHp + c4ExtraHp;
+              activeBuff.flatDmg = activeBuff.flatDmg ?? {};
+              activeBuff.flatDmg.burst = (activeBuff.flatDmg.burst ?? 0) + zHp * extraHpRatio;
+            }
+          }
           if (zc >= 2) {
             zhongliNewState.shieldEndAt = sh.time + 20.0;
           }
@@ -7335,24 +7399,31 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           if (sh.time >= zhongliNewState.nextTenkyokuAt - 1e-6) {
             zhongliNewState.nextTenkyokuAt = sh.time + 1.8;
             const hasTwoPillars = zc >= 1 && zhongliNewState.pillarExpiries.length >= 2;
-            const tkMult = hasTwoPillars ? 0.259 * 1.3 : 0.259;
+            const c1Mult = zhongliNewState.isV3 ? 1.39 : 1.3;
+            const tkMult = hasTwoPillars ? 0.259 * c1Mult : 0.259;
             const zIdx = zhongliNewState.slotIndex;
+            const daigogiHp =
+              zhongliNewState.isV3 && isDaigogiActive(sh.time)
+                ? optimizedStats[zIdx].baseHp * 0.25
+                : 0;
             const c4ExtraHp =
               zc >= 4 && sh.time <= zhongliNewState.c4HpEndAt + 1e-6
                 ? optimizedStats[zIdx].baseHp * 0.5
                 : 0;
-            const zHp = optimizedStats[zIdx].hp + c4ExtraHp;
-            zhongliNewState.tenkyokuShredPct = Math.min(10, Math.floor(zHp / 1000) * 0.25);
+            const zHp = optimizedStats[zIdx].hp + daigogiHp + c4ExtraHp;
+            zhongliNewState.tenkyokuShredPct = zhongliNewState.isV3
+              ? Math.min(17.5, Math.floor(zHp / 1000) * 0.5)
+              : Math.min(10, Math.floor(zHp / 1000) * 0.25);
             zhongliNewState.tenkyokuShredEndAt = sh.time + 6.0;
             enqueueInjectedHit({
               time: sh.time + 0.05,
               rotationIndex: sh.rotationIndex,
               slotIndex: zIdx,
               activeSlot: getActiveSlotAt(sh.time + 0.05),
-              actionLabel: hasTwoPillars ? "天極共鳴(C1×1.3)" : "天極共鳴",
+              actionLabel: hasTwoPillars ? `天極共鳴(C1×${c1Mult})` : "天極共鳴",
               hit: {
                 offset: 0,
-                label: hasTwoPillars ? "天極共鳴(C1×1.3)" : "天極共鳴",
+                label: hasTwoPillars ? `天極共鳴(C1×${c1Mult})` : "天極共鳴",
                 category: "skill",
                 element: "geo",
                 scaleStat: "hp",
@@ -7369,6 +7440,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       }
       // チーム全体恩恵
+      if (zhongliNewState.isV3 && isDaigogiActive(sh.time) && isKeidouCharId(char.id)) {
+        activeBuff.hpPct += 25;
+      }
       if (
         zhongliNewState.tenkyokuShredPct > 0 &&
         sh.time <= zhongliNewState.tenkyokuShredEndAt + 1e-6
@@ -7382,6 +7456,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         sh.time <= zhongliNewState.shieldEndAt + 1e-6
       ) {
         activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + 50;
+        if (zhongliNewState.isV3 && zc >= 6) {
+          activeBuff.cd += 80;
+        }
       }
       if (
         zc >= 6 &&
@@ -7679,8 +7756,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           pingmoState.c6NaLeft -= 1;
           effectiveHit = { ...effectiveHit, element: "hydro", gauge: 1 };
           const pAtk = optimizedStats[pIdx].atk;
+          const c6NaRatio = pingmoState.isV3 ? 5.0 : 3.6;
           activeBuff.flatDmg = activeBuff.flatDmg ?? {};
-          activeBuff.flatDmg.normal = (activeBuff.flatDmg.normal ?? 0) + pAtk * 3.6;
+          activeBuff.flatDmg.normal = (activeBuff.flatDmg.normal ?? 0) + pAtk * c6NaRatio;
         }
       }
       const isNotPingmoManifest = !sh.hit.label.endsWith("(顕現)");
@@ -7722,7 +7800,10 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + shinkeiDmg;
         }
       }
-      if (isDaigogiActive(sh.time) && (slotIdx === pIdx || isKeidouCharId(char.id))) {
+      if (
+        isDaigogiActive(sh.time) &&
+        (slotIdx === pIdx || isKeidouCharId(char.id) || (pingmoState.isV3 && pc >= 2))
+      ) {
         activeBuff.atkPct += 30;
       }
       if (pc >= 4 && sh.time <= pingmoState.c4DefEndAt + 1e-6) {
@@ -7747,8 +7828,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           pingmoState.dejinBySlot[slotIdx].shift();
           const atkCap = pc >= 1 ? 3000 : 2500;
           const refAtk = Math.min(atkCap, pingmoCurAtk);
-          const c2Mult = pc >= 2 ? 1.5 : 1.0;
-          const baseRatio = isOnFieldBasic ? 1.313 : 0.583;
+          const c2Mult = pc >= 2 ? (pingmoState.isV3 ? 1.6 : 1.5) : 1.0;
+          const offFieldRatio = pingmoState.isV3 ? 0.8755 : 0.583;
+          const baseRatio = isOnFieldBasic ? 1.313 : offFieldRatio;
           const addDmg = refAtk * baseRatio * eMult * c2Mult;
           activeBuff.flatDmg = activeBuff.flatDmg ?? {};
           activeBuff.flatDmg[effectiveHit.category] =
@@ -7838,9 +7920,10 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         } else if (sh.hit.label.startsWith("提子")) {
           if (qingpingState.a4Ready) {
             qingpingState.a4Ready = false;
+            const a4Ratio = qingpingState.isV3 ? 6.0 : 4.44;
             activeBuff.flatDmg = activeBuff.flatDmg ?? {};
             activeBuff.flatDmg.skill =
-              (activeBuff.flatDmg.skill ?? 0) + optimizedStats[qIdx].atk * 4.44;
+              (activeBuff.flatDmg.skill ?? 0) + optimizedStats[qIdx].atk * a4Ratio;
           }
         }
       }
@@ -7859,7 +7942,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
       }
       if (sh.time <= qingpingState.boardEndAt + 1e-6) {
-        const perStack = qc >= 6 ? 6 : 4;
+        const basePerStack = qingpingState.isV3 ? 5 : 4;
+        const perStack = qc >= 6 ? basePerStack * 1.5 : basePerStack;
+        const shareRatio = qingpingState.isV3 ? 0.6 : 0.75;
         const dmgVal = qingpingState.chikiDmg * perStack;
         const crVal = qingpingState.chikiCr * perStack;
         const erVal = qingpingState.chikiEr * perStack;
@@ -7869,9 +7954,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           activeBuff.cr += crVal;
           activeBuff.er += erVal;
         } else if (isDaigogiActive(sh.time) && isKeidouCharId(char.id)) {
-          activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + dmgVal * 0.75;
-          activeBuff.cr += crVal * 0.75;
-          activeBuff.er += erVal * 0.75;
+          activeBuff.dmgBonus.all = (activeBuff.dmgBonus.all ?? 0) + dmgVal * shareRatio;
+          activeBuff.cr += crVal * shareRatio;
+          activeBuff.er += erVal * shareRatio;
         }
       }
     }

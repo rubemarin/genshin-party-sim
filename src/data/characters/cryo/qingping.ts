@@ -110,8 +110,8 @@ function buildQingpingCombos(cons: number): ComboActionDef[] {
 
 export const qingping: CharacterDef = {
   id: "qingping",
-  name: "青枰",
-  enName: "Qingping",
+  name: "青枰(v2)",
+  enName: "Qingping (v2)",
   element: "cryo",
   weaponType: "catalyst",
   rarity: 4,

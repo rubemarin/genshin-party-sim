@@ -223,8 +223,8 @@ function buildZhongliNewCombos(cons: number): ComboActionDef[] {
 
 export const zhongli_new: CharacterDef = {
   id: "zhongli_new",
-  name: "鍾離(new)",
-  enName: "Zhongli (New)",
+  name: "鍾離(v2)",
+  enName: "Zhongli (v2)",
   element: "geo",
   weaponType: "polearm",
   rarity: 5,

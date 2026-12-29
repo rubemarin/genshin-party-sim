@@ -134,8 +134,8 @@ function buildChongyunNewCombos(cons: number): ComboActionDef[] {
 
 export const chongyun_new: CharacterDef = {
   id: "chongyun_new",
-  name: "重雲(new)",
-  enName: "Chongyun (New)",
+  name: "重雲(v2)",
+  enName: "Chongyun (v2)",
   element: "cryo",
   weaponType: "claymore",
   rarity: 4,

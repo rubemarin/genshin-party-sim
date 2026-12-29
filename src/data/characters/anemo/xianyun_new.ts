@@ -246,8 +246,8 @@ function buildXianyunNewCombos(cons: number): ComboActionDef[] {
 
 export const xianyun_new: CharacterDef = {
   id: "xianyun_new",
-  name: "閑雲(new)",
-  enName: "Xianyun (New)",
+  name: "閑雲(v2)",
+  enName: "Xianyun (v2)",
   element: "anemo",
   weaponType: "catalyst",
   rarity: 5,

@@ -199,8 +199,8 @@ function buildYelanNewCombos(cons: number): ComboActionDef[] {
 
 export const yelan_new: CharacterDef = {
   id: "yelan_new",
-  name: "夜蘭(new)",
-  enName: "Yelan (New)",
+  name: "夜蘭(v2)",
+  enName: "Yelan (v2)",
   element: "hydro",
   weaponType: "bow",
   rarity: 5,

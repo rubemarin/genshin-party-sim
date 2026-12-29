@@ -22946,7 +22946,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-mochi-10-liyue-new",
-    "name": "[無凸餅] 甘雨(new)(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
+    "name": "[無凸餅] 甘雨(v2)(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
     "category": "mutotsu-mochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -23361,7 +23361,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-mochi-32-liyue-new",
-    "name": "[無凸餅] 魈(new)(1凸) / ファルザン / ドゥリン / ニコ",
+    "name": "[無凸餅] 魈(v2)(1凸) / ファルザン / ドゥリン / ニコ",
     "category": "mutotsu-mochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -23861,7 +23861,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-mochi-1-liyue-new",
-    "name": "[無凸餅] 嘉明 / ニコ / 閑雲(new)(1凸) / シトラリ",
+    "name": "[無凸餅] 嘉明 / ニコ / 閑雲(v2)(1凸) / シトラリ",
     "category": "mutotsu-mochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -24058,7 +24058,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-mochi-4-liyue-new",
-    "name": "[無凸餅] 宵宮(1凸) / 夜蘭(new) / ドゥリン / フィッシュル",
+    "name": "[無凸餅] 宵宮(1凸) / 夜蘭(v2) / ドゥリン / フィッシュル",
     "category": "mutotsu-mochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -24488,7 +24488,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-mochi-11-liyue-new",
-    "name": "[無凸餅] 神里綾華(1凸) / エスコフィエ / 申鶴(new)(1凸) / フリーナ",
+    "name": "[無凸餅] 神里綾華(1凸) / エスコフィエ / 申鶴(v2)(1凸) / フリーナ",
     "category": "mutotsu-mochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -24947,7 +24947,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-mochi-3-liyue-new",
-    "name": "[無凸餅] 胡桃(new)(1凸) / 夜蘭(new) / モナ(6凸) / フィッシュル",
+    "name": "[無凸餅] 胡桃(v2)(1凸) / 夜蘭(v2) / モナ(6凸) / フィッシュル",
     "category": "mutotsu-mochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -25178,7 +25178,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-nonmochi-55-liyue-new",
-    "name": "[無凸餅なし] 甘雨(new)(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
+    "name": "[無凸餅なし] 甘雨(v2)(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
     "category": "mutotsu-nonmochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -25593,7 +25593,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-nonmochi-68-liyue-new",
-    "name": "[無凸餅なし] 魈(new)(1凸) / ファルザン / ドゥリン / ニコ",
+    "name": "[無凸餅なし] 魈(v2)(1凸) / ファルザン / ドゥリン / ニコ",
     "category": "mutotsu-nonmochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -26093,7 +26093,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-nonmochi-49-liyue-new",
-    "name": "[無凸餅なし] 宵宮(1凸) / 夜蘭(new) / ドゥリン / フィッシュル",
+    "name": "[無凸餅なし] 宵宮(1凸) / 夜蘭(v2) / ドゥリン / フィッシュル",
     "category": "mutotsu-nonmochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -26523,7 +26523,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-nonmochi-56-liyue-new",
-    "name": "[無凸餅なし] 神里綾華(1凸) / エスコフィエ / 申鶴(new)(1凸) / フリーナ",
+    "name": "[無凸餅なし] 神里綾華(1凸) / エスコフィエ / 申鶴(v2)(1凸) / フリーナ",
     "category": "mutotsu-nonmochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -26982,7 +26982,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-nonmochi-46-liyue-new",
-    "name": "[無凸餅なし] 嘉明 / ニコ / 閑雲(new) / シトラリ",
+    "name": "[無凸餅なし] 嘉明 / ニコ / 閑雲(v2) / シトラリ",
     "category": "mutotsu-nonmochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -27179,7 +27179,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-nonmochi-48-liyue-new",
-    "name": "[無凸餅なし] 胡桃(new)(1凸) / 夜蘭(new) / モナ(6凸) / フィッシュル",
+    "name": "[無凸餅なし] 胡桃(v2)(1凸) / 夜蘭(v2) / モナ(6凸) / フィッシュル",
     "category": "mutotsu-nonmochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -27410,7 +27410,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-mochi-hutao-new-pingmo-zhongli",
-    "name": "[無凸餅] 胡桃(new)(1凸) / 夜蘭(new) / 萍末 / 鍾離(new)",
+    "name": "[無凸餅] 胡桃(v2)(1凸) / 夜蘭(v2) / 萍末 / 鍾離(v2)",
     "category": "mutotsu-mochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -27781,7 +27781,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-nonmochi-hutao-new-pingmo-zhongli",
-    "name": "[無凸餅なし] 胡桃(new)(1凸) / 夜蘭(new) / 萍末 / 鍾離(new)",
+    "name": "[無凸餅なし] 胡桃(v2)(1凸) / 夜蘭(v2) / 萍末 / 鍾離(v2)",
     "category": "mutotsu-nonmochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -28152,7 +28152,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-mochi-yanfei-new-yelan-pingmo-nicole",
-    "name": "[無凸餅] 煙緋(new) / 夜蘭(new) / 萍末 / ニコ",
+    "name": "[無凸餅] 煙緋(v2) / 夜蘭(v2) / 萍末 / ニコ",
     "category": "mutotsu-mochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -28583,7 +28583,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole",
-    "name": "[無凸餅なし] 煙緋(new) / 夜蘭(new) / 萍末 / ニコ",
+    "name": "[無凸餅なし] 煙緋(v2) / 夜蘭(v2) / 萍末 / ニコ",
     "category": "mutotsu-nonmochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -29014,7 +29014,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa",
-    "name": "[無凸餅] 甘雨(new)(1凸) / エスコフィエ / 萍末 / ヴォジャニーツァ",
+    "name": "[無凸餅] 甘雨(v2)(1凸) / エスコフィエ / 萍末 / ヴォジャニーツァ",
     "category": "mutotsu-mochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -29145,7 +29145,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa",
-    "name": "[無凸餅なし] 甘雨(new)(1凸) / エスコフィエ / 萍末 / ヴォジャニーツァ",
+    "name": "[無凸餅なし] 甘雨(v2)(1凸) / エスコフィエ / 萍末 / ヴォジャニーツァ",
     "category": "mutotsu-nonmochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -29276,7 +29276,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-mochi-keqing-new-pingmo-iansan-zhongli",
-    "name": "[無凸餅] 刻晴(new)(6凸) / 萍末 / イアンサ / 鍾離(new)",
+    "name": "[無凸餅] 刻晴(v2)(6凸) / 萍末 / イアンサ / 鍾離(v2)",
     "category": "mutotsu-mochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -29419,7 +29419,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli",
-    "name": "[無凸餅なし] 刻晴(new)(6凸) / 萍末 / イアンサ / 鍾離(new)",
+    "name": "[無凸餅なし] 刻晴(v2)(6凸) / 萍末 / イアンサ / 鍾離(v2)",
     "category": "mutotsu-nonmochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -29562,7 +29562,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan",
-    "name": "[無凸餅] 魈(new)(1凸) / 閑雲(new)(1凸) / 萍末 / ファルザン",
+    "name": "[無凸餅] 魈(v2)(1凸) / 閑雲(v2)(1凸) / 萍末 / ファルザン",
     "category": "mutotsu-mochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
@@ -29709,7 +29709,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan",
-    "name": "[無凸餅なし] 魈(new)(1凸) / 閑雲(new)(1凸) / 萍末 / ファルザン",
+    "name": "[無凸餅なし] 魈(v2)(1凸) / 閑雲(v2)(1凸) / 萍末 / ファルザン",
     "category": "mutotsu-nonmochi",
     "updatedAt": "2027-01-27",
     "mode": "spiral",

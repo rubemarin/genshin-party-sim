@@ -153,8 +153,8 @@ function buildKeqingNewCombos(cons: number): ComboActionDef[] {
 
 export const keqing_new: CharacterDef = {
   id: "keqing_new",
-  name: "刻晴(new)",
-  enName: "Keqing (new)",
+  name: "刻晴(v2)",
+  enName: "Keqing (v2)",
   element: "electro",
   weaponType: "sword",
   rarity: 5,

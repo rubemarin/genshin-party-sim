@@ -306,8 +306,8 @@ function buildGanyuNewCombos(cons: number): ComboActionDef[] {
 
 export const ganyu_new: CharacterDef = {
   id: "ganyu_new",
-  name: "甘雨(new)",
-  enName: "Ganyu (New)",
+  name: "甘雨(v2)",
+  enName: "Ganyu (v2)",
   element: "cryo",
   weaponType: "bow",
   rarity: 5,

@@ -92,38 +92,48 @@ export const HEXEREI_CHAR_IDS = new Set([
 /** 啓導（璃月強化 v7.3.51）顕陽キャラクター */
 export const KEIDOU_YANG_CHAR_IDS = new Set<string>([
   "hutao_new",
+  "hutao_v3",
   "keqing_new",
+  "keqing_v3",
   "ganyu_new",
+  "ganyu_v3",
   "xiao_new",
+  "xiao_v3",
   "yanfei_new",
   "zhongli_new",
+  "zhongli_v3",
   "chongyun_new",
   "pingmo",
+  "pingmo_v3",
 ]);
 
 /** 啓導（璃月強化 v7.3.51）洞陰キャラクター */
 export const KEIDOU_YIN_CHAR_IDS = new Set<string>([
   "shenhe_new",
+  "shenhe_v3",
   "yelan_new",
   "zhongli_new",
+  "zhongli_v3",
   "xianyun_new",
   "pingmo",
+  "pingmo_v3",
   "qingping",
+  "qingping_v3",
 ]);
 
 /** 璃月キャラクターID（萍末A1の元虚短縮判定用） */
 export const LIYUE_CHAR_IDS = new Set<string>([
-  "hutao", "hutao_new",
-  "keqing", "keqing_new",
-  "ganyu", "ganyu_new",
-  "xiao", "xiao_new",
-  "shenhe", "shenhe_new",
+  "hutao", "hutao_new", "hutao_v3",
+  "keqing", "keqing_new", "keqing_v3",
+  "ganyu", "ganyu_new", "ganyu_v3",
+  "xiao", "xiao_new", "xiao_v3",
+  "shenhe", "shenhe_new", "shenhe_v3",
   "yelan", "yelan_new",
   "yanfei", "yanfei_new",
-  "zhongli", "zhongli_new",
+  "zhongli", "zhongli_new", "zhongli_v3",
   "chongyun", "chongyun_new",
   "xianyun", "xianyun_new",
-  "pingmo", "qingping",
+  "pingmo", "pingmo_v3", "qingping", "qingping_v3",
   "xiangling", "xingqiu", "beidou", "ningguang", "qiqi", "xinyan", "yunjin", "yaoyao", "baizhu", "gaming", "lanyan", "zibai",
 ]);
 
@@ -274,8 +284,10 @@ export const HP_CHANGE_CHAR_IDS = new Set([
   "sigewinne",
   "xiao",
   "xiao_new",
+  "xiao_v3",
   "hutao",
   "hutao_new",
+  "hutao_v3",
   "gaming",
   "kuki",
   "dehya",
@@ -293,8 +305,10 @@ export const SELF_HP_DRAIN_CHAR_IDS = new Set([
   "furina",
   "hutao",
   "hutao_new",
+  "hutao_v3",
   "xiao",
   "xiao_new",
+  "xiao_v3",
   "kuki",
 ]);
 
@@ -302,8 +316,10 @@ export const SELF_HP_DRAIN_CHAR_IDS = new Set([
 export const LOW_HP_SELF_DRAIN_IDS = new Set([
   "hutao",
   "hutao_new",
+  "hutao_v3",
   "xiao",
   "xiao_new",
+  "xiao_v3",
   "kuki",
 ]);
 
@@ -349,6 +365,7 @@ export const SELF_SHIELD_CHAR_IDS = new Set([
   "yunjin",
   "zhongli",
   "zhongli_new",
+  "zhongli_v3",
 ]);
 
 export function analyzePartyWeaponFlags(

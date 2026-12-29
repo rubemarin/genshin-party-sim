@@ -13,6 +13,7 @@ import { flins } from "./flins";
 import { varesa } from "./varesa";
 import { keqing } from "./keqing";
 import { keqing_new } from "./keqing_new";
+import { keqing_v3 } from "./keqing_v3";
 import { aetherelectro } from "./aetherelectro";
 import { lumineelectro } from "./lumineelectro";
 import { iansan } from "./iansan";
@@ -40,6 +41,7 @@ export const ELECTRO_CHARACTERS: CharacterDef[] = [
   varesa,
   keqing,
   keqing_new,
+  keqing_v3,
   aetherelectro,
   lumineelectro,
   iansan,

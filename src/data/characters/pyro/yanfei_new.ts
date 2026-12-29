@@ -156,8 +156,8 @@ function buildYanfeiNewCombos(cons: number): ComboActionDef[] {
 
 export const yanfei_new: CharacterDef = {
   id: "yanfei_new",
-  name: "煙緋(new)",
-  enName: "Yanfei (New)",
+  name: "煙緋(v2)",
+  enName: "Yanfei (v2)",
   element: "pyro",
   weaponType: "catalyst",
   rarity: 4,

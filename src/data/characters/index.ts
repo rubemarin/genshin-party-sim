@@ -23,6 +23,13 @@ const ALL_BY_ELEMENT: CharacterDef[] = [
  */
 const CHAR_RELEASE_ORDER: Record<string, number> = {
   // === ★5 (新しい順) ===
+  pingmo_v3: 759,
+  hutao_v3: 758,
+  keqing_v3: 757,
+  ganyu_v3: 756,
+  xiao_v3: 755,
+  shenhe_v3: 754,
+  zhongli_v3: 753,
   pingmo: 749,
   hutao_new: 748,
   keqing_new: 747,
@@ -120,6 +127,7 @@ const CHAR_RELEASE_ORDER: Record<string, number> = {
   lumineanemo: 101,
 
   // === ★4 (新しい順) ===
+  qingping_v3: 737,
   qingping: 736,
   yanfei_new: 735,
   chongyun_new: 734,

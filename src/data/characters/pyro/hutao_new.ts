@@ -179,8 +179,8 @@ function buildHuTaoNewCombos(cons: number): ComboActionDef[] {
 
 export const hutao_new: CharacterDef = {
   id: "hutao_new",
-  name: "胡桃(new)",
-  enName: "Hu Tao (new)",
+  name: "胡桃(v2)",
+  enName: "Hu Tao (v2)",
   element: "pyro",
   weaponType: "polearm",
   rarity: 5,

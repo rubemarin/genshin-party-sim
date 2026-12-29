@@ -3,6 +3,7 @@ import { xingqiu } from "./xingqiu";
 import { yelan } from "./yelan";
 import { yelan_new } from "./yelan_new";
 import { pingmo } from "./pingmo";
+import { pingmo_v3 } from "./pingmo_v3";
 import { columbina } from "./columbina";
 import { nilou } from "./nilou";
 import { neuvillette } from "./neuvillette";
@@ -26,6 +27,7 @@ export const HYDRO_CHARACTERS: CharacterDef[] = [
   yelan,
   yelan_new,
   pingmo,
+  pingmo_v3,
   columbina,
   nilou,
   neuvillette,

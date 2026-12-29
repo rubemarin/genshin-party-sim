@@ -162,8 +162,8 @@ function buildXiaoNewCombos(cons: number): ComboActionDef[] {
 
 export const xiao_new: CharacterDef = {
   id: "xiao_new",
-  name: "魈(new)",
-  enName: "Xiao (New)",
+  name: "魈(v2)",
+  enName: "Xiao (v2)",
   element: "anemo",
   weaponType: "polearm",
   rarity: 5,

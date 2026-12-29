@@ -6,18 +6,26 @@ import { getCharacterById } from "./characters";
  * PT登録日は「PT内4人のうち最も実装日が新しい（一番若い）キャラの実装日」として算出する
  */
 export const CHARACTER_RELEASE_DATES: Record<string, string> = {
-  "pingmo": "2027-01-27", // 萍末
-  "qingping": "2027-01-27", // 青枰
-  "hutao_new": "2027-01-27", // 胡桃(new)
-  "keqing_new": "2027-01-27", // 刻晴(new)
-  "ganyu_new": "2027-01-27", // 甘雨(new)
-  "xiao_new": "2027-01-27", // 魈(new)
-  "shenhe_new": "2027-01-27", // 申鶴(new)
-  "yelan_new": "2027-01-27", // 夜蘭(new)
-  "yanfei_new": "2027-01-27", // 煙緋(new)
-  "zhongli_new": "2027-01-27", // 鍾離(new)
-  "chongyun_new": "2027-01-27", // 重雲(new)
-  "xianyun_new": "2027-01-27", // 閑雲(new)
+  "pingmo_v3": "2027-01-27", // 萍末(v3)
+  "qingping_v3": "2027-01-27", // 青枰(v3)
+  "hutao_v3": "2027-01-27", // 胡桃(v3)
+  "keqing_v3": "2027-01-27", // 刻晴(v3)
+  "ganyu_v3": "2027-01-27", // 甘雨(v3)
+  "xiao_v3": "2027-01-27", // 魈(v3)
+  "shenhe_v3": "2027-01-27", // 申鶴(v3)
+  "zhongli_v3": "2027-01-27", // 鍾離(v3)
+  "pingmo": "2027-01-27", // 萍末(v2)
+  "qingping": "2027-01-27", // 青枰(v2)
+  "hutao_new": "2027-01-27", // 胡桃(v2)
+  "keqing_new": "2027-01-27", // 刻晴(v2)
+  "ganyu_new": "2027-01-27", // 甘雨(v2)
+  "xiao_new": "2027-01-27", // 魈(v2)
+  "shenhe_new": "2027-01-27", // 申鶴(v2)
+  "yelan_new": "2027-01-27", // 夜蘭(v2)
+  "yanfei_new": "2027-01-27", // 煙緋(v2)
+  "zhongli_new": "2027-01-27", // 鍾離(v2)
+  "chongyun_new": "2027-01-27", // 重雲(v2)
+  "xianyun_new": "2027-01-27", // 閑雲(v2)
   "anastasia": "2026-12-16", // アナスターシャ
   "danika": "2026-12-16", // ダニカ
   "mitya": "2026-11-04", // ミティヤ

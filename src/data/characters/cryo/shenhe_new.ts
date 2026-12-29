@@ -239,8 +239,8 @@ function buildShenheNewCombos(cons: number): ComboActionDef[] {
 
 export const shenhe_new: CharacterDef = {
   id: "shenhe_new",
-  name: "申鶴(new)",
-  enName: "Shenhe (New)",
+  name: "申鶴(v2)",
+  enName: "Shenhe (v2)",
   element: "cryo",
   weaponType: "polearm",
   rarity: 5,

@@ -10,6 +10,7 @@ import { luminegeo } from "./luminegeo";
 import { aratakiitto } from "./aratakiitto";
 import { zhongli } from "./zhongli";
 import { zhongli_new } from "./zhongli_new";
+import { zhongli_v3 } from "./zhongli_v3";
 import { chiori } from "./chiori";
 import { kachina } from "./kachina";
 import { gorou } from "./gorou";
@@ -29,6 +30,7 @@ export const GEO_CHARACTERS: CharacterDef[] = [
   aratakiitto,
   zhongli,
   zhongli_new,
+  zhongli_v3,
   chiori,
   kachina,
   gorou,
