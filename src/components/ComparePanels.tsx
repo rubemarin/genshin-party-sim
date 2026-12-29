@@ -486,7 +486,9 @@ export function TeamComparePanel({
   const [categoryFilter, setCategoryFilter] = useState<
     "all" | "mutotsu-mochi" | "mutotsu-nonmochi" | "newver-8gold" | "newver-4gold" | "custom"
   >("mutotsu-mochi");
-  const [sortOrder, setSortOrder] = useState<"youngest" | "oldest">("youngest");
+  const [sortOrder, setSortOrder] = useState<
+    "youngest" | "oldest" | "dps-desc" | "dps-asc"
+  >("dps-desc");
   const [dpsSortOrder, setDpsSortOrder] = useState<"desc" | "asc">("desc");
   const [search, setSearch] = useState("");
   const [exportingPng, setExportingPng] = useState(false);
@@ -494,24 +496,113 @@ export function TeamComparePanel({
     teams.slice(0, 6).map((t) => t.id),
   );
 
+  const settingsKey = useMemo(() => makeSettingsKey(settings), [settings]);
+  const [teamDpsMap, setTeamDpsMap] = useState<Map<string, number>>(() => {
+    const initial = new Map<string, number>();
+    for (const t of teams) {
+      const val = teamDpsCache.get(makeTeamCacheKey(t, settingsKey));
+      if (val !== undefined) initial.set(t.id, val);
+    }
+    return initial;
+  });
+  const [calcProgress, setCalcProgress] = useState<{ done: number; total: number }>({
+    done: 0,
+    total: teams.length,
+  });
+
+  useEffect(() => {
+    const currentMap = new Map<string, number>();
+    const pendingPriority: SavedTeam[] = [];
+    const pendingRest: SavedTeam[] = [];
+
+    for (const team of teams) {
+      const key = makeTeamCacheKey(team, settingsKey);
+      const cached = teamDpsCache.get(key);
+      if (cached !== undefined) {
+        currentMap.set(team.id, cached);
+      } else {
+        const cat = team.category ?? "custom";
+        const isVisibleGroup = categoryFilter === "all" || cat === categoryFilter;
+        if (isVisibleGroup) pendingPriority.push(team);
+        else pendingRest.push(team);
+      }
+    }
+
+    const pending = [...pendingPriority, ...pendingRest];
+    const total = teams.length;
+    setTeamDpsMap(new Map(currentMap));
+    setCalcProgress({ done: total - pending.length, total });
+
+    if (pending.length === 0) return;
+
+    let cancelled = false;
+    let cursor = 0;
+    const CHUNK_SIZE = 5;
+
+    const runChunk = () => {
+      if (cancelled) return;
+      const end = Math.min(pending.length, cursor + CHUNK_SIZE);
+      for (let i = cursor; i < end; i++) {
+        const team = pending[i];
+        const sim = runSimulation({
+          slots: team.slots,
+          rotations: team.rotations,
+          settings: {
+            ...settings,
+            rotationMode: team.mode,
+            rotationCount: Math.max(1, team.rotations.length),
+          },
+          getChar: getCharacterById,
+          getWeapon: getWeaponById,
+          getArtifact: getArtifactById,
+        });
+        const dps = extractCompareDps(
+          sim.perRotationDps,
+          sim.teamDps,
+          settings.compareSecondHalfOnly,
+        );
+        teamDpsCache.set(makeTeamCacheKey(team, settingsKey), dps);
+        currentMap.set(team.id, dps);
+      }
+      cursor = end;
+      setTeamDpsMap(new Map(currentMap));
+      setCalcProgress({ done: total - (pending.length - cursor), total });
+
+      if (cursor < pending.length) {
+        setTimeout(runChunk, 0);
+      }
+    };
+
+    const timer = setTimeout(runChunk, 0);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [teams, settings, settingsKey, categoryFilter]);
+
   const visibleTeams = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return teams
-      .filter((t) => {
-        const cat = t.category ?? "custom";
-        if (categoryFilter !== "all" && cat !== categoryFilter) return false;
-        if (!q) return true;
-        const charText = t.slots
-          .map((s) => {
-            const c = getCharacterById(s.charId);
-            return `${c.name} ${c.enName}`;
-          })
-          .join(" ")
-          .toLowerCase();
-        return t.name.toLowerCase().includes(q) || charText.includes(q);
-      })
-      .sort((a, b) => compareTeamsByYoungest(a.slots, b.slots, sortOrder));
-  }, [teams, categoryFilter, search, sortOrder]);
+    const filtered = teams.filter((t) => {
+      const cat = t.category ?? "custom";
+      if (categoryFilter !== "all" && cat !== categoryFilter) return false;
+      if (!q) return true;
+      const charText = t.slots
+        .map((s) => {
+          const c = getCharacterById(s.charId);
+          return `${c.name} ${c.enName}`;
+        })
+        .join(" ")
+        .toLowerCase();
+      return t.name.toLowerCase().includes(q) || charText.includes(q);
+    });
+    if (sortOrder === "dps-desc") {
+      return filtered.sort((a, b) => (teamDpsMap.get(b.id) ?? 0) - (teamDpsMap.get(a.id) ?? 0));
+    }
+    if (sortOrder === "dps-asc") {
+      return filtered.sort((a, b) => (teamDpsMap.get(a.id) ?? 0) - (teamDpsMap.get(b.id) ?? 0));
+    }
+    return filtered.sort((a, b) => compareTeamsByYoungest(a.slots, b.slots, sortOrder));
+  }, [teams, categoryFilter, search, sortOrder, teamDpsMap]);
 
   const toggleId = (id: string) => {
     setSelectedIds((prev) =>
@@ -561,11 +652,18 @@ export function TeamComparePanel({
     <section className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/80 p-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-slate-100">
-            編成比較 ({selectedIds.length}件選択中)
-          </h2>
+          <div className="flex items-center gap-2">
+            <h2 className="text-base font-bold text-slate-100">
+              編成比較 ({selectedIds.length}件選択中)
+            </h2>
+            {calcProgress.done < calcProgress.total && (
+              <span className="rounded border border-sky-500/30 bg-sky-950/30 px-2 py-0.5 font-mono text-[10px] text-sky-300 tabular-nums">
+                DPS計算中 {calcProgress.done}/{calcProgress.total}
+              </span>
+            )}
+          </div>
           <p className="text-xs text-slate-400">
-            無凸餅・無凸餅なしの編成を絞り込んでチェックを入れると、DPSとキャラ別内訳を横並びで比較します
+            編成を絞り込んでチェックを入れると、DPSとキャラ別内訳を横並びで比較します
           </p>
         </div>
 
@@ -604,23 +702,37 @@ export function TeamComparePanel({
           placeholder="キャラ名・編成名で絞り込み（例: サンドローネ, スカーク, マーヴィカ）..."
           className="min-w-56 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:outline-none"
         />
-        <button
-          type="button"
-          onClick={() => setSortOrder((o) => (o === "youngest" ? "oldest" : "youngest"))}
-          className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-slate-200 hover:bg-slate-800"
-          title="PT内4人のうち一番若い（新しい）キャラの実装日で並び替え"
-        >
-          <ArrowDownWideNarrow className="h-3.5 w-3.5 text-sky-400" />
-          <span>{sortOrder === "youngest" ? "登録日: 若い順(新→古)" : "登録日: 古い順(古→新)"}</span>
-        </button>
+        <div className="flex items-center gap-1" title="編成選択リストの並び順">
+          {(
+            [
+              ["dps-desc", "DPS高い順"],
+              ["dps-asc", "DPS低い順"],
+              ["youngest", "新しい順"],
+              ["oldest", "古い順"],
+            ] as const
+          ).map(([k, label]) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setSortOrder(k)}
+              className={`rounded-lg border px-2 py-1.5 font-semibold transition ${
+                sortOrder === k
+                  ? "border-sky-500 bg-sky-500/20 text-sky-300"
+                  : "border-slate-700 bg-slate-900 text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
         <button
           type="button"
           onClick={() => setDpsSortOrder((o) => (o === "desc" ? "asc" : "desc"))}
           className="flex items-center gap-1 rounded-lg border border-sky-500/40 bg-sky-950/40 px-2.5 py-1.5 font-semibold text-sky-300 hover:bg-sky-900/50"
-          title="比較結果のDPS並び順を切り替え"
+          title="比較結果カードのDPS並び順を切り替え"
         >
           <ArrowDownWideNarrow className="h-3.5 w-3.5 text-sky-400" />
-          <span>{dpsSortOrder === "desc" ? "DPS: 高い順(高→低)" : "DPS: 低い順(低→高)"}</span>
+          <span>{dpsSortOrder === "desc" ? "結果: DPS高い順" : "結果: DPS低い順"}</span>
         </button>
         <button
           type="button"
@@ -703,12 +815,13 @@ export function TeamComparePanel({
               {group.items.map((t) => {
                 const checked = selectedIds.includes(t.id);
                 const rel = getTeamReleaseInfo(t.slots);
+                const cachedDps = teamDpsMap.get(t.id);
                 return (
                   <button
                     key={t.id}
                     type="button"
                     onClick={() => toggleId(t.id)}
-                    title={`PT登録日: ${rel.date} (最若キャラ: ${rel.youngestCharName})`}
+                    title={`PT登録日: ${rel.date} (最若キャラ: ${rel.youngestCharName})${cachedDps !== undefined ? ` / DPS: ${cachedDps.toLocaleString()}` : ""}`}
                     className={`flex items-center gap-2 rounded-lg border px-2 py-1 text-xs transition ${
                       checked
                         ? "border-sky-500 bg-sky-500/20 text-sky-200"
@@ -726,6 +839,11 @@ export function TeamComparePanel({
                       ))}
                     </div>
                     <span className="font-medium">{t.name}</span>
+                    {cachedDps !== undefined && (
+                      <span className="font-mono text-[10px] font-semibold text-sky-400 tabular-nums">
+                        {cachedDps.toLocaleString()}
+                      </span>
+                    )}
                     <span className="font-mono text-[10px] text-slate-500">{rel.date}</span>
                   </button>
                 );
