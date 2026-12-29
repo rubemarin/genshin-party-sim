@@ -433,6 +433,17 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             tlState.anastasiaDoomStage = 0;
           }
         } else if (
+          (resolvedComboId === "n" || resolvedComboId === "n3") &&
+          slot.constellation >= 6 &&
+          tlState.anastasiaC6HonorReady &&
+          steps[stepIdx - 1]?.slotIndex === slotIdx &&
+          steps[stepIdx - 1]?.comboId === "he" &&
+          steps[stepIdx + 1]?.slotIndex === slotIdx &&
+          steps[stepIdx + 1]?.comboId === "q"
+        ) {
+          resolvedComboId = "se_c6";
+          tlState.anastasiaC6HonorReady = false;
+        } else if (
           (resolvedComboId === "e" || resolvedComboId === "se") &&
           slot.constellation >= 6 &&
           tlState.anastasiaC6HonorReady
