@@ -16418,8 +16418,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-mochi-10-liyue-new",
-    "name": "[無凸餅] 甘雨(v2)(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
-    "category": "mutotsu-mochi",
+    "name": "[新ver.8金] 甘雨(v2)(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
+    "category": "newver-8gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -16657,8 +16657,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-mochi-32-liyue-new",
-    "name": "[無凸餅] 魈(v2)(1凸) / ファルザン / ドゥリン / ニコ",
-    "category": "mutotsu-mochi",
+    "name": "[新ver.8金] 魈(v2)(1凸) / ファルザン / ドゥリン / ニコ",
+    "category": "newver-8gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -16941,8 +16941,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-mochi-1-liyue-new",
-    "name": "[無凸餅] 嘉明 / ニコ / 閑雲(v2)(1凸) / シトラリ",
-    "category": "mutotsu-mochi",
+    "name": "[新ver.8金] 嘉明 / ニコ / 閑雲(v2)(1凸) / シトラリ",
+    "category": "newver-8gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -17174,8 +17174,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-mochi-4-liyue-new",
-    "name": "[無凸餅] 宵宮(1凸) / 夜蘭(v2) / ドゥリン / フィッシュル",
-    "category": "mutotsu-mochi",
+    "name": "[新ver.8金] 宵宮(1凸) / 夜蘭(v2) / ドゥリン / フィッシュル",
+    "category": "newver-8gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -17418,8 +17418,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-mochi-11-liyue-new",
-    "name": "[無凸餅] 神里綾華(1凸) / エスコフィエ / 申鶴(v2)(1凸) / フリーナ",
-    "category": "mutotsu-mochi",
+    "name": "[新ver.8金] 神里綾華(1凸) / エスコフィエ / 申鶴(v2)(1凸) / フリーナ",
+    "category": "newver-8gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -17679,8 +17679,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-mochi-3-liyue-new",
-    "name": "[無凸餅] 胡桃(v2)(1凸) / 夜蘭(v2) / モナ(6凸) / フィッシュル",
-    "category": "mutotsu-mochi",
+    "name": "[新ver.8金] 胡桃(v2)(1凸) / 夜蘭(v2) / モナ(6凸) / フィッシュル",
+    "category": "newver-8gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -17910,8 +17910,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-nonmochi-55-liyue-new",
-    "name": "[無凸餅なし] 甘雨(v2)(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
-    "category": "mutotsu-nonmochi",
+    "name": "[新ver.4金] 甘雨(v2)(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
+    "category": "newver-4gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -18149,8 +18149,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-nonmochi-68-liyue-new",
-    "name": "[無凸餅なし] 魈(v2)(1凸) / ファルザン / ドゥリン / ニコ",
-    "category": "mutotsu-nonmochi",
+    "name": "[新ver.4金] 魈(v2)(1凸) / ファルザン / ドゥリン / ニコ",
+    "category": "newver-4gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -18433,8 +18433,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-nonmochi-49-liyue-new",
-    "name": "[無凸餅なし] 宵宮(1凸) / 夜蘭(v2) / ドゥリン / フィッシュル",
-    "category": "mutotsu-nonmochi",
+    "name": "[新ver.4金] 宵宮(1凸) / 夜蘭(v2) / ドゥリン / フィッシュル",
+    "category": "newver-4gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -18677,8 +18677,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-nonmochi-56-liyue-new",
-    "name": "[無凸餅なし] 神里綾華(1凸) / エスコフィエ / 申鶴(v2)(1凸) / フリーナ",
-    "category": "mutotsu-nonmochi",
+    "name": "[新ver.4金] 神里綾華(1凸) / エスコフィエ / 申鶴(v2)(1凸) / フリーナ",
+    "category": "newver-4gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -18938,8 +18938,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-nonmochi-46-liyue-new",
-    "name": "[無凸餅なし] 嘉明 / ニコ / 閑雲(v2) / シトラリ",
-    "category": "mutotsu-nonmochi",
+    "name": "[新ver.4金] 嘉明 / ニコ / 閑雲(v2) / シトラリ",
+    "category": "newver-4gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -19171,8 +19171,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "mutotsu-nonmochi-48-liyue-new",
-    "name": "[無凸餅なし] 胡桃(v2)(1凸) / 夜蘭(v2) / モナ(6凸) / フィッシュル",
-    "category": "mutotsu-nonmochi",
+    "name": "[新ver.4金] 胡桃(v2)(1凸) / 夜蘭(v2) / モナ(6凸) / フィッシュル",
+    "category": "newver-4gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -19402,8 +19402,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-mochi-hutao-new-pingmo-zhongli",
-    "name": "[無凸餅] 胡桃(v2)(1凸) / 夜蘭(v2) / 萍末 / 鍾離(v2)",
-    "category": "mutotsu-mochi",
+    "name": "[新ver.8金] 胡桃(v2)(1凸) / 夜蘭(v2) / 萍末 / 鍾離(v2)",
+    "category": "newver-8gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -19619,8 +19619,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-nonmochi-hutao-new-pingmo-zhongli",
-    "name": "[無凸餅なし] 胡桃(v2)(1凸) / 夜蘭(v2) / 萍末 / 鍾離(v2)",
-    "category": "mutotsu-nonmochi",
+    "name": "[新ver.4金] 胡桃(v2)(1凸) / 夜蘭(v2) / 萍末 / 鍾離(v2)",
+    "category": "newver-4gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -19836,8 +19836,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-mochi-yanfei-new-yelan-pingmo-nicole",
-    "name": "[無凸餅] 煙緋(v2) / 夜蘭(v2) / 萍末 / ニコ",
-    "category": "mutotsu-mochi",
+    "name": "[新ver.8金] 煙緋(v2) / 夜蘭(v2) / 萍末 / ニコ",
+    "category": "newver-8gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -20083,8 +20083,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole",
-    "name": "[無凸餅なし] 煙緋(v2) / 夜蘭(v2) / 萍末 / ニコ",
-    "category": "mutotsu-nonmochi",
+    "name": "[新ver.4金] 煙緋(v2) / 夜蘭(v2) / 萍末 / ニコ",
+    "category": "newver-4gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -20330,8 +20330,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa",
-    "name": "[無凸餅] 甘雨(v2)(1凸) / エスコフィエ / 萍末 / ヴォジャニーツァ",
-    "category": "mutotsu-mochi",
+    "name": "[新ver.8金] 甘雨(v2)(1凸) / エスコフィエ / 萍末 / ヴォジャニーツァ",
+    "category": "newver-8gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -20549,8 +20549,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa",
-    "name": "[無凸餅なし] 甘雨(v2)(1凸) / エスコフィエ / 萍末 / ヴォジャニーツァ",
-    "category": "mutotsu-nonmochi",
+    "name": "[新ver.4金] 甘雨(v2)(1凸) / エスコフィエ / 萍末 / ヴォジャニーツァ",
+    "category": "newver-4gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -20768,8 +20768,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-mochi-keqing-new-pingmo-iansan-zhongli",
-    "name": "[無凸餅] 刻晴(v2)(6凸) / 萍末 / イアンサ / 鍾離(v2)",
-    "category": "mutotsu-mochi",
+    "name": "[新ver.8金] 刻晴(v2)(6凸) / 萍末 / イアンサ / 鍾離(v2)",
+    "category": "newver-8gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -21015,8 +21015,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli",
-    "name": "[無凸餅なし] 刻晴(v2)(6凸) / 萍末 / イアンサ / 鍾離(v2)",
-    "category": "mutotsu-nonmochi",
+    "name": "[新ver.4金] 刻晴(v2)(6凸) / 萍末 / イアンサ / 鍾離(v2)",
+    "category": "newver-4gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -21262,8 +21262,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan",
-    "name": "[無凸餅] 魈(v2)(1凸) / 閑雲(v2)(1凸) / 萍末 / ファルザン",
-    "category": "mutotsu-mochi",
+    "name": "[新ver.8金] 魈(v2)(1凸) / 閑雲(v2)(1凸) / 萍末 / ファルザン",
+    "category": "newver-8gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -21519,8 +21519,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan",
-    "name": "[無凸餅なし] 魈(v2)(1凸) / 閑雲(v2)(1凸) / 萍末 / ファルザン",
-    "category": "mutotsu-nonmochi",
+    "name": "[新ver.4金] 魈(v2)(1凸) / 閑雲(v2)(1凸) / 萍末 / ファルザン",
+    "category": "newver-4gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -21776,8 +21776,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-mochi-hutao-v3-yelan-pingmo-v3-zhongli-v3",
-    "name": "[無凸餅] 胡桃(v3)(1凸) / 夜蘭(v2) / 萍末(v3) / 鍾離(v3)",
-    "category": "mutotsu-mochi",
+    "name": "[新ver.8金] 胡桃(v3)(1凸) / 夜蘭(v2) / 萍末(v3) / 鍾離(v3)",
+    "category": "newver-8gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -22003,8 +22003,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
   },
   {
     "id": "preset-nonmochi-hutao-v3-yelan-pingmo-v3-zhongli-v3",
-    "name": "[無凸餅なし] 胡桃(v3)(1凸) / 夜蘭(v2) / 萍末(v3) / 鍾離(v3)",
-    "category": "mutotsu-nonmochi",
+    "name": "[新ver.4金] 胡桃(v3)(1凸) / 夜蘭(v2) / 萍末(v3) / 鍾離(v3)",
+    "category": "newver-4gold",
     "updatedAt": "2027-01-27",
     "mode": "spiral",
     "slots": [
@@ -22224,6 +22224,3976 @@ export const PRESET_TEAMS: SavedTeam[] = [
           "uid": "preset-nonmochi-hutao-v3-r2-s16",
           "slotIndex": 0,
           "comboId": "n2cd"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-mochi-10-liyue-new-v3",
+    "name": "[新ver.8金] 甘雨(v3)(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
+    "category": "newver-8gold",
+    "updatedAt": "2026-12-29",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "ganyu_v3",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "amosbow",
+        "refinement": 1,
+        "artifactSetId": "unfinishedreverie",
+        "mains": {
+          "sands": "em",
+          "goblet": "cryoDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "durin",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "athameartis",
+        "refinement": 1,
+        "artifactSetId": "adaycarvedfromrisingwinds",
+        "mains": {
+          "sands": "er",
+          "goblet": "pyroDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "nicole",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "angelosheptades",
+        "refinement": 1,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "emilie",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "lumidouceelegy",
+        "refinement": 1,
+        "artifactSetId": "unfinishedreverie",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "dendroDmg",
+          "circlet": "cd"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r1-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r1-s2",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r1-s3",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r1-s4",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r1-s5",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r1-s6",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r1-s7",
+          "slotIndex": 1,
+          "comboId": "nx",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r1-s9",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r1-s10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r1-s11",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r1-s12",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r1-s13",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r1-s15",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r1-s16",
+          "slotIndex": 0,
+          "comboId": "q"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r2-s1",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r2-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r2-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r2-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r2-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r2-s6",
+          "slotIndex": 1,
+          "comboId": "nx",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r2-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r2-s8",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r2-s9",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r2-s10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r2-s11",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r2-s12",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r2-s13",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r2-s14",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r2-s15",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r2-s16",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-mochi-10-liyue-new-v3-r2-s17",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-mochi-32-liyue-new-v3",
+    "name": "[新ver.8金] 魈(v3)(1凸) / ファルザン / ドゥリン / ニコ",
+    "category": "newver-8gold",
+    "updatedAt": "2026-12-29",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "xiao_v3",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "primordialjadewingedspear",
+        "refinement": 1,
+        "artifactSetId": "longnightsoath",
+        "mains": {
+          "sands": "er",
+          "goblet": "anemoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "faruzan",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "favoniuswarbow",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "er",
+          "goblet": "anemoDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "durin",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "athameartis",
+        "refinement": 1,
+        "artifactSetId": "adaycarvedfromrisingwinds",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "pyroDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "nicole",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "angelosheptades",
+        "refinement": 1,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s2",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s4",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s5",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s6",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s9",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s10",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s11",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s12",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s13",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s14",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s15",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s16",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s17",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s18",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s19",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s20",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s21",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r1-s22",
+          "slotIndex": 0,
+          "comboId": "p"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s2",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s4",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s5",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s6",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s9",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s10",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s11",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s12",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s13",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s14",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s15",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s16",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s17",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s18",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s19",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s20",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-mochi-32-liyue-new-v3-r2-s21",
+          "slotIndex": 0,
+          "comboId": "p"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-mochi-11-liyue-new-v3",
+    "name": "[新ver.8金] 神里綾華(1凸) / エスコフィエ / 申鶴(v3)(1凸) / フリーナ",
+    "category": "newver-8gold",
+    "updatedAt": "2026-12-29",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "ayaka",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "mistsplitterreforged",
+        "refinement": 1,
+        "artifactSetId": "blizzardstrayer",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "cryoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "escoffier",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "symphonistofscents",
+        "refinement": 1,
+        "artifactSetId": "goldentroupe",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "cryoDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "shenhe_v3",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "favoniuslance",
+        "refinement": 5,
+        "artifactSetId": "noblesseoblige",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "furina",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniussword",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "er",
+          "goblet": "hpPct",
+          "circlet": "cr"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s2",
+          "slotIndex": 3,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s3",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s7",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s9",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s10",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s11",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s15",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s16",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s17",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s18",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r1-s19",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s2",
+          "slotIndex": 3,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s3",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s7",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s9",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s10",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s11",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s15",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s16",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s17",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s18",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-mochi-11-liyue-new-v3-r2-s19",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-mochi-3-liyue-new-v3",
+    "name": "[新ver.8金] 胡桃(v3)(1凸) / 夜蘭(v2) / モナ(6凸) / フィッシュル",
+    "category": "newver-8gold",
+    "updatedAt": "2026-12-29",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "hutao_v3",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "staffofhoma",
+        "refinement": 1,
+        "artifactSetId": "shimenawasreminiscence",
+        "mains": {
+          "sands": "hpPct",
+          "goblet": "pyroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "yelan_new",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniuswarbow",
+        "refinement": 5,
+        "artifactSetId": "emblemofseveredfate",
+        "mains": {
+          "sands": "er",
+          "goblet": "hydroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "mona",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "favoniuscodex",
+        "refinement": 5,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "er",
+          "goblet": "hydroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "fischl",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "chainbreaker",
+        "refinement": 5,
+        "artifactSetId": "adaycarvedfromrisingwinds",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "electroDmg",
+          "circlet": "cd"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r1-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r1-s2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r1-s3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r1-s4",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r1-s5",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r1-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r1-s7",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r1-s9",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r1-s10",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r1-s11",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r1-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r1-s13",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r1-s15",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r1-s16",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r2-s1",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r2-s2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r2-s3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r2-s4",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r2-s5",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r2-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r2-s7",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r2-s9",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r2-s10",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r2-s11",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r2-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r2-s13",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r2-s14",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r2-s15",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-mochi-3-liyue-new-v3-r2-s16",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-55-liyue-new-v3",
+    "name": "[新ver.4金] 甘雨(v3)(1凸) / ドゥリン / ニコ / エミリエ(1凸)",
+    "category": "newver-4gold",
+    "updatedAt": "2026-12-29",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "ganyu_v3",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "jadevista",
+        "refinement": 1,
+        "artifactSetId": "unfinishedreverie",
+        "mains": {
+          "sands": "em",
+          "goblet": "cryoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "durin",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "sapwoodblade",
+        "refinement": 5,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "er",
+          "goblet": "pyroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "nicole",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "flowingpurity",
+        "refinement": 5,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "emilie",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "deathmatch",
+        "refinement": 1,
+        "artifactSetId": "unfinishedreverie",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "dendroDmg",
+          "circlet": "cd"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r1-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r1-s2",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r1-s3",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 2
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r1-s4",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r1-s5",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r1-s6",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r1-s7",
+          "slotIndex": 1,
+          "comboId": "nx",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r1-s9",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r1-s10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r1-s11",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r1-s12",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r1-s13",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r1-s15",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r1-s16",
+          "slotIndex": 0,
+          "comboId": "q"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r2-s1",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r2-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r2-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r2-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r2-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r2-s6",
+          "slotIndex": 1,
+          "comboId": "nx",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r2-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r2-s8",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r2-s9",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r2-s10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r2-s11",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r2-s12",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r2-s13",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r2-s14",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r2-s15",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r2-s16",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-55-liyue-new-v3-r2-s17",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-68-liyue-new-v3",
+    "name": "[新ver.4金] 魈(v3)(1凸) / ファルザン / ドゥリン / ニコ",
+    "category": "newver-4gold",
+    "updatedAt": "2026-12-29",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "xiao_v3",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "deathmatch",
+        "refinement": 1,
+        "artifactSetId": "longnightsoath",
+        "mains": {
+          "sands": "er",
+          "goblet": "anemoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "faruzan",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "jadevista",
+        "refinement": 1,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "er",
+          "goblet": "anemoDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "durin",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "wolffang",
+        "refinement": 1,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "pyroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "nicole",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "thrillingtalesofdragonslayers",
+        "refinement": 5,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s2",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s4",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s5",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s6",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s9",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s10",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s11",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s12",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s13",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s14",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s15",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s16",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s17",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s18",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s19",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s20",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s21",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r1-s22",
+          "slotIndex": 0,
+          "comboId": "p"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s2",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s3",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s4",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s5",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s6",
+          "slotIndex": 3,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s9",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s10",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s11",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s12",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s13",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s14",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s15",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s16",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s17",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s18",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s19",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s20",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "mutotsu-nonmochi-68-liyue-new-v3-r2-s21",
+          "slotIndex": 0,
+          "comboId": "p"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-56-liyue-new-v3",
+    "name": "[新ver.4金] 神里綾華(1凸) / エスコフィエ / 申鶴(v3)(1凸) / フリーナ",
+    "category": "newver-4gold",
+    "updatedAt": "2026-12-29",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "ayaka",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "finaleofthedeep",
+        "refinement": 5,
+        "artifactSetId": "blizzardstrayer",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "cryoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "escoffier",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "deathmatch",
+        "refinement": 1,
+        "artifactSetId": "goldentroupe",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "cryoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "shenhe_v3",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "favoniuslance",
+        "refinement": 5,
+        "artifactSetId": "noblesseoblige",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "furina",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniussword",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "er",
+          "goblet": "hpPct",
+          "circlet": "cd"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s2",
+          "slotIndex": 3,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s3",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s7",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s9",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s10",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s11",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s15",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s16",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s17",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s18",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r1-s19",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s2",
+          "slotIndex": 3,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s3",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s5",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s7",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s9",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s10",
+          "slotIndex": 0,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s11",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s15",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s16",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s17",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s18",
+          "slotIndex": 0,
+          "comboId": "__dash__"
+        },
+        {
+          "uid": "mutotsu-nonmochi-56-liyue-new-v3-r2-s19",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "mutotsu-nonmochi-48-liyue-new-v3",
+    "name": "[新ver.4金] 胡桃(v3)(1凸) / 夜蘭(v2) / モナ(6凸) / フィッシュル",
+    "category": "newver-4gold",
+    "updatedAt": "2026-12-29",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "hutao_v3",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "deathmatch",
+        "refinement": 1,
+        "artifactSetId": "shimenawasreminiscence",
+        "mains": {
+          "sands": "hpPct",
+          "goblet": "pyroDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "yelan_new",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "breezebornerefrain",
+        "refinement": 1,
+        "artifactSetId": "emblemofseveredfate",
+        "mains": {
+          "sands": "er",
+          "goblet": "hydroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "mona",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "sacrificialjade",
+        "refinement": 1,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "er",
+          "goblet": "hydroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "fischl",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "jadevista",
+        "refinement": 1,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "electroDmg",
+          "circlet": "cd"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r1-s1",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r1-s2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r1-s3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r1-s4",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r1-s5",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r1-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r1-s7",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r1-s9",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r1-s10",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r1-s11",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r1-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r1-s13",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r1-s15",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r1-s16",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        }
+      ],
+      [
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r2-s1",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r2-s2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r2-s3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r2-s4",
+          "slotIndex": 1,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r2-s5",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r2-s6",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r2-s7",
+          "slotIndex": 2,
+          "comboId": "n",
+          "normalCount": 1
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r2-s9",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r2-s10",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r2-s11",
+          "slotIndex": 0,
+          "comboId": "n2jn2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r2-s12",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r2-s13",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r2-s14",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r2-s15",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        },
+        {
+          "uid": "mutotsu-nonmochi-48-liyue-new-v3-r2-s16",
+          "slotIndex": 0,
+          "comboId": "n2cd"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3",
+    "name": "[新ver.8金] 煙緋(v2) / 夜蘭(v2) / 萍末(v3) / ニコ",
+    "category": "newver-8gold",
+    "updatedAt": "2026-12-29",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "yanfei_new",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "lostprayertothesacredwinds",
+        "refinement": 1,
+        "artifactSetId": "crimsonwitchofflames",
+        "mains": {
+          "sands": "em",
+          "goblet": "pyroDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "yelan_new",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "aquasimulacra",
+        "refinement": 1,
+        "artifactSetId": "emblemofseveredfate",
+        "mains": {
+          "sands": "er",
+          "goblet": "hydroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "pingmo_v3",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "pingmo_sig",
+        "refinement": 1,
+        "artifactSetId": "yaoten_hosei",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "nicole",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "angelosheptades",
+        "refinement": 1,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s1",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s3",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s4",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s5",
+          "slotIndex": 1,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s7",
+          "slotIndex": 3,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s8",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s9",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s10",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s11",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s12",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s13",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s15",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s16",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s17",
+          "slotIndex": 0,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s18",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s19",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        }
+      ],
+      [
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s1",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s3",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s4",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s5",
+          "slotIndex": 1,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s7",
+          "slotIndex": 3,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s8",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s9",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s10",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s11",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s12",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s15",
+          "slotIndex": 0,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s16",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s17",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3",
+    "name": "[新ver.4金] 煙緋(v2) / 夜蘭(v2) / 萍末(v3) / ニコ",
+    "category": "newver-4gold",
+    "updatedAt": "2026-12-29",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "yanfei_new",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "thewidsith",
+        "refinement": 5,
+        "artifactSetId": "crimsonwitchofflames",
+        "mains": {
+          "sands": "em",
+          "goblet": "pyroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "yelan_new",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniuswarbow",
+        "refinement": 5,
+        "artifactSetId": "emblemofseveredfate",
+        "mains": {
+          "sands": "er",
+          "goblet": "hydroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "pingmo_v3",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniuslance",
+        "refinement": 5,
+        "artifactSetId": "yaoten_hosei",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "nicole",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "flowingpurity",
+        "refinement": 5,
+        "artifactSetId": "celestialgift",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s1",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s3",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s4",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s5",
+          "slotIndex": 1,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s7",
+          "slotIndex": 3,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s8",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s9",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s10",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s11",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s12",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s13",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s14",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s15",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s16",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s17",
+          "slotIndex": 0,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s18",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r1-s19",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        }
+      ],
+      [
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s1",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s2",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s3",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s4",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s5",
+          "slotIndex": 1,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s7",
+          "slotIndex": 3,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s8",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s9",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s10",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s11",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s12",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s13",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s14",
+          "slotIndex": 0,
+          "comboId": "n2c"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s15",
+          "slotIndex": 0,
+          "comboId": "n"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s16",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-yanfei-new-yelan-pingmo-nicole-v3-r2-s17",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3",
+    "name": "[新ver.8金] 甘雨(v3)(1凸) / エスコフィエ / 萍末(v3) / ヴォジャニーツァ",
+    "category": "newver-8gold",
+    "updatedAt": "2026-12-29",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "ganyu_v3",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "amosbow",
+        "refinement": 1,
+        "artifactSetId": "blizzardstrayer",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "cryoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "escoffier",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "symphonistofscents",
+        "refinement": 1,
+        "artifactSetId": "goldentroupe",
+        "mains": {
+          "sands": "er",
+          "goblet": "cryoDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "pingmo_v3",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "pingmo_sig",
+        "refinement": 1,
+        "artifactSetId": "yaoten_hosei",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "vodyanitsa",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "hymnofthemaelstrom",
+        "refinement": 1,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "hpPct",
+          "goblet": "hpPct",
+          "circlet": "hpPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s2",
+          "slotIndex": 1,
+          "comboId": "nx",
+          "normalCount": 1
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s4",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s5",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s7",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s9",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s11",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s12",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s13",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s14",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s15",
+          "slotIndex": 0,
+          "comboId": "c"
+        }
+      ],
+      [
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s2",
+          "slotIndex": 1,
+          "comboId": "nx",
+          "normalCount": 1
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s4",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s5",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s7",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s9",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s11",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s12",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s13",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s14",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-mochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s15",
+          "slotIndex": 0,
+          "comboId": "c"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3",
+    "name": "[新ver.4金] 甘雨(v3)(1凸) / エスコフィエ / 萍末(v3) / ヴォジャニーツァ",
+    "category": "newver-4gold",
+    "updatedAt": "2026-12-29",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "ganyu_v3",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "songofstillness",
+        "refinement": 5,
+        "artifactSetId": "blizzardstrayer",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "cryoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "escoffier",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniuslance",
+        "refinement": 5,
+        "artifactSetId": "goldentroupe",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "cryoDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "pingmo_v3",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniuslance",
+        "refinement": 5,
+        "artifactSetId": "yaoten_hosei",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "vodyanitsa",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "thrillingtalesofdragonslayers",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "hpPct",
+          "goblet": "hpPct",
+          "circlet": "hpPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s2",
+          "slotIndex": 1,
+          "comboId": "nx",
+          "normalCount": 1
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s4",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s5",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s7",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s9",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s11",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s12",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s13",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s14",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r1-s15",
+          "slotIndex": 0,
+          "comboId": "c"
+        }
+      ],
+      [
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s1",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s2",
+          "slotIndex": 1,
+          "comboId": "nx",
+          "normalCount": 1
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s4",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s5",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s6",
+          "slotIndex": 3,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s7",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s9",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s10",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s11",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s12",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s13",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s14",
+          "slotIndex": 0,
+          "comboId": "c"
+        },
+        {
+          "uid": "preset-nonmochi-ganyu-new-escoffier-pingmo-vodyanitsa-v3-r2-s15",
+          "slotIndex": 0,
+          "comboId": "c"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3",
+    "name": "[新ver.8金] 刻晴(v3)(6凸) / 萍末(v3) / イアンサ / 鍾離(v3)",
+    "category": "newver-8gold",
+    "updatedAt": "2026-12-29",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "keqing_v3",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "mistsplitterreforged",
+        "refinement": 1,
+        "artifactSetId": "thundersoother",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "electroDmg",
+          "circlet": "cr"
+        }
+      },
+      {
+        "charId": "pingmo_v3",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "pingmo_sig",
+        "refinement": 1,
+        "artifactSetId": "yaoten_hosei",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "iansan",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "tamayurateinoohanashi",
+        "refinement": 5,
+        "artifactSetId": "scrolloftheheroofcindercity",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "zhongli_v3",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "blacktassel",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "hpPct",
+          "goblet": "hpPct",
+          "circlet": "hpPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s1",
+          "slotIndex": 3,
+          "comboId": "he"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s4",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s5",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s6",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s7",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s9",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s10",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s11",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s12",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s13",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s14",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s15",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s16",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s17",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s18",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        }
+      ],
+      [
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s1",
+          "slotIndex": 3,
+          "comboId": "he"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s4",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s5",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s6",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s7",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s9",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s10",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s11",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s12",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s13",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s14",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s15",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s16",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s17",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-mochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s18",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3",
+    "name": "[新ver.4金] 刻晴(v3)(6凸) / 萍末(v3) / イアンサ / 鍾離(v3)",
+    "category": "newver-4gold",
+    "updatedAt": "2026-12-29",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "keqing_v3",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "harbingerofdawn",
+        "refinement": 5,
+        "artifactSetId": "thundersoother",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "electroDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "pingmo_v3",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniuslance",
+        "refinement": 5,
+        "artifactSetId": "yaoten_hosei",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "iansan",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "tamayurateinoohanashi",
+        "refinement": 5,
+        "artifactSetId": "scrolloftheheroofcindercity",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "zhongli_v3",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "blacktassel",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "hpPct",
+          "goblet": "hpPct",
+          "circlet": "hpPct"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s1",
+          "slotIndex": 3,
+          "comboId": "he"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s4",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s5",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s6",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s7",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s9",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s10",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s11",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s12",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s13",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s14",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s15",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s16",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s17",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r1-s18",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        }
+      ],
+      [
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s1",
+          "slotIndex": 3,
+          "comboId": "he"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s2",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s3",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s4",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s5",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s6",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s7",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s9",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s10",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s11",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s12",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s13",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s14",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s15",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s16",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s17",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        },
+        {
+          "uid": "preset-nonmochi-keqing-new-pingmo-iansan-zhongli-v3-r2-s18",
+          "slotIndex": 0,
+          "comboId": "n1c"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3",
+    "name": "[新ver.8金] 魈(v3)(1凸) / 閑雲(v2)(1凸) / 萍末(v3) / ファルザン",
+    "category": "newver-8gold",
+    "updatedAt": "2026-12-29",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "xiao_v3",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "primordialjadewingedspear",
+        "refinement": 1,
+        "artifactSetId": "longnightsoath",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "anemoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "xianyun_new",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "cranesechoingcall",
+        "refinement": 1,
+        "artifactSetId": "songofdayspast",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "pingmo_v3",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "pingmo_sig",
+        "refinement": 1,
+        "artifactSetId": "yaoten_hosei",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "faruzan",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "favoniuswarbow",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "er",
+          "goblet": "anemoDmg",
+          "circlet": "cr"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s1",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s2",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s3",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s5",
+          "slotIndex": 1,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s6",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s9",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s10",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s11",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s12",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s13",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s14",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s15",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s16",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s17",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s18",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s19",
+          "slotIndex": 0,
+          "comboId": "p"
+        }
+      ],
+      [
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s1",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s2",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s3",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s5",
+          "slotIndex": 1,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s6",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s9",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s10",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s11",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s12",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s13",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s14",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s15",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s16",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s17",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s18",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-mochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s19",
+          "slotIndex": 0,
+          "comboId": "p"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3",
+    "name": "[新ver.4金] 魈(v3)(1凸) / 閑雲(v2)(1凸) / 萍末(v3) / ファルザン",
+    "category": "newver-4gold",
+    "updatedAt": "2026-12-29",
+    "mode": "spiral",
+    "slots": [
+      {
+        "charId": "xiao_v3",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "deathmatch",
+        "refinement": 1,
+        "artifactSetId": "longnightsoath",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "anemoDmg",
+          "circlet": "cd"
+        }
+      },
+      {
+        "charId": "xianyun_new",
+        "constellation": 1,
+        "level": 90,
+        "weaponId": "thrillingtalesofdragonslayers",
+        "refinement": 5,
+        "artifactSetId": "songofdayspast",
+        "mains": {
+          "sands": "atkPct",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "pingmo_v3",
+        "constellation": 0,
+        "level": 90,
+        "weaponId": "favoniuslance",
+        "refinement": 5,
+        "artifactSetId": "yaoten_hosei",
+        "mains": {
+          "sands": "er",
+          "goblet": "atkPct",
+          "circlet": "atkPct"
+        }
+      },
+      {
+        "charId": "faruzan",
+        "constellation": 6,
+        "level": 90,
+        "weaponId": "favoniuswarbow",
+        "refinement": 5,
+        "artifactSetId": "tenacityofthemillelith",
+        "mains": {
+          "sands": "er",
+          "goblet": "anemoDmg",
+          "circlet": "cr"
+        }
+      }
+    ],
+    "rotations": [
+      [
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s1",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s2",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s3",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s5",
+          "slotIndex": 1,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s6",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s9",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s10",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s11",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s12",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s13",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s14",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s15",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s16",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s17",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s18",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r1-s19",
+          "slotIndex": 0,
+          "comboId": "p"
+        }
+      ],
+      [
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s1",
+          "slotIndex": 3,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s2",
+          "slotIndex": 2,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s3",
+          "slotIndex": 2,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s4",
+          "slotIndex": 1,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s5",
+          "slotIndex": 1,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s6",
+          "slotIndex": 1,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s7",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s8",
+          "slotIndex": 0,
+          "comboId": "e"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s9",
+          "slotIndex": 0,
+          "comboId": "q"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s10",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s11",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s12",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s13",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s14",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s15",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s16",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s17",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s18",
+          "slotIndex": 0,
+          "comboId": "p"
+        },
+        {
+          "uid": "preset-nonmochi-xiao-new-xianyun-new-pingmo-faruzan-v3-r2-s19",
+          "slotIndex": 0,
+          "comboId": "p"
         }
       ]
     ]

@@ -756,7 +756,7 @@ export interface SimSettings {
 export interface SavedTeam {
   id: string;
   name: string;
-  category?: "mutotsu-mochi" | "mutotsu-nonmochi" | "custom";
+  category?: "mutotsu-mochi" | "mutotsu-nonmochi" | "newver-8gold" | "newver-4gold" | "custom";
   sheetRefDps?: number;
   updatedAt: string;
   slots: PartySlotConfig[];

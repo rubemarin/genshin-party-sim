@@ -484,7 +484,7 @@ export function TeamComparePanel({
   onLoadTeam: (team: SavedTeam) => void;
 }) {
   const [categoryFilter, setCategoryFilter] = useState<
-    "all" | "mutotsu-mochi" | "mutotsu-nonmochi" | "custom"
+    "all" | "mutotsu-mochi" | "mutotsu-nonmochi" | "newver-8gold" | "newver-4gold" | "custom"
   >("mutotsu-mochi");
   const [sortOrder, setSortOrder] = useState<"youngest" | "oldest">("youngest");
   const [dpsSortOrder, setDpsSortOrder] = useState<"desc" | "asc">("desc");
@@ -574,6 +574,8 @@ export function TeamComparePanel({
             [
               ["mutotsu-mochi", "無凸餅"],
               ["mutotsu-nonmochi", "無凸餅なし"],
+              ["newver-8gold", "新ver.8金"],
+              ["newver-4gold", "新ver.4金"],
               ["custom", "保存済み"],
               ["all", "すべて"],
             ] as const
@@ -662,13 +664,27 @@ export function TeamComparePanel({
                 items: visibleTeams.filter((t) => t.category === "mutotsu-nonmochi"),
               },
               {
+                key: "newver-8gold",
+                label: "新ver.8金",
+                color: "text-violet-400",
+                items: visibleTeams.filter((t) => t.category === "newver-8gold"),
+              },
+              {
+                key: "newver-4gold",
+                label: "新ver.4金",
+                color: "text-rose-400",
+                items: visibleTeams.filter((t) => t.category === "newver-4gold"),
+              },
+              {
                 key: "custom",
                 label: "保存済み",
                 color: "text-amber-400",
                 items: visibleTeams.filter(
                   (t) =>
                     t.category !== "mutotsu-mochi" &&
-                    t.category !== "mutotsu-nonmochi",
+                    t.category !== "mutotsu-nonmochi" &&
+                    t.category !== "newver-8gold" &&
+                    t.category !== "newver-4gold",
                 ),
               },
             ] as const).filter((g) => g.items.length > 0)
@@ -822,7 +838,7 @@ export function TeamDatabasePanel({
   onImportTeams: (teams: SavedTeam[]) => void;
 }) {
   const [dbFilter, setDbFilter] = useState<
-    "mutotsu-mochi" | "mutotsu-nonmochi" | "custom" | "all"
+    "mutotsu-mochi" | "mutotsu-nonmochi" | "newver-8gold" | "newver-4gold" | "custom" | "all"
   >("mutotsu-mochi");
   const [sortOrder, setSortOrder] = useState<
     "youngest" | "oldest" | "dps-desc" | "dps-asc"
@@ -927,6 +943,14 @@ export function TeamDatabasePanel({
   );
   const nonMochiTeams = useMemo(
     () => presetTeams.filter((t) => t.category === "mutotsu-nonmochi"),
+    [presetTeams],
+  );
+  const newVer8Teams = useMemo(
+    () => presetTeams.filter((t) => t.category === "newver-8gold"),
+    [presetTeams],
+  );
+  const newVer4Teams = useMemo(
+    () => presetTeams.filter((t) => t.category === "newver-4gold"),
     [presetTeams],
   );
 
@@ -1096,6 +1120,8 @@ export function TeamDatabasePanel({
           [
             ["mutotsu-mochi", `無凸餅 (${mochiTeams.length})`],
             ["mutotsu-nonmochi", `無凸餅なし (${nonMochiTeams.length})`],
+            ["newver-8gold", `新ver.8金 (${newVer8Teams.length})`],
+            ["newver-4gold", `新ver.4金 (${newVer4Teams.length})`],
             ["custom", `保存済み (${savedTeams.length})`],
             ["all", `すべて (${savedTeams.length + presetTeams.length})`],
           ] as const
@@ -1175,6 +1201,24 @@ export function TeamDatabasePanel({
             無凸餅なし 編成 ({filterList(nonMochiTeams).length})
           </h3>
           {filterList(nonMochiTeams).map((t) => renderCard(t, true))}
+        </div>
+      )}
+
+      {(dbFilter === "newver-8gold" || dbFilter === "all") && (
+        <div className="space-y-2">
+          <h3 className="text-xs font-bold text-violet-400">
+            新ver.8金 編成 ({filterList(newVer8Teams).length})
+          </h3>
+          {filterList(newVer8Teams).map((t) => renderCard(t, true))}
+        </div>
+      )}
+
+      {(dbFilter === "newver-4gold" || dbFilter === "all") && (
+        <div className="space-y-2">
+          <h3 className="text-xs font-bold text-rose-400">
+            新ver.4金 編成 ({filterList(newVer4Teams).length})
+          </h3>
+          {filterList(newVer4Teams).map((t) => renderCard(t, true))}
         </div>
       )}
     </section>
