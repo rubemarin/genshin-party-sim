@@ -29917,7 +29917,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "rotations": [
       [
         { "uid": "preset-mochi-hutao-v3-r1-s1", "slotIndex": 3, "comboId": "he" },
-        { "uid": "preset-mochi-hutao-v3-r1-s2", "slotIndex": 3, "comboId": "q" },
         { "uid": "preset-mochi-hutao-v3-r1-s3", "slotIndex": 1, "comboId": "e" },
         { "uid": "preset-mochi-hutao-v3-r1-s4", "slotIndex": 1, "comboId": "q" },
         { "uid": "preset-mochi-hutao-v3-r1-s5", "slotIndex": 1, "comboId": "n" },
@@ -29954,7 +29953,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
       ],
       [
         { "uid": "preset-mochi-hutao-v3-r3-s1", "slotIndex": 3, "comboId": "he" },
-        { "uid": "preset-mochi-hutao-v3-r3-s2", "slotIndex": 3, "comboId": "q" },
         { "uid": "preset-mochi-hutao-v3-r3-s3", "slotIndex": 1, "comboId": "e" },
         { "uid": "preset-mochi-hutao-v3-r3-s4", "slotIndex": 1, "comboId": "q" },
         { "uid": "preset-mochi-hutao-v3-r3-s5", "slotIndex": 1, "comboId": "n" },
@@ -30054,7 +30052,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
     "rotations": [
       [
         { "uid": "preset-nonmochi-hutao-v3-r1-s1", "slotIndex": 3, "comboId": "he" },
-        { "uid": "preset-nonmochi-hutao-v3-r1-s2", "slotIndex": 3, "comboId": "q" },
         { "uid": "preset-nonmochi-hutao-v3-r1-s3", "slotIndex": 1, "comboId": "e" },
         { "uid": "preset-nonmochi-hutao-v3-r1-s4", "slotIndex": 1, "comboId": "q" },
         { "uid": "preset-nonmochi-hutao-v3-r1-s5", "slotIndex": 1, "comboId": "n" },
@@ -30091,7 +30088,6 @@ export const PRESET_TEAMS: SavedTeam[] = [
       ],
       [
         { "uid": "preset-nonmochi-hutao-v3-r3-s1", "slotIndex": 3, "comboId": "he" },
-        { "uid": "preset-nonmochi-hutao-v3-r3-s2", "slotIndex": 3, "comboId": "q" },
         { "uid": "preset-nonmochi-hutao-v3-r3-s3", "slotIndex": 1, "comboId": "e" },
         { "uid": "preset-nonmochi-hutao-v3-r3-s4", "slotIndex": 1, "comboId": "q" },
         { "uid": "preset-nonmochi-hutao-v3-r3-s5", "slotIndex": 1, "comboId": "n" },
