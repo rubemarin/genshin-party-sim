@@ -15,27 +15,29 @@ function buildGamingCombos(cons: number): ComboActionDef[] {
   return [
     {
       id: "e",
-      shortLabel: "E落下",
-      name: `瑞獣登楼・踏雲献瑞 (${(eMult * 100).toFixed(1)}%落下 + 炎粒子2 / Q中は自動CTリセット)`,
+      shortLabel: "E wait(x) P",
+      name: `瑞獣登楼→wait(x)F→踏雲献瑞 (${(eMult * 100).toFixed(1)}%落下 + 炎粒子2 / 75F+xF / Q中は自動CTリセット)`,
       kind: "skill",
-      duration: 1.45,
+      duration: 1.25, // 23F(E→P) + 52F(P→次E) = 75F (+ xF)
       cooldown: 6,
       cdGroup: "skill",
-      particles: [{ offset: 0.9, element: "pyro", count: 2 }],
+      customWaitMeta: { prefix: "E wait(", suffix: ") P", defaultFrames: 17, maxFrames: 120 },
+      particles: [{ offset: 0.917, element: "pyro", count: 2 }],
       hits: [
-        { offset: 0.9, label: "踏雲献瑞", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: eMult, gauge: 1, icdGroup: "none" },
+        { offset: 0.917, label: "踏雲献瑞", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: eMult, gauge: 1, icdGroup: "none" },
       ],
     },
     {
       id: "se",
-      shortLabel: "E落下",
-      name: "踏雲献瑞 (Qウェンツァイ回収・氷付着待ち連続E落下 / 自動切替)",
+      shortLabel: "E wait(x) P",
+      name: "踏雲献瑞 (Qウェンツァイ回収・wait(x)F連続E落下 / 自動切替)",
       kind: "skill",
       hidden: true,
-      duration: 1.7,
-      particles: [{ offset: 1.0, element: "pyro", count: 1.15 }],
+      duration: 1.25, // 75F (+ xF)
+      customWaitMeta: { prefix: "E wait(", suffix: ") P", defaultFrames: 17, maxFrames: 120 },
+      particles: [{ offset: 0.917, element: "pyro", count: 1.15 }],
       hits: [
-        { offset: 1.0, label: "踏雲献瑞", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: eMult, gauge: 1, icdGroup: "none" },
+        { offset: 0.917, label: "踏雲献瑞", category: "plunge", element: "pyro", scaleStat: "atk", multiplier: eMult, gauge: 1, icdGroup: "none" },
       ],
     },
     {
@@ -43,12 +45,12 @@ function buildGamingCombos(cons: number): ComboActionDef[] {
       shortLabel: "Q",
       name: `璨焔金猊の舞 (${(qMult * 100).toFixed(1)}% + 13.5s間 E 自動CTリセット)`,
       kind: "burst",
-      duration: 1.28,
+      duration: 1.05, // 本家 burstFrames[Skill] = 63F
       cooldown: 15,
       cdGroup: "burst",
       usesBurstEnergy: true,
       hits: [
-        { offset: 0.85, label: "ウェンツァイ激突", category: "burst", element: "pyro", scaleStat: "atk", multiplier: qMult, gauge: 1, icdGroup: "none" },
+        { offset: 1.0, label: "ウェンツァイ激突", category: "burst", element: "pyro", scaleStat: "atk", multiplier: qMult, gauge: 1, icdGroup: "none" },
       ],
     },
     {

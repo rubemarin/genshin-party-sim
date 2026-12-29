@@ -71,6 +71,7 @@ export function RotationBuilder({
       slotIndex,
       comboId,
       ...(combo?.normalSequence ? { normalCount: 1 } : {}),
+      ...(combo?.customWaitMeta ? { waitFrames: combo.customWaitMeta.defaultFrames } : {}),
     };
     updateCurrentSteps([...currentSteps, step]);
   };
@@ -84,6 +85,18 @@ export function RotationBuilder({
     );
     const next = [...currentSteps];
     next[index] = { ...target, normalCount: clamped };
+    updateCurrentSteps(next);
+  };
+
+  const updateComboWaitFrames = (index: number, rawVal: number, maxF: number) => {
+    const target = currentSteps[index];
+    if (!target) return;
+    const clamped = Math.max(
+      0,
+      Math.min(maxF, Math.round(Number.isFinite(rawVal) ? rawVal : 0)),
+    );
+    const next = [...currentSteps];
+    next[index] = { ...target, waitFrames: clamped };
     updateCurrentSteps(next);
   };
 
@@ -666,6 +679,16 @@ export function RotationBuilder({
                 maxN > 0
                   ? Math.max(1, Math.min(maxN, Math.round(step.normalCount ?? 1)))
                   : 0;
+              const customWait = combo?.customWaitMeta;
+              const customWaitF = customWait
+                ? Math.max(
+                    0,
+                    Math.min(
+                      customWait.maxFrames ?? 120,
+                      Math.round(step.waitFrames ?? customWait.defaultFrames),
+                    ),
+                  )
+                : 0;
               const displayDur =
                 normalSeq && clampedN > 0
                   ? Number(
@@ -674,7 +697,9 @@ export function RotationBuilder({
                         .reduce((sum, seg) => sum + seg.stepDuration, 0)
                         .toFixed(2),
                     )
-                  : combo?.duration;
+                  : customWait && combo
+                    ? Number((combo.duration + customWaitF / 60).toFixed(2))
+                    : combo?.duration;
               return (
                 <div key={step.uid} className="flex items-center gap-1.5">
                   {isSwap && (
@@ -722,6 +747,26 @@ export function RotationBuilder({
                           aria-label="通常攻撃回数"
                         />
                         <span>)</span>
+                      </div>
+                    ) : customWait ? (
+                      <div className="flex items-center gap-0.5 font-mono text-xs font-bold text-amber-200">
+                        <span>{customWait.prefix}</span>
+                        <input
+                          type="number"
+                          min={0}
+                          max={customWait.maxFrames ?? 120}
+                          step={1}
+                          value={customWaitF}
+                          onClick={(e) => e.stopPropagation()}
+                          onMouseDown={(e) => e.stopPropagation()}
+                          onChange={(e) =>
+                            updateComboWaitFrames(i, Number(e.target.value), customWait.maxFrames ?? 120)
+                          }
+                          title={`スキル→落下の待機フレーム (0〜${customWait.maxFrames ?? 120}F)`}
+                          className="w-10 rounded border border-amber-500/50 bg-slate-950 px-1 py-0 text-center font-mono text-[11px] font-bold text-amber-100 focus:border-amber-300 focus:outline-none"
+                          aria-label="待機フレーム"
+                        />
+                        <span>{customWait.suffix}</span>
                       </div>
                     ) : (
                       <span className="font-bold text-slate-100">

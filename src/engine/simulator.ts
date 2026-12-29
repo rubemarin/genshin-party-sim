@@ -661,6 +661,21 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             ? { reducesCd: { ...baseCombo.reducesCd, amount: baseCombo.reducesCd.amount * clampedN } }
             : {}),
         };
+      } else if (baseCombo.customWaitMeta) {
+        const meta = baseCombo.customWaitMeta;
+        const maxF = meta.maxFrames ?? 120;
+        const rawF = step.waitFrames ?? meta.defaultFrames;
+        const clampedF = Math.max(0, Math.min(maxF, Math.round(Number.isFinite(rawF) ? rawF : meta.defaultFrames)));
+        const extraSec = clampedF / 60;
+        combo = {
+          ...baseCombo,
+          shortLabel: `${meta.prefix}${clampedF}${meta.suffix}`,
+          duration: Number((baseCombo.duration + extraSec).toFixed(4)),
+          hits: baseCombo.hits.map((h) => ({ ...h, offset: Number((h.offset + extraSec).toFixed(4)) })),
+          ...(baseCombo.particles
+            ? { particles: baseCombo.particles.map((p) => ({ ...p, offset: Number((p.offset + extraSec).toFixed(4)) })) }
+            : {}),
+        };
       }
 
       if (currentGroupSlot !== slotIdx) {

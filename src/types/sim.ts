@@ -204,6 +204,13 @@ export interface ComboActionDef {
     jump?: number;
     walk?: number;
   };
+  /** 可変待機フレーム付きコンボ (例: 嘉明 E wait(x) P の x フレームをUIで自由編集) */
+  customWaitMeta?: {
+    prefix: string;
+    suffix: string;
+    defaultFrames: number;
+    maxFrames?: number;
+  };
   /** true の場合、UI のアクションボタン一覧には表示せず、状態自動切替や後方互換の内部定義として扱う */
   hidden?: boolean;
 }
