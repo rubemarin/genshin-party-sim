@@ -105,280 +105,43 @@ function formatTrimDecimal(val: number, maxDecimals = 2): string {
   return Number(val.toFixed(maxDecimals)).toString();
 }
 
-/** メインステータス用の視認性が高いモノクロベクターアイコンを描画 */
-function drawMainStatIcon(
-  ctx: CanvasRenderingContext2D,
-  stat: MainStatType,
-  cx: number,
-  cy: number,
-  size: number,
-) {
-  ctx.save();
-  ctx.translate(cx, cy);
-  const s = size / 16;
-  ctx.scale(s, s);
-  ctx.fillStyle = "#1e293b";
-  ctx.strokeStyle = "#1e293b";
-  ctx.lineWidth = 1.4;
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
+const STAT_ICON_FILES: Record<MainStatType, string> = {
+  atkPct: "images/stats/atkPct.png",
+  hpPct: "images/stats/hpPct.png",
+  defPct: "images/stats/defPct.png",
+  em: "images/stats/em.png",
+  er: "images/stats/er.png",
+  cr: "images/stats/cr.png",
+  cd: "images/stats/cd.png",
+  pyroDmg: "images/stats/pyroDmg.png",
+  hydroDmg: "images/stats/hydroDmg.png",
+  electroDmg: "images/stats/electroDmg.png",
+  cryoDmg: "images/stats/cryoDmg.png",
+  dendroDmg: "images/stats/dendroDmg.png",
+  anemoDmg: "images/stats/anemoDmg.png",
+  geoDmg: "images/stats/geoDmg.png",
+  physDmg: "images/stats/physDmg.png",
+  heal: "images/stats/heal.png",
+};
 
-  const drawSmallPercent = (px: number, py: number) => {
-    ctx.save();
-    ctx.font = "700 6.5px 'Segoe UI', 'Meiryo', sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = "#1e293b";
-    ctx.fillText("%", px, py);
-    ctx.restore();
-  };
-
-  switch (stat) {
-    case "atkPct": {
-      // 剣＋%
-      ctx.beginPath();
-      ctx.moveTo(-5.5, 5.5);
-      ctx.lineTo(4.5, -4.5);
-      ctx.lineTo(5.8, -5.8);
-      ctx.lineTo(2.6, -5.2);
-      ctx.lineTo(-4.8, 2.2);
-      ctx.closePath();
-      ctx.fill();
-      // 鍔
-      ctx.beginPath();
-      ctx.moveTo(-4.8, 1.5);
-      ctx.lineTo(-1.2, 5.1);
-      ctx.stroke();
-      drawSmallPercent(4.2, 4.4);
-      break;
-    }
-    case "hpPct": {
-      // 雫/ハート＋%
-      ctx.beginPath();
-      ctx.moveTo(-1, -6);
-      ctx.bezierCurveTo(3.5, -1.5, 4, 3, -1, 5.5);
-      ctx.bezierCurveTo(-6, 3, -5.5, -1.5, -1, -6);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = "#f8fafc";
-      ctx.font = "700 6.2px 'Segoe UI', sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("%", -1, 1.2);
-      break;
-    }
-    case "defPct": {
-      // 盾＋%
-      ctx.beginPath();
-      ctx.moveTo(0, -6.2);
-      ctx.lineTo(5.4, -4);
-      ctx.lineTo(4.8, 1.4);
-      ctx.quadraticCurveTo(3.6, 4.8, 0, 6.4);
-      ctx.quadraticCurveTo(-3.6, 4.8, -4.8, 1.4);
-      ctx.lineTo(-5.4, -4);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = "#f8fafc";
-      ctx.font = "700 6.2px 'Segoe UI', sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("%", 0, 0.4);
-      break;
-    }
-    case "er": {
-      // チャージ（円弧＋矢印）
-      ctx.lineWidth = 1.9;
-      ctx.beginPath();
-      ctx.arc(0, 0, 5.1, -Math.PI * 0.72, Math.PI * 0.92);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(2.4, -5.4);
-      ctx.lineTo(5.6, -3.5);
-      ctx.lineTo(2.6, -1.4);
-      ctx.closePath();
-      ctx.fill();
-      break;
-    }
-    case "em": {
-      // 元素熟知（丸い波紋/花模様）
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(0, 0, 2.3, 0, Math.PI * 2);
-      ctx.fill();
-      for (let i = 0; i < 4; i++) {
-        const a = (i * Math.PI) / 2;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(a) * 3.2, Math.sin(a) * 3.2);
-        ctx.lineTo(Math.cos(a) * 6.5, Math.sin(a) * 6.5);
-        ctx.stroke();
-      }
-      break;
-    }
-    case "cr": {
-      // 会心率（中抜きの鋭い四芒星）
-      ctx.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const r = i % 2 === 0 ? 6.6 : 2.3;
-        const a = (i * Math.PI) / 4;
-        if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
-        else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-      }
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = "#f8fafc";
-      ctx.beginPath();
-      ctx.arc(0, 0, 1.8, 0, Math.PI * 2);
-      ctx.fill();
-      break;
-    }
-    case "cd": {
-      // 会心ダメ（星＋斜め閃光）
-      ctx.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const r = i % 2 === 0 ? 6.8 : 1.9;
-        const a = (i * Math.PI) / 4 + Math.PI / 8;
-        if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
-        else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-      }
-      ctx.closePath();
-      ctx.fill();
-      break;
-    }
-    case "heal": {
-      // 治療効果（十字）
-      ctx.fillRect(-1.8, -5.8, 3.6, 11.6);
-      ctx.fillRect(-5.8, -1.8, 11.6, 3.6);
-      break;
-    }
-    case "cryoDmg": {
-      // 雪の結晶
-      ctx.lineWidth = 1.4;
-      for (let i = 0; i < 6; i++) {
-        const a = (i * Math.PI) / 3;
-        const dx = Math.cos(a);
-        const dy = Math.sin(a);
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(dx * 6.2, dy * 6.2);
-        ctx.stroke();
-        // 枝
-        const bx = dx * 3.8;
-        const by = dy * 3.8;
-        ctx.beginPath();
-        ctx.moveTo(bx + Math.cos(a + 0.9) * 1.8, by + Math.sin(a + 0.9) * 1.8);
-        ctx.lineTo(bx, by);
-        ctx.lineTo(bx + Math.cos(a - 0.9) * 1.8, by + Math.sin(a - 0.9) * 1.8);
-        ctx.stroke();
-      }
-      break;
-    }
-    case "hydroDmg": {
-      // 水（水滴＋下波）
-      ctx.beginPath();
-      ctx.moveTo(0, -6.2);
-      ctx.bezierCurveTo(4.2, -1.5, 4.5, 2.2, 0, 4.2);
-      ctx.bezierCurveTo(-4.5, 2.2, -4.2, -1.5, 0, -6.2);
-      ctx.closePath();
-      ctx.fill();
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(-5.2, 5.2);
-      ctx.quadraticCurveTo(-2.5, 3.6, 0, 5.2);
-      ctx.quadraticCurveTo(2.5, 6.8, 5.2, 5.2);
-      ctx.stroke();
-      break;
-    }
-    case "pyroDmg": {
-      // 炎
-      ctx.beginPath();
-      ctx.moveTo(0.4, -6.5);
-      ctx.bezierCurveTo(4.8, -2.5, 5.8, 1.8, 3.4, 4.8);
-      ctx.bezierCurveTo(1.8, 6.6, -2.4, 6.6, -4.2, 4.2);
-      ctx.bezierCurveTo(-6.2, 1.4, -4.5, -2.8, -1.2, -4.2);
-      ctx.bezierCurveTo(-1.6, -2, -0.5, -1.2, 0.4, -6.5);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = "#f8fafc";
-      ctx.beginPath();
-      ctx.arc(0, 2.4, 1.8, 0, Math.PI * 2);
-      ctx.fill();
-      break;
-    }
-    case "electroDmg": {
-      // 雷（稲妻）
-      ctx.beginPath();
-      ctx.moveTo(1.5, -6.5);
-      ctx.lineTo(-4.5, 0.8);
-      ctx.lineTo(-0.3, 0.8);
-      ctx.lineTo(-1.8, 6.5);
-      ctx.lineTo(4.6, -1.0);
-      ctx.lineTo(0.4, -1.0);
-      ctx.closePath();
-      ctx.fill();
-      break;
-    }
-    case "anemoDmg": {
-      // 風（渦巻き羽根）
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.arc(-1.2, -1.2, 4.2, -Math.PI * 0.8, Math.PI * 0.65);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(1.2, 1.4, 3.8, Math.PI * 0.2, Math.PI * 1.65);
-      ctx.stroke();
-      break;
-    }
-    case "geoDmg": {
-      // 岩（菱形＋内菱形）
-      ctx.beginPath();
-      ctx.moveTo(0, -6.5);
-      ctx.lineTo(5.6, 0);
-      ctx.lineTo(0, 6.5);
-      ctx.lineTo(-5.6, 0);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = "#f8fafc";
-      ctx.beginPath();
-      ctx.moveTo(0, -2.5);
-      ctx.lineTo(2.2, 0);
-      ctx.lineTo(0, 2.5);
-      ctx.lineTo(-2.2, 0);
-      ctx.closePath();
-      ctx.fill();
-      break;
-    }
-    case "dendroDmg": {
-      // 草（葉）
-      ctx.beginPath();
-      ctx.moveTo(0, -6.4);
-      ctx.bezierCurveTo(5.6, -3.2, 5.4, 3.5, 0, 6.2);
-      ctx.bezierCurveTo(-5.4, 3.5, -5.6, -3.2, 0, -6.4);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = "#f8fafc";
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(0, -3.8);
-      ctx.lineTo(0, 4.8);
-      ctx.stroke();
-      break;
-    }
-    case "physDmg": {
-      // 物理（交差剣風ダイヤモンド）
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.moveTo(-5, -5);
-      ctx.lineTo(5, 5);
-      ctx.moveTo(5, -5);
-      ctx.lineTo(-5, 5);
-      ctx.stroke();
-      break;
-    }
-  }
-  ctx.restore();
+/** 透過PNGアイコンを指定色(#1e293b)でティントした高解像度オフスクリーンCanvasを作成 */
+function createTintedIcon(img: HTMLImageElement, color = "#1e293b"): HTMLCanvasElement {
+  const size = 64;
+  const off = document.createElement("canvas");
+  off.width = size;
+  off.height = size;
+  const octx = off.getContext("2d");
+  if (!octx) return off;
+  octx.imageSmoothingEnabled = true;
+  octx.imageSmoothingQuality = "high";
+  const scale = Math.min(size / Math.max(1, img.width), size / Math.max(1, img.height));
+  const dw = img.width * scale;
+  const dh = img.height * scale;
+  octx.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh);
+  octx.globalCompositeOperation = "source-in";
+  octx.fillStyle = color;
+  octx.fillRect(0, 0, size, size);
+  return off;
 }
 
 function chooseAxisStep(maxDps: number): { step: number; axisMax: number } {
@@ -404,12 +167,20 @@ export async function exportTeamComparePng(
 
   // 必要な全画像URLを並列プリロード
   const urlSet = new Set<string>();
-  for (const { team } of items) {
-    for (const slot of team.slots) {
+  const usedStats = new Set<MainStatType>();
+  for (const { team, sim } of items) {
+    team.slots.forEach((slot, sIdx) => {
       urlSet.add(assetUrl(getCharacterById(slot.charId).icon));
       urlSet.add(assetUrl(getWeaponById(slot.weaponId).icon));
       urlSet.add(assetUrl(getArtifactById(slot.artifactSetId).icon));
-    }
+      const mains = sim.charSummaries[sIdx]?.resolvedMains ?? slot.mains;
+      usedStats.add(mains.sands);
+      usedStats.add(mains.goblet);
+      usedStats.add(mains.circlet);
+    });
+  }
+  for (const st of usedStats) {
+    urlSet.add(assetUrl(STAT_ICON_FILES[st]));
   }
   const imgMap = new Map<string, HTMLImageElement | null>();
   await Promise.all(
@@ -417,6 +188,15 @@ export async function exportTeamComparePng(
       imgMap.set(url, await loadImage(url));
     }),
   );
+
+  // メインステ用公式アイコンを #1e293b にティントしてキャッシュ
+  const tintedStatMap = new Map<MainStatType, HTMLCanvasElement>();
+  for (const st of usedStats) {
+    const raw = imgMap.get(assetUrl(STAT_ICON_FILES[st]));
+    if (raw) {
+      tintedStatMap.set(st, createTintedIcon(raw, "#1e293b"));
+    }
+  }
 
   // レイアウト定数（論理px）
   const scale = 2; // Retina高解像度
@@ -543,11 +323,24 @@ export async function exportTeamComparePng(
         drawImageContain(ctx, artImg, cx + 73, cy + 40, 30, 30);
       }
 
-      // メインステータス3アイコン（右列：時計・杯・冠）
+      // メインステータス3アイコン（右列：時計・杯・冠、公式PNGアイコン）
       const mains = charSum?.resolvedMains ?? slot.mains;
-      drawMainStatIcon(ctx, mains.sands, cx + 116, cy + 16, 14);
-      drawMainStatIcon(ctx, mains.goblet, cx + 116, cy + 37, 14);
-      drawMainStatIcon(ctx, mains.circlet, cx + 116, cy + 58, 14);
+      const statSize = 17;
+      const drawStat = (st: MainStatType, centerX: number, centerY: number) => {
+        const iconCanvas = tintedStatMap.get(st);
+        if (iconCanvas) {
+          ctx.drawImage(
+            iconCanvas,
+            centerX - statSize / 2,
+            centerY - statSize / 2,
+            statSize,
+            statSize,
+          );
+        }
+      };
+      drawStat(mains.sands, cx + 116, cy + 16);
+      drawStat(mains.goblet, cx + 116, cy + 37);
+      drawStat(mains.circlet, cx + 116, cy + 58);
 
       // ER%（右下）
       const erVal = Math.max(100, charSum?.stats?.er ?? 100);
