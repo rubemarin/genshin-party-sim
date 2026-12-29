@@ -1,4 +1,4 @@
-import { ArrowDownWideNarrow, Download, Play, Trash2, Upload } from "lucide-react";
+import { ArrowDownWideNarrow, Download, ImageDown, Play, Trash2, Upload } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { getArtifactById } from "../data/artifacts";
 import {
@@ -9,6 +9,7 @@ import { getCharacterById } from "../data/characters";
 import { getWeaponById, WEAPONS } from "../data/weapons";
 import { assetUrl, CHAR_SLOT_COLORS } from "../engine/constants";
 import { runSimulation } from "../engine/simulator";
+import { exportTeamComparePng } from "../utils/exportTeamComparePng";
 import type {
   PartySlotConfig,
   RotationStep,
@@ -488,6 +489,7 @@ export function TeamComparePanel({
   const [sortOrder, setSortOrder] = useState<"youngest" | "oldest">("youngest");
   const [dpsSortOrder, setDpsSortOrder] = useState<"desc" | "asc">("desc");
   const [search, setSearch] = useState("");
+  const [exportingPng, setExportingPng] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>(() =>
     teams.slice(0, 6).map((t) => t.id),
   );
@@ -544,6 +546,16 @@ export function TeamComparePanel({
   }, [teams, selectedIds, settings, dpsSortOrder]);
 
   const maxDps = Math.max(1, ...compared.map((c) => c.dps));
+
+  const handleExportPng = async () => {
+    if (compared.length === 0 || exportingPng) return;
+    setExportingPng(true);
+    try {
+      await exportTeamComparePng(compared, settings);
+    } finally {
+      setExportingPng(false);
+    }
+  };
 
   return (
     <section className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/80 p-4">
@@ -621,6 +633,16 @@ export function TeamComparePanel({
           className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-slate-400 hover:text-slate-200"
         >
           選択解除
+        </button>
+        <button
+          type="button"
+          onClick={handleExportPng}
+          disabled={compared.length === 0 || exportingPng}
+          className="flex items-center gap-1.5 rounded-lg border border-emerald-500/50 bg-emerald-500/15 px-3 py-1.5 font-semibold text-emerald-300 transition hover:bg-emerald-500/25 disabled:cursor-not-allowed disabled:opacity-40"
+          title="選択中の比較結果をLunnoa風の比較画像(PNG)として保存"
+        >
+          <ImageDown className="h-3.5 w-3.5" />
+          <span>{exportingPng ? "PNG生成中..." : "PNG出力"}</span>
         </button>
       </div>
 
