@@ -8262,7 +8262,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "danika",
         "constellation": 0,
         "level": 90,
-        "weaponId": "bladeofatonement",
+        "weaponId": "ultimateoverlordsmegamagicsword",
         "refinement": 5,
         "artifactSetId": "tenacityofthemillelith",
         "mains": {
