@@ -8262,7 +8262,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "danika",
         "constellation": 0,
         "level": 90,
-        "weaponId": "tidalshadow",
+        "weaponId": "bladeofatonement",
         "refinement": 5,
         "artifactSetId": "tenacityofthemillelith",
         "mains": {
@@ -8461,7 +8461,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "danika",
         "constellation": 0,
         "level": 90,
-        "weaponId": "tidalshadow",
+        "weaponId": "bladeofatonement",
         "refinement": 5,
         "artifactSetId": "tenacityofthemillelith",
         "mains": {
@@ -9043,7 +9043,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "danika",
         "constellation": 0,
         "level": 90,
-        "weaponId": "tidalshadow",
+        "weaponId": "bladeofatonement",
         "refinement": 5,
         "artifactSetId": "tenacityofthemillelith",
         "mains": {
@@ -9250,7 +9250,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "danika",
         "constellation": 0,
         "level": 90,
-        "weaponId": "tidalshadow",
+        "weaponId": "bladeofatonement",
         "refinement": 5,
         "artifactSetId": "tenacityofthemillelith",
         "mains": {
@@ -9561,7 +9561,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "danika",
         "constellation": 0,
         "level": 90,
-        "weaponId": "tidalshadow",
+        "weaponId": "bladeofatonement",
         "refinement": 5,
         "artifactSetId": "tenacityofthemillelith",
         "mains": {
@@ -19667,7 +19667,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "zhongli_new",
         "constellation": 0,
         "level": 90,
-        "weaponId": "blacktassel",
+        "weaponId": "dialoguesofthedesertsages",
         "refinement": 5,
         "artifactSetId": "tenacityofthemillelith",
         "mains": {
@@ -20816,8 +20816,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "zhongli_new",
         "constellation": 0,
         "level": 90,
-        "weaponId": "blacktassel",
-        "refinement": 5,
+        "weaponId": "zhongli_new_sig",
+        "refinement": 1,
         "artifactSetId": "tenacityofthemillelith",
         "mains": {
           "sands": "hpPct",
@@ -21063,7 +21063,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "zhongli_new",
         "constellation": 0,
         "level": 90,
-        "weaponId": "blacktassel",
+        "weaponId": "dialoguesofthedesertsages",
         "refinement": 5,
         "artifactSetId": "tenacityofthemillelith",
         "mains": {
@@ -22051,7 +22051,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "zhongli_v3",
         "constellation": 0,
         "level": 90,
-        "weaponId": "blacktassel",
+        "weaponId": "dialoguesofthedesertsages",
         "refinement": 5,
         "artifactSetId": "tenacityofthemillelith",
         "mains": {
@@ -25240,8 +25240,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "zhongli_v3",
         "constellation": 0,
         "level": 90,
-        "weaponId": "blacktassel",
-        "refinement": 5,
+        "weaponId": "zhongli_new_sig",
+        "refinement": 1,
         "artifactSetId": "tenacityofthemillelith",
         "mains": {
           "sands": "hpPct",
@@ -25487,7 +25487,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "zhongli_v3",
         "constellation": 0,
         "level": 90,
-        "weaponId": "blacktassel",
+        "weaponId": "dialoguesofthedesertsages",
         "refinement": 5,
         "artifactSetId": "tenacityofthemillelith",
         "mains": {

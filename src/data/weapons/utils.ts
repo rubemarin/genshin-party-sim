@@ -182,7 +182,6 @@ export const HEALER_CHAR_IDS = new Set([
   "furina", // 回復モード切替可能だが通常はウーシア前提のため別判定でも扱う
   "vodyanitsa",
   "linnea",
-  "danika",
   "valeriy",
   "alyosha",
   "iansan",
