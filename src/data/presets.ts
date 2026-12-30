@@ -215,7 +215,7 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "level": 90,
         "weaponId": "silverdawn",
         "refinement": 1,
-        "artifactSetId": "relicofhistory",
+        "artifactSetId": "disenchantmentindeepshadow",
         "mains": {
           "sands": "atkPct",
           "goblet": "atkPct",

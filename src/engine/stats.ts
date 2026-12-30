@@ -817,13 +817,13 @@ export function optimizeMainsAndSubstats(params: {
     }
   }
 
-  // 粗評価でソートして上位6件＋現在の設定のみフル最適化を実行
+  // 粗評価でソートして上位8件＋現在の設定のみフル最適化を実行
   scored.sort((a, b) => {
     if (a.erMet !== b.erMet) return a.erMet ? -1 : 1;
     if (!a.erMet && Math.abs(a.er - b.er) > 0.5) return b.er - a.er;
     return b.roughScore - a.roughScore;
   });
-  const finalists: CandidateScored[] = scored.slice(0, 4);
+  const finalists: CandidateScored[] = scored.slice(0, 8);
   const currentEntry = scored.find((c) => c.isCurrent);
   if (currentEntry && !finalists.includes(currentEntry)) {
     finalists.push(currentEntry);

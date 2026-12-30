@@ -2411,29 +2411,57 @@ export function runSimulation(input: SimulationInput): SimulationResult {
                     })),
                   ]
                 : char.id === "nefer"
-                  ? [
-                      ...myHits,
-                      ...Array.from({ length: 12 }, (_, k) => ({
-                        time: Math.min(totalDuration, (k + 1) * (totalDuration / 13)),
-                        activeSlot: slotIdx,
-                        hit: {
-                          offset: 0,
-                          label: "幻影重撃 (残影合算)",
-                          category: "lunar" as const,
-                          element: "dendro" as const,
-                          scaleStat: "em" as const,
-                          multiplier: 5.76,
-                          gauge: 0,
-                          icdGroup: "none",
-                          lunarType: "bloom" as const,
-                        },
-                      })),
-                    ]
+                  ? (() => {
+                      // ネフェルの幻影重撃(残影)は実戦通り1ヒットごとの倍率(1.728×2 + 2.304×1)かつ出場中時刻で評価し、
+                      // ラウマ青蒼の詠唱(実数加算)やナヒーダQ(出場EMバフ)の比率を本番と一致させる
+                      const onFieldTimes = myHits.length > 0
+                        ? myHits.map((h) => h.time)
+                        : [totalDuration * 0.5];
+                      const phantomHits: typeof myHits = [];
+                      for (let k = 0; k < 12; k++) {
+                        const t = onFieldTimes[k % onFieldTimes.length];
+                        const mults = [1.728, 1.728, 2.304];
+                        for (const mult of mults) {
+                          phantomHits.push({
+                            time: t,
+                            rotationIndex: 0,
+                            slotIndex: slotIdx,
+                            activeSlot: slotIdx,
+                            actionLabel: "幻影重撃",
+                            hit: {
+                              offset: 0,
+                              label: "幻影重撃 (残影)",
+                              category: "lunar" as const,
+                              element: "dendro" as const,
+                              scaleStat: "em" as const,
+                              multiplier: mult,
+                              gauge: 0,
+                              icdGroup: "none",
+                              lunarType: "bloom" as const,
+                            },
+                          });
+                        }
+                      }
+                      return [...myHits, ...phantomHits];
+                    })()
                   : myHits;
 
       // 各ヒット時刻の実戦チームバフを事前キャッシュ（Pass 1 時は空バフ、Pass 2 時は実バフ）
       const hitBuffs: StatBlock[] = partyStatsRef
-        ? evalHits.map((sh) => buildHitBuffForOpt(sh.time, slotIdx, sh.activeSlot, partyStatsRef))
+        ? evalHits.map((sh) => {
+            const b = buildHitBuffForOpt(sh.time, slotIdx, sh.activeSlot, partyStatsRef);
+            // ラウマ蒼の讃歌(月開花ヒットへの実数加算: ラウマEM×400%)をPass 2最適化評価へ反映
+            const laumaIdx = chars.findIndex((c) => c.id === "lauma");
+            if (laumaIdx >= 0 && sh.hit.lunarType === "bloom") {
+              const laumaStats = partyStatsRef[laumaIdx];
+              const laumaCons = slots[laumaIdx].constellation;
+              const c3Mult = laumaCons >= 3 ? 1.18 : 1.0;
+              const laumaFlat = laumaStats.em * (4.0003 * c3Mult + (laumaCons >= 2 ? 4.0 : 0));
+              if (!b.flatDmg) b.flatDmg = {};
+              b.flatDmg.lunarBloom = (b.flatDmg.lunarBloom ?? 0) + laumaFlat;
+            }
+            return b;
+          })
         : evalHits.map(() => createEmptyStatBlock());
 
       const isStatScaleSupport =
