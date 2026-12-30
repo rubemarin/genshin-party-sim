@@ -189,12 +189,12 @@ export async function exportTeamComparePng(
     }),
   );
 
-  // メインステ用公式アイコンを #1e293b にティントしてキャッシュ
+  // メインステ用公式アイコンを #111827 にティントしてキャッシュ
   const tintedStatMap = new Map<MainStatType, HTMLCanvasElement>();
   for (const st of usedStats) {
     const raw = imgMap.get(assetUrl(STAT_ICON_FILES[st]));
     if (raw) {
-      tintedStatMap.set(st, createTintedIcon(raw, "#1e293b"));
+      tintedStatMap.set(st, createTintedIcon(raw, "#111827"));
     }
   }
 
@@ -287,9 +287,9 @@ export async function exportTeamComparePng(
 
       // カード枠＆背景
       roundRectPath(ctx, cx, cy, cardW, cardH, 7);
-      ctx.fillStyle = "#f8fafc";
+      ctx.fillStyle = "#fafafa";
       ctx.fill();
-      ctx.strokeStyle = "#e2e8f0";
+      ctx.strokeStyle = "#e5e7eb";
       ctx.lineWidth = 1;
       ctx.stroke();
 
@@ -298,10 +298,10 @@ export async function exportTeamComparePng(
       const artDef = getArtifactById(slot.artifactSetId);
       const charSum = sim.charSummaries[sIdx];
 
-      // キャラアイコン（左上 64×64）
+      // キャラアイコン（左上 64×64、上下端 cy+6〜cy+70）
       const charImg = imgMap.get(assetUrl(charDef.icon));
       if (charImg) {
-        drawImageCover(ctx, charImg, cx + 6, cy + 6, 62, 62, 6);
+        drawImageCover(ctx, charImg, cx + 6, cy + 6, 64, 64, 6);
       }
 
       // 凸数・精錬（左下）
@@ -309,38 +309,58 @@ export async function exportTeamComparePng(
       ctx.font = `700 11.5px ${fontSans}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(`C${slot.constellation}R${slot.refinement}`, cx + 37, cy + 82);
+      ctx.fillText(`C${slot.constellation}R${slot.refinement}`, cx + 38, cy + 82);
 
-      // 武器アイコン（中上 30×30）
+      // 武器ボックス（中上 30×30、薄い灰色の角丸正方形）
+      const wepBoxX = cx + 74;
+      const wepBoxY = cy + 6;
+      const wepBoxSize = 30;
+      roundRectPath(ctx, wepBoxX, wepBoxY, wepBoxSize, wepBoxSize, 5);
+      ctx.fillStyle = "#eef0f3";
+      ctx.fill();
       const wepImg = imgMap.get(assetUrl(weaponDef.icon));
       if (wepImg) {
-        drawImageContain(ctx, wepImg, cx + 73, cy + 6, 30, 30);
+        ctx.save();
+        roundRectPath(ctx, wepBoxX, wepBoxY, wepBoxSize, wepBoxSize, 5);
+        ctx.clip();
+        drawImageContain(ctx, wepImg, wepBoxX + 1.5, wepBoxY + 1.5, wepBoxSize - 3, wepBoxSize - 3);
+        ctx.restore();
       }
 
-      // 聖遺物アイコン（中下 30×30）
+      // 聖遺物ボックス（中下 30×30、薄い灰色の角丸正方形）
+      const artBoxX = cx + 74;
+      const artBoxY = cy + 40;
+      const artBoxSize = 30;
+      roundRectPath(ctx, artBoxX, artBoxY, artBoxSize, artBoxSize, 5);
+      ctx.fillStyle = "#eef0f3";
+      ctx.fill();
       const artImg = imgMap.get(assetUrl(artDef.icon));
       if (artImg) {
-        drawImageContain(ctx, artImg, cx + 73, cy + 40, 30, 30);
+        ctx.save();
+        roundRectPath(ctx, artBoxX, artBoxY, artBoxSize, artBoxSize, 5);
+        ctx.clip();
+        drawImageContain(ctx, artImg, artBoxX + 1.5, artBoxY + 1.5, artBoxSize - 3, artBoxSize - 3);
+        ctx.restore();
       }
 
-      // メインステータス3アイコン（右列：時計・杯・冠、公式PNGアイコン）
+      // メインステータス3アイコン（右列：時計・杯・冠、薄い灰色の角丸正方形 19×19、上下端 cy+6〜cy+70揃え）
       const mains = charSum?.resolvedMains ?? slot.mains;
-      const statSize = 17;
-      const drawStat = (st: MainStatType, centerX: number, centerY: number) => {
+      const statBoxX = cx + 108;
+      const statBoxSize = 19;
+      const statIconSize = 14.5;
+      const statYs = [cy + 6, cy + 28.5, cy + 51];
+      const statKeys: MainStatType[] = [mains.sands, mains.goblet, mains.circlet];
+      statKeys.forEach((st, idx) => {
+        const by = statYs[idx];
+        roundRectPath(ctx, statBoxX, by, statBoxSize, statBoxSize, 4);
+        ctx.fillStyle = "#eef0f3";
+        ctx.fill();
         const iconCanvas = tintedStatMap.get(st);
         if (iconCanvas) {
-          ctx.drawImage(
-            iconCanvas,
-            centerX - statSize / 2,
-            centerY - statSize / 2,
-            statSize,
-            statSize,
-          );
+          const pad = (statBoxSize - statIconSize) / 2;
+          ctx.drawImage(iconCanvas, statBoxX + pad, by + pad, statIconSize, statIconSize);
         }
-      };
-      drawStat(mains.sands, cx + 116, cy + 16);
-      drawStat(mains.goblet, cx + 116, cy + 37);
-      drawStat(mains.circlet, cx + 116, cy + 58);
+      });
 
       // ER%（右下）
       const erVal = Math.max(100, charSum?.stats?.er ?? 100);
