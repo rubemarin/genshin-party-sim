@@ -33,6 +33,10 @@ type WaitUnit = "sec" | "frame";
 const QUICK_WAITS_SEC = [0.2, 0.5, 1.0, 2.0];
 const QUICK_WAITS_FRAME = [6, 12, 21, 30, 60];
 
+function formatDurationSec(sec: number): string {
+  return String(Number(sec.toFixed(3)));
+}
+
 export function RotationBuilder({
   slots,
   rotations,
@@ -343,13 +347,13 @@ export function RotationBuilder({
                     <button
                       key={combo.id}
                       type="button"
-                      title={`${combo.name} (${combo.duration}s${combo.cooldown ? ` / CT ${combo.cooldown}s` : ""})`}
+                      title={`${combo.name} (${formatDurationSec(combo.duration)}s${combo.cooldown ? ` / CT ${combo.cooldown}s` : ""})`}
                       onClick={() => addCombo(slotIdx, combo.id)}
                       className="rounded-md border border-slate-700 bg-slate-800/90 px-2 py-1 text-xs font-semibold text-slate-100 transition hover:border-sky-400 hover:bg-sky-500/20 hover:text-sky-200 active:scale-95"
                     >
                       {combo.shortLabel}
                       <span className="ml-1 text-[9px] font-normal text-slate-400">
-                        {combo.duration}s
+                        {formatDurationSec(combo.duration)}s
                       </span>
                     </button>
                   ))}
@@ -691,15 +695,16 @@ export function RotationBuilder({
                 : 0;
               const displayDur =
                 normalSeq && clampedN > 0
-                  ? Number(
+                  ? formatDurationSec(
                       normalSeq
                         .slice(0, clampedN)
-                        .reduce((sum, seg) => sum + seg.stepDuration, 0)
-                        .toFixed(2),
+                        .reduce((sum, seg) => sum + seg.stepDuration, 0),
                     )
                   : customWait && combo
-                    ? Number((combo.duration + customWaitF / 60).toFixed(2))
-                    : combo?.duration;
+                    ? formatDurationSec(combo.duration + customWaitF / 60)
+                    : combo != null
+                      ? formatDurationSec(combo.duration)
+                      : null;
               return (
                 <div key={step.uid} className="flex items-center gap-1.5">
                   {isSwap && (
