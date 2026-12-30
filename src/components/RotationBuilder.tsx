@@ -65,16 +65,40 @@ export function RotationBuilder({
     onChangeRotations(copy);
   };
 
-  const addCombo = (slotIndex: number, comboId: string) => {
+  const addCombo = (
+    slotIndex: number,
+    comboId: string,
+    normalFollowUp?: "c" | "d" | "cd",
+  ) => {
     const slot = slots[slotIndex];
     const char = slot ? getCharacterById(slot.charId) : undefined;
     const charCombos = char ? (char.getCombos ? char.getCombos(slot.constellation) : char.combos) : [];
     const combo = charCombos.find((c) => c.id === comboId);
+
+    // 直前ステップが同一キャラの N(x) で間に wait がなく、今回が重撃なら N(x)C に自動で1括り化
+    const last = currentSteps[currentSteps.length - 1];
+    if (
+      !normalFollowUp &&
+      combo?.kind === "charged" &&
+      last &&
+      last.slotIndex === slotIndex &&
+      !last.normalFollowUp
+    ) {
+      const lastCombo = charCombos.find((c) => c.id === last.comboId);
+      if (lastCombo?.normalSequence && lastCombo.normalSequence.length > 0) {
+        const next = [...currentSteps];
+        next[next.length - 1] = { ...last, normalFollowUp: "c" };
+        updateCurrentSteps(next);
+        return;
+      }
+    }
+
     const step: RotationStep = {
       uid: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       slotIndex,
       comboId,
       ...(combo?.normalSequence ? { normalCount: 1 } : {}),
+      ...(normalFollowUp ? { normalFollowUp } : {}),
       ...(combo?.customWaitMeta ? { waitFrames: combo.customWaitMeta.defaultFrames } : {}),
     };
     updateCurrentSteps([...currentSteps, step]);
@@ -105,6 +129,30 @@ export function RotationBuilder({
   };
 
   const addMoveStep = (slotIndex: number, moveComboId: string) => {
+    // 直前ステップが同一キャラの N(x) / N(x)C で間に wait がなく、今回がダッシュ(D)なら N(x)d / N(x)Cd に1括り化
+    const last = currentSteps[currentSteps.length - 1];
+    if (
+      moveComboId === DASH_COMBO_ID &&
+      last &&
+      last.slotIndex >= 0 &&
+      (slotIndex < 0 || slotIndex === last.slotIndex) &&
+      (!last.normalFollowUp || last.normalFollowUp === "c")
+    ) {
+      const slot = slots[last.slotIndex];
+      const char = slot ? getCharacterById(slot.charId) : undefined;
+      const charCombos = char ? (char.getCombos ? char.getCombos(slot.constellation) : char.combos) : [];
+      const lastCombo = charCombos.find((c) => c.id === last.comboId);
+      if (lastCombo?.normalSequence && lastCombo.normalSequence.length > 0) {
+        const next = [...currentSteps];
+        next[next.length - 1] = {
+          ...last,
+          normalFollowUp: last.normalFollowUp === "c" ? "cd" : "d",
+        };
+        updateCurrentSteps(next);
+        return;
+      }
+    }
+
     const step: RotationStep = {
       uid: `mv-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       slotIndex,
@@ -341,22 +389,79 @@ export function RotationBuilder({
                 </span>
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {(char.getCombos ? char.getCombos(slot.constellation) : char.combos)
-                  .filter((combo) => !combo.hidden)
-                  .map((combo) => (
-                    <button
-                      key={combo.id}
-                      type="button"
-                      title={`${combo.name} (${formatDurationSec(combo.duration)}s${combo.cooldown ? ` / CT ${combo.cooldown}s` : ""})`}
-                      onClick={() => addCombo(slotIdx, combo.id)}
-                      className="rounded-md border border-slate-700 bg-slate-800/90 px-2 py-1 text-xs font-semibold text-slate-100 transition hover:border-sky-400 hover:bg-sky-500/20 hover:text-sky-200 active:scale-95"
-                    >
-                      {combo.shortLabel}
-                      <span className="ml-1 text-[9px] font-normal text-slate-400">
-                        {formatDurationSec(combo.duration)}s
-                      </span>
-                    </button>
-                  ))}
+                {(() => {
+                  const charCombos = (
+                    char.getCombos ? char.getCombos(slot.constellation) : char.combos
+                  ).filter((combo) => !combo.hidden);
+                  const chargedCombo = charCombos.find((c) => c.kind === "charged");
+                  const dashDur = MOVE_CANCEL_META[DASH_COMBO_ID].duration;
+                  return charCombos.flatMap((combo) => {
+                    const buttons = [
+                      <button
+                        key={combo.id}
+                        type="button"
+                        title={`${combo.name} (${formatDurationSec(combo.duration)}s${combo.cooldown ? ` / CT ${combo.cooldown}s` : ""})`}
+                        onClick={() => addCombo(slotIdx, combo.id)}
+                        className="rounded-md border border-slate-700 bg-slate-800/90 px-2 py-1 text-xs font-semibold text-slate-100 transition hover:border-sky-400 hover:bg-sky-500/20 hover:text-sky-200 active:scale-95"
+                      >
+                        {combo.shortLabel}
+                        <span className="ml-1 text-[9px] font-normal text-slate-400">
+                          {formatDurationSec(combo.duration)}s
+                        </span>
+                      </button>,
+                    ];
+                    if (combo.normalSequence && combo.normalSequence.length > 0) {
+                      const n1Dur = combo.normalSequence[0]?.stepDuration ?? combo.duration;
+                      if (chargedCombo) {
+                        buttons.push(
+                          <button
+                            key={`${combo.id}-c`}
+                            type="button"
+                            title={`通常N(x)＋重撃を1括りで追加（例: N1C, N3C / 段数変更可）`}
+                            onClick={() => addCombo(slotIdx, combo.id, "c")}
+                            className="rounded-md border border-sky-700/70 bg-sky-950/50 px-2 py-1 text-xs font-semibold text-sky-100 transition hover:border-sky-400 hover:bg-sky-500/25 active:scale-95"
+                          >
+                            N(x)C
+                            <span className="ml-1 text-[9px] font-normal text-sky-300/80">
+                              {formatDurationSec(n1Dur + chargedCombo.duration)}s
+                            </span>
+                          </button>,
+                        );
+                      }
+                      buttons.push(
+                        <button
+                          key={`${combo.id}-d`}
+                          type="button"
+                          title={`通常N(x)＋ダッシュキャンセルを1括りで追加（例: N4d / 段数変更可）`}
+                          onClick={() => addCombo(slotIdx, combo.id, "d")}
+                          className="rounded-md border border-teal-700/70 bg-teal-950/50 px-2 py-1 text-xs font-semibold text-teal-100 transition hover:border-teal-400 hover:bg-teal-500/25 active:scale-95"
+                        >
+                          N(x)d
+                          <span className="ml-1 text-[9px] font-normal text-teal-300/80">
+                            {formatDurationSec(n1Dur + dashDur)}s
+                          </span>
+                        </button>,
+                      );
+                      if (chargedCombo) {
+                        buttons.push(
+                          <button
+                            key={`${combo.id}-cd`}
+                            type="button"
+                            title={`通常N(x)＋重撃＋ダッシュキャンセルを1括りで追加（例: N2Cd / 段数変更可）`}
+                            onClick={() => addCombo(slotIdx, combo.id, "cd")}
+                            className="rounded-md border border-indigo-700/70 bg-indigo-950/50 px-2 py-1 text-xs font-semibold text-indigo-100 transition hover:border-indigo-400 hover:bg-indigo-500/25 active:scale-95"
+                          >
+                            N(x)Cd
+                            <span className="ml-1 text-[9px] font-normal text-indigo-300/80">
+                              {formatDurationSec(n1Dur + chargedCombo.duration + dashDur)}s
+                            </span>
+                          </button>,
+                        );
+                      }
+                    }
+                    return buttons;
+                  });
+                })()}
               </div>
             </div>
           );
@@ -693,12 +798,29 @@ export function RotationBuilder({
                     ),
                   )
                 : 0;
+              const chargedForStep = charCombos.find((c) => c.kind === "charged" && !c.hidden);
+              const followUpDur =
+                step.normalFollowUp === "c"
+                  ? (chargedForStep?.duration ?? 0)
+                  : step.normalFollowUp === "d"
+                    ? MOVE_CANCEL_META[DASH_COMBO_ID].duration
+                    : step.normalFollowUp === "cd"
+                      ? (chargedForStep?.duration ?? 0) + MOVE_CANCEL_META[DASH_COMBO_ID].duration
+                      : 0;
+              const followUpSuffix =
+                step.normalFollowUp === "c"
+                  ? "C"
+                  : step.normalFollowUp === "d"
+                    ? "d"
+                    : step.normalFollowUp === "cd"
+                      ? "Cd"
+                      : "";
               const displayDur =
                 normalSeq && clampedN > 0
                   ? formatDurationSec(
                       normalSeq
                         .slice(0, clampedN)
-                        .reduce((sum, seg) => sum + seg.stepDuration, 0),
+                        .reduce((sum, seg) => sum + seg.stepDuration, 0) + followUpDur,
                     )
                   : customWait && combo
                     ? formatDurationSec(combo.duration + customWaitF / 60)
@@ -735,7 +857,7 @@ export function RotationBuilder({
                     />
                     {maxN > 0 ? (
                       <div className="flex items-center gap-0.5 font-mono text-xs font-bold text-sky-200">
-                        <span>N(</span>
+                        <span>N</span>
                         <input
                           type="number"
                           min={1}
@@ -748,10 +870,12 @@ export function RotationBuilder({
                             updateNormalCount(i, Number(e.target.value), maxN)
                           }
                           title={`通常攻撃回数 (1〜${maxN}、上限超過時は自動で${maxN})`}
-                          className="w-9 rounded border border-sky-500/50 bg-slate-950 px-1 py-0 text-center font-mono text-[11px] font-bold text-sky-100 focus:border-sky-300 focus:outline-none"
+                          className="w-8 rounded border border-sky-500/50 bg-slate-950 px-1 py-0 text-center font-mono text-[11px] font-bold text-sky-100 focus:border-sky-300 focus:outline-none"
                           aria-label="通常攻撃回数"
                         />
-                        <span>)</span>
+                        {followUpSuffix && (
+                          <span className="text-sky-300">{followUpSuffix}</span>
+                        )}
                       </div>
                     ) : customWait ? (
                       <div className="flex items-center gap-0.5 font-mono text-xs font-bold text-amber-200">

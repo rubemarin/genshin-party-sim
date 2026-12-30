@@ -720,6 +720,7 @@ export interface RotationStep {
   waitSec?: number; // comboId === "__wait__" 時の待機時間(秒)
   waitFrames?: number; // comboId === "__wait__" 時のフレーム指定(60fps)
   normalCount?: number; // normalSequence 持ちコンボ N(x) の攻撃回数 x（1〜最大段数）
+  normalFollowUp?: "c" | "d" | "cd"; // N(x) に連続する重撃(C)・ダッシュ(d)・重撃ダッシュ(Cd)を1括りにする指定
 }
 
 export interface SimSettings {

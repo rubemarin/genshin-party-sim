@@ -217,7 +217,56 @@ export function runSimulation(input: SimulationInput): SimulationResult {
 
   for (let rIdx = 0; rIdx < activeRotations.length; rIdx++) {
     const rotStart = currentTime;
-    const steps = activeRotations[rIdx] ?? [];
+    const rawSteps = activeRotations[rIdx] ?? [];
+    type ExpandedStep = RotationStep & { _overrideLabel?: string; _suppressLabel?: boolean };
+    const steps: ExpandedStep[] = [];
+    for (const s of rawSteps) {
+      if (s.normalFollowUp && s.slotIndex >= 0 && s.slotIndex < slots.length) {
+        const sc = chars[s.slotIndex];
+        const sCombos = sc.getCombos ? sc.getCombos(slots[s.slotIndex].constellation) : sc.combos;
+        const baseN = sCombos.find((c) => c.id === s.comboId);
+        if (!baseN) {
+          steps.push(s);
+          continue;
+        }
+        const maxN = baseN.normalSequence?.length ?? 1;
+        const clampedN = Math.max(1, Math.min(maxN, Math.round(s.normalCount ?? 1)));
+        const charged = sCombos.find((c) => c.kind === "charged" && !c.hidden);
+        const suffix =
+          s.normalFollowUp === "c"
+            ? charged
+              ? "C"
+              : ""
+            : s.normalFollowUp === "cd"
+              ? charged
+                ? "Cd"
+                : "d"
+              : "d";
+        steps.push({
+          ...s,
+          normalFollowUp: undefined,
+          _overrideLabel: `N${clampedN}${suffix}`,
+        });
+        if ((s.normalFollowUp === "c" || s.normalFollowUp === "cd") && charged) {
+          steps.push({
+            uid: `${s.uid}-c`,
+            slotIndex: s.slotIndex,
+            comboId: charged.id,
+            _suppressLabel: true,
+          });
+        }
+        if (s.normalFollowUp === "d" || s.normalFollowUp === "cd") {
+          steps.push({
+            uid: `${s.uid}-d`,
+            slotIndex: s.slotIndex,
+            comboId: DASH_COMBO_ID,
+            _suppressLabel: true,
+          });
+        }
+      } else {
+        steps.push(s);
+      }
+    }
     const rotStepLabels: string[] = [];
     let currentGroupSlot = -1;
     let currentGroupActions: string[] = [];
@@ -255,7 +304,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
               flushGroupLabel();
               currentGroupSlot = slotIdx;
             }
-            currentGroupActions.push(moveMeta.shortLabel);
+            if (!step._suppressLabel) {
+              currentGroupActions.push(step._overrideLabel ?? moveMeta.shortLabel);
+            }
             if (lastActiveSlot >= 0 && lastActiveSlot !== slotIdx) {
               const swapReadyAt = lastSwapAt + SWAP_CD;
               if (swapReadyAt > currentTime + 0.005) currentTime = swapReadyAt;
@@ -267,7 +318,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             lastActiveSlot = slotIdx;
           } else {
             if (currentGroupSlot >= 0) {
-              currentGroupActions.push(moveMeta.shortLabel);
+              if (!step._suppressLabel) {
+              currentGroupActions.push(step._overrideLabel ?? moveMeta.shortLabel);
+            }
             } else {
               rotStepLabels.push(moveMeta.shortLabel);
             }
@@ -653,8 +706,8 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         }
         combo = {
           ...baseCombo,
-          shortLabel: `N(${clampedN})`,
-          name: `通常攻撃 N(${clampedN})`,
+          shortLabel: `N${clampedN}`,
+          name: `通常攻撃 N${clampedN}`,
           duration: Number(accDur.toFixed(2)),
           hits: seqHits,
           ...(baseCombo.reducesCd
@@ -682,7 +735,9 @@ export function runSimulation(input: SimulationInput): SimulationResult {
         flushGroupLabel();
         currentGroupSlot = slotIdx;
       }
-      currentGroupActions.push(combo.shortLabel);
+      if (!step._suppressLabel) {
+        currentGroupActions.push(step._overrideLabel ?? combo.shortLabel);
+      }
 
       // キャラチェンジ時間反映（Swap CD 1.00秒チェック + 切替ディレイ 12f）
       if (lastActiveSlot >= 0 && lastActiveSlot !== slotIdx) {
