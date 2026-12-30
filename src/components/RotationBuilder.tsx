@@ -93,6 +93,35 @@ export function RotationBuilder({
       }
     }
 
+    // 片手剣・長柄武器キャラは直前に通常攻撃がない単独Cボタン押下時、自動でN1C(1括り)として追加
+    const NO_AUTO_N1_CHAR_IDS = new Set(["iansan", "arlecchino", "skirk"]);
+    if (
+      !normalFollowUp &&
+      char &&
+      (char.weaponType === "sword" || char.weaponType === "polearm") &&
+      !NO_AUTO_N1_CHAR_IDS.has(char.id) &&
+      (comboId === "c" || comboId === "ca") &&
+      combo?.kind === "charged" &&
+      !combo.hits.some((h) => h.category === "normal")
+    ) {
+      const prevIsSameNormal =
+        last != null &&
+        last.slotIndex === slotIndex &&
+        charCombos.find((c) => c.id === last.comboId)?.kind === "normal";
+      const nxCombo = charCombos.find((c) => c.normalSequence && c.normalSequence.length > 0);
+      if (!prevIsSameNormal && nxCombo) {
+        const step: RotationStep = {
+          uid: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          slotIndex,
+          comboId: nxCombo.id,
+          normalCount: 1,
+          normalFollowUp: "c",
+        };
+        updateCurrentSteps([...currentSteps, step]);
+        return;
+      }
+    }
+
     const step: RotationStep = {
       uid: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       slotIndex,

@@ -220,6 +220,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     const rawSteps = activeRotations[rIdx] ?? [];
     type ExpandedStep = RotationStep & { _overrideLabel?: string; _suppressLabel?: boolean };
     const steps: ExpandedStep[] = [];
+    const NO_AUTO_N1_CHAR_IDS = new Set(["iansan", "arlecchino", "skirk"]);
     for (const s of rawSteps) {
       if (s.normalFollowUp && s.slotIndex >= 0 && s.slotIndex < slots.length) {
         const sc = chars[s.slotIndex];
@@ -262,6 +263,43 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             comboId: DASH_COMBO_ID,
             _suppressLabel: true,
           });
+        }
+      } else if (
+        (s.comboId === "c" || s.comboId === "ca") &&
+        s.slotIndex >= 0 &&
+        s.slotIndex < slots.length
+      ) {
+        // 片手剣・長柄武器キャラは直前に通常攻撃がない単独重撃(C)の場合、仕様どおり自動でN1を含める
+        const sc = chars[s.slotIndex];
+        const sCombos = sc.getCombos ? sc.getCombos(slots[s.slotIndex].constellation) : sc.combos;
+        const cb = sCombos.find((c) => c.id === s.comboId);
+        const nxCombo = sCombos.find((c) => c.normalSequence && c.normalSequence.length > 0);
+        const prevStep = steps[steps.length - 1];
+        const prevIsSameNormal =
+          prevStep != null &&
+          prevStep.slotIndex === s.slotIndex &&
+          sCombos.find((c) => c.id === prevStep.comboId)?.kind === "normal";
+        const needsAutoN1 =
+          (sc.weaponType === "sword" || sc.weaponType === "polearm") &&
+          !NO_AUTO_N1_CHAR_IDS.has(sc.id) &&
+          cb?.kind === "charged" &&
+          !cb.hits.some((h) => h.category === "normal") &&
+          !prevIsSameNormal &&
+          nxCombo != null;
+        if (needsAutoN1 && nxCombo) {
+          steps.push({
+            uid: `${s.uid}-auton1`,
+            slotIndex: s.slotIndex,
+            comboId: nxCombo.id,
+            normalCount: 1,
+            _overrideLabel: "N1C",
+          });
+          steps.push({
+            ...s,
+            _suppressLabel: true,
+          });
+        } else {
+          steps.push(s);
         }
       } else {
         steps.push(s);
