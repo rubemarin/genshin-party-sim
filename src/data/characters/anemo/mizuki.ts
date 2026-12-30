@@ -81,6 +81,42 @@ export const mizuki: CharacterDef = {
       ],
     },
     {
+      id: "e_full",
+      shortLabel: "E完走",
+      name: "秋沙歌枕巡り・完走 (E発動0.5s + 夢浮かみ終了まで9.5s浮遊 / 計10.0s・風波×13・風粒子4)",
+      kind: "skill",
+      duration: 10.0,
+      cooldown: 15,
+      cdGroup: "skill",
+      particles: [
+        { offset: 0.5, element: "anemo", count: 1 },
+        { offset: 2.5, element: "anemo", count: 1 },
+        { offset: 5.0, element: "anemo", count: 1 },
+        { offset: 7.5, element: "anemo", count: 1 },
+      ],
+      hits: [
+        { offset: 0.033, label: "秋沙歌枕巡り 初撃", category: "skill", element: "anemo", scaleStat: "atk", multiplier: 1.0394, gauge: 1, icdGroup: "none" },
+      ],
+      offFields: [
+        {
+          id: "mizuki-float-wave",
+          label: "夢浮かみ風波",
+          startOffset: 0.9,
+          interval: 0.72,
+          count: 13,
+          hit: {
+            label: "夢浮かみ風波",
+            category: "skill",
+            element: "anemo",
+            scaleStat: "atk",
+            multiplier: 0.8084,
+            gauge: 1,
+            icdGroup: "mizuki-float",
+          },
+        },
+      ],
+    },
+    {
       id: "q",
       shortLabel: "Q",
       name: "極楽秘湯療法 (169.34% ATK + 夢念の衝撃波127.01%×8 + 回復)",
