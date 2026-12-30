@@ -38,7 +38,7 @@ export function EnergyPanel({
       </div>
 
       {/* 4キャラ分の必要チャージカード */}
-      <div className="mb-4 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+      <div className="mb-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
         {energySummaries.map((es, idx) => {
           const char = getCharacterById(es.charId);
           const color = CHAR_SLOT_COLORS[idx];

@@ -510,10 +510,8 @@ export function DamageDashboard({ slots, settings, result, teamName }: Props) {
         </div>
       )}
 
-      {/* 横長サマリーメイングリッド (左: 4キャラ2×2 / 右: 編成DPS & 円グラフ & ローテ) */}
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-        {/* 左側: 4キャラカード */}
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:col-span-8">
+      {/* 4キャラカード（大: 4×1 / 中: 2×2 / 小: 1×4） */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {result.charSummaries.map((sum, idx) => {
             const slot = slots[idx];
             const char = getCharacterById(slot.charId);
@@ -632,8 +630,9 @@ export function DamageDashboard({ slots, settings, result, teamName }: Props) {
           })}
         </div>
 
-        {/* 右側: 編成DPS / DPR / 時間 / 円グラフ / ローテ */}
-        <div className="flex flex-col gap-3 xl:col-span-4">
+        {/* 編成DPS / DPR / 時間 / 円グラフ / ローテ */}
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
+        <div className="flex flex-col gap-3 lg:col-span-5">
           <div className="rounded-xl border border-sky-500/30 bg-gradient-to-br from-slate-900 to-slate-950 p-4 shadow-md">
             <div className="text-xs font-medium text-slate-400">編成DPS</div>
             <div className="text-4xl font-black tracking-tight tabular-nums text-sky-400">
@@ -672,8 +671,19 @@ export function DamageDashboard({ slots, settings, result, teamName }: Props) {
             </div>
           </div>
 
-          {/* 円グラフ 2つ */}
-          <div className="grid grid-cols-2 gap-3">
+          {/* ローテーションテキスト */}
+          <div className="flex-1 rounded-xl border border-slate-800 bg-slate-900/90 p-3">
+            <div className="mb-1 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+              Rotation
+            </div>
+            <div className="text-xs leading-relaxed text-slate-200">
+              {result.rotationText || "未設定"}
+            </div>
+          </div>
+        </div>
+
+        {/* 円グラフ 2つ */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7">
             <div className="flex flex-col items-center rounded-xl border border-slate-800 bg-slate-900/90 p-3">
               <div className="mb-1.5 self-start text-[11px] font-bold text-slate-300">
                 DPS内訳
@@ -719,17 +729,6 @@ export function DamageDashboard({ slots, settings, result, teamName }: Props) {
                 ))}
               </div>
             </div>
-          </div>
-
-          {/* ローテーションテキスト */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-3">
-            <div className="mb-1 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
-              Rotation
-            </div>
-            <div className="text-xs leading-relaxed text-slate-200">
-              {result.rotationText || "未設定"}
-            </div>
-          </div>
         </div>
       </div>
 

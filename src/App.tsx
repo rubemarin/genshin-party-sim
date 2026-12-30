@@ -175,7 +175,7 @@ export default function App() {
     <div className="min-h-screen bg-[#090d16] text-slate-100">
       {/* ヘッダー */}
       <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-2.5">
           <div className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-sky-400 to-indigo-500 text-slate-950 shadow-lg">
               <Layers className="h-5 w-5" />
@@ -223,7 +223,7 @@ export default function App() {
       </header>
 
       {/* メインコンテンツ */}
-      <main className="mx-auto max-w-7xl space-y-5 px-4 py-5">
+      <main className="mx-auto max-w-[1600px] space-y-5 px-4 py-5">
         {/* 計算画面 */}
         {activeTab === "calc" && (
           <>

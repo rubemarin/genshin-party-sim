@@ -320,7 +320,7 @@ export function RotationBuilder({
       </div>
 
       {/* キャラ別コンボボタンパレット */}
-      <div className="mb-2.5 grid grid-cols-2 gap-2 lg:grid-cols-4">
+      <div className="mb-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
         {slots.map((slot, slotIdx) => {
           const char = getCharacterById(slot.charId);
           const slotColor = CHAR_SLOT_COLORS[slotIdx];
