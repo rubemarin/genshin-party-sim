@@ -45,7 +45,8 @@ function buildHuTaoNewCombos(cons: number): ComboActionDef[] {
           target: "party",
           startOffset: 9.0,
           duration: 8,
-          dynamic: ({ targetSlot }) => (targetSlot.charId !== "hutao_new" ? { cr: 12 } : {}),
+          dynamic: ({ targetSlot }) =>
+            targetSlot.charId !== "hutao_new" && targetSlot.charId !== "hutao_v3" ? { cr: 12 } : {},
         },
       ],
       hits: [

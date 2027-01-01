@@ -153,11 +153,11 @@ export const CALC_STANDARDS: Record<CalcStandard, StandardRule> = {
     maxFreePerPiece: 2,
   },
   lbs: {
-    label: "LBS基準 (固定2×10 + 自由20 / ER優先)",
+    label: "LBS基準 (固定2×10 + 自由20 / 1部位最大4ロール)",
     fixedPerSub: 2,
     freeRolls: 20,
-    maxFreePerStat: 15,
-    maxFreePerPiece: 3,
+    maxFreePerStat: 18,
+    maxFreePerPiece: 4,
   },
 };
 

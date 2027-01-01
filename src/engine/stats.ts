@@ -234,9 +234,13 @@ export function getMaxFreeRollsForStat(
   if (mains.circlet === stat) mainDupes++;
   const eligiblePieces = Math.max(0, 5 - mainDupes);
 
-  if (standard === "lbs" && stat === "er" && isErRelaxed) {
-    // LBS特例: 必要ER到達のためだけ1部位最大5ロールまで緩和
-    return eligiblePieces * 5;
+  if (standard === "lbs") {
+    if (stat === "er" && isErRelaxed) {
+      // LBS特例: 必要ER到達のためだけ1部位最大5ロールまで緩和
+      return eligiblePieces * 5;
+    }
+    // LBS基準: 1部位あたり固定込み最大4ロール (重複0:自由18/計20, 重複1:自由14/計16, 重複2:自由10/計12, 重複3:自由6/計8)
+    return Math.max(0, eligiblePieces * 4 - rule.fixedPerSub);
   }
   return Math.min(rule.maxFreePerStat, eligiblePieces * rule.maxFreePerPiece);
 }
