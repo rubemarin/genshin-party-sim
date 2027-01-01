@@ -13600,8 +13600,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "fischl",
         "constellation": 6,
         "level": 90,
-        "weaponId": "jadevista",
-        "refinement": 1,
+        "weaponId": "sacrificialbow",
+        "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
           "sands": "er",
@@ -13854,8 +13854,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "fischl",
         "constellation": 6,
         "level": 90,
-        "weaponId": "jadevista",
-        "refinement": 1,
+        "weaponId": "sacrificialbow",
+        "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
           "sands": "er",
@@ -14108,8 +14108,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "fischl",
         "constellation": 6,
         "level": 90,
-        "weaponId": "jadevista",
-        "refinement": 1,
+        "weaponId": "sacrificialbow",
+        "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
           "sands": "em",
@@ -18477,8 +18477,8 @@ export const PRESET_TEAMS: SavedTeam[] = [
         "charId": "fischl",
         "constellation": 6,
         "level": 90,
-        "weaponId": "jadevista",
-        "refinement": 1,
+        "weaponId": "sacrificialbow",
+        "refinement": 5,
         "artifactSetId": "celestialgift",
         "mains": {
           "sands": "em",

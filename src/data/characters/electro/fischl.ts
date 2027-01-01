@@ -27,48 +27,145 @@ export const fischl: CharacterDef = {
   getCombos: (cons) => {
     const base = fischl.combos;
     const ozCount = cons >= 6 ? 12 : 10;
+    const eMult = cons >= 3 ? 1.1806 : 1.0;
+    const qMult = cons >= 5 ? 1.1806 : 1.0;
     return base.map((cb) => {
-      if ((cb.id !== "e" && cb.id !== "q") || !cb.offFields) return cb;
-      const offs = cb.offFields.map((of) =>
-        of.id === "fischl-oz" ? { ...of, count: ozCount } : of,
-      );
-      if (cons >= 6) {
-        offs.push({
-          id: "fischl-c6",
-          label: "C6 オズ協同追撃",
-          startOffset: 1.3,
-          interval: 1.0,
-          count: 10,
-          requiresNormalAttack: true,
-          hit: {
-            label: "C6 オズ追撃",
+      if (cb.id === "e") {
+        const hits = cb.hits.map((h) => ({
+          ...h,
+          multiplier: Number((h.multiplier * eMult).toFixed(4)),
+        }));
+        if (cons >= 2) {
+          hits.push({
+            offset: 0.3,
+            label: "聖裁の羽根 (C2)",
             category: "skill",
             element: "electro",
             scaleStat: "atk",
-            multiplier: 0.3,
-            gauge: 1,
-            icdGroup: "fischl-oz",
-          },
-        });
+            multiplier: 2.0,
+            gauge: 0,
+            icdGroup: "none",
+          });
+        }
+        const offs = (cb.offFields ?? []).map((of) =>
+          of.id === "fischl-oz"
+            ? {
+                ...of,
+                count: ozCount,
+                hit: {
+                  ...of.hit,
+                  multiplier: Number((of.hit.multiplier * eMult).toFixed(4)),
+                },
+              }
+            : of,
+        );
+        if (cons >= 6) {
+          offs.push({
+            id: "fischl-c6",
+            label: "C6 オズ協同追撃",
+            startOffset: 1.3,
+            interval: 1.0,
+            count: 10,
+            requiresNormalAttack: true,
+            hit: {
+              label: "C6 オズ追撃",
+              category: "skill",
+              element: "electro",
+              scaleStat: "atk",
+              multiplier: 0.3,
+              gauge: 1,
+              icdGroup: "fischl-oz",
+            },
+          });
+        }
+        return { ...cb, hits, offFields: offs };
       }
-      return { ...cb, offFields: offs };
+      if (cb.id === "q") {
+        const hits = cb.hits.map((h) => ({
+          ...h,
+          multiplier: Number((h.multiplier * qMult).toFixed(4)),
+        }));
+        if (cons >= 4) {
+          hits.push({
+            offset: 0.2,
+            label: "皇女綺譚集 (C4)",
+            category: "burst",
+            element: "electro",
+            scaleStat: "atk",
+            multiplier: 2.22,
+            gauge: 1,
+            icdGroup: "none",
+          });
+        }
+        const offs = (cb.offFields ?? []).map((of) =>
+          of.id === "fischl-oz"
+            ? {
+                ...of,
+                count: ozCount,
+                hit: {
+                  ...of.hit,
+                  multiplier: Number((of.hit.multiplier * eMult).toFixed(4)),
+                },
+              }
+            : of,
+        );
+        if (cons >= 6) {
+          offs.push({
+            id: "fischl-c6",
+            label: "C6 オズ協同追撃",
+            startOffset: 1.3,
+            interval: 1.0,
+            count: 10,
+            requiresNormalAttack: true,
+            hit: {
+              label: "C6 オズ追撃",
+              category: "skill",
+              element: "electro",
+              scaleStat: "atk",
+              multiplier: 0.3,
+              gauge: 1,
+              icdGroup: "fischl-oz",
+            },
+          });
+        }
+        return { ...cb, hits, offFields: offs };
+      }
+      return cb;
     });
   },
   combos: [
     {
       id: "e",
       shortLabel: "E",
-      name: "夜巡りの翼 (オズ10〜12連 + A4落雷80%×10 + 魔導2人バフ)",
+      name: "夜巡りの翼 (オズ10〜12連 + A4落雷80%×10 + C2追加200% + 魔導2人バフ)",
       kind: "skill",
       duration: 0.7,
       cancelDuration: { dash: 0.23, jump: 0.27 },
-      cooldown: 12,
+      cooldown: 25,
       cdGroup: "skill",
       buffs: [
         {
           id: "fischl-hexerei-buff",
           label: "フィッシュル魔導共鳴 (過負荷攻撃+22.5〜45% / 感電熟知+90〜180)",
           target: "active",
+          startOffset: 0.3,
+          duration: 14,
+          dynamic: ({ sourceSlot, partySlots, partyElements }) => {
+            const hexCnt = partySlots.filter((s) => HEXEREI_CHAR_IDS.has(s.charId)).length;
+            if (hexCnt < 2) return {};
+            const mult = sourceSlot.constellation >= 6 ? 2.0 : 1.0;
+            const hasPyro = (partyElements ?? []).includes("pyro");
+            const hasHydro = (partyElements ?? []).includes("hydro");
+            return {
+              atkPct: hasPyro ? 22.5 * mult : 0,
+              em: hasHydro ? 90 * mult : 0,
+            };
+          },
+        },
+        {
+          id: "fischl-hexerei-buff-self",
+          label: "フィッシュル魔導共鳴・本人 (過負荷攻撃+22.5〜45% / 感電熟知+90〜180)",
+          target: "self",
           startOffset: 0.3,
           duration: 14,
           dynamic: ({ sourceSlot, partySlots, partyElements }) => {
@@ -121,6 +218,24 @@ export const fischl: CharacterDef = {
           id: "fischl-hexerei-buff",
           label: "フィッシュル魔導共鳴 (過負荷攻撃+22.5〜45% / 感電熟知+90〜180)",
           target: "active",
+          startOffset: 0.4,
+          duration: 14,
+          dynamic: ({ sourceSlot, partySlots, partyElements }) => {
+            const hexCnt = partySlots.filter((s) => HEXEREI_CHAR_IDS.has(s.charId)).length;
+            if (hexCnt < 2) return {};
+            const mult = sourceSlot.constellation >= 6 ? 2.0 : 1.0;
+            const hasPyro = (partyElements ?? []).includes("pyro");
+            const hasHydro = (partyElements ?? []).includes("hydro");
+            return {
+              atkPct: hasPyro ? 22.5 * mult : 0,
+              em: hasHydro ? 90 * mult : 0,
+            };
+          },
+        },
+        {
+          id: "fischl-hexerei-buff-self",
+          label: "フィッシュル魔導共鳴・本人 (過負荷攻撃+22.5〜45% / 感電熟知+90〜180)",
+          target: "self",
           startOffset: 0.4,
           duration: 14,
           dynamic: ({ sourceSlot, partySlots, partyElements }) => {

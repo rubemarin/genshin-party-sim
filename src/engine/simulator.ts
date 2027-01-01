@@ -869,6 +869,23 @@ export function runSimulation(input: SimulationInput): SimulationResult {
           currentTime = readyAt;
         }
         cdReadyAt.set(cdKey, currentTime + combo.cooldown);
+        // 祭礼武器 (祭礼の剣/大剣/断片/弓: 古祠の瓏は除外) のスキルCTリセット (R1〜R5: CT 30/26/22/19/16s)
+        const isSacResetWeapon =
+          combo.kind === "skill" &&
+          (weapon.id === "sacrificialbow" ||
+            weapon.id === "sacrificialsword" ||
+            weapon.id === "sacrificialfragments" ||
+            weapon.id === "sacrificialgreatsword");
+        if (isSacResetWeapon) {
+          const sacKey = `sac:${slotIdx}`;
+          const sacReady = cdReadyAt.get(sacKey) ?? -99;
+          if (currentTime >= sacReady - 1e-6) {
+            const sacCdTable = [30, 26, 22, 19, 16];
+            const sacCd = sacCdTable[Math.max(0, Math.min(4, slot.refinement - 1))];
+            cdReadyAt.set(cdKey, currentTime);
+            cdReadyAt.set(sacKey, currentTime + sacCd);
+          }
+        }
       }
 
       const actionStart = currentTime;
@@ -2608,14 +2625,26 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             const crit = 1 + (Math.min(100, stats.cr) / 100) * (stats.cd / 100);
             return Math.min(hpTarget, stats.hp) * 100 + stats.hp * crit * 0.5;
           }
+          if (char.id === "pingmo" || char.id === "pingmo_v3") {
+            // 萍末: 洗塵・存服真景の参照ATK上限 (無凸2500 / C1以上3000) を最優先達成し、余剰は水ダメ・会心でサブアタッカー火力を最大化
+            const pCons = slots[slotIdx].constellation;
+            const atkTarget = pCons >= 1 ? 3000 : 2500;
+            const extraAtkPct = 30 + (pCons >= 1 ? 50 : 0); // 大合儀+30% + C1最大+50%
+            const effAtk = stats.atk + stats.baseAtk * (extraAtkPct / 100);
+            const hydroDmg =
+              (stats.dmgBonus.all ?? 0) +
+              (stats.dmgBonus.hydro ?? 0) +
+              (stats.dmgBonus.burst ?? 0) * 0.5 +
+              Math.min(40, Math.floor(effAtk / 100) * 1.6);
+            const crit = 1 + (Math.min(100, stats.cr) / 100) * (stats.cd / 100);
+            return Math.min(atkTarget, effAtk) * 100 + effAtk * (1 + hydroDmg / 100) * crit;
+          }
           if (
             char.id === "xianyun" ||
             char.id === "xianyun_new" ||
             char.id === "shenhe" ||
             char.id === "shenhe_new" ||
             char.id === "shenhe_v3" ||
-            char.id === "pingmo" ||
-            char.id === "pingmo_v3" ||
             char.id === "prune" ||
             char.id === "valeriy"
           ) {
