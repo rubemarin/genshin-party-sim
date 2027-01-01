@@ -2626,11 +2626,19 @@ export function runSimulation(input: SimulationInput): SimulationResult {
             return Math.min(hpTarget, stats.hp) * 100 + stats.hp * crit * 0.5;
           }
           if (char.id === "pingmo" || char.id === "pingmo_v3") {
-            // 萍末: 洗塵・存服真景の参照ATK上限 (無凸2500 / C1以上3000) を最優先達成し、余剰は水ダメ・会心でサブアタッカー火力を最大化
+            // 萍末: 洗塵・存服真景の参照ATK上限 (無凸2500 / C1以上3000) を実戦ATKバフ込みで最優先達成し、余剰は水ダメ・会心で火力を最大化
             const pCons = slots[slotIdx].constellation;
             const atkTarget = pCons >= 1 ? 3000 : 2500;
-            const extraAtkPct = 30 + (pCons >= 1 ? 50 : 0); // 大合儀+30% + C1最大+50%
-            const effAtk = stats.atk + stats.baseAtk * (extraAtkPct / 100);
+            const avgBuffAtkPct =
+              hitBuffs.length > 0
+                ? hitBuffs.reduce((acc, b) => acc + b.atkPct, 0) / hitBuffs.length
+                : 0;
+            const avgBuffAtkFlat =
+              hitBuffs.length > 0
+                ? hitBuffs.reduce((acc, b) => acc + b.atkFlat, 0) / hitBuffs.length
+                : 0;
+            const extraAtkPct = 30 + (pCons >= 1 ? 50 : 0) + avgBuffAtkPct; // 大合儀+30% + C1最大+50% + 武器/聖遺物/千岩等の実戦ATK%
+            const effAtk = stats.atk + stats.baseAtk * (extraAtkPct / 100) + avgBuffAtkFlat;
             const hydroDmg =
               (stats.dmgBonus.all ?? 0) +
               (stats.dmgBonus.hydro ?? 0) +
@@ -7607,6 +7615,21 @@ export function runSimulation(input: SimulationInput): SimulationResult {
       // チーム全体恩恵
       if (zhongliNewState.isV3 && isDaigogiActive(sh.time) && isKeidouCharId(char.id)) {
         activeBuff.hpPct += 25;
+        // 動的HP+25%に伴う胡桃EのHP→ATK変換・護摩の杖のHP→ATK変換増分を反映
+        const extraHp = optimizedStats[slotIdx].baseHp * 0.25;
+        if (char.id === "hutao" || char.id === "hutao_new" || char.id === "hutao_v3") {
+          const eRate = slots[slotIdx].constellation >= 3 ? 0.0715 : 0.0626;
+          const prevConv = Math.min(optimizedStats[slotIdx].baseAtk * 4, optimizedStats[slotIdx].hp * eRate);
+          const nextConv = Math.min(optimizedStats[slotIdx].baseAtk * 4, (optimizedStats[slotIdx].hp + extraHp) * eRate);
+          activeBuff.atkFlat += Math.max(0, nextConv - prevConv);
+        }
+        if (weapons[slotIdx].id === "staffofhoma") {
+          const r = slots[slotIdx].refinement;
+          const baseRate = rScale(r, 0.8, 1.6) / 100;
+          const isLowNow = combatEngine.getCharHpPct(slotIdx) < 50 - 1e-6;
+          const lowRate = isLowNow ? rScale(r, 1.0, 1.8) / 100 : 0;
+          activeBuff.atkFlat += extraHp * (baseRate + lowRate);
+        }
       }
       if (
         zhongliNewState.tenkyokuShredPct > 0 &&

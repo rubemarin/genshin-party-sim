@@ -51,7 +51,7 @@ function buildZhongliNewCombos(cons: number): ComboActionDef[] {
           label: "岩脊共鳴",
           startOffset: 2.0,
           interval: 2.0,
-          count: 6,
+          count: 15,
           hit: {
             label: "岩脊共鳴",
             category: "skill",
@@ -67,7 +67,7 @@ function buildZhongliNewCombos(cons: number): ComboActionDef[] {
     {
       id: "he",
       shortLabel: "hE",
-      name: "地心・長押し (玉璋シールド全耐性-20% + 共鳴×6 + 小合儀天極共鳴&耐性最大-10%)",
+      name: "地心・長押し (玉璋シールド全耐性-20% + 岩脊共鳴30s + 小合儀天極共鳴&耐性最大-10%/-17.5%)",
       kind: "skill",
       duration: 1.6,
       cancelDuration: { dash: 0.917, jump: 0.917 },
@@ -108,7 +108,7 @@ function buildZhongliNewCombos(cons: number): ComboActionDef[] {
           label: "岩脊共鳴",
           startOffset: 2.5,
           interval: 2.0,
-          count: 6,
+          count: 15,
           hit: {
             label: "岩脊共鳴",
             category: "skill",
