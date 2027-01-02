@@ -30,11 +30,12 @@ import { getCharacterById } from "./data/characters";
 import { PRESET_TEAMS } from "./data/presets";
 import { getWeaponById } from "./data/weapons";
 import { runSimulation } from "./engine/simulator";
-import type {
-  PartySlotConfig,
-  RotationStep,
-  SavedTeam,
-  SimSettings,
+import {
+  DASH_COMBO_ID,
+  type PartySlotConfig,
+  type RotationStep,
+  type SavedTeam,
+  type SimSettings,
 } from "./types/sim";
 
 type ViewTab = "calc" | "weapon" | "cons" | "compare" | "database";
@@ -121,12 +122,105 @@ export default function App() {
   );
 
   const handleChangeSlot = (index: number, next: PartySlotConfig) => {
-    const prevCharId = slots[index].charId;
+    const prevSlot = slots[index];
+    const prevCharId = prevSlot.charId;
     setSlots((prev) => prev.map((s, i) => (i === index ? next : s)));
     // キャラを変更した場合、旧キャラのコンボステップをローテから掃除
     if (prevCharId !== next.charId) {
       setRotations((prev) =>
         prev.map((rot) => rot.filter((step) => step.slotIndex !== index)),
+      );
+      return;
+    }
+    // フリンズ C0 ⇔ C1+ 切替時、ローテ回しUIのステップ自体を自動で3回sQ / 2回sQへ切替
+    if (
+      next.charId === "flins" &&
+      (prevSlot.constellation < 1) !== (next.constellation < 1)
+    ) {
+      const toC1Plus = next.constellation >= 1;
+      const sucroseIdx = slots.findIndex((s) => s.charId === "sucrose");
+      const seq: Array<{ comboId: string; normalCount?: number }> = toC1Plus
+        ? [
+            { comboId: "e" },
+            { comboId: "nx", normalCount: 1 },
+            { comboId: "se" },
+            { comboId: "nx", normalCount: 1 },
+            { comboId: "sq" },
+            { comboId: "n4d" },
+            { comboId: "nx", normalCount: 2 },
+            { comboId: "se" },
+            { comboId: "nx", normalCount: 1 },
+            { comboId: "sq" },
+            { comboId: "n4d" },
+            { comboId: "nx", normalCount: 2 },
+            { comboId: "se" },
+            { comboId: "nx", normalCount: 1 },
+            { comboId: "sq" },
+          ]
+        : [
+            { comboId: "e" },
+            { comboId: "nx", normalCount: 1 },
+            { comboId: "se" },
+            { comboId: "nx", normalCount: 1 },
+            { comboId: "sq" },
+            { comboId: "n4d" },
+            { comboId: "n4d" },
+            { comboId: "nx", normalCount: 2 },
+            { comboId: "se" },
+            { comboId: "nx", normalCount: 1 },
+            { comboId: "sq" },
+            { comboId: "nx", normalCount: 4 },
+          ];
+      setRotations((prev) =>
+        prev.map((rot, rIdx) => {
+          const out: RotationStep[] = [];
+          let replaced = false;
+          for (let i = 0; i < rot.length; i++) {
+            const st = rot[i];
+            // スクロースの R2 (e -> q <-> e -> dash) も同期切替
+            if (
+              sucroseIdx >= 0 &&
+              st.slotIndex === sucroseIdx &&
+              rot[i - 1]?.slotIndex === sucroseIdx &&
+              rot[i - 1]?.comboId === "e"
+            ) {
+              if (toC1Plus && st.comboId === "q") {
+                out.push({
+                  uid: `${st.uid}-c1d`,
+                  slotIndex: sucroseIdx,
+                  comboId: DASH_COMBO_ID,
+                });
+                continue;
+              }
+              if (!toC1Plus && rIdx === 1 && st.comboId === DASH_COMBO_ID) {
+                out.push({
+                  uid: `${st.uid}-c0q`,
+                  slotIndex: sucroseIdx,
+                  comboId: "q",
+                });
+                continue;
+              }
+            }
+            if (st.slotIndex === index && st.comboId === "e" && !replaced) {
+              replaced = true;
+              while (i + 1 < rot.length && rot[i + 1].slotIndex === index) {
+                i++;
+              }
+              const tag = toC1Plus ? "c1" : "c0";
+              seq.forEach((item, k) => {
+                out.push({
+                  uid: `flins-${tag}-r${rIdx + 1}-${k + 1}-${Date.now()}`,
+                  slotIndex: index,
+                  comboId: item.comboId,
+                  ...(item.normalCount != null ? { normalCount: item.normalCount } : {}),
+                });
+              });
+              continue;
+            }
+            out.push(st);
+          }
+          return out;
+        }),
       );
     }
   };
