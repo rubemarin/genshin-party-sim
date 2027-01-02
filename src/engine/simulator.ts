@@ -2550,24 +2550,46 @@ export function runSimulation(input: SimulationInput): SimulationResult {
                 })),
               ]
             : char.id === "columbina"
-              ? [
-                  ...myHits,
-                  ...Array.from({ length: 4 }, (_, k) => ({
-                    time: Math.min(totalDuration, (k + 1) * (totalDuration / 5)),
-                    activeSlot: slotIdx,
-                    hit: {
-                      offset: 0,
-                      label: "重力干渉",
-                      category: "lunar" as const,
-                      element: "hydro" as const,
-                      scaleStat: "hp" as const,
-                      multiplier: 0.13,
-                      gauge: 0,
-                      icdGroup: "none",
-                      lunarType: "bloom" as const,
-                    },
-                  })),
-                ]
+              ? (() => {
+                  const hasDendro = partyElements.includes("dendro");
+                  const hasElectro = partyElements.includes("electro");
+                  const hasGeo = partyElements.includes("geo");
+                  const lType: "bloom" | "charged" | "crystallize" = hasDendro
+                    ? "bloom"
+                    : hasElectro
+                      ? "charged"
+                      : hasGeo
+                        ? "crystallize"
+                        : "charged";
+                  const perProcMult = lType === "bloom" ? 0.0316 : lType === "charged" ? 0.152 : 0.143;
+                  const hitsPerProc = lType === "bloom" ? 5 : 1;
+                  const procCount = Math.max(3, activeRotations.length * 3);
+                  const giHits: typeof myHits = [];
+                  for (let k = 0; k < procCount; k++) {
+                    const t = Math.min(totalDuration, (k + 1) * (totalDuration / (procCount + 1)));
+                    for (let hi = 0; hi < hitsPerProc; hi++) {
+                      giHits.push({
+                        time: t,
+                        rotationIndex: 0,
+                        slotIndex: slotIdx,
+                        activeSlot: slotIdx,
+                        actionLabel: "重力干渉",
+                        hit: {
+                          offset: 0,
+                          label: "重力干渉",
+                          category: "lunar" as const,
+                          element: "hydro" as const,
+                          scaleStat: "hp" as const,
+                          multiplier: perProcMult,
+                          gauge: 0,
+                          icdGroup: "none",
+                          lunarType: lType,
+                        },
+                      });
+                    }
+                  }
+                  return [...myHits, ...giHits];
+                })()
               : char.id === "ineffa"
                 ? [
                     ...myHits,
@@ -2776,6 +2798,11 @@ export function runSimulation(input: SimulationInput): SimulationResult {
               stellarSwirlStacks: hasStellarSwirl ? 4 : 0,
             });
             total += out.expectedDmg;
+          }
+          if (char.id === "columbina") {
+            // コロンビーナ月兆祝福 (HP 35,000 でチーム月反応基礎ダメ+7%) を評価へ反映
+            const hpRatio = Math.min(1, stats.hp / 35000);
+            total *= 1 + 0.15 * hpRatio;
           }
           if (char.id === "odette") {
             // オデットA4(攻撃力3000で星反応独立乗算1.3x)を最適化評価へ正確に反映
