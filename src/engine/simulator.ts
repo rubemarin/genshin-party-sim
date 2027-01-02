@@ -217,7 +217,74 @@ export function runSimulation(input: SimulationInput): SimulationResult {
 
   for (let rIdx = 0; rIdx < activeRotations.length; rIdx++) {
     const rotStart = currentTime;
-    const rawSteps = activeRotations[rIdx] ?? [];
+    const rawStepsBase = activeRotations[rIdx] ?? [];
+    // フリンズ C1以上: 無凸2回sQローテを自動でC1+ 3回sQローテへ切替（凸比較・計算画面すべてに反映）
+    const flinsIdxForRot = chars.findIndex((c) => c.id === "flins");
+    const rawSteps = (() => {
+      if (flinsIdxForRot < 0 || slots[flinsIdxForRot].constellation < 1) return rawStepsBase;
+      const flinsSteps = rawStepsBase.filter((s) => s.slotIndex === flinsIdxForRot);
+      const hasFlinsE = flinsSteps.some((s) => s.comboId === "e");
+      const flinsSqCount = flinsSteps.filter((s) => s.comboId === "sq" || s.comboId === "q").length;
+      if (!hasFlinsE || flinsSqCount >= 3) return rawStepsBase;
+
+      const sucroseIdxForRot = chars.findIndex((c) => c.id === "sucrose");
+      const out: RotationStep[] = [];
+      let replacedFlins = false;
+      for (let i = 0; i < rawStepsBase.length; i++) {
+        const s = rawStepsBase[i];
+        // スクロースの R2 (e -> q -> n) を C1+指定通り (e -> dash -> n) に調整
+        if (
+          sucroseIdxForRot >= 0 &&
+          s.slotIndex === sucroseIdxForRot &&
+          s.comboId === "q" &&
+          rawStepsBase[i - 1]?.slotIndex === sucroseIdxForRot &&
+          rawStepsBase[i - 1]?.comboId === "e"
+        ) {
+          out.push({
+            uid: `${s.uid}-c1dash`,
+            slotIndex: sucroseIdxForRot,
+            comboId: DASH_COMBO_ID,
+          });
+          continue;
+        }
+        if (s.slotIndex === flinsIdxForRot && s.comboId === "e" && !replacedFlins) {
+          replacedFlins = true;
+          // 連続するフリンズ出場区間をすべて読み飛ばして C1+ 3回sQコンボへ置換
+          while (i + 1 < rawStepsBase.length && rawStepsBase[i + 1].slotIndex === flinsIdxForRot) {
+            i++;
+          }
+          const uidBase = `flins-c1-r${rIdx + 1}`;
+          const c1Seq: Array<{ comboId: string; normalCount?: number }> = [
+            { comboId: "e" },
+            { comboId: "nx", normalCount: 1 },
+            { comboId: "se" },
+            { comboId: "nx", normalCount: 1 },
+            { comboId: "sq" },
+            { comboId: "n4d" },
+            { comboId: "nx", normalCount: 2 },
+            { comboId: "se" },
+            { comboId: "nx", normalCount: 1 },
+            { comboId: "sq" },
+            { comboId: "n4d" },
+            { comboId: "nx", normalCount: 2 },
+            { comboId: "se" },
+            { comboId: "nx", normalCount: 1 },
+            { comboId: "sq" },
+          ];
+          c1Seq.forEach((item, k) => {
+            out.push({
+              uid: `${uidBase}-${k + 1}`,
+              slotIndex: flinsIdxForRot,
+              comboId: item.comboId,
+              ...(item.normalCount != null ? { normalCount: item.normalCount } : {}),
+            });
+          });
+          continue;
+        }
+        out.push(s);
+      }
+      return out;
+    })();
     type ExpandedStep = RotationStep & { _overrideLabel?: string; _suppressLabel?: boolean };
     const steps: ExpandedStep[] = [];
     const NO_AUTO_N1_CHAR_IDS = new Set(["iansan", "arlecchino", "skirk"]);
